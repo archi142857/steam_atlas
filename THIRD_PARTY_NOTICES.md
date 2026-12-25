@@ -1,10 +1,10 @@
 # 제3자 자료 고지 (Third-party notices)
 
-이 저장소와 앱·프리뷰에 번들된 남의 자료와 그 라이선스. 소프트웨어 자체는 `LICENSE`(MIT), 기관차 데이터는 `LICENSE-DATA`(CC BY-SA 4.0).
+이 저장소와 앱, 미리보기에 들어 있는 제3자 자료와 그 라이선스를 적는다. 코드는 `LICENSE`(MIT), 기관차 데이터는 `LICENSE-DATA`(CC BY-SA 4.0)를 따른다.
 Dart 패키지(flutter_map, provider, flutter_svg, shared_preferences, url_launcher, android_intent_plus, latlong2 등)의 라이선스는
-Flutter 가 빌드 때 모아 두며, 앱 설정 화면의 '오픈소스 라이선스'(`showLicensePage`)에서 볼 수 있다.
+Flutter가 빌드할 때 모은다. 앱 설정의 '오픈소스 라이선스'(`showLicensePage`)에서 볼 수 있다.
 
-## 국기 SVG — flag-icons (MIT)
+## 국기 SVG: flag-icons (MIT)
 
 `assets/flags/*.svg` 16개. https://github.com/lipis/flag-icons
 
@@ -32,13 +32,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-## 육지 폴리곤 — Natural Earth (퍼블릭 도메인) / world-atlas (ISC)
+## 세계 지도 폴리곤: Natural Earth (퍼블릭 도메인), world-atlas (ISC)
 
-`assets/map/world_110m.json` 은 Natural Earth 1:110m 문화 벡터(국가 경계)를 `world-atlas` npm 패키지의 TopoJSON 에서
-`tools/build_worldmap.py` 로 풀어 만든 것이다.
+`assets/map/world_110m.json`은 `world-atlas` npm 패키지의 TopoJSON에 있는 Natural Earth 1:110m 문화 벡터(국가 경계)를
+`tools/build_worldmap.py`로 변환한 파일이다.
 
-- Natural Earth — 퍼블릭 도메인. "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com."
-- world-atlas — https://github.com/topojson/world-atlas
+- Natural Earth: 퍼블릭 도메인. "Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com."
+- world-atlas: https://github.com/topojson/world-atlas
 
 ```
 Copyright 2013-2019 Michael Bostock
@@ -56,12 +56,23 @@ OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
 
+## 글꼴: Hahmlet, Noto Sans KR (SIL Open Font License 1.1)
+
+`assets/fonts/`에 있는 글꼴 두 가지다. 라이선스 전문은 같은 폴더의 `Hahmlet-OFL.txt`와 `NotoSansKR-OFL.txt`에 있고, 앱 설정의 '오픈소스 라이선스'에서도 볼 수 있다.
+
+| 파일 | 저작권 표시 | 원본 |
+| --- | --- | --- |
+| `Hahmlet.ttf` | Copyright 2020 The Hahmlet Project Authors (https://github.com/hyper-type/hahmlet) | https://github.com/google/fonts/tree/main/ofl/hahmlet |
+| `NotoSansKR.ttf` | Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' | https://github.com/google/fonts/tree/main/ofl/notosanskr |
+
+둘 다 원본을 고친 글꼴이다. 굵기는 400–700만 남겼고, Noto Sans KR의 한자는 앱 데이터에 나오는 글자만 남겼다. 만드는 방법은 `tools/build_fonts.py`에 있다.
+
 ## 온라인 지도 타일 (선택 기능)
 
-설정에서 '온라인 상세 지도'를 켰을 때만 `tile.openstreetmap.org` 타일을 받는다. 지도 데이터 © OpenStreetMap 기여자, ODbL.
-공개 OSM 타일은 앱 프로덕션용이 아니므로 출시 전 교체하거나 기능을 뺄 것(`RELEASE.md`).
+설정에서 온라인 지도를 켰을 때만 `tile.openstreetmap.org` 타일을 받는다. 지도 데이터 © OpenStreetMap 기여자, ODbL.
+OpenStreetMap의 공개 타일 서버는 배포용 앱을 위한 것이 아니므로 출시 전에 다른 타일로 바꾸거나 기능을 빼야 한다(`RELEASE.md`).
 
 ## 데이터 출처
 
-기관차 제원·이력의 사실은 위키백과(CC BY-SA 4.0)·각국 철도 박물관·공식 문화유산 기록·서적을 참고했다.
-항목별 웹 출처는 `assets/data/locomotives.json` 의 `sources`, 대조 근거는 `tools/verified.py`, 서적·논문은 `tools/references.py`.
+기관차의 제원과 이력에 관한 사실은 위키백과(CC BY-SA 4.0), 각국 철도 박물관, 공식 문화유산 기록, 서적을 참고했다.
+항목별 웹 출처와 더 읽을거리는 `assets/data/locomotives.json`의 `sources`와 `furtherReading`에, 나라별 참고문헌은 `assets/data/countries.json`의 `references`에, 대조한 근거는 `tools/verified.py`에 있다.
