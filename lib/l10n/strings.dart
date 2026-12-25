@@ -99,6 +99,7 @@ enum Msg {
   entryNotFound('항목을 찾지 못했어요.', 'Entry not found.'),
   diagramCaption('차륜 배치와 생김새만 간단히 나타낸 그림', 'Simplified diagram of the wheel arrangement and shape'),
   tenderEstimated('탄수차 크기는 추정', 'tender size estimated'),
+  provisionalDrawing('실물과 다른 곳이 있는 임시 그림', 'Provisional drawing, inaccurate in places'),
 
   // 지도
   working('운행 가능', 'Working'),

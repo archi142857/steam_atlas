@@ -257,6 +257,7 @@ class _Cited extends StatelessWidget {
 }
 
 /// 그림과 설명 한 줄. 삽화가 있으면 설정의 '기본 모습'에 맞는 판본, 없으면 차륜 도식.
+/// 실물과 다른 것을 알고도 쓰는 임시 그림이면 설명 아래에 그렇다고 한 줄 더 적는다.
 ///
 /// 어둡게에서는 흰 판 위에 놓는다 — 검정이나 진녹 도색이 바탕에 묻히지 않게.
 class _Figure extends StatelessWidget {
@@ -293,7 +294,14 @@ class _Figure extends StatelessWidget {
               ),
             ),
           );
-    final note = KeepText(caption, style: AtlasType.text(12, 17, color: c.faint));
+    final style = AtlasType.text(12, 17, color: c.faint);
+    final note = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        KeepText(caption, style: style),
+        if (app.illustrations.isProvisional(l.id)) KeepText(context.t(Msg.provisionalDrawing), style: style),
+      ],
+    );
 
     if (dark) {
       return Padding(

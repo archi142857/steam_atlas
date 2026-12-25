@@ -41,6 +41,7 @@ void main() {
       expect(texts, containsAll(['제원', '지금 있는 곳', '더 읽을거리']), reason: l.id);
       expect(texts.contains('연혁'), l.history.isNotEmpty, reason: l.id);
       expect(texts.contains('출처'), l.sources.isNotEmpty, reason: l.id);
+      expect(texts.contains('실물과 다른 곳이 있는 임시 그림'), app.state.illustrations.isProvisional(l.id), reason: l.id);
     });
   });
 

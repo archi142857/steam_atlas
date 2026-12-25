@@ -360,7 +360,7 @@ sup{margin-left:3px;vertical-align:5.2px;font:400 11px/0 var(--text);color:var(-
 const DATA=__LOCO_DATA__;
 const COUNTRIES=__COUNTRY_DATA__;
 const WORLD=__WORLD_DATA__;     // 육지 고리들 [경도,위도,경도,위도,…]
-const ILLUS=__ILLUS_DATA__;     // {phases, fallback, defaultPhase, sets:{id:[{variant,phase,ko,en}]}, svg:{파일 이름:SVG}}
+const ILLUS=__ILLUS_DATA__;     // {phases, fallback, defaultPhase, provisional:[id], sets:{id:[{variant,phase,ko,en}]}, svg:{파일 이름:SVG}}
 const MSG=__MSG_DATA__;         // lib/l10n/strings.dart 의 Msg {이름:[한국어,영어]}
 const VERSION=__VERSION__;
 
@@ -912,7 +912,7 @@ function figure(l){
   const v=illustrationOf(l);
   const note=v?(en()&&v.en?v.en:v.ko):[t('diagramCaption'),l.tenderAxles==null&&tenderAxles(l)>0&&t('tenderEstimated')].filter(Boolean).join(', ');
   return h`<div class="figure"><div class="plate">${v?h`<img src="${picture(shaded(l,v))}" alt="${note}">`:
-    h`<div class="diagram">${diagram(l,84,{livery:liveryOf(l)??{line:'#1A1C1B',edge:'#1A1C1B',body:'none'}})}</div>`}</div><p>${note}</p></div>`;
+    h`<div class="diagram">${diagram(l,84,{livery:liveryOf(l)??{line:'#1A1C1B',edge:'#1A1C1B',body:'none'}})}</div>`}</div><p>${note}${ILLUS.provisional.includes(l.id)&&h`<br>${t('provisionalDrawing')}`}</p></div>`;
 }
 function titleBlock(l){
   const kind=classLine(l),nick=en()?l.nicknameEn:l.nicknameKo;
