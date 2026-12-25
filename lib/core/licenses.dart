@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 /// 앱 버전. 설정과 라이선스 화면에 보인다. pubspec.yaml 과 같은지는 test/strings_test.dart 가 확인한다.
-const appVersion = '0.2.0';
+const appVersion = '0.2.1';
 
 /// 라이선스 화면 첫머리의 권리 표시. 그 아래에 `Msg.ownLicenses` 와 `Msg.illustrationRights` 를 한 줄씩 적는다.
 const appCopyright = '© 2026 이영표 (LEE YOUNGPYO)';
