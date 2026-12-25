@@ -88,7 +88,7 @@ class _Heads extends StatelessWidget {
               const SizedBox(width: CompareScreen._labelWidth),
               for (final (i, l) in [a, b].indexed) ...[
                 const SizedBox(width: CompareScreen._gap),
-                SizedBox(width: width, child: _Head(l, sizes.length == 2 ? sizes[i] : frame)),
+                SizedBox(width: width, child: _Head(l, sizes.length == 2 ? sizes[i] : frame, width)),
               ],
             ],
           ),
@@ -99,9 +99,10 @@ class _Heads extends StatelessWidget {
 }
 
 class _Head extends StatelessWidget {
-  const _Head(this.l, this.picture);
+  const _Head(this.l, this.picture, this.width);
   final Locomotive l;
   final Size picture;
+  final double width;
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +124,7 @@ class _Head extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              KeepText(l.nameOf(context.lang), style: AtlasType.name(17, 23, color: c.ink)),
+              FitText(l.nameOf(context.lang), width: width, style: AtlasType.name(17, 23, color: c.ink)),
               KeepText(locoSubtitle(context, l), style: AtlasType.text(12, 17, color: c.faint)),
             ],
           ),
@@ -264,7 +265,7 @@ class _Row extends StatelessWidget {
           children: [
             const WidgetSpan(child: SizedBox(width: 4)),
             TextSpan(
-              text: v.unit,
+              text: Fmt.keepAll(v.unit),
               style: TextStyle(fontSize: 12, height: 22 / 12, fontWeight: FontWeight.w400, color: c.faint),
             ),
           ],

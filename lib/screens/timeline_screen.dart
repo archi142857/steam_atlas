@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
 import '../core/dictionary.dart';
+import '../core/format.dart';
 import '../core/theme.dart';
 import '../core/type.dart';
 import '../l10n/strings.dart';
@@ -228,11 +229,11 @@ class _EraHead extends StatelessWidget {
         children: [
           Text.rich(
             TextSpan(
-              text: p.era(era),
+              text: Fmt.keepAll(p.era(era)),
               children: [
                 const WidgetSpan(child: SizedBox(width: 10)),
                 TextSpan(
-                  text: p.eraRange(era, count),
+                  text: Fmt.keepAll(p.eraRange(era, count)),
                   style: AtlasType.text(13, 18, tabular: true, color: c.faint),
                 ),
               ],

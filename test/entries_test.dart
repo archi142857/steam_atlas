@@ -31,6 +31,7 @@ void main() {
       );
       await t.pump();
       expect(t.takeException(), isNull, reason: l.id);
+      expect(app.splitWords(long: textScale == 1), isEmpty, reason: l.id);
       check(app, l);
     }
   }
@@ -46,7 +47,7 @@ void main() {
   });
 
   testWidgets('영어: 넘치는 곳이 없고, 원어로 두는 책과 자료 제목 말고는 한글이 없다', (t) async {
-    await openAll(t, Lang.en, width: 390, textScale: 1, check: (app, l) {
+    await openAll(t, Lang.en, width: 360, textScale: 1, check: (app, l) {
       final original = {
         for (final r in l.furtherReading) '${r.citation}.',
         for (final s in l.sources) s.of(Lang.en),

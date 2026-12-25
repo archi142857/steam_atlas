@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/dictionary.dart';
+import '../core/format.dart';
 import '../core/theme.dart';
 import '../core/type.dart';
 import '../l10n/strings.dart';
@@ -103,7 +104,8 @@ class FilterSheet extends StatelessWidget {
                 children: [
                   _Head(context.t(Msg.country), top: 6),
                   _Chips(
-                    columns: en ? 3 : 4,
+                    // 폭 320 에 넷을 놓으면 '아르헨티나'가 갈린다
+                    columns: en || MediaQuery.sizeOf(context).width < 340 ? 3 : 4,
                     children: [
                       for (final k in countries)
                         _Chip(
@@ -305,7 +307,7 @@ class _Chip extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               child: Text.rich(
                 TextSpan(
-                  text: label,
+                  text: Fmt.keepAll(label),
                   children: [
                     TextSpan(
                       text: ' $count',
@@ -313,6 +315,7 @@ class _Chip extends StatelessWidget {
                     ),
                   ],
                 ),
+                semanticsLabel: '$label $count',
                 textAlign: TextAlign.center,
                 style: AtlasType.text(
                   13,

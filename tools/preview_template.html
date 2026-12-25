@@ -214,17 +214,18 @@ svg{display:block;flex:none}
 .title>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 .title>div+div{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule)}
 .title>div>div{padding:8px 4px 10px 10px}
-.title>div+div>div{padding:6px 4px 8px 10px}
+.title>div+div>div{padding:6px 10px 8px}
 .title>div>div+div{border-left:1px solid var(--rule)}
 .title em{display:block;font-style:normal;font-size:11px;line-height:14px;color:var(--faint)}
+.title>div+div em{margin-right:-6px}
 .title .who{padding:2px 6px 0 0;font-size:13px;line-height:20px;color:var(--faint)}
 .title .names{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:10px}
-.title h1{font:700 30px/38px var(--name);letter-spacing:-.4px;color:var(--ink);max-width:100%}
+.title h1{font:700 30px/38px var(--name);letter-spacing:-.4px;color:var(--ink)}
 .title .names span{padding-bottom:4px;font-size:14px;color:var(--sub)}
 .title .wheel{margin:2px 6px 0 0;overflow:hidden}
 .title .wheel span{display:inline-block;vertical-align:top;font-weight:600;font-size:24px;line-height:38px;white-space:nowrap;
   font-variant-numeric:tabular-nums}
-.title strong{display:block;padding-right:6px;font-weight:500;font-size:17px;line-height:26px;font-variant-numeric:tabular-nums}
+.title strong{display:block;font-weight:500;font-size:17px;line-height:26px;font-variant-numeric:tabular-nums}
 .title strong.long{font-size:13px;line-height:20px}
 .title strong.none{font-weight:400;font-size:13px;color:var(--faint)}
 .prose{padding:16px 16px 0}
@@ -373,13 +374,14 @@ const h=(parts,...values)=>new Html(parts.reduce((out,s,i)=>out+put(values[i-1])
 const $=(s,from=document)=>from.querySelector(s);
 // 한글이 든 낱말은 띄어쓰기에서만, 차륜 배치는 붙임표에서 줄이 갈리지 않게 보이지 않는 U+2060 을 넣는다(앱의 Fmt.keepAll)
 const isLetter=c=>/[\p{L}\p{N}]/u.test(c);
-const joined=word=>/[ㄱ-ㆎ가-힣]/.test(word)?[...word].map((c,i,all)=>i&&!(isLetter(c)&&isLetter(all[i-1]))?'\u2060'+c:c).join(''):
+const joined=(word,all)=>/[ㄱ-ㆎ가-힣]/.test(word)?[...word].map((c,i,w)=>i&&(all||!isLetter(c)||!isLetter(w[i-1]))?'\u2060'+c:c).join(''):
   word.replace(/-(?=\d)/g,'-\u2060');
 function show(el,html){
   el.innerHTML=put(html);
   const texts=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
   while(texts.nextNode()){
-    const node=texts.currentNode,s=node.data.replace(/\S+/g,joined);
+    const node=texts.currentNode,book=node.parentElement.closest('.books');   // 책 목록은 한자와 가나 때문에 keep-all 이 아니다
+    const s=node.data.replace(/\S+/g,word=>joined(word,book));
     if(s!==node.data) node.data=s;
   }
 }
@@ -963,6 +965,12 @@ function reading(l,page){
       aria-expanded="${String(!!page.open[i])}"><span class="grow">${title}</span><b>${refs.length}</b>${icon('chevron',16)}</button>${
       page.open[i]&&h`<div>${refs.map(book)}</div>`}</div>`)}</div>`;
 }
+/** 칸보다 긴 낱말이 가운데에서 갈리지 않게, 그 낱말이 들어갈 만큼만 글자를 줄인다(앱의 FitText) */
+function fitWords(el){
+  const wide=width=>{el.style.width=width;const w=el.getBoundingClientRect().width;el.style.width='';return w};
+  const k=(wide('100%')-1)/wide('min-content');
+  if(k<1) el.style.fontSize=`${parseFloat(getComputedStyle(el).fontSize)*k}px`;
+}
 const back=()=>h`<button class="icon press" data-act="back" aria-label="${t('back')}">${icon('back',24)}</button>`;
 const PAGES={
   entry:{
@@ -989,6 +997,7 @@ const PAGES={
     after(el){
       const text=$('.wheel span',el),k=Math.min(1,text.parentElement.clientWidth/text.offsetWidth);
       if(k<1){text.style.fontSize=`${24*k}px`;text.style.lineHeight=`${38*k}px`}
+      el.querySelectorAll('.title h1,.title strong').forEach(fitWords);
     },
   },
 
@@ -1031,6 +1040,7 @@ const PAGES={
         class="shot" style="display:block">${thumb(l,...frames[i])}</span><span class="nm">${nameOf(l)}</span><small>${subtitle(l)}</small></button>`)}</div>
         <div class="ruled">${rows}</div>${notes&&h`<p class="notes">${notes}</p>`}</div>`;
     },
+    after(el){el.querySelectorAll('.nm').forEach(fitWords)},
   },
 
   // ── 설정 (lib/screens/settings_screen.dart) ───────────────
@@ -1297,7 +1307,7 @@ const LAYERS={
     const n=results().length;
     return h`<div class="sheet"><div class="head"><h1>${t('filter')}</h1><button class="tap press" data-act="reset">${t('reset')}</button></div>
       <div class="scroll"><div class="filter">
-        <h2>${t('country')}</h2>${chips(en()?3:4,nations)}
+        <h2>${t('country')}</h2>${chips(en()||phone.clientWidth<340?3:4,nations)}
         <h2>${t('era')}</h2>${chips(3,DATA.eras.map(e=>['eras',e.id,eraName(e),count(l=>l.era===e.id)]))}
         <h2>${t('status')}</h2>${chips(3,Object.keys(STATUS).map(s=>['statuses',s,statusOf(s),count(l=>l.status===s)]))}
         <div class="ruled"><div class="only below"><span class="grow">${t('notableOnly')}</span>${toggle(f.notable,t('notableOnly'),'notable')}</div>

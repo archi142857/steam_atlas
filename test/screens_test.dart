@@ -38,6 +38,7 @@ void main() {
       );
       void check(String step) {
         expect(t.takeException(), isNull, reason: '$name: $step');
+        expect(app.splitWords(long: scale == 1), isEmpty, reason: '$name: $step');
         if (lang == Lang.ko) return;
         final korean = app.texts.where((s) => hangul.hasMatch(s) && s != '한국어');
         expect(korean, isEmpty, reason: '$name: $step');

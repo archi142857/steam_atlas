@@ -348,6 +348,8 @@ class _TitleBlock extends StatelessWidget {
     final lang = context.lang;
     final line = BorderSide(color: c.rule);
     final value = AtlasType.text(17, 26, weight: FontWeight.w500, tabular: true, color: c.ink);
+    // 칸 하나의 폭. 양쪽 여백 16 과 선 1 을 빼고 셋으로 나눈다. 칸 안의 여백은 양쪽 10 이고 이름표만 오른쪽이 4 다
+    final third = (MediaQuery.sizeOf(context).width - 34) / 3;
 
     // 'Wheel arrangement' 처럼 칸보다 긴 이름은 낱말 사이에서 줄을 바꾸고, 그만큼 행이 높아진다.
     Widget cell(Msg label, Widget child, EdgeInsets padding) => Padding(
@@ -355,7 +357,7 @@ class _TitleBlock extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              KeepText(context.t(label), style: AtlasType.text(11, 14, color: c.faint)),
+              FitText(context.t(label), width: third - 14, style: AtlasType.text(11, 14, color: c.faint)),
               Padding(padding: EdgeInsets.only(right: padding.right - 4), child: child),
             ],
           ),
@@ -378,7 +380,11 @@ class _TitleBlock extends StatelessWidget {
 
     Widget fact(String? text) => text == null
         ? KeepText(context.t(Msg.noData), style: AtlasType.text(13, 26, color: c.faint))
-        : KeepText(text, style: text.length > 10 ? value.copyWith(fontSize: 13, height: 20 / 13) : value);
+        : FitText(
+            text,
+            width: third - 20,
+            style: text.length > 10 ? value.copyWith(fontSize: 13, height: 20 / 13) : value,
+          );
 
     const top = EdgeInsets.fromLTRB(10, 8, 10, 10);
     const bottom = EdgeInsets.fromLTRB(10, 6, 10, 8);
@@ -407,8 +413,9 @@ class _TitleBlock extends StatelessWidget {
                         children: [
                           Semantics(
                             header: true,
-                            child: KeepText(
+                            child: FitText(
                               l.nameOf(lang),
+                              width: third * 2 - 20,
                               style: AtlasType.name(30, 38,
                                   weight: FontWeight.w700, color: c.ink, letterSpacing: -0.4),
                             ),
@@ -456,7 +463,7 @@ class _TitleBlock extends StatelessWidget {
             child: row([
               (1, cell(Msg.built, fact(context.phrases.built(l)), bottom)),
               (1, cell(l.countsClass ? Msg.classTotal : Msg.numberBuilt, fact(l.quantityLabel(lang)), bottom)),
-              (1, cell(Msg.status, KeepText(l.status.label(lang), style: value), bottom)),
+              (1, cell(Msg.status, FitText(l.status.label(lang), width: third - 20, style: value), bottom)),
             ]),
           ),
         ],
@@ -778,7 +785,7 @@ class _Book extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('${r.citation}.', style: AtlasType.text(13, 20, color: c.sub)),
+        KeepText('${r.citation}.', style: AtlasType.text(13, 20, color: c.sub)),
         if (note.isNotEmpty) KeepText(note, style: AtlasType.text(13, 20, color: c.faint)),
       ],
     );

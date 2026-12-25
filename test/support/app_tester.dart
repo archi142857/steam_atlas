@@ -2,12 +2,14 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:steam_atlas/app.dart';
 import 'package:steam_atlas/data/locomotive_repository.dart';
 import 'package:steam_atlas/state/app_state.dart';
+import 'package:steam_atlas/widgets/common.dart';
 
 /// 앱 전체를 실제 데이터와 글꼴로 띄우는 화면 시험의 뼈대.
 ///
@@ -78,6 +80,36 @@ class AppTester {
 
   /// 지금 화면에 놓인 글.
   List<String> get texts => t.widgetList<RichText>(find.byType(RichText)).map(_plain).toList();
+
+  /// 가운데에서 줄이 바뀐 낱말. 붙임표, 빗금, 괄호에서는 갈려도 되고, 글자마다 줄을 바꾸는 한자와 가나는 보지 않는다.
+  ///
+  /// 줄보다 긴 낱말은 갈릴 수밖에 없어서 [long] 일 때만 친다. 글자를 줄여서 넣는 자리([FitText])에서는 늘 친다.
+  List<String> splitWords({bool long = false}) => [
+        for (final e in find.byType(RichText).evaluate())
+          ..._split(e.renderObject! as RenderParagraph,
+              long: long || e.findAncestorWidgetOfExactType<FitText>() != null),
+      ];
+
+  static Iterable<String> _split(RenderParagraph p, {required bool long}) sync* {
+    final text = p.text.toPlainText();
+    // 두 줄에 걸치면 그 조각들, 한 줄이면 null. 위첨자 번호는 같은 줄에서도 조금 어긋난다
+    List<TextBox>? wrapped(int from, int to) {
+      final boxes = p.getBoxesForSelection(TextSelection(baseOffset: from, extentOffset: to));
+      return boxes.any((b) => (b.top - boxes.first.top).abs() > 9) ? boxes : null;
+    }
+
+    if (wrapped(0, text.length) == null) return;
+    for (final token in RegExp(r'\S+').allMatches(text)) {
+      final boxes = wrapped(token.start, token.end);
+      if (boxes == null || RegExp('[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(token[0]!)) continue;
+      if (!long && boxes.fold(0.0, (sum, b) => sum + b.right - b.left) > p.size.width) continue;
+      for (final word in RegExp(r'[^\-/()「」『』\uFFFC]+').allMatches(token[0]!)) {
+        if (wrapped(token.start + word.start, token.start + word.end) != null) {
+          yield word[0]!.replaceAll('\u2060', '');
+        }
+      }
+    }
+  }
 
   static String _plain(RichText w) => w.text.toPlainText(includePlaceholders: false).replaceAll('\u2060', '');
 }
