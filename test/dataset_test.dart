@@ -202,8 +202,8 @@ void main() {
   });
 
   test('표제란 수량: 수량 문구가 있으면 숫자 대신 그것을 쓴다', () {
-    expect(repo.byId('de-drg-52')!.quantityLabel(Lang.ko), '7,000량 이상');
-    expect(repo.byId('de-drg-52')!.quantityLabel(Lang.en), 'More than 7,000');
+    expect(repo.byId('de-drg-52')!.quantityLabel(Lang.ko), '약 7,000량');
+    expect(repo.byId('de-drg-52')!.quantityLabel(Lang.en), 'About 7,000');
     expect(repo.byId('kr-moga')!.quantityLabel(Lang.ko), '4량');
     expect(repo.byId('jp-d51')!.quantityLabel(Lang.ko), '1,115량');
     expect(repo.byId('kr-hyeogi')!.quantityLabel(Lang.ko), '28량 안팎');
@@ -534,10 +534,12 @@ void main() {
     expect(single.engineUnits.length, 1, reason: '관절식은 프레임이 하나다');
   });
 
-  test('모든 기관차에 팔레트에 있는 도색이 지정돼 있다', () {
+  test('도색은 팔레트에 있는 것만 쓰고, 비어 있는 것은 WP형뿐이다', () {
     expect(repo.liveries, isNotEmpty, reason: 'liveries 가 JSON에 없음');
+    // WP형은 창고와 시기마다 도색이 달라 대표 도색을 정하지 않는다. 도식은 색 없이 그린다
+    expect({for (final l in repo.all) if (l.liveryId == null) l.id}, {'in-wp'});
     for (final l in repo.all) {
-      expect(l.liveryId, isNotNull, reason: '${l.id}: 도색 미지정');
+      if (l.liveryId == null) continue;
       expect(repo.liveryOf(l), isNotNull,
           reason: '${l.id}: 팔레트에 없는 도색 ${l.liveryId}');
     }

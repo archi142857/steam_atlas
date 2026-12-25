@@ -106,7 +106,7 @@ FACTS += [
     ("kr-moga",            "specs.driverDiameterMm", 1067, "RMM 1898년 3월호 42 in"),
     ("kr-moga",            "shape",               "classic", "출고 사진: 완충기·스크루 연결기, 카우캐처 없음"),
     ("jp-c57",             "roadNumber",          "C57 1", "대표 차량을 교토 소속 C57 1 로 (2026-10-23)"),
-    ("de-drg-52",          "quantityNote.ko",     "7,000량 이상", "자료마다 수량이 달라 숫자 하나로 쓰지 않는다"),
+    ("de-drg-52",          "quantityNote.ko",     "약 7,000량", "자료마다 수량이 달라 숫자 하나로 쓰지 않는다. 자세한 집계는 7,000에 못 미친다"),
     ("cn-qj",              "tenderAxles",         4,       "전장 26,000 mm 는 4축 탄수차 기준"),
     ("ru-class-l",         "location.lat",        None,    "'러시아 각지' — 좌표 없이 글로만"),
 ]
@@ -136,7 +136,26 @@ FACTS += [
     ("ru-class-l",         "gaugeMm",             1524,    "위와 같음"),
     ("ru-class-e",         "gaugeMm",             1524,    "위와 같음"),
     ("au-vr-r",            "roadNumber",          "R 707", "형식 기호와 번호를 띄어 쓴다"),
-    ("de-drg-0310",        "specs.boilerPressureBar", 20.0, "제작 당시 값. 16 은 뒤에 낮춘 값과 새 보일러의 값"),
+    ("de-drg-0310",        "specs.boilerPressureBar", 15.7, "16 at. 20 bar 를 뒷받침하는 원자료가 없다"),
+]
+
+# 자료조사 원고 반영 (2026-12-25)
+FACTS += [
+    ("de-drg-52",          "quantityBuilt",       None,    "수량은 문구(quantityNote)로만 적는다"),
+    ("cn-qj",              "quantityBuilt",       None,    "위와 같음. 자료마다 4,708–4,717"),
+    ("cn-sy",              "quantityBuilt",       None,    "위와 같음. 자료마다 1,769–1,860"),
+    ("cn-jf",              "quantityBuilt",       None,    "위와 같음. 자료마다 2,083–2,201"),
+    ("kr-teou",            "withdrawnYear",       None,    "1950년을 적은 자료가 없다"),
+    ("kr-teou",            "verified",            True,    "근거 없던 퇴역 연도를 비워 확정"),
+    ("cn-sy",              "livery",              "cr-black", "구로가네노미치의 표준 도색 설명, 0616호 사진"),
+    ("cn-sy",              "verified",            True,    "도색 자료를 찾아 확정"),
+    ("in-wp",              "livery",              None,    "창고와 시기마다 달라 대표 도색을 정할 수 없다"),
+    ("in-wp",              "verified",            False,   "도색을 정하지 못해 미룬다"),
+    ("kr-mika3-161",       "withdrawnYear",       1983,    "1967년은 운행을 멈춘 해. 1981년 관광열차로 다시 달린 뒤 1983년 4월 퇴역"),
+    ("kr-mika3-129",       "withdrawnYear",       None,    "1967년을 적은 자료가 없고 1983년과 1994년이 엇갈린다"),
+    ("jp-c58",             "survivors",           44,      "보존기 표에서 해체된 14량을 뺀 수. 40 은 근거가 없다"),
+    ("kr-mika3-161",       "location.lat",        37.314,  "의왕 철도박물관. 37.339 는 3.1 km 북쪽"),
+    ("kr-pashi5",          "location.lat",        37.314,  "위와 같음"),
 ]
 
 # 장단역 증기기관차 석사 논문은 그 기관차와 무관한 형식에서 뺀다 (자료조사 권고)

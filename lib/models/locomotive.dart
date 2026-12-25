@@ -313,7 +313,7 @@ class Wheel {
 /// 도색의 색상 계열 — 탐색 필터 칩용.
 ///
 /// 값은 `tools/build_seed.py` 의 `livery_family` 가 기준색의 HLS 로 정해 JSON 에 넣는다.
-/// 44종을 칩으로 다 늘어놓을 수 없어서 여섯 계열로 묶었다. 앱은 계산하지 않고 읽기만 한다.
+/// 도색이 마흔 종을 넘어 칩으로 다 늘어놓을 수 없어서 여섯 계열로 묶었다. 앱은 계산하지 않고 읽기만 한다.
 enum LiveryFamily {
   black,
   gray,

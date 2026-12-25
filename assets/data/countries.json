@@ -8,7 +8,7 @@
       "flag": "🇬🇧",
       "lat": 54.0,
       "lon": -2.0,
-      "blurbKo": "1804년 트레비식의 기관차가 웨일스의 트램로드를 달렸고, 1825년 스톡턴·달링턴 철도가 증기기관차로 개통했다. 영국 국철의 정기 증기 운행은 1968년 8월에 끝났다.",
+      "blurbKo": "1804년 트레비식의 기관차가 웨일스의 트램로드를 달렸고, 1825년 스톡턴 앤드 달링턴 철도가 증기기관차로 개통했다. 영국 국철의 정기 증기 운행은 1968년 8월에 끝났다.",
       "blurbEn": "Trevithick's engine ran on a Welsh tramroad in 1804, and the Stockton and Darlington Railway opened with steam in 1825. Regular steam on British Railways ended in August 1968.",
       "references": [
         {
@@ -33,7 +33,7 @@
           "lang": "en",
           "isbn": null,
           "url": null,
-          "noteKo": "RCTS의 GWR 기관차 형식사 8권. 킹급을 비롯한 4-6-0·4-4-2·4-6-2 형식을 다룬다. 1960년에 2판이 나왔다.",
+          "noteKo": "RCTS의 GWR 기관차 형식사 8권. 킹급을 비롯한 4-6-0, 4-4-2, 4-6-2 형식을 다룬다. 1960년에 2판이 나왔다.",
           "noteEn": "Part 8 of the RCTS history of GWR locomotives, covering the 4-6-0, 4-4-2 and 4-6-2 classes, including the Kings. A second edition appeared in 1960.",
           "via": "steamindex.com RCTS 서지"
         },
@@ -135,7 +135,7 @@
           "lang": "de",
           "isbn": null,
           "url": null,
-          "noteKo": "독일 증기기관차 형식 자료집(전 4권)의 1권. 급행·여객용 기관차를 다룬다.",
+          "noteKo": "독일 증기기관차 형식 자료집(전 4권)의 1권. 급행용과 여객용 기관차를 다룬다.",
           "noteEn": "Volume 1 of a four-volume reference on German steam locomotive classes, covering express and passenger engines.",
           "via": "de.wikipedia 'DB-Baureihe 10' 문헌목록"
         },
@@ -173,7 +173,7 @@
           "lang": "fr",
           "isbn": "2-8302-2144-3",
           "url": null,
-          "noteKo": "1900–1950년 프랑스 증기 견인의 개설. 231 E를 비롯한 북부·PO·PLM 철도 형식의 배경을 다룬다.",
+          "noteKo": "1900–1950년 프랑스 증기 견인의 개설. 231 E를 비롯한 북부, PO, PLM 철도 형식의 배경을 다룬다.",
           "noteEn": "General account of French steam traction from 1900 to 1950, with background on the Nord, PO and PLM classes, including the 231 E.",
           "via": "fr.wikipedia '231 Nord 3.1111…' 문헌목록"
         },
@@ -199,7 +199,7 @@
       "flag": "🇯🇵",
       "lat": 36.5,
       "lon": 138.0,
-      "blurbKo": "1872년 신바시–요코하마 철도가 영국에서 들여온 기관차로 개업했고, 1913년 9600형부터 기관차를 본격적으로 양산했다. 국철의 증기기관차 운용은 1976년 3월 2일 끝났고, 2026년에도 여러 노선에서 보존 기관차가 관광 열차를 끌었다.",
+      "blurbKo": "1872년 신바시–요코하마 철도가 영국에서 들여온 기관차로 개업했고, 1913년 9600형부터 기관차를 본격적으로 양산했다. 국철의 증기기관차 운용은 1976년 3월 2일 끝났고, 2026년에도 여러 노선에서 보존 기관차가 관광열차를 끌었다.",
       "blurbEn": "The Shimbashi–Yokohama railway opened in 1872 with engines imported from Britain, and full-scale series production began with the Class 9600 in 1913. JNR steam operation ended on March 2, 1976; in 2026 preserved engines were hauling tourist trains on several lines.",
       "references": [
         {
@@ -263,7 +263,7 @@
           "lang": "ja",
           "isbn": "9784802214223",
           "url": null,
-          "noteKo": "일본 국철 증기기관차를 형식별로 해설한 책(144쪽). 9600·8620·C11·D51·C57·C58·C62형 등의 제조사, 개조, 보존 차량을 다룬다.",
+          "noteKo": "일본 국철 증기기관차를 형식별로 해설한 책(144쪽). 9600, 8620, C11, D51, C57, C58, C62형 등의 제조사, 개조, 보존 차량을 다룬다.",
           "noteEn": "Class-by-class profiles of JNR steam locomotives (9600, 8620, C11, D51, C57, C58, C62 and others), covering builders, rebuilds and preserved engines (144 pp.).",
           "via": "출판사(books.ikaros.jp) 서지"
         }
@@ -314,7 +314,7 @@
           "lang": "ja",
           "isbn": null,
           "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000763694",
-          "noteKo": "조선총독부 철도국이 펴낸 조선 철도사의 1권. 경인선 개통 무렵의 건설과 모가형·터우형 같은 초기 기관차의 도입을 다룬다. 일본 국립국회도서관 디지털 컬렉션에서 볼 수 있다.",
+          "noteKo": "조선총독부 철도국이 펴낸 조선 철도사의 1권. 경인선 개통 무렵의 건설과 모가형과 터우형 같은 초기 기관차의 도입을 다룬다. 일본 국립국회도서관 디지털 컬렉션에서 볼 수 있다.",
           "noteEn": "Volume 1 of the history of the railways of Korea published by the Railway Bureau of the Government-General, covering construction around the opening of the Gyeongin Line and the arrival of early engines such as the Moga and Teou. Viewable in the National Diet Library Digital Collections.",
           "via": "NDL 서지 R100000002-I000000763694 (디지털 컬렉션 공개)"
         },
@@ -327,7 +327,7 @@
           "lang": "ja",
           "isbn": null,
           "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001816992",
-          "noteKo": "조선총독부 철도국 출신자 모임인 선교회가 엮은 조선 철도의 역사(본편)와 자료집(자료편). 미카형·파시형 등 형식별 배치와 제원 자료가 들어 있다.",
+          "noteKo": "조선총독부 철도국 출신자 모임인 선교회가 엮은 조선 철도의 역사(본편)와 자료집(자료편). 미카형과 파시형 등 형식별 배치와 제원 자료가 들어 있다.",
           "noteEn": "History and source volume on the railways of colonial Korea compiled by the Senkōkai, an association of former Railway Bureau staff, with allocation and specification data by class (Mika, Pashi and others).",
           "via": "NDL 서지 R100000002-I000001816992 (청구 DK55-104)"
         },
@@ -353,7 +353,7 @@
           "lang": "ko",
           "isbn": null,
           "url": "https://dl.nanet.go.kr/SearchDetailView.do?cn=KDMT1200848550",
-          "noteKo": "경의선 장단역 증기기관차(국가등록문화유산)의 보존 원칙을 다룬 석사 논문. 한국에 남은 증기기관차를 문화유산으로 보는 관점을 보여 준다.",
+          "noteKo": "경의선 장단역 증기기관차(국가등록문화유산)의 보존 원칙을 다룬 석사 논문. 한국에 남은 증기기관차를 문화유산으로 다룬다.",
           "noteEn": "Master's thesis on conservation principles for the Jangdan Station steam locomotive on the Gyeongui Line, a Registered Cultural Heritage; it takes a heritage view of Korea's surviving steam locomotives.",
           "via": "국회도서관 KDMT1200848550"
         }
@@ -378,7 +378,7 @@
           "lang": "zh",
           "isbn": "9787113041472",
           "url": "https://book.douban.com/subject/1434767/",
-          "noteKo": "1876–2001년 중국 증기기관차를 사진으로 정리한 형식집(288쪽). QJ·JS·SY·JF·KF형이 들어 있다.",
+          "noteKo": "1876–2001년 중국 증기기관차를 사진으로 정리한 형식집(288쪽). QJ, JS, SY, JF, KF형이 들어 있다.",
           "noteEn": "Photographic survey of Chinese steam locomotives, 1876–2001 (288 pp.), including the QJ, JS, SY, JF and KF classes.",
           "via": "豆瓣 서지"
         }
@@ -467,7 +467,7 @@
           "lang": "en",
           "isbn": "978-0-7153-5427-8",
           "url": null,
-          "noteKo": "남아프리카 철도 증기기관차 형식사 2권(1910–1955). 15F·GL·25NC형 등 20세기 형식을 다룬다.",
+          "noteKo": "남아프리카 철도 증기기관차 형식사 2권(1910–1955). 15F, GL, 25NC형 등 20세기 형식을 다룬다.",
           "noteEn": "Volume 2 of a history of South African Railways steam locomotives (1910–1955), covering 20th-century classes including the 15F, GL and 25NC.",
           "via": "en.wikipedia 'South African Class 25' 문헌목록"
         },
@@ -518,7 +518,7 @@
           "lang": "ru",
           "isbn": "5-277-00821-7",
           "url": null,
-          "noteKo": "러시아·소련 기관차를 형식별로 정리한 편람(2판, 564쪽). E형, P36형, L형, AA20형이 모두 들어 있다.",
+          "noteKo": "러시아와 소련 기관차를 형식별로 정리한 편람(2판, 564쪽). E형, P36형, L형, AA20형이 모두 들어 있다.",
           "noteEn": "Class-by-class reference on Russian and Soviet locomotives (2nd ed., 564 pp.), covering the E, P36, L and AA20.",
           "via": "CentrMag 서지(ISBN 5-277-00821-7)"
         },
@@ -696,7 +696,7 @@
       "flag": "🇦🇷",
       "lat": -38.0,
       "lon": -64.0,
-      "blurbKo": "1922년 들여온 헨셸·볼드윈제 2-8-2 기관차가 750 mm 협궤의 잉헤니에로 하코바시–에스켈 선을 달렸다. '라 트로치타'라 불리는 이 노선은 1999년 국가 역사 기념물이 되었고, 2026년에도 관광열차가 다녔다.",
+      "blurbKo": "1922년 들여온 헨셸과 볼드윈의 2-8-2 기관차가 750 mm 협궤의 잉헤니에로 하코바시–에스켈 선을 달렸다. '라 트로치타'라 불리는 이 노선은 1999년 국가 역사 기념물이 되었고, 2026년에도 관광열차가 다녔다.",
       "blurbEn": "Henschel and Baldwin 2-8-2s bought in 1922 worked the 750 mm gauge line from Ingeniero Jacobacci to Esquel. Known as La Trochita, it was declared a National Historic Monument in 1999 and was still carrying tourist trains in 2026.",
       "references": [
         {

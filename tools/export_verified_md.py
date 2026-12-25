@@ -102,7 +102,7 @@ def main():
 
     # 자료조사 원고 반영
     research = getattr(v, "RESEARCH", {})
-    out.append(f"\n## 자료조사 원고 반영 (2026-10-23, 2026-11-05) — {len(research)}량, "
+    out.append(f"\n## 자료조사 원고 반영 (2026-10-23, 2026-11-05, 2026-12-25) — {len(research)}량, "
                f"{sum(len([k for k in e if not k.startswith('_')]) for e in research.values())}칸\n")
     out.append("1차 자료·현지어 자료·당대 잡지 스캔본까지 다시 대조한 원고(`tools/manuscript/entries.json`)와 "
                "정정안에서 채택한 값. 표제란·궤간·기존 제원은 원고와 같게 맞췄고(빌드 때 대조), "

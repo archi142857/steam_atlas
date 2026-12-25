@@ -109,7 +109,6 @@ LIVERIES = [
     ("korail-black",         "한국철도 흑색",       "Korean Railway Black",  "#23262A"),
     ("cr-black",             "중국철도 블랙",       "China Railways Black",  "#24272C"),
     ("ir-green",             "인도 그린",          "Indian Railways Green", "#1F5540"),
-    ("ir-red",               "인도 레드",          "Indian Railways Red",   "#8A2F26"),
     ("ir-black",             "인도 블랙",          "Indian Railways Black", "#26292E"),
     ("dhr-blue",             "다르질링 블루",       "DHR Blue",              "#1D4E7E"),
     ("sar-black",            "남아공 블랙",        "SAR Black",             "#26292E"),
@@ -213,7 +212,7 @@ LIVERY_ACCENTS = {
 def livery_family(h, l, s):
     """도색의 색상 계열 — 탐색 필터 칩용.
 
-    44종을 칩으로 다 늘어놓을 수는 없어서 기준색의 HLS 로 여섯 계열로 묶는다.
+    도색이 마흔 종을 넘어 칩으로 다 늘어놓을 수는 없어서 기준색의 HLS 로 여섯 계열로 묶는다.
     채도가 낮으면 무채색(어두우면 검정, 아니면 회색), 아니면 색상환으로 나눈다.
     자주·보라 계열(260°~330°)은 해당 도색이 없어 빨강 쪽에 붙였다 — 생기면 계열을 추가할 것.
     """
@@ -1093,6 +1092,9 @@ LOCOS += [
 # 석탄용 2축 소형 탄수차를 달고 다닌다 — 도식도 그렇게 그려야 맞다.
 TANK_WITH_TENDER = {"in-fairyqueen"}
 
+# 대표 도색을 정하지 않는 예외. WP형은 창고와 시기마다 색이 달랐다 — 앱이 색 없이 그린다.
+NO_LIVERY = {"in-wp"}
+
 VALID_STATUS = {"operational", "operable", "static", "restoration", "scrapped", "replica"}
 VALID_SERVICE = {"express", "passenger", "mixed", "freight", "tank", "articulated", "narrow", "rack"}
 VALID_ERAS = {e["id"] for e in ERAS}
@@ -1194,7 +1196,8 @@ def validate(locos):
                 and l["id"] not in TANK_WITH_TENDER:
             errs.append(f"{p} 탱크식/가라트인데 탄수차가 지정됨")
         if l["livery"] is None:
-            errs.append(f"{p} livery 미지정")
+            if l["id"] not in NO_LIVERY:
+                errs.append(f"{p} livery 미지정")
         elif l["livery"] not in {x[0] for x in LIVERIES}:
             errs.append(f"{p} 등록되지 않은 livery: {l['livery']}")
         if l["serviceType"] == "tank" and "T" not in l["wheel"]["whyte"].upper():
