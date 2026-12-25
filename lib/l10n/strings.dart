@@ -161,7 +161,8 @@ enum Msg {
   mapData('지도 데이터', 'Map data'),
   version('버전', 'Version'),
   licenses('오픈소스 라이선스', 'Open-source licenses'),
-  ownLicenses('코드 MIT, 데이터 CC BY-SA 4.0', 'Code MIT, data CC BY-SA 4.0'),
+  ownLicenses('코드는 MIT, 데이터는 CC BY-SA 4.0', 'Code: MIT, data: CC BY-SA 4.0'),
+  illustrationRights('삽화는 허락 없이 쓸 수 없음', 'Illustrations: all rights reserved'),
   clearSavedTitle('저장한 항목을 모두 지울까요?', 'Clear all saved entries?'),
   clearRecentTitle('최근 본 항목을 모두 지울까요?', 'Clear all recently viewed entries?'),
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/format.dart';
 import '../core/illustrations.dart';
 import '../core/licenses.dart';
 import '../core/theme.dart';
@@ -281,7 +282,7 @@ class _Licenses extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final ownLicenses = context.t(Msg.ownLicenses);
+    final rights = [appCopyright, context.t(Msg.ownLicenses), context.t(Msg.illustrationRights)];
     return LineBelow(
       child: Semantics(
         button: true,
@@ -290,7 +291,7 @@ class _Licenses extends StatelessWidget {
             context: context,
             applicationName: 'Steam Atlas',
             applicationVersion: appVersion,
-            applicationLegalese: '$appCopyright\n$ownLicenses',
+            applicationLegalese: rights.map(Fmt.keepAll).join('\n'),
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
