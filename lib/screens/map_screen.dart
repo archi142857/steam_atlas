@@ -8,20 +8,22 @@ import 'package:provider/provider.dart';
 import '../core/map_geometry.dart';
 import '../core/marker_cluster.dart';
 import '../core/theme.dart';
+import '../core/type.dart';
 import '../data/world_map.dart';
+import '../l10n/strings.dart';
+import '../models/filter_query.dart';
 import '../models/locomotive.dart';
 import '../state/app_state.dart';
+import '../widgets/atlas_icon.dart';
+import '../widgets/common.dart';
 import '../widgets/filter_sheet.dart';
-import '../widgets/loco_card.dart';
+import '../widgets/loco_row.dart';
 import 'detail_screen.dart';
 
-/// 세계 지도 — 현존 개체가 있는 곳을 찍는다.
+/// 지도 탭 — 남아 있는 차량이 지금 있는 곳을 찍는다.
 ///
-/// 레이어 순서: 바다색 배경 → 오프라인 육지 폴리곤 → (선택) 타일 → 마커.
-///
-/// **기본은 오프라인 폴리곤만 쓴다.** 네트워크·비용·타일 정책에서 자유롭고,
-/// 이 앱의 목적(어느 나라 어느 도시에 있는가)에는 그걸로 충분하다.
-/// 설정에서 '온라인 상세 지도'를 켜면 타일이 위에 올라간다.
+/// 레이어 순서: 바다색 배경 → 육지 폴리곤 → (선택) 온라인 타일 → 마커.
+/// 기본은 앱에 든 육지 폴리곤만 쓴다. 설정에서 '온라인 지도'를 켜면 타일이 위에 올라간다.
 ///
 /// **상하는 막히고 좌우는 끝없이 돈다.**
 /// - 상하: `CameraConstraint.containLatitude()` — 세계(±85.05°)의 위아래 끝이 화면 안으로
@@ -30,64 +32,125 @@ import 'detail_screen.dart';
 /// - 좌우: flutter_map 8 의 멀티 월드 — 경도 180° 를 넘으면 반대편으로 이어지고,
 ///   타일·육지 폴리곤·마커가 옆 세계에도 그려진다(따로 복제하지 않는다).
 /// - 회전은 끈다. 기울어진 화면에서는 위도 제한이 귀퉁이를 못 막고, 이 앱에 회전은 필요 없다.
-class MapScreen extends StatefulWidget {
+class MapScreen extends StatelessWidget {
   const MapScreen({super.key});
 
   @override
-  State<MapScreen> createState() => _MapScreenState();
+  Widget build(BuildContext context) {
+    final query = context.select<AppState, FilterQuery>((a) => a.query);
+    final items = context.read<AppState>().repo!.withLocation(query);
+    final p = context.phrases;
+    final places = Text(
+      p.places(items.length),
+      style: AtlasType.text(13, 18, tabular: true, color: context.colors.faint),
+    );
+    // 글자를 크게 쓰면 곳 수를 제목 아래로 내린다
+    final below = MediaQuery.textScalerOf(context).scale(13) > 17;
+    return SafeArea(
+      bottom: false,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TabHeader(
+            title: context.t(Msg.tabMap),
+            trailing: [
+              if (!below) ...[places, const SizedBox(width: 10)],
+              TextTap(
+                p.filterButton(query.activeCount),
+                strong: query.activeCount > 0,
+                onTap: () => showFilterSheet(context),
+              ),
+            ],
+          ),
+          LineBelow(
+            child: below
+                ? Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 10), child: places)
+                : const SizedBox.shrink(),
+          ),
+          Expanded(
+            child: ClipRect(
+              child: LayoutBuilder(builder: (context, box) => _Map(items: items, size: box.biggest)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
-class _MapScreenState extends State<MapScreen> {
+class _Map extends StatefulWidget {
+  const _Map({required this.items, required this.size});
+  final List<Locomotive> items;
+  final Size size;
+
+  @override
+  State<_Map> createState() => _MapState();
+}
+
+class _MapState extends State<_Map> with SingleTickerProviderStateMixin {
   final _map = MapController();
-  Locomotive? _selected;
+  late final _zoom = AnimationController(vsync: this, duration: const Duration(milliseconds: 180));
+  Animation<double>? _zooming;
+  String? _selected;
   WorldMap? _world;
 
-  /// 이 화면 거리(px) 안의 마커끼리 묶는다. 핀이 34px 이니 겹치기 직전에 묶이는 값.
+  /// 이 화면 거리(px) 안의 마커끼리 묶는다.
   static const double _clusterRadiusPx = 28;
   static const double _maxZoom = 12;
+
+  /// 마커를 누를 수 있는 칸. 그림(12~24px)보다 넓다.
+  static const double _touch = 36;
+
+  /// 지도 자료의 남극은 남위 84.7° 에서 곧게 닫혀 있다. 지도 아래 끝에 바다 띠와 그 선이 남지 않게 육지색으로 덮는다.
+  /// 이웃한 두 점의 경도 차이가 180° 를 넘으면 반대쪽으로 이어지므로 90° 마다 점을 둔다.
+  static final _southCap = [
+    for (var lon = -180.0; lon <= 180; lon += 90) LatLng(-84.65, lon),
+    for (var lon = 180.0; lon >= -180; lon -= 90) LatLng(-MapGeometry.maxLatitude, lon),
+  ];
+
+  double get _minZoom => MapGeometry.worldFitZoom(widget.size.height);
 
   @override
   void initState() {
     super.initState();
+    _zoom.addListener(() {
+      if (_zooming case final z?) _map.move(_map.camera.center, z.value);
+    });
     WorldMap.load().then((w) {
       if (mounted) setState(() => _world = w);
     });
   }
 
-  Marker _pinMarker(Locomotive l) => Marker(
-        point: LatLng(l.location!.lat!, l.location!.lon!),
-        width: 34,
-        height: 34,
-        child: _Pin(
-          loco: l,
-          selected: _selected?.id == l.id,
-          onTap: () => setState(() => _selected = l),
-        ),
-      );
+  @override
+  void dispose() {
+    _zoom.dispose();
+    _map.dispose();
+    super.dispose();
+  }
 
   static LatLng _latLngOf(double x, double y, double zoom) {
     final ll = MapProjection.unproject(x, y, zoom);
     return LatLng(ll.lat, ll.lon);
   }
 
-  /// 구성원이 전부 같은 상태면 그 상태색, 섞여 있으면 중립색(테마의 전경색).
-  static Color _clusterColor(List<Locomotive> members, ColorScheme scheme) {
-    final st = members.first.status;
-    return members.every((l) => l.status == st)
-        ? AppTheme.statusColor(st, scheme)
-        : scheme.onSurface;
+  /// 확대·축소 단추 — 지금 가운데에서 한 단계.
+  void _step(double by) {
+    final from = _map.camera.zoom;
+    _zooming = Tween(begin: from, end: (from + by).clamp(_minZoom, _maxZoom))
+        .animate(CurvedAnimation(parent: _zoom, curve: Curves.easeOut));
+    _zoom.forward(from: 0);
   }
 
   /// 묶음을 누르면 그 자리로 확대한다 — 구성원이 화면의 60% 안에 들어오는 줌, 최소 +1, 최대 [_maxZoom].
-  /// 화면에서 4px 도 안 벌어지는 묶음은 같은 시설(같은 좌표)이다 — 아무리 확대해도 안 풀리니 목록에서 고른다.
-  void _zoomIntoCluster(MarkerCluster<Locomotive> c, double zoom, BoxConstraints box) {
+  /// 가장 크게 확대해도 한 묶음으로 남을 것(같은 박물관에 있는 차량)은 목록에서 고른다.
+  void _openCluster(MarkerCluster<Locomotive> cluster, double zoom) {
     var minX = double.infinity, maxX = -double.infinity;
     var minY = double.infinity, maxY = -double.infinity;
     final w = MapGeometry.worldSizePx(zoom);
-    for (final l in c.members) {
+    for (final l in cluster.members) {
       final p = MapProjection.project(l.location!.lat!, l.location!.lon!, zoom);
       // 순환 경계를 넘는 묶음: 중심 기준으로 가까운 쪽에 놓고 잰다
-      var dx = p.x - c.x;
+      var dx = p.x - cluster.x;
       dx = ((dx + w / 2) % w + w) % w - w / 2;
       minX = math.min(minX, dx);
       maxX = math.max(maxX, dx);
@@ -95,340 +158,431 @@ class _MapScreenState extends State<MapScreen> {
       maxY = math.max(maxY, p.y);
     }
     final spread = math.max(maxX - minX, maxY - minY);
-    // 이미 최대 줌이면 더 확대할 수 없으니 역시 목록으로.
-    if (spread <= 4 || zoom >= _maxZoom - 0.01) {
-      _pickFromCluster(c.members);
+    if (spread * math.pow(2, _maxZoom - zoom) <= _clusterRadiusPx || zoom >= _maxZoom - 0.01) {
+      _pickFrom(cluster.members);
       return;
     }
-    final room = 0.6 * math.min(box.maxWidth, box.maxHeight);
+    final room = 0.6 * widget.size.shortestSide;
     final wanted = zoom + math.log(room / spread) / math.ln2;
-    final target = math.min(_maxZoom, math.max(zoom + 1, wanted));
-    _map.move(_latLngOf(c.x, c.y, zoom), target);
+    _map.move(
+      _latLngOf(cluster.x, cluster.y, zoom),
+      math.min(_maxZoom, math.max(zoom + 1, wanted)),
+    );
   }
 
-  /// 같은 자리에 겹친 량들 — 아래 시트에서 하나를 고르면 그 마커가 선택된다.
-  Future<void> _pickFromCluster(List<Locomotive> members) async {
-    final scheme = Theme.of(context).colorScheme;
-    final picked = await showModalBottomSheet<Locomotive>(
-      context: context,
-      showDragHandle: true,
-      builder: (ctx) => SafeArea(
-        child: ListView(
-          shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Text.rich(
-                TextSpan(
-                  text: '같은 자리에 ${members.length}량  ',
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
-                  children: [
-                    TextSpan(
-                      text: members.first.location!.name,
-                      style: TextStyle(
-                          fontSize: 12, fontWeight: FontWeight.w500, color: scheme.onSurfaceVariant),
-                    ),
-                  ],
-                ),
+  /// 같은 자리에 있는 여러 량 — 시트에서 하나를 고르면 그 항목을 연다.
+  Future<void> _pickFrom(List<Locomotive> members) async {
+    final picked = await showAtlasSheet<Locomotive>(
+      context,
+      fit: true,
+      builder: (context) => _SamePlace(members),
+    );
+    if (picked != null && mounted) await DetailScreen.push(context, picked.id);
+  }
+
+  Marker _pin(BuildContext context, Locomotive l) => Marker(
+        point: LatLng(l.location!.lat!, l.location!.lon!),
+        width: _touch,
+        height: _touch,
+        child: Semantics(
+          button: true,
+          label: [
+            l.nameOf(context.lang),
+            context.t(_PinKind.of(l.status).label),
+            l.location!.nameOf(context.lang),
+          ].join(', '),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _selected = l.id),
+            child: Center(
+              child: _PinMark(_PinKind.of(l.status), size: _selected == l.id ? 18 : 12, ring: 2),
+            ),
+          ),
+        ),
+      );
+
+  Marker _clusterMarker(BuildContext context, MarkerCluster<Locomotive> k, double zoom) {
+    final c = context.colors;
+    return Marker(
+      point: _latLngOf(k.x, k.y, zoom),
+      width: _touch,
+      height: _touch,
+      child: Semantics(
+        button: true,
+        label: context.phrases.cluster(k.count),
+        excludeSemantics: true,
+        onTap: () => _openCluster(k, zoom),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _openCluster(k, zoom),
+          child: Center(
+            child: Container(
+              width: 28,
+              height: 28,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: c.ink,
+                shape: BoxShape.circle,
+                border: Border.all(color: c.bg, width: 2),
+              ),
+              child: Text(
+                '${k.count}',
+                textScaler: TextScaler.noScaling,
+                style: AtlasType.text(12, 16, weight: FontWeight.w700, tabular: true, color: c.onInk),
               ),
             ),
-            for (final l in members)
-              ListTile(
-                leading: Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: AppTheme.statusColor(l.status, scheme),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                minLeadingWidth: 10,
-                title: Text(l.nameKo, style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text([if (l.classDesignation != null) l.classDesignation!, l.status.labelKo].join(' · '),
-                    style: const TextStyle(fontSize: 12)),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => Navigator.of(ctx).pop(l),
-              ),
-          ],
+          ),
         ),
       ),
     );
-    if (picked != null && mounted) setState(() => _selected = picked);
   }
 
   @override
   Widget build(BuildContext context) {
-    final app = context.watch<AppState>();
-    final repo = app.repo!;
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = scheme.brightness == Brightness.dark;
-    final items = repo.withLocation(app.query);
+    final c = context.colors;
+    final online = context.select<AppState, bool>((a) => a.onlineTiles);
+    final selected = widget.items.where((l) => l.id == _selected).firstOrNull;
 
-    final sea = isDark ? const Color(0xFF101A24) : const Color(0xFFD6E3EC);
-    final land = isDark ? const Color(0xFF262D37) : const Color(0xFFF8F5EF);
-    final coast = isDark ? const Color(0xFF414A57) : const Color(0xFFBDB5A7);
-
-    return LayoutBuilder(builder: (context, constraints) {
-      // 세계의 세로가 이 칸의 높이에 꼭 맞는 줌 = 최소 줌. 첫 화면도 그 줌에서 시작한다
-      // (세계 전체가 세로로 보이고, 좌우로 돌려 보는 화면).
-      final fitZoom = MapGeometry.worldFitZoom(constraints.maxHeight);
-
-      return Stack(
-        children: [
-          FlutterMap(
-            mapController: _map,
-            options: MapOptions(
-              // 최소 줌에서는 세로 위치가 하나뿐(위도 0 중심)이라 처음부터 거기서 시작한다.
-              initialCenter: const LatLng(0, MapGeometry.homeLongitude),
-              initialZoom: fitZoom,
-              minZoom: fitZoom,
-              maxZoom: _maxZoom,
-              backgroundColor: sea,
-              // 상하 제한 — 세계 위아래 끝 밖의 빈 공간이 화면에 들어오지 못한다. 좌우는 제한 없음.
-              cameraConstraint: const CameraConstraint.containLatitude(),
-              interactionOptions: const InteractionOptions(
-                flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
-              ),
-              onTap: (_, __) => setState(() => _selected = null),
+    return Stack(
+      children: [
+        FlutterMap(
+          mapController: _map,
+          options: MapOptions(
+            // 최소 줌에서는 세로 위치가 하나뿐(위도 0 중심)이라 처음부터 거기서 시작한다
+            initialCenter: const LatLng(0, MapGeometry.homeLongitude),
+            initialZoom: _minZoom,
+            minZoom: _minZoom,
+            maxZoom: _maxZoom,
+            backgroundColor: c.sea,
+            backgroundGridOptions: null, // 8.4 부터 배경에 격자를 기본으로 그린다
+            cameraConstraint: const CameraConstraint.containLatitude(),
+            interactionOptions: const InteractionOptions(
+              flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
             ),
-            children: [
-              if (_world != null)
-                PolygonLayer(
-                  polygons: [
-                    for (final ring in _world!.rings)
-                      Polygon(
-                        points: ring,
-                        color: land,
-                        borderColor: coast,
-                        borderStrokeWidth: 0.5,
-                      ),
-                  ],
-                ),
-              // 온라인 타일은 설정에서 켰을 때만 올린다 (기본 꺼짐).
-              //
-              // 여기 박힌 공개 OSM 타일 URL 은 개발 확인용이다.
-              // OSM Foundation 의 타일 사용 정책상 앱 프로덕션 트래픽에는 쓸 수 없고,
-              // 예고 없이 차단될 수 있다. 출시 전 자체/상용 타일 URL 로 교체할 것.
-              //
-              // 타일 레이어는 배경을 칠하지 않으므로(배경은 MapOptions.backgroundColor 하나),
-              // 아직 안 온 타일 자리에는 폴리곤 밑그림이 그대로 비쳐 보인다.
-              if (app.onlineTiles)
-                TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.example.steam_atlas',
-                ),
-              // 마커 — 카메라가 움직일 때마다 현재 줌의 픽셀 거리로 다시 묶는다 (클러스터링).
-              // MapCamera.of 는 카메라 변화에 이 Builder 만 다시 그리게 한다. 선택된 량은 묶지 않고
-              // 항상 낱개로 위에 그린다 — 아래 카드가 가리키는 마커가 숫자 속으로 사라지면 안 되니까.
-              Builder(builder: (context) {
-                final camera = MapCamera.of(context);
-                final zoom = camera.zoom;
-                final selectedId = _selected?.id;
+            onTap: (_, __) => setState(() => _selected = null),
+          ),
+          children: [
+            if (_world case final world?)
+              PolygonLayer(
+                polygons: [
+                  for (final ring in world.rings)
+                    Polygon(points: ring, color: c.land, borderColor: c.coast, borderStrokeWidth: 0.5),
+                  Polygon(points: _southCap, color: c.land),
+                ],
+              ),
+            // 온라인 타일은 설정에서 켰을 때만 올린다(기본 꺼짐).
+            //
+            // 여기 박힌 공개 OSM 타일 URL 은 개발 확인용이다. OSM Foundation 의 타일 사용 정책상
+            // 앱 프로덕션 트래픽에는 쓸 수 없다. 출시 전에 자체/상용 타일 URL 로 바꾼다(RELEASE.md).
+            //
+            // 타일 레이어는 배경을 칠하지 않으므로, 아직 안 온 자리에는 폴리곤 밑그림이 비쳐 보인다.
+            if (online)
+              TileLayer(
+                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                userAgentPackageName: 'com.example.steam_atlas',
+              ),
+            // 마커 — 카메라가 움직일 때마다 지금 줌의 화면 거리로 다시 묶는다. 고른 량은 묶지 않고
+            // 늘 낱개로 위에 그린다(아래 줄이 가리키는 마커가 숫자 속으로 사라지지 않게).
+            Builder(
+              builder: (context) {
+                final zoom = MapCamera.of(context).zoom;
                 final clusters = clusterMarkers<Locomotive>(
-                  items.where((l) => l.id != selectedId),
+                  widget.items.where((l) => l.id != selected?.id),
                   (l) => MapProjection.project(l.location!.lat!, l.location!.lon!, zoom),
                   radiusPx: _clusterRadiusPx,
                   worldWidthPx: MapGeometry.worldSizePx(zoom),
                 );
                 return MarkerLayer(
                   markers: [
-                    for (final c in clusters)
-                      if (c.isSingle)
-                        _pinMarker(c.members.single)
-                      else
-                        Marker(
-                          point: _latLngOf(c.x, c.y, zoom),
-                          width: 40,
-                          height: 40,
-                          child: _ClusterPin(
-                            count: c.count,
-                            color: _clusterColor(c.members, scheme),
-                            onTap: () => _zoomIntoCluster(c, zoom, constraints),
-                          ),
-                        ),
-                    if (_selected != null && items.any((l) => l.id == selectedId))
-                      _pinMarker(_selected!),
+                    for (final k in clusters)
+                      k.isSingle ? _pin(context, k.members.single) : _clusterMarker(context, k, zoom),
+                    if (selected != null) _pin(context, selected),
                   ],
                 );
-              }),
-            ],
-          ),
-          // 상단 컨트롤
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Row(
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                    decoration: BoxDecoration(
-                      color: scheme.surfaceContainer.withValues(alpha: 0.94),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '보존 위치 ${items.length}곳',
-                      style: const TextStyle(
-                          fontSize: 12.5, fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                  const Spacer(),
-                  Badge(
-                    isLabelVisible: app.query.activeCount > 0,
-                    label: Text('${app.query.activeCount}'),
-                    child: FloatingActionButton.small(
-                      heroTag: 'map-filter',
-                      onPressed: () => FilterSheet.show(context),
-                      child: const Icon(Icons.tune_rounded),
-                    ),
-                  ),
-                ],
-              ),
+              },
             ),
-          ),
-          // 하단 선택 카드
-          if (_selected != null)
-            Positioned(
-              left: 12,
-              right: 12,
-              bottom: 16,
-              child: LocoCard(
-                loco: _selected!,
-                livery: app.liveryOf(_selected!),
-                shape: app.shapeOf(_selected!),
-                dense: true,
-                isFavorite: app.isFavorite(_selected!.id),
-                onFavorite: () => app.toggleFavorite(_selected!.id),
-                onTap: () => DetailScreen.push(context, _selected!.id),
-              ),
-            ),
-          // 범례
+          ],
+        ),
+        if (widget.items.isEmpty)
           Positioned(
             left: 12,
-            bottom: _selected != null ? 210 : 16,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: scheme.surfaceContainer.withValues(alpha: 0.94),
-                borderRadius: BorderRadius.circular(12),
+            top: 12,
+            right: 68,
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: _Panel(
+                child: EmptyNote(
+                  context.t(Msg.noPlaces),
+                  action: context.t(Msg.resetFilter),
+                  onAction: context.read<AppState>().clearFilters,
+                  padding: const EdgeInsets.all(12),
+                ),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+            ),
+          ),
+        Positioned(right: 12, top: 12, child: _ZoomButtons(onStep: _step)),
+        Positioned(
+          left: 12,
+          right: 10,
+          bottom: 0,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  for (final s in [
-                    LocoStatus.operational,
-                    LocoStatus.operable,
-                    LocoStatus.static_,
-                    LocoStatus.restoration,
-                    LocoStatus.replica,
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 2),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: AppTheme.statusColor(s, scheme),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(s.labelKo, style: const TextStyle(fontSize: 10.5)),
-                        ],
-                      ),
+                  const Flexible(child: _Legend()),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    // 공개 지도 타일을 쓸 때는 출처를 적어야 한다(ODbL)
+                    child: Text(
+                      online ? '© OpenStreetMap' : 'Natural Earth',
+                      textScaler: TextScaler.noScaling,
+                      style: AtlasType.text(10, 12, color: c.faint),
                     ),
+                  ),
+                ],
+              ),
+              if (selected != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 2, bottom: 12),
+                  child: _Panel(child: _Picked(selected)),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// 지도 위에 얹는 상자 — 바탕색, 1px 테두리, 모서리 8. 그림자는 없다.
+class _Panel extends StatelessWidget {
+  const _Panel({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: context.colors.bg,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(color: context.colors.chipEdge),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(padding: const EdgeInsets.all(1), child: child),
+      );
+}
+
+class _ZoomButtons extends StatelessWidget {
+  const _ZoomButtons({required this.onStep});
+  final ValueChanged<double> onStep;
+
+  @override
+  Widget build(BuildContext context) => _Panel(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconTap(
+              label: context.t(Msg.zoomIn),
+              onTap: () => onStep(1),
+              child: const AtlasIcon(AtlasIcons.plus, size: 18),
+            ),
+            SizedBox(width: 44, height: 1, child: ColoredBox(color: context.colors.hairline)),
+            IconTap(
+              label: context.t(Msg.zoomOut),
+              onTap: () => onStep(-1),
+              child: const AtlasIcon(AtlasIcons.minus, size: 18),
+            ),
+          ],
+        ),
+      );
+}
+
+/// 고른 한 량. 누르면 항목을 연다.
+class _Picked extends StatelessWidget {
+  const _Picked(this.l);
+  final Locomotive l;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: () => DetailScreen.push(context, l.id),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 64),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
+              child: Row(
+                children: [
+                  LocoThumb(l),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        KeepText(l.nameOf(context.lang), style: AtlasType.name(17, 23, color: c.ink)),
+                        KeepText(l.location!.nameOf(context.lang),
+                            style: AtlasType.text(13, 18, color: c.faint)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  AtlasIcon(AtlasIcons.chevron, size: 16, color: c.faint),
                 ],
               ),
             ),
           ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 같은 자리에 있는 여러 량의 목록. 머리는 장소 이름이고, 이름이 서로 다르면 몇 량인지 적는다.
+class _SamePlace extends StatelessWidget {
+  const _SamePlace(this.members);
+  final List<Locomotive> members;
+
+  @override
+  Widget build(BuildContext context) {
+    final places = {for (final l in members) l.location!.nameOf(context.lang)};
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(0, 14, 0, 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+              child: Semantics(
+                header: true,
+                child: KeepText(
+                  places.length == 1 ? places.single : context.phrases.locomotives(members.length),
+                  style: AtlasType.name(17, 24, color: context.colors.ink),
+                ),
+              ),
+            ),
+            for (final l in members) LocoRow(loco: l, right: 20, onTap: () => Navigator.of(context).pop(l)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 마커의 모양 — 보존 상태를 색이 아니라 모양으로 가른다.
+enum _PinKind {
+  working(Msg.working),
+  display(Msg.staticDisplay),
+  restoration(Msg.underRestoration),
+  replica(Msg.replica);
+
+  const _PinKind(this.label);
+  final Msg label;
+
+  static _PinKind of(LocoStatus s) => switch (s) {
+        LocoStatus.operational || LocoStatus.operable => working,
+        LocoStatus.restoration => restoration,
+        LocoStatus.replica => replica,
+        LocoStatus.static_ || LocoStatus.scrapped => display,
+      };
+}
+
+class _Legend extends StatelessWidget {
+  const _Legend();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: _Panel(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, k) in _PinKind.values.indexed)
+                  Padding(
+                    padding: EdgeInsets.only(top: i == 0 ? 0 : 4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _PinMark(k, size: 10),
+                        const SizedBox(width: 8),
+                        Flexible(
+                          child: Text(context.t(k.label),
+                              style: AtlasType.text(12, 16, color: context.colors.sub)),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       );
-    });
-  }
 }
 
-/// 묶음 마커 — 숫자 하나. 누르면 그 자리로 확대된다.
-class _ClusterPin extends StatelessWidget {
-  const _ClusterPin({required this.count, required this.color, required this.onTap});
-  final int count;
-  final Color color;
-  final VoidCallback onTap;
+/// 마커 하나 — 채움(운행 가능), 빈 원(정태 보존), 반만 채움(복원 중), 빈 마름모(복제품).
+/// [ring] 은 지도에서 배경과 떨어뜨리는 바탕색 테.
+class _PinMark extends StatelessWidget {
+  const _PinMark(this.kind, {required this.size, this.ring = 0});
+  final _PinKind kind;
+  final double size;
+  final double ring;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    // 상태색은 어두운 편이라 흰 글자, 중립색(onSurface)은 테마에 따라 밝기가 바뀌므로 surface 글자.
-    final fg = color == scheme.onSurface ? scheme.surface : Colors.white;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.all(4),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white.withValues(alpha: 0.75), width: 2),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
-              blurRadius: 5,
-              offset: const Offset(0, 1),
-            ),
-          ],
-        ),
-        child: Text(
-          '$count',
-          style: TextStyle(
-            color: fg,
-            fontSize: count >= 100 ? 10 : 12,
-            fontWeight: FontWeight.w800,
-            height: 1,
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => CustomPaint(
+        size: Size.square(size + ring * 2),
+        painter: _PinPainter(kind, size, ring, context.colors.ink, context.colors.bg),
+      );
 }
 
-class _Pin extends StatelessWidget {
-  const _Pin({required this.loco, required this.selected, required this.onTap});
-  final Locomotive loco;
-  final bool selected;
-  final VoidCallback onTap;
+class _PinPainter extends CustomPainter {
+  const _PinPainter(this.kind, this.d, this.ring, this.ink, this.bg);
+  final _PinKind kind;
+  final double d;
+  final double ring;
+  final Color ink;
+  final Color bg;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final c = AppTheme.statusColor(loco.status, scheme);
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        margin: EdgeInsets.all(selected ? 2 : 8),
-        decoration: BoxDecoration(
-          color: c,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: Colors.white.withValues(alpha: selected ? 0.95 : 0.6),
-            width: selected ? 2.5 : 1.5,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
-              blurRadius: 4,
-              offset: const Offset(0, 1),
-            ),
-          ],
-        ),
-        child: selected
-            ? const Icon(Icons.train_rounded, size: 16, color: Colors.white)
-            : null,
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final fill = Paint()..color = ink;
+    final hollow = Paint()..color = bg;
+    if (kind == _PinKind.replica) {
+      canvas
+        ..save()
+        ..translate(center.dx, center.dy)
+        ..rotate(math.pi / 4);
+      final side = d * 0.9;
+      Rect square(double s) => Rect.fromCenter(center: Offset.zero, width: s, height: s);
+      canvas
+        ..drawRect(square(side + ring * 2), hollow)
+        ..drawRect(square(side), fill)
+        ..drawRect(square(side - 4), hollow)
+        ..restore();
+      return;
+    }
+    final r = d / 2;
+    canvas
+      ..drawCircle(center, r + ring, hollow)
+      ..drawCircle(center, r, fill);
+    if (kind == _PinKind.working) return;
+    canvas.drawCircle(center, r - 2, hollow);
+    if (kind == _PinKind.restoration) {
+      canvas.drawArc(Rect.fromCircle(center: center, radius: r - 1.5), math.pi / 2, math.pi, true, fill);
+    }
   }
+
+  @override
+  bool shouldRepaint(_PinPainter old) =>
+      old.kind != kind || old.d != d || old.ring != ring || old.ink != ink || old.bg != bg;
 }

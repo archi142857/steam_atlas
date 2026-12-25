@@ -1,70 +1,57 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/entry_kind.dart';
 import '../core/format.dart';
+import '../core/theme.dart';
+import '../core/type.dart';
+import '../l10n/strings.dart';
 import '../models/locomotive.dart';
 import '../state/app_state.dart';
-import '../widgets/country_flag.dart';
-import '../widgets/whyte_diagram.dart';
+import '../widgets/common.dart';
+import '../widgets/loco_illustration.dart';
+import '../widgets/loco_row.dart';
 import 'detail_screen.dart';
 
-/// 두 량 나란히 놓고 제원 대조.
+/// 두 량을 나란히 놓고 견준다. 견줄 수 있는 숫자는 큰 쪽을 굵게, 작은 쪽은 흐리게 적는다.
 ///
-/// 상세 화면의 '비교' 버튼으로 2량을 고르면 여기서 표로 본다. 수치는 큰 쪽을 굵게 표시하되,
-/// **중량은 기준(기관차만 / 탄수차 포함)이 같을 때만** 비교한다 — 기준이 다르면 두 배 가까이 차이가
-/// 나므로 굵게 표시하지 않고 기준을 같이 적는다. 값이 없는 쪽(—)이 있으면 비교하지 않는다.
-/// 최고속도(설계·허용 값)와 기록 속도(시험·운행 중 기록)는 서로 다른 값이라 줄을 나눠 따로 견준다.
-/// 수량은 자료마다 달라 '7,000량 이상'처럼 적은 형식이 있으면 견주지 않고 그 문구를 그대로 보인다.
+/// 견주지 않는 것: 한쪽이라도 값이 없는 칸, 잰 기준이 다르거나 모르는 중량, 수량.
 class CompareScreen extends StatelessWidget {
   const CompareScreen({super.key});
 
-  static Future<void> push(BuildContext context) => Navigator.of(context)
-      .push(MaterialPageRoute(builder: (_) => const CompareScreen()));
+  static Future<void> push(BuildContext context) => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const CompareScreen()),
+      );
+
+  static const _labelWidth = 88.0;
+  static const _gap = 12.0;
 
   @override
   Widget build(BuildContext context) {
-    final app = context.watch<AppState>();
-    final locos = app.compareLocos;
-
+    final locos = context.select<AppState, List<Locomotive>>((a) => a.compareLocos);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('비교'),
-        actions: [
-          if (locos.isNotEmpty)
-            TextButton(onPressed: app.clearCompare, child: const Text('지우기')),
-        ],
-      ),
-      body: locos.length < 2
-          ? _Empty(count: locos.length)
-          : _CompareTable(a: locos[0], b: locos[1]),
-    );
-  }
-}
-
-class _Empty extends StatelessWidget {
-  const _Empty({required this.count});
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
+      body: SafeArea(
+        bottom: false,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(Icons.compare_arrows_rounded, size: 40, color: scheme.outline),
-            const SizedBox(height: 12),
-            Text(
-              count == 0 ? '비교할 기관차를 2량 골라 주세요' : '한 량 더 골라 주세요 (지금 $count량)',
-              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              '항목 화면 오른쪽 위의 비교 버튼으로 넣고 빼요. 셋째를 넣으면 먼저 넣은 것이 빠져요.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12.5, height: 1.5, color: scheme.onSurfaceVariant),
+            PageHeader(title: context.t(Msg.compare)),
+            Expanded(
+              child: locos.length < 2
+                  ? Align(
+                      alignment: Alignment.topLeft,
+                      child: EmptyNote(context.t(locos.isEmpty ? Msg.noCompare : Msg.oneMore)),
+                    )
+                  : InkArea(
+                      child: ListView(
+                        padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + MediaQuery.paddingOf(context).bottom),
+                        children: [
+                          _Heads(locos[0], locos[1]),
+                          const SizedBox(height: 16),
+                          _CompareTable(locos[0], locos[1]),
+                        ],
+                      ),
+                    ),
             ),
           ],
         ),
@@ -73,210 +60,238 @@ class _Empty extends StatelessWidget {
   }
 }
 
-/// 한 행: 라벨 + 두 값. [betterA]/[betterB]는 굵게 표시할 쪽.
-class _Row {
-  const _Row(this.label, this.a, this.b, {this.betterA = false, this.betterB = false, this.note});
-  final String label;
-  final String a;
-  final String b;
-  final bool betterA;
-  final bool betterB;
-  final String? note;
-}
-
-class _CompareTable extends StatelessWidget {
-  const _CompareTable({required this.a, required this.b});
+/// 두 량의 그림과 이름. 두 량 다 삽화가 있으면 같은 축척으로 그린다. 누르면 그 항목을 연다.
+class _Heads extends StatelessWidget {
+  const _Heads(this.a, this.b);
   final Locomotive a;
   final Locomotive b;
 
-  /// 숫자 행. 두 값이 모두 있을 때만 큰 쪽을 굵게.
-  _Row _num(String label, num? x, num? y, String Function(num?) fmt) {
-    var ba = false, bb = false;
-    if (x != null && y != null && x != y) {
-      ba = x > y;
-      bb = !ba;
-    }
-    return _Row(label, fmt(x), fmt(y), betterA: ba, betterB: bb);
-  }
-
-  List<_Row> _rows() {
-    final sa = a.specs, sb = b.specs;
-    // 중량: 기준이 같을 때만 대조. 다르면 굵게 표시하지 않고 기준을 같이 적는다.
-    final sameBasis = sa.weightBasis != null && sa.weightBasis == sb.weightBasis;
-    String w(LocoSpecs s) => s.weightT == null
-        ? Fmt.dash
-        : '${Fmt.weight(s.weightT)}${s.weightBasis == null ? '' : ' (${s.weightBasis!.labelKo})'}';
-    final weightRow = sameBasis
-        ? _num('중량 (${sa.weightBasis!.labelKo})', sa.weightT, sb.weightT, (v) => Fmt.weight(v as double?))
-        : _Row('중량', w(sa), w(sb),
-            note: sa.weightT == null || sb.weightT == null
-                ? null
-                : '중량 기준이 달라 견주지 않아요');
-
-    // 수량: 한쪽이라도 '7,000량 이상' 같은 문구면 견주지 않는다.
-    final qtyRow = a.quantityNote != null || b.quantityNote != null
-        ? _Row('같은 형식', a.quantityLabel(Lang.ko) ?? Fmt.dash, b.quantityLabel(Lang.ko) ?? Fmt.dash,
-            note: '자료마다 수량이 달라 견주지 않아요')
-        : _num('같은 형식', a.quantityBuilt, b.quantityBuilt, (v) => Fmt.count(v as int?));
-
-    return [
-      _Row('형식', a.classDesignation ?? Fmt.dash, b.classDesignation ?? Fmt.dash),
-      _Row('차륜 배치', a.wheel.whyte, b.wheel.whyte),
-      _Row('용도', a.serviceType.labelKo, b.serviceType.labelKo),
-      _Row('궤간', Fmt.gauge(a.gaugeMm), Fmt.gauge(b.gaugeMm)),
-      _Row('제작', a.builtLabel, b.builtLabel),
-      qtyRow,
-      _num('현존', a.survivors, b.survivors, (v) => Fmt.count(v as int?)),
-      _Row('보존 상태', a.status.labelKo, b.status.labelKo),
-      _num('최고속도', sa.topSpeedKmh, sb.topSpeedKmh, (v) => Fmt.speed(v as double?)),
-      _num('기록 속도', sa.recordSpeedKmh, sb.recordSpeedKmh, (v) => Fmt.speed(v as double?)),
-      _num('견인력', sa.tractiveEffortKn, sb.tractiveEffortKn, (v) => Fmt.te(v as double?)),
-      _num('출력', sa.powerKw, sb.powerKw, (v) => Fmt.power(v as int?)),
-      weightRow,
-      _num('동륜 직경', sa.driverDiameterMm, sb.driverDiameterMm, (v) => Fmt.mm(v as int?)),
-      _num('보일러 압력', sa.boilerPressureBar, sb.boilerPressureBar, (v) => Fmt.pressure(v as double?)),
-      _Row('실린더', sa.cylinders == null ? Fmt.dash : '${sa.cylinders}기통',
-          sb.cylinders == null ? Fmt.dash : '${sb.cylinders}기통'),
-      _num('전장', sa.lengthMm, sb.lengthMm, (v) => Fmt.mm(v as int?)),
-    ];
-  }
-
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
-    final scheme = Theme.of(context).colorScheme;
-    final rows = _rows();
-
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-      children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: _Head(loco: a, livery: app.liveryOf(a), shape: app.shapeOf(a))),
-            const SizedBox(width: 10),
-            Expanded(child: _Head(loco: b, livery: app.liveryOf(b), shape: app.shapeOf(b))),
+    final va = app.illustrationFor(a.id), vb = app.illustrationFor(b.id);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final width = (box.maxWidth - CompareScreen._labelWidth - CompareScreen._gap * 2) / 2;
+        final frame = Size(width, 38);
+        return SameScale(
+          box: frame,
+          paths: [
+            if (va != null && vb != null) ...[
+              IllustrationSilhouette.pathOf(a.id, va),
+              IllustrationSilhouette.pathOf(b.id, vb),
+            ],
           ],
-        ),
-        const SizedBox(height: 14),
-        Container(
-          decoration: BoxDecoration(
-            color: scheme.surfaceContainer,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: scheme.outlineVariant),
-          ),
-          child: Column(
+          builder: (context, sizes) => Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              for (var i = 0; i < rows.length; i++) ...[
-                if (i > 0) Divider(height: 1, color: scheme.outlineVariant),
-                _RowView(row: rows[i]),
+              const SizedBox(width: CompareScreen._labelWidth),
+              for (final (i, l) in [a, b].indexed) ...[
+                const SizedBox(width: CompareScreen._gap),
+                SizedBox(width: width, child: _Head(l, sizes.length == 2 ? sizes[i] : frame)),
               ],
             ],
           ),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          '굵은 숫자가 더 큰 값이에요. 값이 없는(—) 칸과 기준이 다른 중량은 견주지 않아요. '
-          '최고속도는 설계·허용 속도, 기록 속도는 시험이나 운행 중에 낸 속도예요. '
-          '"수치 확인 중" 표시가 있는 기관차는 출처끼리 값이 엇갈려 아직 확인하고 있는 것이에요.',
-          style: TextStyle(fontSize: 11.5, height: 1.5, color: scheme.outline),
-        ),
-      ],
+        );
+      },
     );
   }
 }
 
 class _Head extends StatelessWidget {
-  const _Head({required this.loco, required this.livery, required this.shape});
-  final Locomotive loco;
-  final Livery? livery;
-  final LocoShape shape;
+  const _Head(this.l, this.picture);
+  final Locomotive l;
+  final Size picture;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return InkWell(
-      onTap: () => DetailScreen.push(context, loco.id),
-      borderRadius: BorderRadius.circular(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          DiagramPlate(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            height: 34,
-            child: WhyteDiagram(
-              wheel: loco.wheel,
-              tenderAxles: loco.effectiveTenderAxles,
-              height: 34,
-              livery: livery,
-              shape: shape,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Row(
+    final c = context.colors;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: () => DetailScreen.push(context, l.id),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              CountryFlag(code: loco.countryCode, width: 18),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(loco.nameKo,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w800, height: 1.25)),
+              LineBelow(
+                child: Container(
+                  height: 49,
+                  alignment: Alignment.bottomLeft,
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: LocoThumb(l, width: picture.width, height: picture.height),
+                ),
               ),
+              const SizedBox(height: 8),
+              KeepText(l.nameOf(context.lang), style: AtlasType.name(17, 23, color: c.ink)),
+              KeepText(locoSubtitle(context, l), style: AtlasType.text(12, 17, color: c.faint)),
             ],
           ),
-          const SizedBox(height: 2),
-          Text(loco.nameEn,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11.5, fontStyle: FontStyle.italic, color: scheme.outline)),
-          if (!loco.verified)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text('수치 확인 중',
-                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: scheme.secondary)),
-            ),
-        ],
+        ),
       ),
     );
   }
 }
 
-class _RowView extends StatelessWidget {
-  const _RowView({required this.row});
-  final _Row row;
+class _CompareTable extends StatelessWidget {
+  const _CompareTable(this.a, this.b);
+  final Locomotive a;
+  final Locomotive b;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    TextStyle cell(bool better, String v) => TextStyle(
-          fontSize: 13,
-          height: 1.4,
-          fontWeight: better ? FontWeight.w800 : FontWeight.w500,
-          color: v == Fmt.dash ? scheme.outline : (better ? scheme.primary : scheme.onSurface),
-          fontFeatures: const [FontFeature.tabularFigures()],
-        );
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(row.label, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
-          const SizedBox(height: 3),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: Text(row.a, style: cell(row.betterA, row.a))),
-              const SizedBox(width: 10),
-              Expanded(child: Text(row.b, style: cell(row.betterB, row.b))),
-            ],
-          ),
-          if (row.note != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 3),
-              child: Text(row.note!, style: TextStyle(fontSize: 10.5, color: scheme.outline)),
-            ),
+    final lang = context.lang;
+    final p = context.phrases;
+    final sa = a.specs, sb = b.specs;
+
+    // 중량은 둘 다 같은 기준(기관차만 / 탄수차 포함)으로 쟀을 때만 견준다
+    final basis = sa.weightBasis;
+    final bothWeighed = sa.weightT != null && sb.weightT != null;
+    final sameBasis = bothWeighed && basis != null && basis == sb.weightBasis;
+
+    _Cell text(String? s) => _Cell(s);
+    List<_Cell> numbers(num? x, num? y, String unit) {
+      final judged = x != null && y != null && x != y;
+      return [
+        for (final (v, other) in [(x, y), (y, x)])
+          v == null ? const _Cell(null) : _Cell(Fmt.plain(v), unit: unit, larger: judged ? v > other! : null),
+      ];
+    }
+
+    final rows = <(Msg, List<_Cell>)>[
+      (Msg.topSpeed, numbers(sa.topSpeedKmh, sb.topSpeedKmh, 'km/h')),
+      if (sa.recordSpeedKmh != null || sb.recordSpeedKmh != null)
+        (Msg.recordSpeed, numbers(sa.recordSpeedKmh, sb.recordSpeedKmh, 'km/h')),
+      (Msg.tractiveEffort, numbers(sa.tractiveEffortKn, sb.tractiveEffortKn, 'kN')),
+      (Msg.powerOutput, numbers(sa.powerKw, sb.powerKw, 'kW')),
+      (
+        Msg.weight,
+        sameBasis
+            ? numbers(sa.weightT, sb.weightT, 't')
+            : [
+                // 기준이 다르면 무엇을 잰 값인지 칸마다 적는다
+                for (final s in [sa, sb])
+                  s.weightT == null
+                      ? const _Cell(null)
+                      : _Cell(Fmt.plain(s.weightT!),
+                          unit: ['t', if (s.weightBasis != null) s.weightBasis!.label(lang)].join(', ')),
+              ],
+      ),
+      (Msg.driverDiameter, numbers(sa.driverDiameterMm, sb.driverDiameterMm, 'mm')),
+      (Msg.boilerPressure, numbers(sa.boilerPressureBar, sb.boilerPressureBar, 'bar')),
+      (
+        Msg.cylinderLayout,
+        [
+          for (final n in [sa.cylinders, sb.cylinders])
+            _Cell(n == null ? null : p.cylinderCount(n), plain: true)
         ],
+      ),
+    ];
+    final anyLarger = rows.any((r) => r.$2.any((c) => c.larger != null));
+
+    final notes = [
+      if (anyLarger) context.t(Msg.boldIsLarger),
+      if (sameBasis)
+        context.t(basis == WeightBasis.loco ? Msg.weightSameBasis : Msg.weightSameBasisTender)
+      else if (bothWeighed)
+        context
+            .t(basis == null || sb.weightBasis == null ? Msg.weightUnknownBasis : Msg.weightDifferentBasis),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        RuledBox(
+          children: [
+            _Row(Msg.wheelArrangement, [text(a.wheel.whyte), text(b.wheel.whyte)]),
+            _Row(Msg.built, [text(a.builtLabel), text(b.builtLabel)]),
+            _Row(
+              a.countsClass || b.countsClass ? Msg.classTotal : Msg.numberBuilt,
+              [text(a.quantityLabel(lang)), text(b.quantityLabel(lang))],
+            ),
+            _Row(Msg.status, [text(a.status.label(lang)), text(b.status.label(lang))], strong: true),
+            for (final (label, cells) in rows) _Row(label, cells),
+          ],
+        ),
+        if (notes.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: KeepText(notes.join(' '), style: AtlasType.text(12, 18, color: context.colors.faint)),
+          ),
+      ],
+    );
+  }
+}
+
+/// 견줌표의 값 하나. [text] 가 null 이면 '자료 없음'.
+class _Cell {
+  const _Cell(this.text, {this.unit = '', this.larger, this.plain = false});
+  final String? text;
+  final String unit;
+
+  /// 큰 쪽이면 true, 작은 쪽이면 false, 견주지 않으면 null.
+  final bool? larger;
+
+  /// 제원 칸이지만 단위가 없는 값(실린더 수).
+  final bool plain;
+}
+
+class _Row extends StatelessWidget {
+  const _Row(this.label, this.cells, {this.strong = false});
+  final Msg label;
+  final List<_Cell> cells;
+
+  /// 아래 선을 굵게 — 항목의 사실과 제원을 가른다.
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+
+    Widget value(_Cell v) {
+      if (v.text == null) {
+        return KeepText(context.t(Msg.noData), style: AtlasType.text(13, 22, color: c.faint));
+      }
+      final spec = v.unit.isNotEmpty || v.plain;
+      final color = spec && v.larger != true ? c.sub : c.ink;
+      if (v.unit.isEmpty) {
+        return KeepText(v.text!, style: AtlasType.text(15, 22, tabular: true, color: color));
+      }
+      return Text.rich(
+        TextSpan(
+          text: v.text,
+          style: TextStyle(fontWeight: v.larger == true ? FontWeight.w700 : FontWeight.w400),
+          children: [
+            const WidgetSpan(child: SizedBox(width: 4)),
+            TextSpan(
+              text: v.unit,
+              style: TextStyle(fontSize: 12, height: 22 / 12, fontWeight: FontWeight.w400, color: c.faint),
+            ),
+          ],
+        ),
+        style: AtlasType.text(15, 22, tabular: true, color: color),
+        semanticsLabel: '${v.text} ${v.unit}',
+      );
+    }
+
+    return LineBelow(
+      strong: strong,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 9),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            SizedBox(
+              width: CompareScreen._labelWidth,
+              child: KeepText(context.t(label), style: AtlasType.text(13, 18, color: c.faint)),
+            ),
+            for (final v in cells) ...[
+              const SizedBox(width: CompareScreen._gap),
+              Expanded(child: value(v)),
+            ],
+          ],
+        ),
       ),
     );
   }

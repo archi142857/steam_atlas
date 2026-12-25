@@ -65,6 +65,35 @@ String composeHangul(String s) {
 String searchKey(String s) =>
     composeHangul(s).toLowerCase().replaceAll(RegExp(r'\s+'), '');
 
+/// 겹모음과 겹받침을 자판에서 치는 차례의 낱자로 푼 표.
+const Map<String, String> _strokes = {
+  'ㅘ': 'ㅗㅏ', 'ㅙ': 'ㅗㅐ', 'ㅚ': 'ㅗㅣ', 'ㅝ': 'ㅜㅓ', 'ㅞ': 'ㅜㅔ', 'ㅟ': 'ㅜㅣ', 'ㅢ': 'ㅡㅣ', //
+  'ㄳ': 'ㄱㅅ', 'ㄵ': 'ㄴㅈ', 'ㄶ': 'ㄴㅎ', 'ㄺ': 'ㄹㄱ', 'ㄻ': 'ㄹㅁ', 'ㄼ': 'ㄹㅂ', 'ㄽ': 'ㄹㅅ',
+  'ㄾ': 'ㄹㅌ', 'ㄿ': 'ㄹㅍ', 'ㅀ': 'ㄹㅎ', 'ㅄ': 'ㅂㅅ',
+};
+
+/// 중성(0~20)과 종성(1~27)의 호환 자모.
+const String _jungseong = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const String _jongseong = 'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+
+/// 친 차례대로 낱자로 푼 키. 한글을 치는 도중의 글자도 이어질 낱말과 맞는다 —
+/// '모가'를 치는 도중의 '목'(ㅁㅗㄱ)은 '모가형'(ㅁㅗㄱㅏㅎㅕㅇ)의 앞부분이다. 공백은 뺀다.
+String typingKey(String s) {
+  final buf = StringBuffer();
+  void put(String jamo) => buf.write(_strokes[jamo] ?? jamo);
+  for (final c in searchKey(s).runes) {
+    if (!_isSyllable(c)) {
+      put(String.fromCharCode(c));
+      continue;
+    }
+    final n = c - _sBase;
+    put(_choseong[n ~/ (_vCount * _tCount)]);
+    put(_jungseong[(n % (_vCount * _tCount)) ~/ _tCount]);
+    if (n % _tCount > 0) put(_jongseong[n % _tCount - 1]);
+  }
+  return buf.toString();
+}
+
 /// 문자열의 한글 음절을 초성으로 바꾼 문자열. 한글이 아닌 문자는 소문자로 그대로.
 /// "맬러드 4468" → "ㅁㄹㄷ4468"
 String initials(String s) {

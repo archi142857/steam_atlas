@@ -1,11 +1,12 @@
 import 'package:android_intent_plus/android_intent.dart';
-import 'package:flutter/foundation.dart'
-    show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../l10n/strings.dart';
 import '../models/locomotive.dart';
+import '../widgets/common.dart';
 
 /// 보존 위치를 기기의 지도 앱으로 넘긴다.
 ///
@@ -26,52 +27,49 @@ class PlaceMaps {
   const PlaceMaps._();
 
   /// 라벨용 장소명. `geo:` 라벨 파서가 쉼표·괄호를 잘못 다루는 앱이 있어 빼고 넘긴다.
-  static String markerTitle(String placeName) => placeName
-      .trim()
-      .replaceAll(RegExp(r'[(),]'), ' ')
-      .replaceAll(RegExp(r'\s+'), ' ')
-      .trim();
+  static String markerTitle(String placeName) =>
+      placeName.trim().replaceAll(RegExp(r'[(),]'), ' ').replaceAll(RegExp(r'\s+'), ' ').trim();
 
   /// 안드로이드 인텐트 데이터 (`geo:`). 검색어가 있으면 이름 검색, 없으면 라벨 붙은 좌표 핀.
-  static Uri androidUri(LocoLocation loc) {
+  static Uri androidUri(LocoLocation loc, [Lang lang = Lang.ko]) {
     final ll = '${loc.lat},${loc.lon}';
     final q = loc.query;
     if (q != null) return Uri.parse('geo:$ll?q=${Uri.encodeComponent(q)}');
-    return Uri.parse('geo:0,0?q=$ll(${Uri.encodeComponent(markerTitle(loc.name))})');
+    return Uri.parse('geo:0,0?q=$ll(${Uri.encodeComponent(markerTitle(loc.nameOf(lang)))})');
   }
 
   /// Apple 지도. `ll` 과 함께 준 `q` 는 검색어가 아니라 핀의 라벨로 쓰인다.
-  static Uri appleUri(LocoLocation loc) => Uri.parse(
-      'maps://?ll=${loc.lat},${loc.lon}&q=${Uri.encodeComponent(loc.name)}');
+  static Uri appleUri(LocoLocation loc, [Lang lang = Lang.ko]) =>
+      Uri.parse('maps://?ll=${loc.lat},${loc.lon}&q=${Uri.encodeComponent(loc.nameOf(lang))}');
 
   /// 브라우저 Google 지도. 검색어가 있으면 이름으로, 없으면 좌표로.
-  static Uri webUri(LocoLocation loc) => Uri.parse(
-      'https://www.google.com/maps/search/?api=1&query='
+  static Uri webUri(LocoLocation loc) => Uri.parse('https://www.google.com/maps/search/?api=1&query='
       '${Uri.encodeComponent(loc.query ?? '${loc.lat},${loc.lon}')}');
 
-  /// '지금 있는 곳' 탭. 좌표가 없는 위치('러시아 각지')는 열 곳이 없으므로 아무것도 하지 않는다.
+  /// '지도 앱에서 열기'. 좌표가 없는 위치('러시아 각지')는 열 곳이 없으므로 아무것도 하지 않는다.
   static Future<void> open(BuildContext context, Locomotive loco) async {
     final loc = loco.location;
     if (loc == null || !loc.hasPoint) return;
-    final messenger = ScaffoldMessenger.of(context);
+    final lang = context.phrasesRead.lang;
 
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       try {
         // 시스템 선택창 — 기본 앱이 정해져 있어도 매번 뜬다
         await AndroidIntent(
           action: 'action_view',
-          data: androidUri(loc).toString(),
-        ).launchChooser('지도 앱 선택');
+          data: androidUri(loc, lang).toString(),
+        ).launchChooser(Msg.chooseMapApp.of(lang));
         return;
       } catch (_) {
         // 지도 앱이 하나도 없으면 아래 폴백으로
       }
     } else if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
-      if (await _launch(appleUri(loc))) return;
+      if (await _launch(appleUri(loc, lang))) return;
     }
 
     if (await _launch(webUri(loc))) return;
-    await _copy(messenger, loc);
+    await Clipboard.setData(ClipboardData(text: '${loc.lat}, ${loc.lon} (${loc.nameOf(lang)})'));
+    if (context.mounted) notify(context, Msg.mapsFailed.of(lang));
   }
 
   static Future<bool> _launch(Uri uri) async {
@@ -82,23 +80,11 @@ class PlaceMaps {
     }
   }
 
-  static Future<void> _copy(ScaffoldMessengerState messenger, LocoLocation loc) async {
-    await Clipboard.setData(
-      ClipboardData(text: '${loc.lat}, ${loc.lon} (${loc.name})'),
-    );
-    messenger.showSnackBar(
-      const SnackBar(content: Text('지도 앱을 열지 못해 좌표를 복사했어요')),
-    );
-  }
-
   /// 좌표만 복사 (길게 누르기).
   static Future<void> copyCoordinates(BuildContext context, Locomotive loco) async {
     final loc = loco.location;
     if (loc == null || !loc.hasPoint) return;
-    final messenger = ScaffoldMessenger.of(context);
     await Clipboard.setData(ClipboardData(text: '${loc.lat}, ${loc.lon}'));
-    messenger.showSnackBar(
-      SnackBar(content: Text('좌표를 복사했어요: ${loc.lat}, ${loc.lon}')),
-    );
+    if (context.mounted) notify(context, Msg.coordinatesCopied.of(context.phrasesRead.lang));
   }
 }

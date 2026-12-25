@@ -30,7 +30,7 @@ def flag_data_urls(codes):
             b64 = base64.b64encode(f.read()).decode("ascii")
         out[code] = f"data:image/svg+xml;base64,{b64}"
     if missing:
-        raise SystemExit(f"국기 SVG 없음: {missing} — assets/flags/ 확인 (README 참조)")
+        raise SystemExit(f"국기 SVG 없음: {missing} — assets/flags/README.md 참조")
     return out
 
 

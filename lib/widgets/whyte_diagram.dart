@@ -49,9 +49,9 @@ class WhyteDiagram extends StatelessWidget {
   Widget build(BuildContext context) {
     final lv = livery;
     final sh = shape ?? LocoShape.fallback;
-    // 그림은 항상 흰 판([DiagramPlate]) 위에 놓이므로 테마와 무관하게 실제 도색(라이트 팔레트)을 쓴다.
-    // (예전에는 다크 테마에서 밝힌 값을 썼는데, 그래도 검정 계열은 배경에 묻혔다)
-    final lineColor = lv?.line ?? color ?? AppTheme.ink;
+    // 도색한 그림은 늘 흰 판 위에 놓으므로(항목 화면) 테마와 무관하게 실제 도색(라이트 팔레트)을 쓴다.
+    // 목록에서는 도색 없이 [color] 하나로 선만 긋는다.
+    final lineColor = lv?.line ?? color ?? AppTheme.plateInk;
     final layout = WhyteLayout(
       whyte: wheel.whyte,
       tenderAxles: tenderAxles,
@@ -67,54 +67,6 @@ class WhyteDiagram extends StatelessWidget {
         bodyColor: lv?.body,
         edgeColor: lv?.edge ?? lineColor,
         accent: lv?.accent,
-      ),
-    );
-  }
-}
-
-/// 도식을 얹는 흰 판. 라이트·다크 어느 테마에서도 같은 흰색이라 도색이 실제 색으로 보인다.
-///
-/// 카드(34px)·연표(24px)·상세 히어로(70px) 모두 이 위젯으로 감싼다. 판은 주어진 폭을 꽉 채우고,
-/// 그림은 판 안에서 **가운데** 놓인다 — 로켓호·페니다렌처럼 짧은 형식이 왼쪽에 몰려 있으면
-/// 빅보이와 나란히 놓였을 때 어색하다. 긴 형식은 [FittedBox] 로 줄어들되 짧은 형식을 키우지는 않는다.
-///
-/// [height] 는 그림의 원래 높이(= `WhyteDiagram.height`). 판 높이는 항상 `height + 위아래 여백` 이다.
-/// 이 값 없이 폭만 꽉 채우면 `FittedBox` 가 폭에 맞춰 세로도 늘려 잡아서(가로세로 비율 보존),
-/// 짧은 형식일수록 판이 **더 높아지는** 이상한 결과가 났다.
-class DiagramPlate extends StatelessWidget {
-  const DiagramPlate({
-    super.key,
-    required this.child,
-    required this.height,
-    this.padding = const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-    this.radius = 10,
-    this.alignment = Alignment.center,
-  });
-
-  final Widget child;
-
-  /// 그림의 원래 높이. 판은 이 높이를 그대로 쓴다.
-  final double height;
-  final EdgeInsets padding;
-  final double radius;
-  final Alignment alignment;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity, // 판은 폭을 꽉 채우고, 짧은 그림은 그 안에서 가운데
-      padding: padding,
-      decoration: BoxDecoration(
-        color: AppTheme.plate,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: AppTheme.plateEdge),
-      ),
-      child: SizedBox(
-        width: double.infinity,
-        height: height,
-        // 폭·높이가 모두 정해져 있으면 FittedBox 는 그 칸을 그대로 쓰고, 그림은
-        // 칸보다 넓을 때만 줄어든다(scaleDown). 짧은 그림은 원래 크기로 가운데.
-        child: FittedBox(fit: BoxFit.scaleDown, alignment: alignment, child: child),
       ),
     );
   }

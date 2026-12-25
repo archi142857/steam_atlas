@@ -1,279 +1,307 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
 import '../core/theme.dart';
+import '../core/type.dart';
+import '../l10n/strings.dart';
+import '../models/filter_query.dart';
 import '../models/locomotive.dart';
 import '../state/app_state.dart';
-import '../widgets/country_flag.dart';
+import '../widgets/common.dart';
 import '../widgets/filter_sheet.dart';
-import '../widgets/whyte_diagram.dart';
+import '../widgets/loco_row.dart';
+import '../widgets/side_index.dart';
 import 'detail_screen.dart';
 
-/// 연표 — 시대 → 연도순으로 세로 타임라인.
-class TimelineScreen extends StatelessWidget {
+/// 연표 탭 — 시대마다 묶어 제작 연도순으로. 오른쪽 연도 자를 누르거나 끌면 그 해로 간다.
+class TimelineScreen extends StatefulWidget {
   const TimelineScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final app = context.watch<AppState>();
-    final repo = app.repo!;
-    final scheme = Theme.of(context).colorScheme;
-    final grouped = repo.groupedByEra(app.query);
-
-    return CustomScrollView(
-      slivers: [
-        SliverAppBar(
-          title: const Text('연표'),
-          pinned: true,
-          actions: [
-            Badge(
-              isLabelVisible: app.query.activeCount > 0,
-              label: Text('${app.query.activeCount}'),
-              child: IconButton(
-                icon: const Icon(Icons.tune_rounded),
-                onPressed: () => FilterSheet.show(context),
-              ),
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        if (grouped.isEmpty)
-          SliverFillRemaining(
-            hasScrollBody: false,
-            child: Center(
-              child: Text('조건에 맞는 기관차가 없습니다',
-                  style: TextStyle(color: scheme.onSurfaceVariant)),
-            ),
-          ),
-        for (final entry in grouped.entries) ...[
-          SliverToBoxAdapter(
-            child: _EraHeader(era: entry.key, count: entry.value.length),
-          ),
-          SliverList.builder(
-            itemCount: entry.value.length,
-            itemBuilder: (context, i) => _TimelineTile(
-              loco: entry.value[i],
-              livery: repo.liveryOf(entry.value[i]),
-              shape: repo.shapeOf(entry.value[i]),
-              isFirst: i == 0,
-              isLast: i == entry.value.length - 1,
-              onTap: () => DetailScreen.push(context, entry.value[i].id),
-            ),
-          ),
-        ],
-        const SliverToBoxAdapter(child: SizedBox(height: 32)),
-      ],
-    );
-  }
+  State<TimelineScreen> createState() => _TimelineScreenState();
 }
 
-class _EraHeader extends StatelessWidget {
-  const _EraHeader({required this.era, required this.count});
-  final Era era;
-  final int count;
+class _TimelineScreenState extends State<TimelineScreen> {
+  /// 연도 자의 눈금.
+  static final _marks = [for (var y = 1800; y <= 2000; y += 25) '$y'];
+
+  final _scroll = ScrollController();
+  final _mark = ValueNotifier<String?>(null);
+
+  Object? _madeFor;
+  Map<Era, List<Locomotive>> _groups = const {};
+  List<Locomotive> _inOrder = const [];
+  final _rowKeys = <String, GlobalKey>{};
+  final _eraKeys = <String, GlobalKey>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_track);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _mark.dispose();
+    super.dispose();
+  }
+
+  static int _yearOf(Locomotive l) => l.builtFrom ?? l.builtTo ?? 0;
+
+  double? _offsetOf(GlobalKey? key) {
+    final box = key?.currentContext?.findRenderObject();
+    if (box is! RenderBox || !box.attached) return null;
+    return RenderAbstractViewport.of(box).getOffsetToReveal(box, 0).offset;
+  }
+
+  /// 지금 자리 — 목록 처음에서는 맨 윗줄, 끝에서는 맨 아랫줄의 연도에 가장 가까운 눈금.
+  void _track() {
+    if (!_scroll.hasClients || _inOrder.isEmpty) return;
+    final pos = _scroll.position;
+    final along = pos.maxScrollExtent <= 0 ? 0.0 : (pos.pixels / pos.maxScrollExtent).clamp(0.0, 1.0);
+    final line = pos.pixels + pos.viewportDimension * along;
+    // 줄은 위에서 아래로 놓이므로 반씩 좁혀 찾는다
+    var lo = 0, hi = _inOrder.length - 1;
+    while (lo < hi) {
+      final mid = (lo + hi + 1) ~/ 2;
+      final at = _offsetOf(_rowKeys[_inOrder[mid].id]);
+      if (at == null) return;
+      if (at <= line) {
+        lo = mid;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    final year = _yearOf(_inOrder[lo]);
+    _mark.value = '${((year / 25).round() * 25).clamp(1800, 2000)}';
+  }
+
+  /// [mark] 해나 그 뒤에 만든 첫 기관차로 간다. 시대의 첫 줄이면 시대 머리부터 보인다.
+  void _jump(String mark) {
+    if (_inOrder.isEmpty) return;
+    final year = int.parse(mark);
+    final target = _inOrder.firstWhere((l) => _yearOf(l) >= year, orElse: () => _inOrder.last);
+    final firstOfEra = _groups.entries.where((e) => e.value.first == target).firstOrNull;
+    final at = _offsetOf(firstOfEra == null ? _rowKeys[target.id] : _eraKeys[firstOfEra.key.id]);
+    if (at == null) return;
+    _scroll.jumpTo(at.clamp(0.0, _scroll.position.maxScrollExtent));
+    _mark.value = mark;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 24, 16, 12),
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(16),
-        border: Border(
-          left: BorderSide(color: scheme.primary, width: 3),
-        ),
-      ),
+    final repo = context.read<AppState>().repo!;
+    final query = context.select<AppState, FilterQuery>((a) => a.query);
+    if (_madeFor != query) {
+      _madeFor = query;
+      _groups = repo.groupedByEra(query);
+      _inOrder = [for (final g in _groups.values) ...g];
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _track();
+      });
+    }
+
+    final c = context.colors;
+    final p = context.phrases;
+    return SafeArea(
+      bottom: false,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Text(
-                era.rangeLabel,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: scheme.primary,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
+          TabHeader(
+            title: context.t(Msg.tabTimeline),
+            trailing: [
+              TextTap(
+                p.filterButton(query.activeCount),
+                strong: query.activeCount > 0,
+                onTap: () => showFilterSheet(context),
               ),
-              const Spacer(),
-              Text('$count량',
-                  style:
-                      TextStyle(fontSize: 11.5, color: scheme.onSurfaceVariant)),
             ],
           ),
-          const SizedBox(height: 4),
-          Text(era.nameKo,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 6),
-          Text(
-            era.note,
-            style: TextStyle(
-                fontSize: 12.5, height: 1.5, color: scheme.onSurfaceVariant),
+          LineBelow(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              child: KeepText(
+                p.byYear(_inOrder.length),
+                style: AtlasType.text(13, 18, tabular: true, color: c.faint),
+              ),
+            ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _TimelineTile extends StatelessWidget {
-  const _TimelineTile({
-    required this.loco,
-    required this.livery,
-    required this.shape,
-    required this.isFirst,
-    required this.isLast,
-    required this.onTap,
-  });
-
-  final Locomotive loco;
-  final Livery? livery;
-  final LocoShape shape;
-  final bool isFirst;
-  final bool isLast;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final dotColor = AppTheme.statusColor(loco.status, scheme);
-
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: 52,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 14),
-                  child: Text(
-                    '${loco.builtFrom ?? ""}',
-                    textAlign: TextAlign.right,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: scheme.onSurfaceVariant,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+          Expanded(
+            child: _inOrder.isEmpty
+                ? Align(
+                    alignment: Alignment.topLeft,
+                    child: EmptyNote(
+                      context.t(Msg.noFilterMatch),
+                      action: context.t(Msg.resetFilter),
+                      onAction: context.read<AppState>().clearFilters,
                     ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 10),
-              // 타임라인 축
-              SizedBox(
-                width: 14,
-                child: Column(
-                  children: [
-                    Container(
-                      width: 2,
-                      height: 14,
-                      color: isFirst
-                          ? Colors.transparent
-                          : scheme.outlineVariant,
-                    ),
-                    Container(
-                      width: 9,
-                      height: 9,
-                      decoration: BoxDecoration(
-                        color: dotColor,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    Expanded(
-                      child: Container(
-                        width: 2,
-                        color:
-                            isLast ? Colors.transparent : scheme.outlineVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 8, bottom: 14),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  )
+                : Stack(
                     children: [
-                      Row(
-                        children: [
-                          CountryFlag(code: loco.countryCode, width: 19),
-                          const SizedBox(width: 7),
-                          Flexible(
-                            child: Text(
-                              loco.nameKo,
-                              style: const TextStyle(
-                                  fontSize: 14.5, fontWeight: FontWeight.w700),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          if (loco.iconic) ...[
-                            const SizedBox(width: 4),
-                            Icon(Icons.star_rounded,
-                                size: 13, color: scheme.primary),
-                          ],
-                        ],
+                      Positioned(
+                        left: 71,
+                        top: 0,
+                        bottom: 0,
+                        width: 1,
+                        child: ColoredBox(color: c.hairline),
                       ),
-                      const SizedBox(height: 3),
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: 92,
-                            child: DiagramPlate(
-                              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
-                              radius: 7,
-                              height: 24,
-                              child: WhyteDiagram(
-                                wheel: loco.wheel,
-                                tenderAxles: loco.effectiveTenderAxles,
-                                // 24 이상이어야 차체가 그려진다(WhyteLayout._showBody).
-                                // 판 안의 FittedBox 가 폭에 맞춰 줄이므로 결과는 여전히 작다.
-                                height: 24,
-                                livery: livery,
-                                shape: shape,
-                              ),
+                      Positioned.fill(
+                        child: InkArea(
+                          child: SingleChildScrollView(
+                            controller: _scroll,
+                            padding: const EdgeInsets.only(bottom: 24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final (i, MapEntry(key: era, value: locos)) in _groups.entries.indexed)
+                                  RepaintBoundary(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                                      children: [
+                                        _EraHead(
+                                          era,
+                                          locos.length,
+                                          key: _eraKeys.putIfAbsent(era.id, GlobalKey.new),
+                                          first: i == 0,
+                                        ),
+                                        for (final l in locos)
+                                          _TimelineRow(l, key: _rowKeys.putIfAbsent(l.id, GlobalKey.new)),
+                                      ],
+                                    ),
+                                  ),
+                              ],
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              [loco.wheel.whyte, if (loco.classDesignation != null) loco.classDesignation!]
-                                  .join(' · '),
-                              style: TextStyle(
-                                  fontSize: 11.5, color: scheme.onSurfaceVariant),
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                      // 뜻풀이 한 줄(자료조사 원고). 예전의 '하이라이트'를 대신한다.
-                      if (loco.gloss.ko.isNotEmpty) ...[
-                        const SizedBox(height: 5),
-                        Text(
-                          loco.gloss.ko,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            height: 1.4,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                         ),
-                      ],
+                      ),
+                      Positioned(
+                        top: 0,
+                        bottom: 0,
+                        right: 0,
+                        child: SideIndex(
+                          labels: _marks,
+                          present: _marks.toSet(),
+                          current: _mark,
+                          onPick: _jump,
+                          letterSize: 10,
+                          letterLine: 12,
+                          width: 28,
+                          right: 4,
+                        ),
+                      ),
                     ],
                   ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 시대 머리 — 이름, 기간과 수, 설명 한두 문장.
+class _EraHead extends StatelessWidget {
+  const _EraHead(this.era, this.count, {super.key, required this.first});
+  final Era era;
+  final int count;
+  final bool first;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final p = context.phrases;
+    final note = p.eraNote(era);
+    return Container(
+      // 세로선은 시대 머리에서 끊긴다
+      margin: EdgeInsets.only(top: first ? 0 : 6),
+      padding: const EdgeInsets.fromLTRB(20, 12, 36, 12),
+      decoration: BoxDecoration(
+        color: c.bg,
+        border: first ? null : Border(top: BorderSide(color: c.rule)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text.rich(
+            TextSpan(
+              text: p.era(era),
+              children: [
+                const WidgetSpan(child: SizedBox(width: 10)),
+                TextSpan(
+                  text: p.eraRange(era, count),
+                  style: AtlasType.text(13, 18, tabular: true, color: c.faint),
                 ),
+              ],
+            ),
+            style: AtlasType.name(19, 26, color: c.ink),
+            semanticsLabel: '${p.era(era)}, ${p.eraRange(era, count)}',
+          ),
+          if (note.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            KeepText(note, style: AtlasType.text(13, 20, color: c.sub)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// 연표의 한 줄 — 연도, 그림, 이름과 나라·차륜 배치.
+class _TimelineRow extends StatelessWidget {
+  const _TimelineRow(this.l, {super.key});
+  final Locomotive l;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final country = context.phrases.country(
+      context.read<AppState>().repo?.country(l.countryCode),
+      fallback: l.countryCode,
+    );
+    final small = AtlasType.text(13, 18, tabular: true, color: c.faint);
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: () => DetailScreen.push(context, l.id),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 60),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 9, 36, 9),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 44,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        locoYear(l),
+                        style: AtlasType.text(15, 22, weight: FontWeight.w500, tabular: true, color: c.ink),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  LocoThumb(l),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        KeepText(l.nameOf(context.lang), style: AtlasType.name(16, 22, color: c.ink)),
+                        Wrap(
+                          spacing: 10,
+                          children: [KeepText(country, style: small), Text(l.wheel.whyte, style: small)],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

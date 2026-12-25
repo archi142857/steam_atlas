@@ -3,21 +3,25 @@ description: "Steam Atlas — 전 세계 증기기관차 아카이브"
 publish_to: "none"
 version: 0.2.0+2
 
-# Color.withValues / CardThemeData 를 쓰므로 Flutter 3.32 이상 권장
+# flutter_map 8.4 가 Flutter 3.41 이상을 요구한다
 environment:
   sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:
+    sdk: flutter
+  # 글 상자의 '붙여넣기', 라이선스 화면처럼 Flutter 가 그리는 문구를 화면 언어로
+  flutter_localizations:
     sdk: flutter
   # 상태 관리 (가볍고 학습 비용이 낮음)
   provider: ^6.1.2
   # 지도 — 오프라인 폴리곤 + (선택) OSM 타일, API 키 불필요.
   # 8.x 필요: 경도 무한 순환(멀티 월드 — 마커 8.0, 폴리곤 8.1) 과 위도만 제한하는
-  # CameraConstraint.containLatitude (8.2). Flutter 3.27+ / Dart 3.6+.
-  flutter_map: ^8.3.2
+  # CameraConstraint.containLatitude (8.2), 배경 격자를 끄는 backgroundGridOptions (8.4).
+  flutter_map: ^8.4.0
   latlong2: ^0.9.1
-  # 국기 SVG 렌더링 (assets/flags/*.svg, 오프라인)
+  # 기관차 삽화 SVG 렌더링 (assets/illustrations/*.svg, 오프라인)
   flutter_svg: ^2.0.17
   # 테마 설정·즐겨찾기 영속화
   shared_preferences: ^2.3.2
@@ -36,5 +40,17 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
-    - assets/flags/
     - assets/map/
+    # 기관차 삽화 SVG 와 목록(디자인이 넘긴 것. 판본마다 음영 기본·.m, 실루엣 .s)
+    - assets/illustrations/
+    # 글꼴 라이선스 전문 — 설정의 '오픈소스 라이선스'에 싣는다
+    - assets/fonts/Hahmlet-OFL.txt
+    - assets/fonts/NotoSansKR-OFL.txt
+  # 글꼴 두 벌(SIL OFL 1.1). 굵기 400~700 을 한 파일에 담은 가변 글꼴이다. 만드는 법은 tools/build_fonts.py
+  fonts:
+    - family: Hahmlet
+      fonts:
+        - asset: assets/fonts/Hahmlet.ttf
+    - family: Noto Sans KR
+      fonts:
+        - asset: assets/fonts/NotoSansKR.ttf

@@ -1146,7 +1146,7 @@ function timelineHtml(){
 // 주의: 메르카토르 y 는 라디안 단위로 나오므로 경도(도)와 축척이 맞지 않는다.
 //       180/π 를 곱해 '도 환산' 으로 맞춰야 가로세로 비율이 안 깨진다.
 //       그러면 ±85.0511° 가 정확히 ±180 이 되어 세계가 360×360 정사각형이 된다.
-const MERC_MAX_LAT=85.0511;
+const MERC_MAX_LAT=85.0511287798066;
 const MERC = lat => -(180/Math.PI) *
   Math.log(Math.tan(Math.PI/4 + Math.max(-MERC_MAX_LAT,Math.min(MERC_MAX_LAT,lat))*Math.PI/360));
 

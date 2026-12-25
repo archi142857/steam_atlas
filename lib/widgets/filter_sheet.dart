@@ -1,270 +1,392 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../core/format.dart';
-import '../models/filter_query.dart';
+import '../core/dictionary.dart';
+import '../core/theme.dart';
+import '../core/type.dart';
+import '../l10n/strings.dart';
 import '../models/locomotive.dart';
 import '../state/app_state.dart';
-import 'country_flag.dart';
+import 'atlas_icon.dart';
+import 'common.dart';
 
-/// 하단 시트 형태의 필터 패널.
-/// 탐색/연표/지도 어디서든 같은 시트를 띄운다.
+/// 필터 시트를 연다. 사전, 연표, 지도가 같은 시트와 같은 조건을 쓴다.
+Future<void> showFilterSheet(BuildContext context) {
+  FocusManager.instance.primaryFocus?.unfocus();
+  return showAtlasSheet<void>(context, builder: (_) => const FilterSheet());
+}
+
+/// 아래에서 올라오는 시트 — 위 모서리 14, 그림자 없음, 뒤는 옅은 막. 높이는 상태 막대 아래 16 까지다.
+/// [fit] 이면 내용만큼만 올라온다.
+Future<T?> showAtlasSheet<T>(BuildContext context, {required WidgetBuilder builder, bool fit = false}) {
+  // 탭 화면은 SafeArea 안이라 위 여백이 0 으로 보인다. 화면 전체의 값은 내비게이터에서 읽는다.
+  final top = MediaQuery.paddingOf(Navigator.of(context).context).top + 16;
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: context.colors.bg,
+    barrierColor: AppTheme.sheetScrim,
+    elevation: 0,
+    clipBehavior: Clip.antiAlias,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(14))),
+    builder: (context) {
+      final height = MediaQuery.sizeOf(context).height - top;
+      return ConstrainedBox(
+        constraints: BoxConstraints(minHeight: fit ? 0 : height, maxHeight: height),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                margin: const EdgeInsets.only(top: 8),
+                decoration: BoxDecoration(
+                  color: context.colors.ghost,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            Flexible(fit: fit ? FlexFit.loose : FlexFit.tight, child: builder(context)),
+          ],
+        ),
+      );
+    },
+  );
+}
+
 class FilterSheet extends StatelessWidget {
   const FilterSheet({super.key});
-
-  static Future<void> show(BuildContext context) {
-    return showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => const FilterSheet(),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
-    final repo = app.repo;
-    if (repo == null) return const SizedBox.shrink();
+    final repo = app.repo!;
     final q = app.query;
+    final c = context.colors;
+    final p = context.phrases;
+    final en = p.lang == Lang.en;
+    int count(bool Function(Locomotive) test) => repo.all.where(test).length;
+    final countries = repo.countries.where((k) => repo.countFor(k.code) > 0).toList()
+      ..sort((a, b) => Dictionary.compare(p.country(a), p.country(b)));
 
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.75,
-      maxChildSize: 0.92,
-      builder: (context, controller) => ListView(
-        controller: controller,
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
-        children: [
-          Row(
-            children: [
-              const Text('필터',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-              const Spacer(),
-              TextButton(
-                onPressed: q.isEmpty ? null : app.clearFilters,
-                child: const Text('초기화'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          _Section(
-            title: '정렬',
-            child: Wrap(
-              spacing: 8,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 52),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 20, right: 12),
+            child: Row(
               children: [
-                for (final s in SortBy.values)
-                  ChoiceChip(
-                    label: Text(s.labelKo),
-                    selected: q.sortBy == s,
-                    onSelected: (_) => app.setSort(s),
-                  ),
-                FilterChip(
-                  avatar: Icon(
-                    q.descending ? Icons.arrow_downward : Icons.arrow_upward,
-                    size: 16,
-                  ),
-                  label: Text(q.descending ? '내림차순' : '오름차순'),
-                  selected: q.descending,
-                  onSelected: (v) => app.setSort(q.sortBy, descending: v),
-                ),
-              ],
-            ),
-          ),
-          _Section(
-            title: '빠른 조건',
-            child: Wrap(
-              spacing: 8,
-              children: [
-                FilterChip(
-                  label: const Text('대표 명차만'),
-                  selected: q.iconicOnly,
-                  onSelected: (v) =>
-                      app.setQuery(q.copyWith(iconicOnly: v)),
-                ),
-                FilterChip(
-                  label: const Text('지금 움직이는 것만'),
-                  selected: q.aliveOnly,
-                  onSelected: (v) => app.setQuery(q.copyWith(aliveOnly: v)),
-                ),
-              ],
-            ),
-          ),
-          _Section(
-              title: '국가',
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final c in repo.countries)
-                    FilterChip(
-                      avatar: CountryFlag(code: c.code, width: 20),
-                      label: Text('${c.nameKo} ${repo.countFor(c.code)}'),
-                      selected: q.countries.contains(c.code),
-                      onSelected: (_) => app.toggleCountry(c.code),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(
+                      context.t(Msg.filter),
+                      style: AtlasType.name(22, 30, weight: FontWeight.w700, color: c.ink),
                     ),
+                  ),
+                ),
+                TextTap(context.t(Msg.reset), onTap: app.clearFilters),
+              ],
+            ),
+          ),
+        ),
+        Expanded(
+          child: InkArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _Head(context.t(Msg.country), top: 6),
+                  _Chips(
+                    columns: en ? 3 : 4,
+                    children: [
+                      for (final k in countries)
+                        _Chip(
+                          p.country(k),
+                          repo.countFor(k.code),
+                          selected: q.countries.contains(k.code),
+                          onTap: () => app.toggleCountry(k.code),
+                        ),
+                    ],
+                  ),
+                  _Head(context.t(Msg.era)),
+                  _Chips(
+                    columns: 3,
+                    children: [
+                      for (final e in repo.eras)
+                        _Chip(
+                          p.era(e),
+                          count((l) => l.eraId == e.id),
+                          selected: q.eras.contains(e.id),
+                          onTap: () => app.toggleEra(e.id),
+                        ),
+                    ],
+                  ),
+                  _Head(context.t(Msg.status)),
+                  _Chips(
+                    columns: 3,
+                    children: [
+                      for (final s in Dictionary.statusOrder)
+                        _Chip(
+                          s.label(p.lang),
+                          count((l) => l.status == s),
+                          selected: q.statuses.contains(s),
+                          onTap: () => app.toggleStatus(s),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 22),
+                  RuledBox(
+                    children: [
+                      LineBelow(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: KeepText(
+                                  context.t(Msg.notableOnly),
+                                  style: AtlasType.text(15, 22, color: c.ink),
+                                ),
+                              ),
+                              AtlasSwitch(
+                                value: q.iconicOnly,
+                                label: context.t(Msg.notableOnly),
+                                onChanged: (v) => app.setQuery(app.query.copyWith(iconicOnly: v)),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      _More(
+                        title: context.t(Msg.liveryColor),
+                        chosen: [
+                          for (final f in repo.availableLiveryFamilies)
+                            if (q.liveryFamilies.contains(f)) p.liveryFamily(f),
+                        ],
+                        columns: 3,
+                        children: [
+                          for (final f in repo.availableLiveryFamilies)
+                            _Chip(
+                              p.liveryFamily(f),
+                              repo.countLiveryFamily(f),
+                              selected: q.liveryFamilies.contains(f),
+                              onTap: () => app.toggleLiveryFamily(f),
+                            ),
+                        ],
+                      ),
+                      _More(
+                        title: context.t(Msg.shape),
+                        chosen: [
+                          for (final s in repo.availableShapes)
+                            if (q.shapes.contains(s.id)) p.shape(s),
+                        ],
+                        columns: 2,
+                        children: [
+                          for (final s in repo.availableShapes)
+                            _Chip(
+                              p.shape(s),
+                              repo.countShape(s.id),
+                              selected: q.shapes.contains(s.id),
+                              onTap: () => app.toggleShape(s.id),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ],
               ),
             ),
-          _Section(
-            title: '시대',
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final e in repo.eras)
-                  FilterChip(
-                    label: Text('${e.nameKo} · ${e.rangeLabel}'),
-                    selected: q.eras.contains(e.id),
-                    onSelected: (_) => app.toggleEra(e.id),
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: c.hairline))),
+          child: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.only(bottom: 12),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 13, 20, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: KeepText(context.t(Msg.filterScope), style: AtlasType.text(13, 18, color: c.sub)),
                   ),
-              ],
+                  const SizedBox(width: 12),
+                  SolidTap(p.show(app.results.length), onTap: () => Navigator.of(context).pop()),
+                ],
+              ),
             ),
           ),
-          _Section(
-            title: '용도',
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final t in ServiceType.values)
-                  FilterChip(
-                    label: Text(t.labelKo),
-                    selected: q.serviceTypes.contains(t),
-                    onSelected: (_) => app.toggleService(t),
-                  ),
-              ],
-            ),
-          ),
-          _Section(
-            title: '보존 상태',
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final s in LocoStatus.values)
-                  FilterChip(
-                    label: Text(s.labelKo),
-                    selected: q.statuses.contains(s),
-                    onSelected: (_) => app.toggleStatus(s),
-                  ),
-              ],
-            ),
-          ),
-          _Section(
-            title: '궤간',
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final g in repo.availableGauges)
-                  FilterChip(
-                    label: Text(Fmt.gauge(g)),
-                    selected: q.gauges.contains(g),
-                    onSelected: (_) => app.toggleGauge(g),
-                  ),
-              ],
-            ),
-          ),
-          // 도색 계열 — 44종 도색을 여섯 색 계열로 묶은 것 (Livery.family). 견본색은 계열 대표색.
-          _Section(
-            title: '도색',
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final f in repo.availableLiveryFamilies)
-                  FilterChip(
-                    avatar: CircleAvatar(backgroundColor: f.swatch, radius: 7),
-                    label: _CountLabel(f.labelKo, repo.countLiveryFamily(f)),
-                    selected: q.liveryFamilies.contains(f),
-                    onSelected: (_) => app.toggleLiveryFamily(f),
-                  ),
-              ],
-            ),
-          ),
-          // 생김새 — 도식의 실루엣 종류 (LocoShape). 카탈로그 순서가 대체로 시대순이다.
-          _Section(
-            title: '생김새',
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final s in repo.availableShapes)
-                  FilterChip(
-                    label: _CountLabel(s.nameKo, repo.countShape(s.id)),
-                    tooltip: s.note,
-                    selected: q.shapes.contains(s.id),
-                    onSelected: (_) => app.toggleShape(s.id),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(50),
-            ),
-            child: Text('${app.results.length}량 보기'),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
 
-/// 칩 라벨 "이름 n" — 숫자는 옅게. 몇 량이 걸리는지 미리 보여 빈 결과를 줄인다.
-class _CountLabel extends StatelessWidget {
-  const _CountLabel(this.text, this.count);
+class _Head extends StatelessWidget {
+  const _Head(this.text, {this.top = 22});
   final String text;
-  final int count;
+  final double top;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: EdgeInsets.only(top: top, bottom: 8),
+        child: Semantics(
+          header: true,
+          child: Text(text, style: AtlasType.name(16, 22, color: context.colors.ink)),
+        ),
+      );
+}
+
+/// 같은 폭의 칸을 [columns] 개씩 줄지어 놓는다. 한 줄의 칸은 높이가 같다.
+class _Chips extends StatelessWidget {
+  const _Chips({required this.columns, required this.children});
+  final int columns;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Text.rich(
-      TextSpan(
-        text: text,
-        children: [
-          TextSpan(
-            text: ' $count',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
-              color: scheme.outline,
-              fontFeatures: const [FontFeature.tabularFigures()],
+    // 글자를 크게 쓰면 한 줄에 하나 덜 놓는다
+    final columns = MediaQuery.textScalerOf(context).scale(13) > 16.5 ? this.columns - 1 : this.columns;
+    return Column(
+      children: [
+        for (var i = 0; i < children.length; i += columns)
+          Padding(
+            padding: EdgeInsets.only(top: i == 0 ? 0 : 6),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var k = i; k < i + columns; k++) ...[
+                    if (k > i) const SizedBox(width: 6),
+                    Expanded(child: k < children.length ? children[k] : const SizedBox.shrink()),
+                  ],
+                ],
+              ),
             ),
           ),
-        ],
+      ],
+    );
+  }
+}
+
+/// 고르는 칸 — 이름과 몇 량인지. 고르면 뒤집는다.
+class _Chip extends StatelessWidget {
+  const _Chip(this.label, this.count, {required this.selected, required this.onTap});
+  final String label;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Material(
+          color: selected ? c.ink : Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(6),
+            side: BorderSide(color: selected ? c.ink : c.chipEdge),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 36),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+              child: Text.rich(
+                TextSpan(
+                  text: label,
+                  children: [
+                    TextSpan(
+                      text: ' $count',
+                      style: TextStyle(color: selected ? c.onInkSub : c.faint, fontWeight: FontWeight.w400),
+                    ),
+                  ],
+                ),
+                textAlign: TextAlign.center,
+                style: AtlasType.text(
+                  13,
+                  18,
+                  tabular: true,
+                  weight: selected ? FontWeight.w500 : FontWeight.w400,
+                  color: selected ? c.onInk : c.ink,
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child});
+/// 접어 둔 조건 한 줄(도색 계열, 생김새). 오른쪽에 고른 것을 적고, 누르면 아래에 칸을 펼친다.
+class _More extends StatefulWidget {
+  const _More({required this.title, required this.chosen, required this.columns, required this.children});
   final String title;
-  final Widget child;
+  final List<String> chosen;
+  final int columns;
+  final List<Widget> children;
+
+  @override
+  State<_More> createState() => _MoreState();
+}
+
+class _MoreState extends State<_More> {
+  bool _open = false;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 20),
+    final c = context.colors;
+    return LineBelow(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.6,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+          MergeSemantics(
+            child: Semantics(
+              button: true,
+              expanded: _open,
+              child: InkWell(
+                onTap: () => setState(() => _open = !_open),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(
+                    children: [
+                      KeepText(widget.title, style: AtlasType.text(15, 22, color: c.ink)),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: KeepText(
+                          widget.chosen.isEmpty ? context.t(Msg.all) : widget.chosen.join(', '),
+                          textAlign: TextAlign.end,
+                          style: AtlasType.text(13, 18, color: widget.chosen.isEmpty ? c.faint : c.ink),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      RotatedBox(
+                        quarterTurns: _open ? 1 : 0,
+                        child: AtlasIcon(AtlasIcons.chevron, size: 16, color: c.faint),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 10),
-          child,
+          if (_open)
+            Padding(
+              padding: const EdgeInsets.only(top: 2, bottom: 12),
+              child: _Chips(columns: widget.columns, children: widget.children),
+            ),
         ],
       ),
     );
