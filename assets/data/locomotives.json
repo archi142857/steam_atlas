@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedBy": "tools/build_seed.py",
   "manuscript": {
-    "generated": "2026-12-25",
+    "generated": "2026-12-26",
     "path": "tools/manuscript/entries.json"
   },
   "eras": [
@@ -20149,9 +20149,9 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            10,
+            6,
             2,
-            11
+            12
           ]
         },
         "cylinderSize": {
@@ -20175,7 +20175,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            10,
+            6,
             2
           ]
         },
@@ -20201,7 +20201,7 @@
           "noteKo": "실린더 견인력",
           "noteEn": "Cylinder tractive effort",
           "src": [
-            10,
+            6,
             2
           ]
         },
@@ -20210,7 +20210,7 @@
           "noteKo": "탄수차 65.80 t",
           "noteEn": "Tender 65.80 t",
           "src": [
-            10,
+            6,
             2,
             3
           ]
@@ -20234,7 +20234,7 @@
         "query": "국립대전현충원",
         "src": [
           1,
-          6,
+          8,
           4
         ]
       },
@@ -20266,13 +20266,21 @@
           ]
         },
         {
+          "ko": "129호는 증기기관차의 정기 운행이 끝난 뒤에도 달릴 수 있게 보존되어, 1987년 5월 5일 어린이날에는 의정부 부근에서 여객열차를 끌었다.",
+          "en": "Kept in working order after regular steam service ended, No. 129 hauled a passenger train near Uijeongbu on Children's Day, May 5, 1987.",
+          "src": [
+            6,
+            7
+          ]
+        },
+        {
           "ko": "6.25전쟁 때 미군 제24사단장 딘 소장을 구출하는 작전에 투입된 기관차로 알려져 2008년 10월 17일 국가등록문화유산 제415호가 되었다.",
           "en": "Believed to be the engine used in the attempt to rescue Major General William F. Dean of the US 24th Division during the Korean War, it was registered as National Registered Heritage No. 415 on October 17, 2008.",
           "src": [
             1,
-            6,
-            7,
             8,
+            9,
+            10,
             4
           ]
         },
@@ -20280,7 +20288,7 @@
           "ko": "2012년 7월부터 국립대전현충원에 객차 2량과 함께 전시되었다.",
           "en": "From July 2012 it was displayed at Daejeon National Cemetery together with two coaches.",
           "src": [
-            9
+            11
           ]
         },
         {
@@ -20321,13 +20329,22 @@
           ]
         },
         {
+          "date": "1987-05-05",
+          "approx": false,
+          "ko": "어린이날 의정부 부근에서 여객열차 견인",
+          "en": "Hauled a passenger train near Uijeongbu on Children's Day",
+          "src": [
+            7
+          ]
+        },
+        {
           "date": "2008-10-17",
           "approx": false,
           "ko": "국가등록문화유산 제415호로 등록",
           "en": "Registered as National Registered Heritage No. 415",
           "src": [
             1,
-            6
+            8
           ]
         },
         {
@@ -20336,7 +20353,7 @@
           "ko": "국립대전현충원으로 옮겨 전시",
           "en": "Moved to Daejeon National Cemetery for display",
           "src": [
-            9
+            11
           ]
         },
         {
@@ -20402,13 +20419,31 @@
           "n": 6,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「朝鮮総督府鉄道ミカサ形蒸気機関車」",
+          "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
+        },
+        {
+          "n": 7,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "Don's Rail Photos, 「Korean National RR MK-3 2-8-2s」(제임스 거닝이 1987년에 찍은 사진)",
+          "en": "Don's Rail Photos, \"Korean National RR MK-3 2-8-2s\" (photographs taken by James Gunning in 1987)",
+          "url": "https://donsdepot.irm.org/dr149.htm"
+        },
+        {
+          "n": 8,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
           "lang": "ko",
           "ko": "위키백과(한국어), 「미카형 증기기관차 129호」",
           "en": "Korean Wikipedia, \"Mika-type steam locomotive No. 129\"",
           "url": "https://ko.wikipedia.org/wiki/미카형_증기기관차_129호"
         },
         {
-          "n": 7,
+          "n": 9,
           "kind": "newspaper",
           "tier": "secondary",
           "lang": "ko",
@@ -20417,7 +20452,7 @@
           "url": "https://www.ggilbo.com/news/articleView.html?idxno=62915"
         },
         {
-          "n": 8,
+          "n": 10,
           "kind": "newspaper",
           "tier": "secondary",
           "lang": "ko",
@@ -20426,7 +20461,7 @@
           "url": "https://kookbang.dema.mil.kr/newsWeb/20170928/4/ATCE_CTGR_0020050302/view.do"
         },
         {
-          "n": 9,
+          "n": 11,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -20435,16 +20470,7 @@
           "url": "https://info.korail.com/info/selectBbsNttView.do?key=911&bbsNo=199&nttNo=5605"
         },
         {
-          "n": 10,
-          "kind": "encyclopedia",
-          "tier": "encyclopedia",
-          "lang": "ja",
-          "ko": "위키백과(일본어), 「朝鮮総督府鉄道ミカサ形蒸気機関車」",
-          "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
-          "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
-        },
-        {
-          "n": 11,
+          "n": 12,
           "kind": "web",
           "tier": "enthusiast",
           "lang": "en",
@@ -20546,7 +20572,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7
+            8
           ]
         },
         "driverDiameterMm": {
@@ -20555,9 +20581,9 @@
           "noteEn": null,
           "src": [
             3,
-            8,
+            9,
             2,
-            10
+            11
           ]
         },
         "cylinderSize": {
@@ -20581,7 +20607,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            8,
+            9,
             2
           ]
         },
@@ -20600,7 +20626,7 @@
           "src": [
             3,
             2,
-            7
+            8
           ]
         },
         "tractiveEffortKn": {
@@ -20608,7 +20634,7 @@
           "noteKo": "실린더 견인력",
           "noteEn": "Cylinder tractive effort",
           "src": [
-            8,
+            9,
             2
           ]
         },
@@ -20617,9 +20643,9 @@
           "noteKo": "탄수차 65.80 t",
           "noteEn": "Tender 65.80 t",
           "src": [
-            8,
+            9,
             2,
-            7
+            8
           ]
         }
       },
@@ -20678,11 +20704,25 @@
           ]
         },
         {
-          "ko": "1988년 1월 26일 의왕 철도박물관이 문을 열 때부터 전시되어 있다.",
-          "en": "It has been on display since the Railroad Museum opened at Uiwang on January 26, 1988.",
+          "ko": "관광열차를 끌던 1982년에는 보일러와 운전실, 탄수차가 파란색이고, 바퀴는 빨간색에 테두리가 흰색이었다.",
+          "en": "In 1982, when it was hauling the tourist train, its boiler, cab and tender were blue and its wheels red with white rims.",
           "src": [
-            6,
-            7
+            6
+          ]
+        },
+        {
+          "ko": "경주에서는 기관차를 올려 방향을 바꾸는 전차대를 두 사람이 손으로 돌렸다.",
+          "en": "At Gyeongju two people turned the engine by hand on the turntable.",
+          "src": [
+            6
+          ]
+        },
+        {
+          "ko": "161호는 1988년 1월 26일 의왕 철도박물관이 문을 열 때부터 전시되어 있다.",
+          "en": "No. 161 has been on display since the Railroad Museum opened at Uiwang on January 26, 1988.",
+          "src": [
+            7,
+            8
           ]
         },
         {
@@ -20697,7 +20737,7 @@
           "ko": "중국철도박물관에도 같은 형식인 JF9형 3673호가 있다.",
           "en": "The China Railway Museum in Beijing holds JF9 No. 3673 of the same class.",
           "src": [
-            8,
+            9,
             4
           ]
         },
@@ -20705,7 +20745,7 @@
           "ko": "국가등록문화유산이 된 미카3형은 304호와 129호(2025년 말소)이며, 161호는 등록되지 않았다.",
           "en": "The Mika3 engines registered as national heritage are No. 304 and No. 129 (canceled in 2025); No. 161 is not registered.",
           "src": [
-            9
+            10
           ]
         }
       ],
@@ -20773,8 +20813,8 @@
           "ko": "의왕 철도박물관 신축 개관과 함께 전시",
           "en": "Put on display when the Railroad Museum opened at Uiwang",
           "src": [
-            6,
-            7
+            7,
+            8
           ]
         }
       ],
@@ -20828,6 +20868,15 @@
         },
         {
           "n": 6,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "Kurogane no Michi, 「Mikasa-class Steam Locomotive of the Korean National Railroad」(1982년 4월 사진)",
+          "en": "Kurogane no Michi, \"Mikasa-class Steam Locomotive of the Korean National Railroad\" (photographs of April 1982)",
+          "url": "https://kurogane-rail.jp/kurogane-doc/korea-mikasa/ekorea-mikasa.html"
+        },
+        {
+          "n": 7,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -20836,7 +20885,7 @@
           "url": "https://www.railroadmuseum.co.kr/page/history"
         },
         {
-          "n": 7,
+          "n": 8,
           "kind": "encyclopedia",
           "tier": "enthusiast",
           "lang": "ko",
@@ -20845,7 +20894,7 @@
           "url": "https://namu.wiki/w/미카형 증기기관차"
         },
         {
-          "n": 8,
+          "n": 9,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "ja",
@@ -20854,7 +20903,7 @@
           "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
         },
         {
-          "n": 9,
+          "n": 10,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -20863,7 +20912,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50"
         },
         {
-          "n": 10,
+          "n": 11,
           "kind": "web",
           "tier": "enthusiast",
           "lang": "en",
@@ -21007,7 +21056,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7,
+            8,
             2
           ]
         },
@@ -21046,8 +21095,8 @@
         "query": "철도박물관 의왕",
         "src": [
           1,
-          5,
-          6
+          6,
+          7
         ]
       },
       "iconic": true,
@@ -21084,6 +21133,13 @@
           ]
         },
         {
+          "ko": "객차에 난방 증기를 보낼 수 있는 디젤기관차와 난방차가 모자라, 1967~1968년 겨울에도 서울과 문산 사이의 여객열차를 끌었다.",
+          "en": "With too few boiler-equipped diesels and heater cars to heat the coaches, the class was still hauling passenger trains between Seoul and Munsan in the winter of 1967-1968.",
+          "src": [
+            4
+          ]
+        },
+        {
           "ko": "23호는 1942년 일본 가와사키에서 만들어 조선총독부 철도국 경성공장에서 조립했다.",
           "en": "No. 23 was built by Kawasaki in 1942 and assembled at the Chosen Government Railway's Gyeongseong Works.",
           "src": [
@@ -21096,7 +21152,7 @@
           "en": "It left service in 1967, when diesel locomotives took over, and was registered as National Registered Heritage No. 417 on October 17, 2008.",
           "src": [
             1,
-            4
+            5
           ]
         },
         {
@@ -21104,8 +21160,8 @@
           "en": "No other Pasi-type locomotive survives in Korea; No. 23 is at the Korail Railroad Museum in Uiwang.",
           "src": [
             1,
-            5,
-            6
+            6,
+            7
           ]
         }
       ],
@@ -21135,7 +21191,8 @@
           "en": "No. 23 built by Kawasaki, works number 2649",
           "src": [
             1,
-            2
+            2,
+            9
           ]
         },
         {
@@ -21157,13 +21214,22 @@
           ]
         },
         {
+          "date": "1968-04-21",
+          "approx": false,
+          "ko": "20호, 서울역에서 여객열차 견인",
+          "en": "No. 20 hauled a passenger train out of Seoul Station",
+          "src": [
+            4
+          ]
+        },
+        {
           "date": "2008-10-17",
           "approx": false,
           "ko": "23호, 국가등록문화유산 제417호로 등록",
           "en": "No. 23 registered as National Registered Heritage No. 417",
           "src": [
             1,
-            4
+            5
           ]
         },
         {
@@ -21172,7 +21238,7 @@
           "ko": "한국철도공사가 23호 보존 처리 완료",
           "en": "Korail completed conservation of No. 23",
           "src": [
-            6
+            7
           ]
         }
       ],
@@ -21212,6 +21278,15 @@
         },
         {
           "n": 4,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "Don's Rail Photos, 로버트 개디, 「Another Railfan Chased Korean Steam Trains」(1967~1968년 사진)",
+          "en": "Don's Rail Photos, Robert Gaddie, \"Another Railfan Chased Korean Steam Trains\" (photographs of 1967-1968)",
+          "url": "https://donsdepot.irm.org/dr3909.htm"
+        },
+        {
+          "n": 5,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -21220,7 +21295,7 @@
           "url": "https://www.railroadmuseum.co.kr/page/history"
         },
         {
-          "n": 5,
+          "n": 6,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -21229,7 +21304,7 @@
           "url": "https://www.railroadmuseum.co.kr/page/floor/outside"
         },
         {
-          "n": 6,
+          "n": 7,
           "kind": "newspaper",
           "tier": "secondary",
           "lang": "ko",
@@ -21238,13 +21313,22 @@
           "url": "https://www.redaily.co.kr/news/articleView.html?idxno=10163"
         },
         {
-          "n": 7,
+          "n": 8,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
           "ko": "문화재청, 『근대문화유산 교통(철도)분야 목록화 조사보고서』(2007년 11월), 114쪽 「증기기관차 파시5 23」",
           "en": "Cultural Heritage Administration, inventory survey of modern heritage in rail transport (November 2007), p. 114, \"Steam Locomotive Pasi5 23\"",
           "url": "https://m.korea.kr/expertWeb/resources/files/data/document_file/2007/근대문화유산_교통%28철도%29분야_목록화조사_보고서.hwp.pdf#page=122"
+        },
+        {
+          "n": 9,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "Don's Rail Photos, 「Korean National RR Pacee-5 4-6-2」",
+          "en": "Don's Rail Photos, \"Korean National RR Pacee-5 4-6-2\"",
+          "url": "https://donsdepot.irm.org/dr168.htm"
         }
       ],
       "furtherReading": [
@@ -21298,7 +21382,7 @@
       "designer": null,
       "builtFrom": 1906,
       "builtTo": 1906,
-      "quantityBuilt": null,
+      "quantityBuilt": 6,
       "quantityNote": null,
       "withdrawnYear": null,
       "wheel": {
@@ -21314,25 +21398,25 @@
       "status": "scrapped",
       "survivors": 0,
       "specs": {
-        "lengthMm": 18808,
-        "weightT": 78.1,
+        "lengthMm": 18393,
+        "weightT": 73.5,
         "weightBasis": "loco",
-        "driverDiameterMm": 1680,
-        "boilerPressureBar": 13.7,
+        "driverDiameterMm": 1676,
+        "boilerPressureBar": 13.8,
         "cylinders": 4,
-        "tractiveEffortKn": 119.0,
+        "tractiveEffortKn": 106.8,
         "powerKw": null,
         "topSpeedKmh": 95,
         "recordSpeedKmh": null,
-        "leadingWheelDiameterMm": null,
+        "leadingWheelDiameterMm": 762,
         "trailingWheelDiameterMm": null,
         "cylinderSize": null,
-        "wheelbaseMm": null,
-        "waterL": null
+        "wheelbaseMm": 8357,
+        "waterL": 15142
       },
       "specsBasis": {
-        "ko": "터우1형 형식 값(개조 전후 구분 없음)",
-        "en": "Teou1 class figures (not stated whether as built or rebuilt)"
+        "ko": "1906년 출고 당시",
+        "en": "As built, 1906"
       },
       "specNotes": {
         "gaugeMm": {
@@ -21344,62 +21428,86 @@
           ]
         },
         "driverDiameterMm": {
-          "orig": null,
+          "orig": "66 in",
           "noteKo": null,
           "noteEn": null,
           "src": [
-            1,
-            2
+            4
+          ]
+        },
+        "leadingWheelDiameterMm": {
+          "orig": "30 in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            4
           ]
         },
         "cylinders": {
           "orig": null,
-          "noteKo": "제작 당시 4기통 평형 복식(고압 381 mm, 저압 635 mm, 행정 660 mm). 1937~1938년 2기통 단식으로 개조",
-          "noteEn": "As built: four-cylinder balanced compound (381 mm high-pressure and 635 mm low-pressure cylinders, 660 mm stroke); converted to two-cylinder simple expansion in 1937-1938",
+          "noteKo": "평형 복식(고압 381 mm, 저압 635 mm, 행정 660 mm). 1937~1938년 2기통 단식으로 개조",
+          "noteEn": "Balanced compound (381 mm high-pressure and 635 mm low-pressure cylinders, 660 mm stroke); converted to two-cylinder simple expansion in 1937-1938",
           "src": [
             4,
             5
           ]
         },
         "boilerPressureBar": {
-          "orig": "14.0 kgf/cm²",
+          "orig": "200 psi",
           "noteKo": null,
           "noteEn": null,
           "src": [
-            1
+            4
+          ]
+        },
+        "wheelbaseMm": {
+          "orig": "27 ft 5 in",
+          "noteKo": "기관차 전체. 동륜 축거 4,115 mm(13 ft 6 in)",
+          "noteEn": "Total engine wheelbase; driving wheelbase 4,115 mm (13 ft 6 in)",
+          "src": [
+            4
+          ]
+        },
+        "waterL": {
+          "orig": "4,000 US gal",
+          "noteKo": "탄수차",
+          "noteEn": "Tender",
+          "src": [
+            4
           ]
         },
         "topSpeedKmh": {
           "orig": null,
-          "noteKo": null,
-          "noteEn": null,
+          "noteKo": "1945년 기준 허용 최고 속도",
+          "noteEn": "Permitted maximum as of 1945",
           "src": [
+            5,
             1,
             2
           ]
         },
         "tractiveEffortKn": {
-          "orig": null,
-          "noteKo": null,
-          "noteEn": null,
+          "orig": "24,000 lbf",
+          "noteKo": "단식으로 개조한 뒤에는 118.7 kN(12,100 kgf)",
+          "noteEn": "118.7 kN (12,100 kgf) after conversion to simple expansion",
           "src": [
-            1
+            4,
+            5
           ]
         },
         "weightT": {
-          "orig": null,
-          "noteKo": "탄수차 41.52 t",
-          "noteEn": "Tender 41.52 t",
+          "orig": "162,000 lb",
+          "noteKo": "제작사 추정값. 탄수차 포함 108.9 t(240,000 lb)",
+          "noteEn": "Builder's estimate; 108.9 t (240,000 lb) with tender",
           "src": [
-            1
+            4
           ]
         },
         "lengthMm": {
           "orig": null,
-          "noteKo": "탄수차 포함, 개조 뒤 값. 1945년 기준으로는 18,393 mm",
-          "noteEn": "With tender, after rebuilding; 18,393 mm as of 1945",
+          "noteKo": "탄수차 포함, 1945년 기준",
+          "noteEn": "With tender, as of 1945",
           "src": [
-            1,
             5
           ]
         }
@@ -21448,10 +21556,11 @@
           ]
         },
         {
-          "ko": "도입 때 301~306호였던 번호는 1918년 601~606호로 바뀌었다.",
-          "en": "Originally numbered 301-306, they became 601-606 in 1918.",
+          "ko": "도입 때 301~306호였던 번호는 1918년에 601~606호, 1938년에 1~6호로 바뀌었다.",
+          "en": "Originally numbered 301-306, they became 601-606 in 1918 and 1-6 in 1938.",
           "src": [
-            1
+            1,
+            5
           ]
         },
         {
@@ -21462,20 +21571,28 @@
           ]
         },
         {
+          "ko": "남한 철도는 3량 이상을 쓴 것으로 보이며, 그중 3호는 1953년 7월 23일 대전에서 찍은 사진으로 확인된다.",
+          "en": "At least three appear to have worked in South Korea; a photograph shows No. 3 at Daejeon on July 23, 1953.",
+          "src": [
+            5,
+            6
+          ]
+        },
+        {
           "ko": "터우1형은 남아 있지 않다.",
           "en": "No Teou1 survives.",
           "src": [
-            6,
-            7
+            7,
+            8
           ]
         },
         {
           "ko": "국내에 남은 터우형은 의왕의 터우5형 700호 1량뿐이다.",
           "en": "The one Teou-type engine left in Korea is Teou5 No. 700 at Uiwang.",
           "src": [
-            6,
             7,
-            8
+            8,
+            9
           ]
         }
       ],
@@ -21520,10 +21637,20 @@
         {
           "date": "1938",
           "approx": false,
-          "ko": "조선총독부 철도국에서 테호이형으로 개칭",
-          "en": "Reclassified Tehoi by the Chosen Government Railway",
+          "ko": "조선총독부 철도국에서 테호이형 1~6호로 개번",
+          "en": "Reclassified Tehoi and renumbered 1-6 by the Chosen Government Railway",
           "src": [
-            1
+            1,
+            5
+          ]
+        },
+        {
+          "date": "1953-07-23",
+          "approx": false,
+          "ko": "3호, 대전에서 사진에 찍힘",
+          "en": "No. 3 photographed at Daejeon",
+          "src": [
+            6
           ]
         },
         {
@@ -21532,9 +21659,9 @@
           "ko": "같은 계열인 터우5형 700호, 국가등록문화유산으로 등록",
           "en": "Teou5 No. 700 of the same family registered as national heritage",
           "src": [
-            6,
-            9,
-            8
+            7,
+            10,
+            9
           ]
         }
       ],
@@ -21575,7 +21702,7 @@
           "lang": "en",
           "ko": "Railway Master Mechanic, 제30권 제4호(1906년 4월), 「Baldwin Balanced Compound, Seoul Fusan Railroad」, 112~113쪽",
           "en": "Railway Master Mechanic, vol. 30, no. 4 (April 1906), \"Baldwin Balanced Compound, Seoul Fusan Railroad\", pp. 112-113",
-          "url": "https://archive.org/details/railwaymastermec30newy/page/n126/mode/1up"
+          "url": "https://archive.org/details/railwaymastermec30newy/page/112/mode/2up"
         },
         {
           "n": 5,
@@ -21588,6 +21715,15 @@
         },
         {
           "n": 6,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "Don's Rail Photos, 「Korean National RR TW-1 4-6-0」(돈 로스가 1953년에 찍은 사진)",
+          "en": "Don's Rail Photos, \"Korean National RR TW-1 4-6-0\" (photograph taken by Don Ross in 1953)",
+          "url": "https://donsdepot.irm.org/dr137.htm"
+        },
+        {
+          "n": 7,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -21596,7 +21732,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0008270000000&ccbaCtcd=31"
         },
         {
-          "n": 7,
+          "n": 8,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -21605,7 +21741,7 @@
           "url": "https://en.wikipedia.org/wiki/Sentetsu_Tehoko-class_locomotive"
         },
         {
-          "n": 8,
+          "n": 9,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -21614,7 +21750,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50"
         },
         {
-          "n": 9,
+          "n": 10,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -21697,7 +21833,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            9,
+            10,
             2
           ]
         },
@@ -21707,7 +21843,7 @@
           "noteEn": null,
           "src": [
             1,
-            10
+            11
           ]
         },
         "cylinderSize": {
@@ -21715,7 +21851,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            10
+            11
           ]
         },
         "boilerPressureBar": {
@@ -21770,9 +21906,9 @@
         "lon": 126.997,
         "query": "국립어린이과학관",
         "src": [
-          6,
+          7,
           2,
-          13
+          14
         ]
       },
       "iconic": false,
@@ -21809,8 +21945,16 @@
           ]
         },
         {
-          "ko": "해방 뒤 혀기8-28이라는 이름으로 계속 쓰이던 이 기관차는 1969년 8월 철도청이 국립과학관에 기증했다.",
-          "en": "Renamed Hyeogi8-28 after liberation, it stayed in service until the Korean National Railroad donated it to the National Science Museum in August 1969.",
+          "ko": "해방 뒤 혀기8-28이 된 이 기관차는 1968년 9월에도 수원에서 화차를 끌고 있었다.",
+          "en": "Renamed Hyeogi8-28 after liberation, it was hauling freight cars at Suwon as late as September 1968.",
+          "src": [
+            1,
+            5
+          ]
+        },
+        {
+          "ko": "1969년 8월 철도청이 국립과학관에 기증했다.",
+          "en": "The Korean National Railroad donated it to the National Science Museum in August 1969.",
           "src": [
             1,
             4
@@ -21827,7 +21971,7 @@
           "ko": "2021년 기준 국내에 남은 협궤 증기기관차는 6량이다.",
           "en": "As of 2021, six narrow-gauge steam locomotives survived in Korea.",
           "src": [
-            5
+            6
           ]
         },
         {
@@ -21835,10 +21979,10 @@
           "en": "Among them, Hyeogi8-28 is at the National Children's Science Center in Jongno, Seoul, Hyeogi11 No. 13 at the Korail Railroad Museum in Uiwang, and a Hyeogi7 outside the Sorae History Museum in Incheon.",
           "src": [
             2,
-            6,
             7,
-            5,
-            8
+            8,
+            6,
+            9
           ]
         }
       ],
@@ -21877,8 +22021,8 @@
           "ko": "조선경동철도 수인선 수원~인천항 개통",
           "en": "Suin Line opened by the Chosen Gyeongdong Railway, Suwon-Incheonhang",
           "src": [
-            9,
-            11
+            10,
+            12
           ]
         },
         {
@@ -21888,6 +22032,15 @@
           "en": "Renumbered from Nakiha 81-95 to Nakiha 1-15 under the revised classification rules",
           "src": [
             1
+          ]
+        },
+        {
+          "date": "1968-09-02",
+          "approx": false,
+          "ko": "혀기8-28, 수원에서 화차 견인",
+          "en": "Hyeogi8-28 hauled freight cars at Suwon",
+          "src": [
+            5
           ]
         },
         {
@@ -21906,8 +22059,8 @@
           "ko": "수인선 협궤 구간 운행 종료",
           "en": "Narrow-gauge service on the Suin Line ended",
           "src": [
-            9,
-            11
+            10,
+            12
           ]
         },
         {
@@ -21916,7 +22069,7 @@
           "ko": "혀기11형 13호, 국가등록문화유산 제418호로 등록",
           "en": "Hyeogi11 No. 13 registered as National Registered Heritage No. 418",
           "src": [
-            7
+            8
           ]
         },
         {
@@ -21925,8 +22078,8 @@
           "ko": "소래역사관의 혀기7형, 인천광역시 등록문화유산으로 등록",
           "en": "Hyeogi7 at the Sorae History Museum registered as Incheon heritage",
           "src": [
-            5,
-            12
+            6,
+            13
           ]
         }
       ],
@@ -21975,6 +22128,15 @@
         },
         {
           "n": 5,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "Don's Rail Photos, 「Korean Narrow Gauge」(1953년과 1968년 사진)",
+          "en": "Don's Rail Photos, \"Korean Narrow Gauge\" (photographs of 1953 and 1968)",
+          "url": "https://donsdepot.irm.org/dr021.htm"
+        },
+        {
+          "n": 6,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -21983,16 +22145,16 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=25&ccbaAsno=0000040000000&ccbaCtcd=23"
         },
         {
-          "n": 6,
+          "n": 7,
           "kind": "web",
           "tier": "enthusiast",
           "lang": "en",
-          "ko": "구로가네노미치, 「Preserved Steam Locomotives in South Korea」(2026년 6월 15일 갱신)",
+          "ko": "Kurogane no Michi, 「Preserved Steam Locomotives in South Korea」(2026년 6월 15일 갱신)",
           "en": "Kurogane no Michi, \"Preserved Steam Locomotives in South Korea\" (updated June 15, 2026)",
           "url": "https://kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html"
         },
         {
-          "n": 7,
+          "n": 8,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -22001,7 +22163,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0004180000000&ccbaCtcd=31"
         },
         {
-          "n": 8,
+          "n": 9,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -22010,7 +22172,7 @@
           "url": "https://www.railroadmuseum.co.kr/page/floor/outside"
         },
         {
-          "n": 9,
+          "n": 10,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "ja",
@@ -22019,7 +22181,7 @@
           "url": "https://ja.wikipedia.org/wiki/水仁線"
         },
         {
-          "n": 10,
+          "n": 11,
           "kind": "web",
           "tier": "enthusiast",
           "lang": "en",
@@ -22028,7 +22190,7 @@
           "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm"
         },
         {
-          "n": 11,
+          "n": 12,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "ko",
@@ -22037,7 +22199,7 @@
           "url": "https://ko.wikipedia.org/wiki/수인선"
         },
         {
-          "n": 12,
+          "n": 13,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -22046,7 +22208,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%ED%98%91%EA%B6%A4&pageUnit=50"
         },
         {
-          "n": 13,
+          "n": 14,
           "kind": "web",
           "tier": "enthusiast",
           "lang": "ko",
