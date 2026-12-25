@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_atlas/core/dictionary.dart';
+import 'package:steam_atlas/core/licenses.dart';
 import 'package:steam_atlas/l10n/strings.dart';
 import 'package:steam_atlas/models/locomotive.dart';
 import 'package:steam_atlas/screens/compare_screen.dart';
@@ -40,7 +41,8 @@ void main() {
         expect(t.takeException(), isNull, reason: '$name: $step');
         expect(app.splitWords(long: scale == 1), isEmpty, reason: '$name: $step');
         if (lang == Lang.ko) return;
-        final korean = app.texts.where((s) => hangul.hasMatch(s) && s != '한국어');
+        final korean =
+            app.texts.where((s) => hangul.hasMatch(s.replaceFirst(appCopyright, '')) && s != '한국어');
         expect(korean, isEmpty, reason: '$name: $step');
       }
 
@@ -78,11 +80,20 @@ void main() {
 
       await app.show(SettingsScreen.push);
       check('설정');
-      for (final list in t.stateList<ScrollableState>(find.byType(Scrollable))) {
-        list.position.jumpTo(list.position.maxScrollExtent);
+      // 목록은 내려가면서 길이를 다시 재므로 몇 번에 나눠 끝까지 내린다
+      for (var i = 0; i < 4; i++) {
+        for (final list in t.stateList<ScrollableState>(find.byType(Scrollable))) {
+          list.position.jumpTo(list.position.maxScrollExtent);
+        }
+        await app.settle(1);
+        check('설정 아래쪽');
       }
-      await app.settle(1);
-      check('설정 아래쪽');
+
+      // Flutter 의 라이선스 화면은 목록을 읽는 동안 내려지지 않는 틀을 보여서, 가로 화면에서는 잠깐 넘친다
+      if (size.width > size.height) return;
+      await app.tapText(Msg.licenses.of(lang));
+      expect(app.texts, contains(endsWith(Msg.illustrationRights.of(lang))), reason: '$name: 라이선스');
+      check('라이선스');
     });
   }
 }
