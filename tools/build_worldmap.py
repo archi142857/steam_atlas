@@ -24,7 +24,6 @@ OUT = os.path.join(OUT_DIR, "world_110m.json")
 CANDIDATES = [
     os.path.join(ROOT, "..", "node_modules", "world-atlas", "countries-110m.json"),
     os.path.join(ROOT, "node_modules", "world-atlas", "countries-110m.json"),
-    "/home/claude/node_modules/world-atlas/countries-110m.json",
 ]
 
 PRECISION = 1        # 소수점 자리 (0.1° ≈ 11km — 세계지도 축척에는 충분)

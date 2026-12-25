@@ -28,9 +28,9 @@ ERAS = [
     {"id": "pioneer",   "ko": "개척기",      "en": "Pioneer",       "from": 1804, "to": 1839},
     {"id": "expansion", "ko": "확장기",      "en": "Expansion",     "from": 1840, "to": 1879},
     {"id": "classic",   "ko": "성숙기",      "en": "Classic",       "from": 1880, "to": 1919},
-    {"id": "golden",    "ko": "황금기·유선형", "en": "Golden Age",    "from": 1920, "to": 1945},
+    {"id": "golden",    "ko": "황금기",      "en": "Golden Age",    "from": 1920, "to": 1945},
     {"id": "twilight",  "ko": "황혼기",      "en": "Twilight",      "from": 1946, "to": 1979},
-    {"id": "revival",   "ko": "보존·신조",    "en": "Preservation",  "from": 1980, "to": 2100},
+    {"id": "revival",   "ko": "보존기",      "en": "Preservation",  "from": 1980, "to": 2100},
 ]
 
 # ─────────────────────────────────────────────────────────────
@@ -1308,7 +1308,7 @@ def main():
     n_qn = sum(1 for l in LOCOS if l["quantityNote"])
     print(f"  기록 속도 {n_rec}량 · 수량 문구(quantityNote) {n_qn}량")
     print(f"  참고문헌(나라별+종합): {sum(len(c['references']) for c in countries) + len(general_refs)}건")
-    print(f"  형식 기호 {sum(1 for l in LOCOS if l['classDesignation'])}량 (나머지는 형식이 없는 단일 기관차)")
+    print(f"  형식 기호 {sum(1 for l in LOCOS if l['classDesignation'])}량 (나머지는 형식 기호가 없는 항목)")
     n_loc = sum(1 for l in LOCOS if l["location"])
     n_pt = sum(1 for l in LOCOS if l["location"] and l["location"]["lat"] is not None)
     n_q = sum(1 for l in LOCOS if l["location"] and l["location"]["query"])

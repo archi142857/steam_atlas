@@ -3,7 +3,7 @@
 """
 Steam Atlas — 자료조사 원고 병합 (tools/manuscript/entries.json)
 
-자료조사 세션이 76량을 다시 대조해 쓴 한영 원고를 앱 데이터에 합친다. build_seed.py 가 덧씌우기
+76량을 다시 대조해 쓴 한영 원고를 앱 데이터에 합친다. build_seed.py 가 덧씌우기
 (verified.py 의 VERIFIED → RECHECK → RESEARCH)를 마친 뒤 부른다.
 
 원고가 정하는 것 (그대로 가져온다)
@@ -16,7 +16,7 @@ Steam Atlas — 자료조사 원고 병합 (tools/manuscript/entries.json)
     표제란(제작·수량·보존 상태·퇴역·현존·차량 번호·차륜 배치), 궤간, 기존 제원 8칸과 중량 기준.
     값을 바꾸려면 verified.py 의 RESEARCH 에 이유·출처와 함께 적는다. 다르면 빌드가 실패한다.
 
-원고 파일은 손으로 고치지 않는다. 자료조사 세션이 고친 판(공유\\자료조사\\entries.json)을 그대로 덮어쓴다.
+원고 파일은 직접 고치지 않는다. 새 판을 받으면 파일을 통째로 바꾼다(순서는 manuscript/README.md).
 """
 import json
 import os
@@ -41,7 +41,7 @@ HEAD = [("builtFrom", "builtFrom"), ("builtTo", "builtTo"), ("quantityBuilt", "q
         ("status", "status"), ("wheel", "wheel.whyte"), ("roadNumber", "roadNumber"),
         ("withdrawnYear", "withdrawnYear"), ("survivors", "survivors")]
 
-# 장단역 증기기관차를 다룬 석사 논문. 그 기관차와 무관한 형식에서는 뺀다(자료조사 세션 권고, 대조 보고서 서지 메모).
+# 장단역 증기기관차를 다룬 석사 논문. 그 기관차와 무관한 형식에서는 뺀다.
 JANGDAN_THESIS = "근대문화유산 경의선장단역증기기관차의 보존에 관한 연구 : 문화유산적 가치와 보존방침을 중심으로"
 JANGDAN_DROP = {"kr-moga", "kr-teou", "kr-hyeogi"}
 
@@ -192,7 +192,7 @@ def check(locos, doc):
         mb = m["specs"]["weightT"].get("basis") if "weightT" in m["specs"] else None
         if not _same(l["specs"]["weightBasis"], mb):
             errs.append(f"{p} specs.weightBasis: 앱 {l['specs']['weightBasis']!r} / 원고 {mb!r}")
-        # 형식 칸은 형식이 없는 단일 기관차면 null, 있으면 한국어와 영어가 다 있어야 한다
+        # 형식 기호가 없는 항목은 null, 있으면 한국어와 영어가 다 있어야 한다
         cd = m.get("classDesignation", "없음")
         if cd is not None and not (isinstance(cd, dict) and cd.get("ko") and cd.get("en")):
             errs.append(f"{p} classDesignation: 원고 값이 한영 짝도 null 도 아니다 ({cd!r})")
@@ -245,7 +245,7 @@ def merge(locos, doc, tag_keep):
         l["nameKo"], l["nameEn"] = m["nameKo"], m["nameEn"]
         l.pop("nickname", None)
         l["nicknameKo"], l["nicknameEn"] = m["nicknameKo"], m["nicknameEn"]
-        # 형식 기호. 한 형식에 속한 개체는 그 형식을 적고, 형식이 없는 단일 기관차는 둘 다 null
+        # 형식 기호. 한 형식에 속한 개체는 그 형식을 적고, 형식 기호가 없는 항목은 둘 다 null
         cd = m["classDesignation"] or {"ko": None, "en": None}
         l["classDesignation"], l["classDesignationEn"] = cd["ko"], cd["en"]
         qn = m.get("quantityNote")

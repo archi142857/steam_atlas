@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedBy": "tools/build_seed.py",
   "manuscript": {
-    "generated": "2026-11-05",
+    "generated": "2026-12-25",
     "path": "tools/manuscript/entries.json"
   },
   "eras": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "golden",
-      "ko": "황금기·유선형",
+      "ko": "황금기",
       "en": "Golden Age",
       "from": 1920,
       "to": 1945,
@@ -53,7 +53,7 @@
     },
     {
       "id": "revival",
-      "ko": "보존·신조",
+      "ko": "보존기",
       "en": "Preservation",
       "from": 1980,
       "to": 2100,

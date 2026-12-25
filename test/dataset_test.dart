@@ -210,7 +210,7 @@ void main() {
     expect(repo.all.where((l) => l.quantityNote != null).length, 6);
   });
 
-  test('형식 기호: 한영이 짝으로 있고, 형식이 없는 단일 기관차는 둘 다 비어 있다', () {
+  test('형식 기호: 한영이 짝으로 있고, 형식 기호가 없는 8량은 둘 다 비어 있다', () {
     for (final l in repo.all) {
       final ko = l.classOf(Lang.ko), en = l.classOf(Lang.en);
       expect(ko == null, en == null, reason: '${l.id}: 한영 가운데 하나만 있음 ($ko / $en)');

@@ -104,7 +104,7 @@ def main():
     research = getattr(v, "RESEARCH", {})
     out.append(f"\n## 자료조사 원고 반영 (2026-10-23, 2026-11-05) — {len(research)}량, "
                f"{sum(len([k for k in e if not k.startswith('_')]) for e in research.values())}칸\n")
-    out.append("자료조사 세션이 1차 자료·현지어 자료·당대 잡지 스캔본까지 다시 대조한 원고(`tools/manuscript/entries.json`)와 "
+    out.append("1차 자료·현지어 자료·당대 잡지 스캔본까지 다시 대조한 원고(`tools/manuscript/entries.json`)와 "
                "정정안에서 채택한 값. 표제란·궤간·기존 제원은 원고와 같게 맞췄고(빌드 때 대조), "
                "원고에 없는 앱 칸(제조사·운영·설계·UIC·탄수차 축수·용도·생김새·태그)은 정정안에서 고른 것만 넣었다. "
                "최고속도는 설계·허용 값만 두고, 시험·운행 기록은 새 칸 `recordSpeedKmh`(기록 속도)로 옮겼다.\n")
@@ -141,12 +141,12 @@ def main():
         out.append(f"- `{l['id']}` {l['nameKo']} — " + " / ".join(parts))
 
     out.append("\n## 접근이 막혔던 출처")
-    out.append("- `zh.wikipedia.org`, `ru.wikipedia.org`, `commons.wikimedia.org` — 작업 환경에서 차단(우회하지 않음)")
+    out.append("- `zh.wikipedia.org`, `ru.wikipedia.org`, `commons.wikimedia.org` — 대조할 때 열지 못함")
     out.append("- `railography.co.uk` — https→http 리다이렉트 루프")
     out.append("- `steamlocomotive.com` locobase — 클라이언트 렌더링이라 본문이 비어 있음")
     out.append("- `nlr.ru`(국립러시아도서관) — 시간초과")
-    out.append("- (재대조 때) `en.wikipedia.org` 는 캐시 전용으로 제한되어 `SNCF_242A1`·`PKP_class_Ty51` 은 다시 보지 못함; `ja.wikipedia.org` 는 검색 결과에 나온 문서만 열림")
-    out.append("- (참고문헌 보강 때) `heritage.go.kr`(국가유산포털)·`uiwang.go.kr`·`100year.roteco.or.kr` — robots 차단/시간초과로 미카 161호 등록 기록·『한국철도차량100년사』 본문은 못 봄")
+    out.append("- (재대조 때) `en.wikipedia.org` 의 `SNCF_242A1`·`PKP_class_Ty51` 은 다시 보지 못함; `ja.wikipedia.org` 는 일부 문서만 봄")
+    out.append("- (참고문헌 보강 때) `heritage.go.kr`(국가유산포털)·`uiwang.go.kr`·`100year.roteco.or.kr` — 열리지 않아 미카 161호 등록 기록·『한국철도차량100년사』 본문은 못 봄")
     sys.stdout.write("\n".join(out) + "\n")
 
 

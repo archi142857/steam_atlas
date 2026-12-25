@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generated": "2026-11-05",
+ "generated": "2026-12-25",
  "note": "Steam Atlas 76량 한영 항목 원고(자료조사 세션). 앱 locomotives.json 과 id 로 이어진다. 출처 번호는 항목마다 읽는 순서(뜻풀이→본문→제원→연혁→지금 있는 곳)로 다시 매겼다. head 는 표제란 값(앱 값에 정정안을 반영한 것), 근거 인용은 evidence.json, 앱 필드 정정안은 corrections.json. classDesignation 은 표제란 '형식' 칸 값({ko, en}, 형식이 없는 단일 기관차는 null). references 는 앱의 종합(general)·나라별(countries) 참고문헌을 한영 메모와 함께 옮긴 것.",
  "classDesignationRule": {
   "ko": "형식 칸(표제란 '형식')의 값. 한 형식에 속한 개체는 그 형식을 적는다. 영어는 '철도 약칭 + Class + 코드'(영국의 번호·이름 형식은 'GWR 6000 Class', 'LMS Princess Coronation Class'처럼 영국식 순서), 한국어는 '철도 약칭 + 코드 + 형'(이름 형식은 '급'). 로마자 약칭은 한국어에도 그대로 쓰고, 약칭이 없는 철도 이름은 우리말로 옮긴다(밀워키 로드, 빅토리아 철도, 중국철도). 한국 형식은 철도 이름 없이 '미카3형'. 형식이 없는 단일 기관차(초기 기관차, 단독 개조기 등)는 null.",
@@ -36,7 +36,7 @@
   },
   {
    "id": "golden",
-   "ko": "황금기·유선형",
+   "ko": "황금기",
    "en": "Golden Age",
    "from": 1920,
    "to": 1945,
@@ -65,7 +65,7 @@
   },
   {
    "id": "revival",
-   "ko": "보존·신조",
+   "ko": "보존기",
    "en": "Preservation",
    "from": 1980,
    "to": 2100,
