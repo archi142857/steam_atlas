@@ -35,7 +35,7 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 ### 글과 데이터
 
 - 항목의 글은 자료에서 확인한 사실을 바탕으로 새로 썼다. 위키백과(CC BY-SA 4.0)나 나무위키(CC BY-NC-SA 2.0 KR)의 문장을 옮기면 그 라이선스를 따라야 하므로 옮기지 않는다.
-- 국기, 세계 지도, 글꼴의 라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적었다.
+- 세계 지도와 글꼴의 라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적었다.
 
 ### 개인정보처리방침
 

@@ -101,6 +101,7 @@ python3 tools/build_preview.py
 - `quantityNote`는 자료마다 수량이 달라 숫자 하나로 적을 수 없을 때 쓴다. `4,700량 이상` 같은 문구를 한국어와 영어로 적는다.
 - `location.query`는 지도 앱에 넘기는 시설 이름이다. 특정 시설이 아니면 비워 둔다.
 - `iconic`은 대표 기관차 35량을 표시한다.
+- `tags`와 `tagsEn`은 검색에만 쓴다. 보존 상태는 `status`로 찾으므로 태그로 적지 않는다.
 - `verified`는 값을 확정했는지 나타낸다. 지금 `false`인 것은 인도 WP형 하나다. 이유는 `tools/verified.py`의 `_whyVerified`에 있다.
 
 용도와 보존 상태에는 다음 값만 쓴다.
@@ -182,7 +183,6 @@ loco("jp-c62", "C62형", "JNR Class C62",
 
 1. `tools/build_seed.py`의 `COUNTRIES`에 나라를 넣는다.
 2. 원고에 나라 설명과 참고문헌이 있는지 확인하고, `tools/references.py`의 `COUNTRY_REFS`에 그 문헌의 서지를 어디서 확인했는지 적는다.
-3. `assets/flags/`에 국기 SVG를 넣는다. 방법은 [assets/flags/README.md](../assets/flags/README.md)에 있다. 국기가 없으면 `flutter test`가 실패한다.
 
 ## 참고문헌
 
