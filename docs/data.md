@@ -6,13 +6,13 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `assets/data/locomotives.json` | 기관차 76량, 시대 6개, 도색 44종, 생김새 10종, 여러 나라를 함께 다룬 책 5권 |
+| `assets/data/locomotives.json` | 기관차 76량, 시대 6개, 도색 43종, 생김새 10종, 여러 나라를 함께 다룬 책 5권 |
 | `assets/data/countries.json` | 16개국의 이름과 설명, 나라별 참고문헌 44건 |
 | `tools/build_seed.py` | 위 두 파일을 만드는 스크립트. 기관차 초안과 도색, 생김새, 나라 목록이 들어 있다. |
 | `tools/verified.py` | 출처를 대조해 정한 값과 이유 |
 | `tools/manuscript/entries.json` | 기관차마다 한국어와 영어로 쓴 원고. 시대, 나라, 생김새 설명과 참고문헌도 들어 있다. |
 | `tools/references.py` | 참고문헌의 서지를 어디서 확인했는지 적은 목록 |
-| `tools/check_facts.py` | 바로잡은 값이 다시 바뀌지 않았는지 확인하는 스크립트 |
+| `tools/check_facts.py` | 바로잡은 값이 다시 바뀌지 않았는지, 앱에 나오는 글에 금지한 부호가 없는지 확인하는 스크립트 |
 
 `assets/data/`의 JSON은 스크립트로 만드는 파일이므로 직접 고치지 않는다.
 
@@ -94,13 +94,14 @@ python3 tools/build_preview.py
 - 확인하지 못한 값은 `null`로 둔다. 0이나 추정한 값을 넣지 않는다.
 - `classDesignation`과 `classDesignationEn`은 한국어와 영어로 적은 형식 기호다. 로켓호처럼 형식이 없는 기관차는 둘 다 `null`이다.
 - `src`는 같은 항목의 `sources`에 있는 번호(`n`)다. 번호는 화면에 나오는 순서(뜻풀이, 본문, 제원, 연혁, 지금 있는 곳)대로 1부터 매긴다.
+- 앱에 나오는 글에는 가운뎃점, 줄표, 분수 빗금(U+2044)을 쓰지 않는다. 쓰면 `check_facts.py`가 실패한다. 기간과 구간은 한국어에서 `~`로, 영어에서 `-`로 잇고, 분수는 `9/16`처럼 적는다.
 - 제원은 미터법으로 적는다. 자료에 다른 단위로 적혀 있으면 그 값을 `specNotes`의 `orig`에 남긴다.
 - `topSpeedKmh`는 설계나 규정에서 정한 최고속도이고, `recordSpeedKmh`는 시험이나 운행에서 나온 기록이다.
 - `weightBasis`는 중량의 기준이다. `loco`는 기관차만 잰 값이고 `locoAndTender`는 탄수차를 포함한 값이다.
-- `quantityNote`는 자료마다 수량이 달라 숫자 하나로 적을 수 없을 때 쓴다. `7,000량 이상` 같은 문구를 한국어와 영어로 적는다.
+- `quantityNote`는 자료마다 수량이 달라 숫자 하나로 적을 수 없을 때 쓴다. `4,700량 이상` 같은 문구를 한국어와 영어로 적는다.
 - `location.query`는 지도 앱에 넘기는 시설 이름이다. 특정 시설이 아니면 비워 둔다.
 - `iconic`은 대표 기관차 35량을 표시한다.
-- `verified`는 값을 확정했는지 나타낸다. 아직 `false`인 3량은 `tools/verified.py`의 `_whyVerified`에 이유가 있다.
+- `verified`는 값을 확정했는지 나타낸다. 지금 `false`인 것은 인도 WP형 하나다. 이유는 `tools/verified.py`의 `_whyVerified`에 있다.
 
 용도와 보존 상태에는 다음 값만 쓴다.
 
@@ -137,7 +138,7 @@ python3 tools/build_preview.py
 - 자료의 단위를 확인한다. 영국 자료의 톤은 대개 롱톤(1.016 t)이고, 견인력은 lbf로 적힌 것이 많다.
 - 중량에는 기준(`specs.weightBasis`)을 함께 적는다.
 
-원고(`tools/manuscript/entries.json`)는 직접 고치지 않고, 새 원고가 나오면 파일을 통째로 바꾼다. 바꾸는 순서는 [tools/manuscript/README.md](../tools/manuscript/README.md)에 있다.
+원고(`tools/manuscript/entries.json`)는 직접 고치지 않고, 새 원고가 나오면 파일을 통째로 바꾼다. 바꾸는 순서는 [tools/manuscript/README.md](../tools/manuscript/README.md)에 있다. 앱 글꼴에 없는 한자가 새로 들어오면 `flutter test`가 실패한다. 이때 할 일은 [개발 문서](development.md#글꼴과-색)에 있다.
 
 ## 기관차 추가하기
 
@@ -172,7 +173,7 @@ loco("jp-c62", "C62형", "JNR Class C62",
 ("nswgr-green", "NSWGR 그린", "NSWGR Green", "#1F5540"),
 ```
 
-- 한 형식의 도색이 시기마다 달랐더라도 대표 도색 하나만 고른다.
+- 한 형식의 도색이 시기마다 달랐더라도 대표 도색 하나만 고른다. 대표 도색을 정할 자료가 없으면 `livery`를 비우고 그 기관차의 `id`를 `tools/build_seed.py`의 `NO_LIVERY`와 `test/dataset_test.dart`의 도색 테스트에 추가한다.
 - 보일러, 운전실과 탄수차, 굴뚝, 바퀴 중 한 부분만 색이 다르면 `LIVERY_ACCENTS`에 보조색을 적는다. 지금은 9종에 보조색이 있다. 띠나 선처럼 도식으로 나타낼 수 없는 무늬는 넣지 않는다.
 - 필터에 나오는 색 계열(검정, 회색, 녹색, 파랑, 빨강, 노랑)도 기준색으로 계산한다.
 - JSON에 있는 `bodyDark`, `lineDark`, `edgeDark`는 지금 화면에서 쓰지 않는다.
@@ -181,7 +182,7 @@ loco("jp-c62", "C62형", "JNR Class C62",
 
 1. `tools/build_seed.py`의 `COUNTRIES`에 나라를 넣는다.
 2. 원고에 나라 설명과 참고문헌이 있는지 확인하고, `tools/references.py`의 `COUNTRY_REFS`에 그 문헌의 서지를 어디서 확인했는지 적는다.
-3. `assets/flags/`에 국기 SVG를 넣는다. 방법은 [assets/flags/README.md](../assets/flags/README.md)에 있다. 국기가 없으면 미리보기를 만들 수 없고 `flutter test`도 실패한다.
+3. `assets/flags/`에 국기 SVG를 넣는다. 방법은 [assets/flags/README.md](../assets/flags/README.md)에 있다. 국기가 없으면 `flutter test`가 실패한다.
 
 ## 참고문헌
 
