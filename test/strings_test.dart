@@ -16,12 +16,12 @@ void main() {
     }
   });
 
-  test('안내문은 해요체로 끝나고, 줄표와 느낌표를 쓰지 않는다', () {
+  test('안내문은 해요체로 끝나고, 긴 막대와 가운뎃점, 느낌표를 쓰지 않는다', () {
     for (final m in Msg.values) {
       if (m.ko.endsWith('.')) expect(m.ko, endsWith('요.'), reason: m.name);
       expect(m.ko.endsWith('.'), m.en.endsWith('.'), reason: '${m.name}: 마침표가 한쪽에만 있다');
       for (final s in [m.ko, m.en]) {
-        expect(RegExp('[—!*]').hasMatch(s), isFalse, reason: '${m.name}: $s');
+        expect(RegExp('[·–—!*]').hasMatch(s), isFalse, reason: '${m.name}: $s');
       }
     }
   });
@@ -40,9 +40,21 @@ void main() {
     expect([ko.comparing(1), en.comparing(2)], ['비교 중 1/2', 'Comparing 2/2']);
   });
 
-  test('궤간 이름은 표준궤 1,435 mm 를 기준으로 가른다', () {
+  test('기간은 한국어에서 물결표, 영어에서 붙임표로 잇는다', () {
+    const ko = Phrases(Lang.ko), en = Phrases(Lang.en);
+    final data = loadDataset();
+    final first = data.eras.first, last = data.eras.last;
+    expect([ko.eraRange(first, 4), en.eraRange(first, 1)], ['1804~1839, 4량', '1804-1839, 1 locomotive']);
+    expect([ko.eraRange(last, 2), en.eraRange(last, 2)], ['1980~현재, 2량', '1980-present, 2 locomotives']);
+    Locomotive byId(String id) => data.locomotives.firstWhere((l) => l.id == id);
+    expect([ko.built(byId('jp-d51')), en.built(byId('jp-d51'))], ['1936~1945', '1936-1945']);
+    expect(ko.built(byId('gb-lner-a4-mallard')), '1938');
+  });
+
+  test('궤간 이름은 표준궤 1,435 mm 를 기준으로 가르고, 표준궤보다 앞선 두 궤간에는 붙이지 않는다', () {
     const ko = Phrases(Lang.ko);
-    expect([1067, 1435, 1520].map(ko.gaugeClass), ['협궤', '표준궤', '광궤']);
+    expect([1067, 1435, 1524].map(ko.gaugeClass), ['협궤', '표준궤', '광궤']);
+    expect([1321, 1422].map(ko.gaugeClass), [null, null]);
   });
 
   test('나라, 시대, 생김새, 도색 계열 이름이 영어로도 있다', () {

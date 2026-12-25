@@ -368,9 +368,12 @@ class _TitleBlock extends StatelessWidget {
           ),
         );
 
+    Widget fact(String? text) => text == null
+        ? KeepText(context.t(Msg.noData), style: AtlasType.text(13, 26, color: c.faint))
+        : KeepText(text, style: text.length > 10 ? value.copyWith(fontSize: 13, height: 20 / 13) : value);
+
     const top = EdgeInsets.fromLTRB(10, 8, 10, 10);
     const bottom = EdgeInsets.fromLTRB(10, 6, 10, 8);
-    final quantity = l.quantityLabel(lang);
     final classLine = l.classLine(lang);
     final nickname = l.nicknameOf(lang);
 
@@ -443,19 +446,8 @@ class _TitleBlock extends StatelessWidget {
           DecoratedBox(
             decoration: BoxDecoration(border: Border(top: line)),
             child: row([
-              (1, cell(Msg.built, Text(l.builtLabel, style: value), bottom)),
-              (
-                1,
-                cell(
-                  l.countsClass ? Msg.classTotal : Msg.numberBuilt,
-                  quantity == null
-                      ? KeepText(context.t(Msg.noData), style: AtlasType.text(13, 26, color: c.faint))
-                      : KeepText(quantity,
-                          style:
-                              quantity.length > 10 ? value.copyWith(fontSize: 13, height: 20 / 13) : value),
-                  bottom,
-                ),
-              ),
+              (1, cell(Msg.built, fact(context.phrases.built(l)), bottom)),
+              (1, cell(l.countsClass ? Msg.classTotal : Msg.numberBuilt, fact(l.quantityLabel(lang)), bottom)),
               (1, cell(Msg.status, KeepText(l.status.label(lang), style: value), bottom)),
             ]),
           ),
@@ -564,7 +556,8 @@ class _SpecTable extends StatelessWidget {
       final (name, unit) = label;
       final beside = [
         if (showOriginal && note.orig != null) note.orig!,
-        if (key == 'gaugeMm') Phrases(lang).gaugeClass(l.gaugeMm),
+        if (key == 'gaugeMm')
+          if (Phrases(lang).gaugeClass(l.gaugeMm) case final gauge?) gauge,
         if (key == 'weightT' && l.specs.weightBasis != null) l.specs.weightBasis!.label(lang),
       ];
       final below = note.note(lang) ?? '';

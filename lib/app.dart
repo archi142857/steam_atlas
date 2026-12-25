@@ -34,7 +34,7 @@ class _SteamAtlasAppState extends State<SteamAtlasApp> {
   @override
   void initState() {
     super.initState();
-    registerFontLicenses();
+    registerLicenses();
     _state.init();
   }
 

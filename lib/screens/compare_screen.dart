@@ -204,7 +204,7 @@ class _CompareTable extends StatelessWidget {
         RuledBox(
           children: [
             _Row(Msg.wheelArrangement, [text(a.wheel.whyte), text(b.wheel.whyte)]),
-            _Row(Msg.built, [text(a.builtLabel), text(b.builtLabel)]),
+            _Row(Msg.built, [text(p.built(a)), text(p.built(b))]),
             _Row(
               a.countsClass || b.countsClass ? Msg.classTotal : Msg.numberBuilt,
               [text(a.quantityLabel(lang)), text(b.quantityLabel(lang))],

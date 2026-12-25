@@ -45,7 +45,7 @@ enum Msg {
   // 사전
   searchHint('이름, 형식, 차륜 배치', 'Name, class or 4-6-2'),
   searchLabel('기관차 검색', 'Search locomotives'),
-  indexName('가나다', 'A–Z'),
+  indexName('가나다', 'A-Z'),
   indexCountry('나라', 'Country'),
   indexEra('시대', 'Era'),
   indexWheel('차륜 배치', 'Wheels'),
@@ -201,10 +201,20 @@ class Phrases {
   String byYear(int n) =>
       _en ? '${_n(n)} ${_plural(n, 'locomotive', 'locomotives')}, by year built' : '${_n(n)}량, 제작 연도순';
 
-  /// 시대 머리의 기간과 수 — '1880–1919, 13량'. 끝이 열린 시대는 '1980–현재'.
+  /// 기간은 한국어에서 물결표, 영어에서 붙임표로 잇는다.
+  String _span(int from, Object to) => _en ? '$from-$to' : '$from~$to';
+
+  /// 시대 머리의 기간과 수. '1880~1919, 13량', 끝이 열린 시대는 '1980~현재, 2량'.
   String eraRange(Era era, int n) {
-    final to = era.to >= 2100 ? (_en ? 'present' : '현재') : '${era.to}';
-    return '${era.from}–$to, ${locomotives(n)}';
+    final to = era.to >= 2100 ? (_en ? 'present' : '현재') : era.to;
+    return '${_span(era.from, to)}, ${locomotives(n)}';
+  }
+
+  /// 제작 연도. '1938', 여러 해에 걸쳐 만들었으면 '1936~1945', 모르면 null.
+  String? built(Locomotive l) {
+    final from = l.builtFrom, to = l.builtTo;
+    if (from == null) return null;
+    return to == null || to == from ? '$from' : _span(from, to);
   }
 
   /// '13량' / '13 locomotives'.
@@ -276,13 +286,13 @@ class Phrases {
         }
       : f.labelKo;
 
-  /// 궤간 분류. 표준궤(1,435 mm)보다 좁으면 협궤, 넓으면 광궤.
-  String gaugeClass(int mm) => switch (mm) {
-        1435 => Msg.standardGauge,
-        < 1435 => Msg.narrowGauge,
-        _ => Msg.broadGauge,
-      }
-          .of(lang);
+  /// 궤간 이름. 표준궤가 정해지기 전의 1,321 mm 와 1,422 mm(페니다렌, 로코모션 1호)는 협궤라고 부르지 않아 null 이다.
+  String? gaugeClass(int mm) => switch (mm) {
+        1435 => Msg.standardGauge.of(lang),
+        > 1435 => Msg.broadGauge.of(lang),
+        <= 1067 => Msg.narrowGauge.of(lang),
+        _ => null,
+      };
 }
 
 extension StringsContext on BuildContext {

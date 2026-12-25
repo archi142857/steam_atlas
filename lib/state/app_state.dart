@@ -231,12 +231,8 @@ class AppState extends ChangeNotifier {
   void toggleShape(String id) =>
       setQuery(_query.copyWith(shapes: FilterQuery.toggled(_query.shapes, id)));
 
-  void setSort(SortBy by, {bool? descending}) =>
-      setQuery(_query.copyWith(sortBy: by, descending: descending));
-
-  /// 필터만 지운다. 정렬 기준·방향은 그대로 (프리뷰와 같은 동작).
-  void clearFilters() =>
-      setQuery(FilterQuery(sortBy: _query.sortBy, descending: _query.descending));
+  /// 검색어와 필터를 모두 지운다.
+  void clearFilters() => setQuery(const FilterQuery());
 
   // ── 비교 ─────────────────────────────────────────────────
   // 두 량을 나란히 놓고 제원을 대조한다. 세션 동안만 유지(저장하지 않는다).

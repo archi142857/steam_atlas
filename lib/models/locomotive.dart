@@ -366,13 +366,6 @@ enum AccentRole {
         'wheels' => AccentRole.wheels,
         _ => null,
       };
-
-  String get labelKo => switch (this) {
-        AccentRole.boiler => '보일러',
-        AccentRole.cabTender => '운전실·탄수차',
-        AccentRole.chimney => '굴뚝',
-        AccentRole.wheels => '바퀴',
-      };
 }
 
 /// 2색 도색의 둘째 색. 판이 항상 흰색이라 테마별 변형은 두지 않는다.
@@ -972,13 +965,6 @@ class Locomotive {
     return 6;
   }
 
-  /// "1936–1945" / "1938" 형태의 제작 기간 표기.
-  String get builtLabel {
-    if (builtFrom == null) return '—';
-    if (builtTo == null || builtTo == builtFrom) return '$builtFrom';
-    return '$builtFrom–$builtTo';
-  }
-
   /// 검색 매칭용 소문자 인덱스. 리포지토리에서 한 번만 만들어 캐싱한다.
   String get searchIndex => [
         nameKo,
@@ -1029,8 +1015,6 @@ class Era {
         note: (j['noteKo'] ?? j['note']) as String? ?? '',
         noteEn: j['noteEn'] as String? ?? '',
       );
-
-  String get rangeLabel => to >= 2100 ? '$from~현재' : '$from–$to';
 }
 
 /// 참고문헌 — 서적·논문·공식 간행물. 항목 글의 번호 붙은 출처([SourceRef])와 구분한다.
@@ -1095,17 +1079,6 @@ class Reference {
     final seen = already.map((r) => r.dedupeKey).toSet();
     return refs.where((r) => !seen.contains(r.dedupeKey)).toList();
   }
-
-  String get kindLabelKo => switch (kind) {
-        'article' => '논문·기사',
-        'journal' => '학술지 논문',
-        'thesis' => '학위논문',
-        'official' => '공식 자료',
-        'catalog' => '소장품 기록',
-        'report' => '보고서',
-        'web' => '웹 문서',
-        _ => '단행본',
-      };
 
   /// "저자, 『제목』, 출판사, 연도" 꼴의 한 줄 인용. 연도를 모르면 적지 않는다.
   String get citation {

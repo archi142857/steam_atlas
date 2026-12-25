@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
+import '../core/dictionary.dart';
 import '../core/theme.dart';
 import '../core/type.dart';
 import '../l10n/strings.dart';
@@ -48,8 +49,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
     super.dispose();
   }
 
-  static int _yearOf(Locomotive l) => l.builtFrom ?? l.builtTo ?? 0;
-
   double? _offsetOf(GlobalKey? key) {
     final box = key?.currentContext?.findRenderObject();
     if (box is! RenderBox || !box.attached) return null;
@@ -74,7 +73,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
         hi = mid - 1;
       }
     }
-    final year = _yearOf(_inOrder[lo]);
+    final year = Dictionary.yearOf(_inOrder[lo]);
     _mark.value = '${((year / 25).round() * 25).clamp(1800, 2000)}';
   }
 
@@ -82,7 +81,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
   void _jump(String mark) {
     if (_inOrder.isEmpty) return;
     final year = int.parse(mark);
-    final target = _inOrder.firstWhere((l) => _yearOf(l) >= year, orElse: () => _inOrder.last);
+    final target = _inOrder.firstWhere((l) => Dictionary.yearOf(l) >= year, orElse: () => _inOrder.last);
     final firstOfEra = _groups.entries.where((e) => e.value.first == target).firstOrNull;
     final at = _offsetOf(firstOfEra == null ? _rowKeys[target.id] : _eraKeys[firstOfEra.key.id]);
     if (at == null) return;
@@ -94,9 +93,13 @@ class _TimelineScreenState extends State<TimelineScreen> {
   Widget build(BuildContext context) {
     final repo = context.read<AppState>().repo!;
     final query = context.select<AppState, FilterQuery>((a) => a.query);
-    if (_madeFor != query) {
-      _madeFor = query;
+    final p = context.phrases;
+    if (_madeFor != (query, p.lang)) {
+      _madeFor = (query, p.lang);
       _groups = repo.groupedByEra(query);
+      for (final group in _groups.values) {
+        group.sort((a, b) => Dictionary.byYear(a, b, p.lang));
+      }
       _inOrder = [for (final g in _groups.values) ...g];
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _track();
@@ -104,7 +107,6 @@ class _TimelineScreenState extends State<TimelineScreen> {
     }
 
     final c = context.colors;
-    final p = context.phrases;
     return SafeArea(
       bottom: false,
       child: Column(

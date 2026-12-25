@@ -69,6 +69,15 @@ class Dictionary {
   static final _chunk = RegExp(r'\d+|\D+');
   static List<String> _chunks(String s) => _chunk.allMatches(s.toLowerCase()).map((m) => m[0]!).toList();
 
+  /// 연표에서 자리를 정하는 해.
+  static int yearOf(Locomotive l) => l.builtFrom ?? l.builtTo ?? 0;
+
+  /// 연표의 차례. 같은 해에 만든 것은 이름 순서다.
+  static int byYear(Locomotive a, Locomotive b, Lang lang) {
+    final d = yearOf(a).compareTo(yearOf(b));
+    return d != 0 ? d : compare(a.nameOf(lang), b.nameOf(lang));
+  }
+
   /// 보존 상태의 차례(필터 시트와 같다).
   static const statusOrder = [
     LocoStatus.operational,

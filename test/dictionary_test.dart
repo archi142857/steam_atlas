@@ -59,6 +59,15 @@ void main() {
       expect(Dictionary.compare('2-8-2', '2-10-0'), lessThan(0));
       expect(Dictionary.compare('C11형', 'C57형'), lessThan(0));
     });
+
+    test('연표에서 같은 해에 만든 것은 이름 순서다', () {
+      List<String> built(int year, Lang lang) => [
+            for (final l in repo.all.toList()..sort((a, b) => Dictionary.byYear(a, b, lang)))
+              if (Dictionary.yearOf(l) == year) l.nameOf(lang),
+          ];
+      expect(built(1913, Lang.ko), ['140 C형', '9600형', 'HG 3/4형']);
+      expect(built(1913, Lang.en), ['BFD Class HG 3/4', 'JNR Class 9600', 'SNCF Class 140 C']);
+    });
   });
 
   group('검색', () {

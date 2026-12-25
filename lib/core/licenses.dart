@@ -9,16 +9,17 @@ const appCopyright = '© 2026 이영표 (LEE YOUNGPYO)';
 
 var _registered = false;
 
-/// 번들한 글꼴의 라이선스 전문을 '오픈소스 라이선스' 화면에 싣는다.
-void registerFontLicenses() {
+/// 번들한 글꼴과 세계 지도의 라이선스 전문을 '오픈소스 라이선스' 화면에 싣는다.
+void registerLicenses() {
   if (_registered) return;
   _registered = true;
   LicenseRegistry.addLicense(() async* {
     for (final (name, file) in const [
-      ('Hahmlet', 'Hahmlet-OFL.txt'),
-      ('Noto Sans KR', 'NotoSansKR-OFL.txt'),
+      ('Hahmlet', 'fonts/Hahmlet-OFL.txt'),
+      ('Noto Sans KR', 'fonts/NotoSansKR-OFL.txt'),
+      ('world-atlas', 'map/world-atlas-ISC.txt'),
     ]) {
-      yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/fonts/$file'));
+      yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/$file'));
     }
   });
 }
