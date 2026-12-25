@@ -58,6 +58,8 @@
   "locomotives": [
     {
       "id": "kr-hyeogi",
+      "status": "provisional",
+      "issue": "2019년에 비스듬히 찍은 사진 한 장으로 그려서 1953년과 1968년 사진과 어긋난다. 실물은 뒤 끝보가 운전실 뒤판 바로 밑에 있는데 57cm 뒤로 나온 꼴로 그렸고, 운전실의 창과 문도 크기가 다르다. 이 사진들로 다시 맞춘다.",
       "variants": [
         {
           "variant": ".built",
