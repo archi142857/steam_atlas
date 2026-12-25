@@ -202,8 +202,6 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setText(String text) => setQuery(_query.copyWith(text: text));
-
   void toggleCountry(String code) => setQuery(
         _query.copyWith(countries: FilterQuery.toggled(_query.countries, code)),
       );
@@ -231,7 +229,7 @@ class AppState extends ChangeNotifier {
   void toggleShape(String id) =>
       setQuery(_query.copyWith(shapes: FilterQuery.toggled(_query.shapes, id)));
 
-  /// 검색어와 필터를 모두 지운다.
+  /// 필터를 모두 지운다.
   void clearFilters() => setQuery(const FilterQuery());
 
   // ── 비교 ─────────────────────────────────────────────────
