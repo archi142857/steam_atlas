@@ -18,7 +18,7 @@
 - 다시 볼 기관차 저장
 - 한국어와 영어 화면
 
-사진은 아직 없습니다. 대신 한국 기관차 6량은 삽화로, 나머지 70량은 차륜 배치와 도색, 굴뚝과 운전실 모양에 맞춰 그린 옆모습으로 보여 줍니다.
+사진은 아직 없습니다. 대신 한국 기관차 6량은 삽화로, 나머지 70량은 차륜 배치와 도색, 굴뚝과 운전실 모양에 맞춰 그린 옆모습으로 보여 줍니다. 삽화 가운데 미카3형 두 량과 터우1형은 실물과 다른 곳이 있는 임시 그림입니다.
 
 ## 설치하지 않고 보기
 
@@ -46,7 +46,7 @@ Flutter 3.47.9에서 웹과 안드로이드 빌드를 확인했습니다. iOS �
 | 기관차 | 16개국 76량 |
 | 나라별 | 영국 10, 미국 10, 독일 8, 일본 8, 한국 6, 중국 5, 프랑스 5, 인도 4, 남아프리카 4, 러시아와 소련 4, 호주 3, 폴란드 3, 캐나다 2, 스위스 2, 아르헨티나 1, 이탈리아 1 |
 | 제작 연도 | 1804~2008년 |
-| 출처 | 661건, 13개 언어 |
+| 출처 | 674건, 13개 언어 |
 | 더 읽을거리 | 169건 |
 
 출처와 더 읽을거리는 기관차별 건수를 더한 값이라 같은 자료가 겹치기도 합니다.
@@ -71,10 +71,11 @@ Flutter 3.47.9에서 웹과 안드로이드 빌드를 확인했습니다. iOS �
 
 - 코드(`lib/`, `test/`, `tools/*.py`, HTML 뼈대): [MIT](LICENSE)
 - 기관차 데이터, 설명 글, 참고문헌 정리(`assets/data/*.json`, `tools/manuscript/entries.json`, `tools/`의 `build_seed.py`, `verified.py`, `references.py`에 적힌 글): [CC BY-SA 4.0](LICENSE-DATA)
+- 기관차 삽화(`assets/illustrations/`): 저작권자의 허락 없이 쓸 수 없습니다. 미리보기와 화면 그림에 들어 있는 삽화도 마찬가지입니다. 쓰고 싶으면 [이슈](https://github.com/Archi142857/steam_atlas/issues)로 문의해 주세요.
 - 국기와 지도처럼 다른 곳에서 가져온 자료: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 © 2026 이영표 (LEE YOUNGPYO, [@Archi142857](https://github.com/Archi142857))
 
 ## English
 
-Steam Atlas is an offline pocket encyclopedia of steam locomotives, built with Flutter. It covers 76 locomotives from 16 countries, from the 1804 Penydarren locomotive to Tornado, completed in 2008. Each entry gives the locomotive's history, specifications and current location, with numbered sources. The app and its entries are available in both Korean and English. The code is under the MIT License and the data is under CC BY-SA 4.0.
+Steam Atlas is an offline pocket encyclopedia of steam locomotives, built with Flutter. It covers 76 locomotives from 16 countries, from the 1804 Penydarren locomotive to Tornado, completed in 2008. Each entry gives the locomotive's history, specifications and current location, with numbered sources. The app and its entries are available in both Korean and English. The code is under the MIT License and the data is under CC BY-SA 4.0. Neither license covers the locomotive illustrations: all rights are reserved, and you need permission to use them. To ask, please open an [issue](https://github.com/Archi142857/steam_atlas/issues).

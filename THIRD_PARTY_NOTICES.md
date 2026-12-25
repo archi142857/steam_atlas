@@ -1,6 +1,6 @@
 # 제3자 자료 고지 (Third-party notices)
 
-이 저장소와 앱, 미리보기에 들어 있는 제3자 자료와 그 라이선스를 적는다. 코드는 `LICENSE`(MIT), 기관차 데이터는 `LICENSE-DATA`(CC BY-SA 4.0)를 따른다.
+이 저장소와 앱, 미리보기에 들어 있는 제3자 자료와 그 라이선스, 삽화를 그릴 때 참고한 자료를 적는다. 코드는 `LICENSE`(MIT), 기관차 데이터는 `LICENSE-DATA`(CC BY-SA 4.0)를 따른다. 기관차 삽화에는 어느 쪽도 적용되지 않는다. 삽화는 저작권자의 허락 없이 쓸 수 없다.
 Dart 패키지(flutter_map, provider, flutter_svg, shared_preferences, url_launcher, android_intent_plus, latlong2 등)의 라이선스는
 Flutter가 빌드할 때 모은다. 앱 설정의 '오픈소스 라이선스'(`showLicensePage`)에서 볼 수 있다.
 
@@ -69,6 +69,26 @@ PERFORMANCE OF THIS SOFTWARE.
 | `NotoSansKR.ttf` | Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source' | https://github.com/google/fonts/tree/main/ofl/notosanskr |
 
 둘 다 원본을 고친 글꼴이다. 굵기는 400~700만 남겼고 Noto Sans KR의 한자는 앱 데이터에 나오는 글자만 남겼다. 만드는 방법은 `tools/build_fonts.py`에 있다.
+
+## 삽화의 참고 자료
+
+한국 기관차 삽화는 문헌에 적힌 제원을 바탕으로, 아래 사진과 도면에서 치수를 재고 모양과 칠을 살펴 옆모습을 새로 그린 것이다. 사진과 도면은 저장소와 앱에 넣지 않았다. 표의 라이선스는 삽화가 아니라 사진과 도면의 것이다.
+
+| 삽화 | 참고한 사진과 도면 | 저작자와 라이선스 |
+| --- | --- | --- |
+| 모가형 | [Railway Master Mechanic, 1898년 3월호](https://archive.org/details/railwaymastermec21newy) 34~35쪽의 제원표와 제작 사진 | 퍼블릭 도메인 |
+| 모가형 | [Mogai class locomotive blueprint.jpg](https://commons.wikimedia.org/wiki/File:Mogai_class_locomotive_blueprint.jpg) | 저작자 미상, CC BY-SA 4.0 |
+| 모가형 | [(Locomotive on bridge over streetcar) (4096127652).jpg](https://commons.wikimedia.org/wiki/File:%28Locomotive_on_bridge_over_streetcar%29_%284096127652%29.jpg) | Cornell University Library, 알려진 저작권 제한 없음 |
+| 터우1형 | [Sentetsu Tehoi.png](https://commons.wikimedia.org/wiki/File:Sentetsu_Tehoi.png) | 경부철도, 퍼블릭 도메인 |
+| 파시5형 | [Spoorwegmuseum Zuid Korea 02.JPG](https://commons.wikimedia.org/wiki/File:Spoorwegmuseum_Zuid_Korea_02.JPG) | Smiley.toerist, CC BY-SA 4.0 |
+| 파시5형 | [URM Steam locomotive No 23.JPG](https://commons.wikimedia.org/wiki/File:URM_Steam_locomotive_No_23.JPG) | Nils Öberg, CC BY-SA 3.0 |
+| 파시5형 | [Pashiko.JPG](https://commons.wikimedia.org/wiki/File:Pashiko.JPG) | 저작자 미상, 퍼블릭 도메인 |
+| 혀기8형 | [KNR-Hyeogi-8-28-20191021-130614.jpg](https://commons.wikimedia.org/wiki/File:KNR-Hyeogi-8-28-20191021-130614.jpg) | LERK, CC BY-SA 4.0 |
+| 미카3형 | [250207 연천역 미카 3 161 1.jpg](https://commons.wikimedia.org/wiki/File:250207_%EC%97%B0%EC%B2%9C%EC%97%AD_%EB%AF%B8%EC%B9%B4_3_161_1.jpg) (실물이 아닌 모형) | Aspere, CC0 |
+| 미카3형 | [Sentetsu mikasa97 (1939).png](https://commons.wikimedia.org/wiki/File:Sentetsu_mikasa97_%281939%29.png) | Kisha Seizo Kaisha, 퍼블릭 도메인 |
+| 미카3형 | [Daejeon National Cemetery, Hoguk Railway Memorial Hall 01.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_01.jpg), [02.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_02.jpg), [05.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_05.jpg) | Exj, CC BY-SA 4.0 |
+
+미카3형 129호의 보존 모습을 그릴 때 본 사진은 파일 이름을 기록해 두지 않았다. 표의 세 장은 그림과 대조해 위키미디어 공용에서 찾은 것이다.
 
 ## 온라인 지도 타일 (선택 기능)
 

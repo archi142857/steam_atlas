@@ -13,6 +13,10 @@ Copyright (c) 2026 이영표 (LEE YOUNGPYO, github.com/Archi142857)
 
 적용되지 않는 것
   - 제원, 제작 연도, 보존 위치 같은 사실 자체는 저작권의 대상이 아니다.
+  - 기관차 삽화(assets/illustrations/)에는 이 라이선스도 LICENSE(MIT)도 적용되지 않는다. 삽화는 저작권자의
+    허락 없이 쓸 수 없다. 미리보기 HTML 과 docs/images/ 의 화면 그림에 들어 있는 삽화도 마찬가지다.
+    The locomotive illustrations are not covered by this license. All rights are reserved,
+    and you need permission to use them.
   - 국기 SVG(flag-icons, MIT)와 지도 폴리곤(Natural Earth, 퍼블릭 도메인 / world-atlas, ISC)은
     THIRD_PARTY_NOTICES.md 를 따른다.
   - 소프트웨어(Dart, Python, HTML 뼈대)는 LICENSE(MIT)를 따른다.
