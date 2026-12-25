@@ -41,11 +41,26 @@ void main() {
     }
   });
 
-  test('판본은 한 기관차 안에서 겹치지 않고, 그림 설명이 한영으로 있다', () {
+  test('목록에서 쓰지 않는 SVG 는 남아 있지 않다', () {
+    final used = {
+      for (final set in index.sets.values)
+        for (final v in set.variants)
+          for (final style in IllustrationStyle.values)
+            for (final size in style.shippedSizes) IllustrationIndex.assetPath(set.id, style, v, size),
+    };
+    final files = {
+      for (final f in Directory(IllustrationIndex.assetDir).listSync())
+        if (f.path.endsWith('.svg')) f.path.replaceAll(r'\', '/'),
+    };
+    expect(files, used);
+  });
+
+  test('판본은 한 기관차 안에서 겹치지 않고, 파일 이름과 맞고, 그림 설명이 한영으로 있다', () {
     for (final set in index.sets.values) {
       final phases = set.variants.map((v) => v.phase).toList();
       expect(phases.toSet().length, phases.length, reason: set.id);
       for (final v in set.variants) {
+        expect(v.variant, '.${v.phase.name}', reason: set.id);
         expect(v.captionKo, isNotEmpty, reason: '${set.id}${v.variant}');
         expect(v.captionEn, isNotEmpty, reason: '${set.id}${v.variant}');
       }
@@ -56,8 +71,7 @@ void main() {
     expect(index.defaultPhase, IllustrationPhase.built);
     expect(index.pick('kr-moga', IllustrationPhase.preserved)?.phase, IllustrationPhase.service);
     expect(index.pick('kr-teou', IllustrationPhase.preserved)?.phase, IllustrationPhase.built);
-    // 파일 이름이 .service 여도 보존 모습인 판본이 있다 — 판본은 phase 로 찾는다
-    expect(index.pick('kr-pashi5', IllustrationPhase.preserved)?.variant, '.service');
+    expect(index.pick('kr-pashi5', IllustrationPhase.preserved)?.phase, IllustrationPhase.preserved);
     expect(index.pick('xx-none', IllustrationPhase.built), isNull);
     for (final set in index.sets.values) {
       for (final p in IllustrationPhase.values) {

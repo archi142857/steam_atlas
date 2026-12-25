@@ -34,9 +34,9 @@ enum IllustrationStyle {
       };
 }
 
-/// 판본 하나 — 파일 이름의 `variant`(없음 또는 `.service`)와 그 판본의 때(`phase`), 그림 설명.
+/// 판본 하나. 그 판본의 때([phase]), 파일 이름에 들어가는 [variant], 그림 설명.
 ///
-/// 파일 이름의 `.service` 는 옛 이름이라 보존 모습인 것도 있다. 판본은 반드시 [phase] 로 찾는다.
+/// [variant] 는 앞의 점까지 적은 `.built`, `.service`, `.preserved` 이고 [phase] 와 늘 같다.
 class IllustrationVariant {
   const IllustrationVariant({
     required this.variant,
