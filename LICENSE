@@ -23,5 +23,5 @@ SOFTWARE.
 ---
 
 이 라이선스는 이 저장소의 소프트웨어(lib/, test/, tools/*.py, tools/preview_template.html,
-preview/ 의 HTML 뼈대)에 적용된다. 기관차 데이터와 그 설명문·참고문헌 정리는 LICENSE-DATA
-(CC BY-SA 4.0)를, 국기 SVG·지도 폴리곤 등 제3자 자료는 THIRD_PARTY_NOTICES.md 를 따른다.
+preview/ 의 HTML 뼈대)에 적용된다. 기관차 데이터와 그 설명문, 참고문헌 정리는 LICENSE-DATA
+(CC BY-SA 4.0)를, 국기 SVG와 지도 폴리곤 등 제3자 자료는 THIRD_PARTY_NOTICES.md 를 따른다.
