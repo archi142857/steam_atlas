@@ -72,7 +72,7 @@ Flutter 3.47.9에서 웹과 안드로이드 빌드를 확인했습니다. iOS �
 - 코드(`lib/`, `test/`, `tools/*.py`, HTML 뼈대): [MIT](LICENSE)
 - 기관차 데이터, 설명 글, 참고문헌 정리(`assets/data/*.json`, `tools/manuscript/entries.json`, `tools/`의 `build_seed.py`, `verified.py`, `references.py`에 적힌 글): [CC BY-SA 4.0](LICENSE-DATA)
 - 기관차 삽화(`assets/illustrations/`): 저작권자의 허락 없이 쓸 수 없습니다. 미리보기와 화면 그림에 들어 있는 삽화도 마찬가지입니다. 쓰고 싶으면 [이슈](https://github.com/Archi142857/steam_atlas/issues)로 문의해 주세요.
-- 국기와 지도처럼 다른 곳에서 가져온 자료: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- 지도와 글꼴처럼 다른 곳에서 가져온 자료: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 © 2026 이영표 (LEE YOUNGPYO, [@Archi142857](https://github.com/Archi142857))
 
