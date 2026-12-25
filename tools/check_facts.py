@@ -12,6 +12,7 @@ import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JSON = os.path.join(ROOT, "assets", "data", "locomotives.json")
+COUNTRIES_JSON = os.path.join(ROOT, "assets", "data", "countries.json")
 
 FACTS = [
     # 단위 — long ton 을 t 로 옮겨 적었던 값들 (2026-09-16 재대조). 중량은 기준이 같이 붙어야 한다
@@ -162,8 +163,22 @@ FACTS += [
 JANGDAN = "근대문화유산 경의선장단역증기기관차의 보존에 관한 연구"
 NO_JANGDAN = {"kr-moga", "kr-teou", "kr-hyeogi"}
 
-# 원고 문체 규칙: 설명 글에 줄표(—)·물결표(~)를 쓰지 않는다
-BANNED_IN_PROSE = ("—", "~")
+# 부호 규칙: 앱에 나가는 글에 가운뎃점과 긴 막대(—, –)를 쓰지 않는다.
+# 기간과 구간은 한국어에 물결표, 영어에 짧은 붙임표를 쓴다.
+# 분수 빗금(U+2044)은 앱 글꼴에 없어서 보통 빗금(/)으로 적는다. 링크와 지도 검색어는 보지 않는다.
+BANNED_MARKS = ("—", "–", "·", "⁄")
+NOT_SHOWN = ("url", "query")
+
+
+def marks(o, where):
+    """부호 규칙에 걸리는 글자열을 (어디, 글)로 돌려준다."""
+    if isinstance(o, str):
+        return [(where, o)] if any(b in o for b in BANNED_MARKS) else []
+    if isinstance(o, dict):
+        return [m for k, v in o.items() if k not in NOT_SHOWN for m in marks(v, f"{where}.{k}")]
+    if isinstance(o, list):
+        return [m for i, v in enumerate(o) for m in marks(v, f"{where}[{i}]")]
+    return []
 
 
 _MISSING = object()
@@ -211,10 +226,13 @@ def main():
             bad.append(f"[{l['id']}] 기록 속도 {sp['recordSpeedKmh']} < 최고속도 {sp['topSpeedKmh']}")
         if l["id"] in NO_JANGDAN and any(JANGDAN in r["title"] for r in l["furtherReading"]):
             bad.append(f"[{l['id']}] 장단역 증기기관차 논문이 더 읽을거리에 남아 있음")
-        prose = [l["gloss"]["ko"], l["gloss"]["en"]] + [x[k] for x in l["body"] + l["history"] for k in ("ko", "en")]
-        for t in prose:
-            if any(b in t for b in BANNED_IN_PROSE):
-                bad.append(f"[{l['id']}] 설명 글에 줄표·물결표: {t[:40]}…")
+        for where, t in marks(l, l["id"]):
+            bad.append(f"[{where}] 쓰지 않는 부호: {t[:60]}")
+
+    # 기관차 밖의 글: 시대, 도색, 생김새, 나라, 참고문헌
+    countries = json.load(open(COUNTRIES_JSON, encoding="utf-8"))
+    for where, t in marks({k: v for k, v in data.items() if k != "locomotives"}, "공통") + marks(countries, "나라"):
+        bad.append(f"[{where}] 쓰지 않는 부호: {t[:60]}")
 
     no_basis = [l["id"] for l in locos.values()
                 if l["specs"]["weightT"] is not None and l["specs"].get("weightBasis") is None]

@@ -61,7 +61,7 @@ GENERAL = [
     ref("book", "Das Handbuch der Lokomotiven", "Brian Hollingsworth, Arthur Cook", "Bechtermünz/Weltbild, Augsburg", 1996, "de",
         "세계 여객용 증기기관차 백과(Salamander 'Illustrated Encyclopedia of the World's Steam Passenger Locomotives' 독역판). "
         "국가별 대표 형식의 제원 비교에 유용.",
-        "de.wikipedia 'LEG – Adler und Pfeil' 문헌목록", isbn="3-86047-138-4"),
+        "de.wikipedia 'LEG - Adler und Pfeil' 문헌목록", isbn="3-86047-138-4"),
 ]
 
 # ─────────────────────────────────────────────────────────────
@@ -78,7 +78,7 @@ COUNTRY_REFS = {
         ref("official", "朝鮮鉄道史 第1巻", "朝鮮総督府鉄道局", "朝鮮総督府鉄道局", 1929, "ja",
             "경인선 개통부터 총독부 철도국까지의 공식 사서 — 모가·터우 등 초기 도입 기관차의 1차 사료.",
             "NDL 서지 R100000002-I000000763694 (디지털 컬렉션 공개)", url=NDL + "R100000002-I000000763694"),
-        ref("book", "朝鮮交通史 (本編·資料編)", "鮮交会 編", "鮮交会, 東京", 1986, "ja",
+        ref("book", "朝鮮交通史 (本編, 資料編)", "鮮交会 編", "鮮交会, 東京", 1986, "ja",
             "구 조선총독부 철도국 직원회(鮮交会)가 정리한 조선 철도 통사·자료집. 미카·파시 등 형식별 배치·제원 자료 포함.",
             "NDL 서지 R100000002-I000001816992 (청구 DK55-104)", url=NDL + "R100000002-I000001816992"),
         ref("official", "한국철도차량100년사", "철도차량기술검정단 한국철도차량 100년사 편찬위원회 편", "철도차량기술검정단", 1999, "ko",
@@ -108,7 +108,7 @@ COUNTRY_REFS = {
             "출판사(books.ikaros.jp) 서지", isbn="9784802214223"),
     ],
     "GB": [
-        ref("book", "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10", "RCTS (E. V. Fry 편)",
+        ref("book", "Locomotives of the L.N.E.R., Part 2A: Tender Engines - Classes A1 to A10", "RCTS (E. V. Fry 편)",
             "Railway Correspondence and Travel Society", 1978, "en",
             "LNER 퍼시픽(A1·A3·A4 포함)의 표준 형식사. 개체별 이력까지 수록.",
             "steamindex.com RCTS 서지"),
@@ -116,15 +116,15 @@ COUNTRY_REFS = {
             "Railway Correspondence and Travel Society", 1953, "en",
             "GWR 4-6-0·4-4-2·4-6-2 — 킹급 포함(2판 1960).",
             "steamindex.com RCTS 서지"),
-        ref("book", "The British Steam Railway Locomotive 1925–1965", "O. S. Nock", "Ian Allan, London", 1966, "en",
+        ref("book", "The British Steam Railway Locomotive 1925-1965", "O. S. Nock", "Ian Allan, London", 1966, "en",
             "Ahrons 의 1825~1925 통사를 잇는 표준 통사(1983 재판 ISBN 0711001251).",
             "Internet Archive 서지(1983판)", isbn="0711001251"),
-        ref("book", "The British Steam Railway Locomotive 1825–1925", "E. L. Ahrons", "Locomotive Publishing Co., London", 1927, "en",
+        ref("book", "The British Steam Railway Locomotive 1825-1925", "E. L. Ahrons", "Locomotive Publishing Co., London", 1927, "en",
             "영국 증기기관차 첫 100년의 고전 통사(재판 ISBN 9781851701032).",
             "AbeBooks/Amazon 서지"),
     ],
     "US": [
-        ref("book", "American Steam Locomotives: Design and Development, 1880–1960", "William L. Withuhn", "Indiana University Press, Bloomington", 2019, "en",
+        ref("book", "American Steam Locomotives: Design and Development, 1880-1960", "William L. Withuhn", "Indiana University Press, Bloomington", 2019, "en",
             "스미스소니언 큐레이터의 미국 증기기관차 설계사 — 대학 출판부 학술서.",
             "en.wikipedia 'N&W Class J (1941)' 문헌목록", isbn="978-0-253-03933-0"),
         ref("book", "Guide to North American Steam Locomotives", "George H. Drury", "Kalmbach Books, Waukesha", 1993, "en",
@@ -162,34 +162,34 @@ COUNTRY_REFS = {
             "폴란드 철도 증기기관차 통사.", "parowozy.net 문헌목록"),
     ],
     "RU": [
-        ref("book", "Локомотивы отечественных железных дорог (1845–1955 гг.)", "В. А. Раков", "Транспорт, Москва", 1995, "ru",
+        ref("book", "Локомотивы отечественных железных дорог (1845-1955 гг.)", "В. А. Раков", "Транспорт, Москва", 1995, "ru",
             "러시아·소련 기관차의 표준 편람(2-е изд., 564쪽). Э·П36·Л·АА20 모두 수록.",
             "CentrMag 서지(ISBN 5-277-00821-7)", isbn="5-277-00821-7"),
         ref("book", "Soviet Locomotive Types: The Union Legacy", "Anthony J. Heywood, Ian D. C. Button", "Luddenden Press / Frank Stenvall", 1995, "en",
             "1992년 1월 기준 1520mm 궤간 전 형식 목록·보존 현황(영문).",
             "AbeBooks 서지", isbn="9172661321"),
-        ref("book", "Soviet Locomotive Technology During Industrialization, 1928–1952", "J. N. Westwood", "Macmillan, London", 1982, "en",
+        ref("book", "Soviet Locomotive Technology During Industrialization, 1928-1952", "J. N. Westwood", "Macmillan, London", 1982, "en",
             "소련 공업화기 기관차 기술사 — АА20 실험과 표준화 정책의 배경(영문 학술서).",
             "Stanford SearchWorks 서지", isbn="0333275160"),
     ],
     "CN": [
-        ref("book", "中国蒸汽机车世纪集影 (1876–2001)", "严介生 编", "中国铁道出版社, 北京", 2001, "zh",
+        ref("book", "中国蒸汽机车世纪集影 (1876-2001)", "严介生 编", "中国铁道出版社, 北京", 2001, "zh",
             "중국 증기기관차 125년 화보·형식집(288쪽). QJ·JS·SY·JF·KF 포함.",
             "豆瓣 서지", isbn="9787113041472", url="https://book.douban.com/subject/1434767/"),
     ],
     "IN": [
-        ref("book", "Indian Locomotives, Part 1: Broad Gauge 1851–1940", "Hugh Hughes", "Continental Railway Circle", 1990, "en",
+        ref("book", "Indian Locomotives, Part 1: Broad Gauge 1851-1940", "Hugh Hughes", "Continental Railway Circle", 1990, "en",
             "인도 광궤 증기기관차 형식사 1부 — 페어리 퀸 등 초기 도입기.",
             "AbeBooks 서지", isbn="0950346985"),
-        ref("book", "Indian Locomotives, Part 3: Narrow Gauge 1863–1940", "Hugh Hughes", "Continental Railway Circle", 1994, "en",
+        ref("book", "Indian Locomotives, Part 3: Narrow Gauge 1863-1940", "Hugh Hughes", "Continental Railway Circle", 1994, "en",
             "협궤 — 다르질링 B형.", "AbeBooks 서지", isbn="0952165503"),
-        ref("book", "Indian Locomotives, Part 4: 1941–1990", "Hugh Hughes", "Continental Railway Circle", 1996, "en",
+        ref("book", "Indian Locomotives, Part 4: 1941-1990", "Hugh Hughes", "Continental Railway Circle", 1996, "en",
             "전후 표준형 WP·WG.", "AbeBooks 서지", isbn="0952165511"),
     ],
     "ZA": [
-        ref("book", "Steam Locomotives of the South African Railways, Vol. 1: 1859–1910", "D. F. Holland", "David & Charles, Newton Abbot", 1971, "en",
+        ref("book", "Steam Locomotives of the South African Railways, Vol. 1: 1859-1910", "D. F. Holland", "David & Charles, Newton Abbot", 1971, "en",
             "남아공 증기기관차 표준 형식사 1권.", "Amazon 서지", isbn="9780715353820"),
-        ref("book", "Steam Locomotives of the South African Railways, Vol. 2: 1910–1955", "D. F. Holland", "David & Charles, Newton Abbot", 1972, "en",
+        ref("book", "Steam Locomotives of the South African Railways, Vol. 2: 1910-1955", "D. F. Holland", "David & Charles, Newton Abbot", 1972, "en",
             "2권 — 15F·GL·25NC 등 20세기 형식.", "en.wikipedia 'South African Class 25' 문헌목록", isbn="978-0-7153-5427-8"),
         ref("book", "Locomotives of the South African Railways: A Concise Guide", "Leith Paxton, David Bourne", "Struik, Cape Town", 1985, "en",
             "SAR 전 형식 요약 편람.", "en.wikipedia 문헌목록 / AbeBooks", isbn="0869772112"),
@@ -197,7 +197,7 @@ COUNTRY_REFS = {
             "남아공 증기 말기(1980년대)의 기록.", "en.wikipedia 문헌목록", isbn="0715386387"),
     ],
     "AU": [
-        ref("book", "Locomotives of Australia 1850s–2010", "Leon Oberg", "Rosenberg Publishing, Kenthurst NSW", 2010, "en",
+        ref("book", "Locomotives of Australia 1850s-2010", "Leon Oberg", "Rosenberg Publishing, Kenthurst NSW", 2010, "en",
             "호주 전 주(州) 기관차 편람 5판.", "en.wikipedia 'NSW C38 class' 문헌목록", isbn="9781921719011"),
     ],
     "CA": [
@@ -207,7 +207,7 @@ COUNTRY_REFS = {
             "CN 증기기관차 형식사 — U-1-f 포함.", "Yesterday's Muse 서지"),
     ],
     "CH": [
-        ref("book", "Der Dampfbetrieb der schweizerischen Eisenbahnen 1847–1966", "Alfred Moser (4. Aufl. bearb. Paul Winter u. a.)", "Birkhäuser, Basel", 1967, "de",
+        ref("book", "Der Dampfbetrieb der schweizerischen Eisenbahnen 1847-1966", "Alfred Moser (4. Aufl. bearb. Paul Winter u. a.)", "Birkhäuser, Basel", 1967, "de",
             "스위스 전 철도의 증기기관차를 망라한 결정판(4판). E 3/3·HG 3/4 수록.",
             "ZVAB/AbeBooks 서지(1967, 4. Aufl.)"),
     ],
@@ -253,7 +253,7 @@ _TNS_CARPENTER = _tns("André Chapelon, Locomotive Engineer: A Survey of his Wor
                       "10.1179/tns.1986.001", "샤플롱의 설계 전반을 정리한 학회 심포지엄 논문.")
 _TNS_COMPOUND3 = _tns("The Compound Locomotive, Part III", "J. T. van Riemsdijk", 45, "45–54", 1972,
                       "10.1179/tns.1972.003", "복식 기관차사 3부 — 샤플롱 시대의 복식 설계 (1부 1876–1901, 2부 1901–1921 는 별도 논문).")
-_TNS_CRAMPTON1 = _tns("The Crampton Locomotive in England: Part I — The Outside Cylinder Rear-Driver Pattern", "P. C. Dewhurst",
+_TNS_CRAMPTON1 = _tns("The Crampton Locomotive in England: Part I - The Outside Cylinder Rear-Driver Pattern", "P. C. Dewhurst",
                       30, "99–113", 1955, "10.1179/tns.1955.008", "크램프턴식(후방 단동륜) 기관차 연구 1부.")
 _TNS_CRAMPTON2 = _tns("The Crampton Locomotive: Part II", "P. C. Dewhurst", 30, "115–139", 1955,
                       "10.1179/tns.1955.009", "크램프턴식 기관차 연구 2부.")
@@ -356,11 +356,11 @@ LOCO_REFS = {
     "us-nyc-hudson": [
         ref("book", "Thoroughbreds: New York Central's 4-6-4 Hudson", "Alvin F. Staufer, Edward L. May", "A. F. Staufer, Medina OH", 1974, "en",
             "허드슨형 단행본 — J-1·J-3a·드레이퍼스 유선형 10량.", "en.wikipedia 'New York Central Hudson' 문헌목록", isbn="978-0944513033"),
-        ref("book", "Steam Power of the New York Central System, Volume 1: Modern Power 1915–1955", "Alvin F. Staufer", "Standard Print & Publishing", 1961, "en",
+        ref("book", "Steam Power of the New York Central System, Volume 1: Modern Power 1915-1955", "Alvin F. Staufer", "Standard Print & Publishing", 1961, "en",
             "", "en.wikipedia 문헌목록"),
     ],
     "us-prr-k4": [
-        ref("book", "Pennsy Power: Steam and Electric Locomotives of the Pennsylvania Railroad, 1900–1957", "Alvin F. Staufer", "Standard Print & Publishing", 1962, "en",
+        ref("book", "Pennsy Power: Steam and Electric Locomotives of the Pennsylvania Railroad, 1900-1957", "Alvin F. Staufer", "Standard Print & Publishing", 1962, "en",
             "PRR 동력차의 고전(LCCN 62-20878).", "en.wikipedia 'PRR class K4' 문헌목록"),
         ref("book", "The Many Faces of the Pennsy K-4", "Bert Pennypacker, Alvin F. Staufer", "N.J. International", 1984, "en",
             "", "en.wikipedia 문헌목록", isbn="0-934088-13-6"),
@@ -380,7 +380,7 @@ LOCO_REFS = {
     ],
     # 독일
     "de-adler": [
-        ref("book", "Der Adler – Deutschlands berühmteste Lokomotive (Objektgeschichten aus dem DB Museum, Band 2)",
+        ref("book", "Der Adler - Deutschlands berühmteste Lokomotive (Objektgeschichten aus dem DB Museum, Band 2)",
             "DB Museum Nürnberg, Jürgen Franzke (Hrsg.)", "Tümmel, Nürnberg", 2011, "de",
             "소장 박물관의 공식 객체사.", "de.wikipedia 문헌목록", isbn="978-3-940594-23-5"),
         ref("book", "Stephenson's Locomotive auf der Ludwigs-Eisenbahn von Nuernberg nach Fuerth", "Georg Rebenstein", "Nürnberg", 1836, "de",
@@ -395,14 +395,14 @@ LOCO_REFS = {
             "동독 시각의 01형(Reko 포함).", "de.wikipedia 문헌목록", isbn="3-344-70769-8"),
     ],
     "de-drg-05": [
-        ref("book", "Baureihe 05 – schnellste Dampflok der Welt. Die Geschichte einer Stromlinienlokomotive der dreißiger Jahre",
+        ref("book", "Baureihe 05 - schnellste Dampflok der Welt. Die Geschichte einer Stromlinienlokomotive der dreißiger Jahre",
             "Alfred B. Gottwaldt (mit Eduard Bündgen)", "Franckh, Stuttgart", 1981, "de",
             "05형과 1936년 200.4km/h 기록.", "de.wikipedia 문헌목록", isbn="3-440-04967-1"),
         ref("book", "Die Baureihe 05 (Deutsche Dampflokomotiven Bd. 12)", "Jürgen Quellmalz", "Eisenbahn-Kurier Verlag, Freiburg", 1978, "de",
             "", "de.wikipedia 문헌목록", isbn="3-88255-105-4"),
     ],
     "de-drg-52": [
-        ref("book", "Deutsche Kriegslokomotiven 1939–1945", "Alfred B. Gottwaldt", "transpress, Stuttgart", 1996, "de",
+        ref("book", "Deutsche Kriegslokomotiven 1939-1945", "Alfred B. Gottwaldt", "transpress, Stuttgart", 1996, "de",
             "전시표준형(52·42) 개발사.", "de.wikipedia 문헌목록", isbn="3-344-71032-X"),
         ref("book", "Geschichte der Kriegslokomotiven. Reihe 52 und Reihe 42", "Helmut Griebl, Hansjürgen Wenzel", "J. O. Slezak, Wien", 1971, "de",
             "", "de.wikipedia 문헌목록", isbn="3-900134-03-0"),
@@ -430,7 +430,7 @@ LOCO_REFS = {
     "fr-crampton": [
         ref("book", "La Locomotive Crampton (Les Carnets du Musée des arts et métiers)", "Clive Lamming (rédaction)", "Musée des arts et métiers (CNAM), Paris", None, "fr",
             "박물관 소장 크램프턴(동부철도 80호)의 해설 소책자(8쪽). 발행연도 미표기.",
-            "fr.wikipedia 문헌목록 / 박물관 PDF(carnet_crampton.pdf) 표지·서지", isbn="2908207427",
+            "fr.wikipedia 문헌목록 / 박물관 PDF(carnet_crampton.pdf) 표지와 서지", isbn="2908207427",
             url="http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf"),
         _TNS_CRAMPTON1, _TNS_CRAMPTON2,
     ],

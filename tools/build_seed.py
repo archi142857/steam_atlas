@@ -47,7 +47,7 @@ COUNTRIES = [
     ("CN", "중국", "China", "🇨🇳", 35.0, 105.0),
     ("IN", "인도", "India", "🇮🇳", 22.0, 79.0),
     ("ZA", "남아프리카", "South Africa", "🇿🇦", -29.0, 24.5),
-    ("RU", "러시아·소련", "Russia / USSR", "🇷🇺", 60.0, 90.0),
+    ("RU", "러시아와 소련", "Russia / USSR", "🇷🇺", 60.0, 90.0),
     ("PL", "폴란드", "Poland", "🇵🇱", 52.0, 19.5),
     ("AU", "호주", "Australia", "🇦🇺", -25.5, 134.0),
     ("CA", "캐나다", "Canada", "🇨🇦", 56.0, -106.0),
@@ -119,8 +119,8 @@ LIVERIES = [
     ("nswgr-green",          "NSWGR 그린",        "NSWGR Green",           "#1F5540"),
     ("vr-black",             "빅토리아 블랙",       "Victorian Railways Black", "#26292E"),
     # 로열 허드슨 표준 도색: 회색 보일러 + 검정 운전실·탄수차 + 터스컨 레드 판넬. 보일러가 지배색이라 회색 기준.
-    ("cpr-royal-hudson",     "CPR 로열 허드슨 그레이·터스컨 레드", "CPR Royal Hudson Gray / Tuscan Red", "#75797F"),
-    ("cn-green",             "CN 올리브 그린·검정", "Canadian National Olive Green / Black", "#1E4D3C"),
+    ("cpr-royal-hudson",     "CPR 로열 허드슨 그레이와 터스컨 레드", "CPR Royal Hudson Gray / Tuscan Red", "#75797F"),
+    ("cn-green",             "CN 올리브 그린과 검정", "Canadian National Olive Green / Black", "#1E4D3C"),
     ("sbb-black",            "스위스 블랙",        "Swiss Black",           "#24272C"),
     ("fcaf-black",           "파타고니아 블랙",     "Patagonian Black",      "#26292E"),
     ("fs-black",             "FS 블랙",           "Italian FS Black",      "#2C2E33"),
@@ -197,15 +197,15 @@ LIVERY_FAMILY_KO = {"black": "검정", "gray": "회색", "green": "녹색", "blu
 #   wheels    : 바퀴 중심·주행부
 # 확실한 것만 넣는다 — 띠·라이닝처럼 도식으로 못 그리는 것(N&W J 의 터스컨 레드 띠, SP 데이라이트의 검정 지붕)은 뺐다.
 LIVERY_ACCENTS = {
-    "cn-green":         ("boiler",    "#23262A", "CN 6060 (U-1-f): 보일러·연실은 검정, 치마·운전실·탄수차가 올리브 그린"),
-    "cpr-royal-hudson": ("cabTender", "#7A2E2A", "CPR 로열 허드슨 2860: 보일러 재킷 회색, 운전실·탄수차·치마는 터스컨 레드"),
-    "rocket-yellow":    ("chimney",   "#F2EFE8", "로켓호(1829, 과학박물관 원형·복제): 노란 차체에 흰 굴뚝(검은 테)"),
-    "drg-black":        ("wheels",    "#A3281E", "독일 국철 표준 도색: 검정 차체, 빨간 주행부·바퀴"),
-    "dr-green":         ("wheels",    "#A3281E", "DR 18 201: 녹색 차체, 빨간 주행부·바퀴"),
+    "cn-green":         ("boiler",    "#23262A", "CN 6060 (U-1-f): 보일러와 연실은 검정, 치마와 운전실, 탄수차가 올리브 그린"),
+    "cpr-royal-hudson": ("cabTender", "#7A2E2A", "CPR 로열 허드슨 2860: 보일러 재킷은 회색, 운전실과 탄수차, 치마는 터스컨 레드"),
+    "rocket-yellow":    ("chimney",   "#F2EFE8", "로켓호(1829, 과학박물관의 원형과 복제품): 노란 차체에 흰 굴뚝(검은 테)"),
+    "drg-black":        ("wheels",    "#A3281E", "독일 국철 표준 도색: 검정 차체, 빨간 주행부와 바퀴"),
+    "dr-green":         ("wheels",    "#A3281E", "DR 18 201: 녹색 차체, 빨간 주행부와 바퀴"),
     "soviet-green":     ("wheels",    "#A3281E", "P36: 녹색 차체(크림색 띠), 빨간 바퀴"),
     "soviet-black":     ("wheels",    "#A3281E", "소련 표준 도색: 검정 차체, 빨간 바퀴"),
     "cr-black":         ("wheels",    "#A3281E", "중국철도 표준 도색: 검정 차체, 빨간 바퀴 중심(흰 타이어)"),
-    "pkp-black":        ("wheels",    "#A3281E", "PKP 표준 도색: 검정 차체, 빨간 주행부·바퀴"),
+    "pkp-black":        ("wheels",    "#A3281E", "PKP 표준 도색: 검정 차체, 빨간 주행부와 바퀴"),
 }
 
 

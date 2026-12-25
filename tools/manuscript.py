@@ -85,7 +85,7 @@ ORIG_DISPLAY = {
     ("gb-trevithick-pendarren", "gaugeMm"): "4 ft 4 in",
     ("gb-trevithick-pendarren", "recordSpeedKmh"): "5 mph",
     ("gb-trevithick-pendarren", "weightT"): "5 tons",
-    ("gb-locomotion-1", "recordSpeedKmh"): "15–16 mph",
+    ("gb-locomotion-1", "recordSpeedKmh"): "15-16 mph",
     ("gb-locomotion-1", "weightT"): "6 tons 10 cwt",
     ("gb-lms-black5", "weightT"): "72.1 long tons",
     ("us-up-844", "weightT"): "907,890 lb",
@@ -95,8 +95,8 @@ ORIG_DISPLAY = {
     ("in-wg", "weightT"): "173 long tons 13 cwt",
     ("za-class25nc", "weightT"): "223 long tons",
     ("za-class15f", "weightT"): "108 long tons 12 cwt",
-    ("za-class25nc", "lengthMm"): "91 ft 6 9⁄16 in",
-    ("za-class15f", "lengthMm"): "73 ft 5 15⁄16 in",
+    ("za-class25nc", "lengthMm"): "91 ft 6 9/16 in",
+    ("za-class15f", "lengthMm"): "73 ft 5 15/16 in",
     ("za-classgl", "waterL"): "7,000 imp gal",
     ("cn-km", "weightT"): "192 long tons 14 cwt 2 qr",
     ("au-c38-3801", "weightT"): "196 tons",
@@ -224,6 +224,8 @@ def _check_numbering(m):
         errs.append(f"[{m['id']}] 출처 목록 번호가 1부터 이어지지 않는다: {listed}")
     if set(first) != set(listed):
         errs.append(f"[{m['id']}] 본문에 쓴 출처와 출처 목록이 다르다: {sorted(set(first) ^ set(listed))}")
+    if first != sorted(first):
+        errs.append(f"[{m['id']}] 출처 번호가 처음 나오는 차례가 1, 2, 3 순서가 아니다: {first}")
     unknown = [k for k in m["specs"] if k not in SPEC_ORDER]
     if unknown:
         errs.append(f"[{m['id']}] 앱이 모르는 제원 칸: {unknown}")
