@@ -140,7 +140,7 @@ class Dictionary {
     return null;
   }
 
-  /// 이름·별명·형식·번호·차륜 배치·설계자·운영사·제작사·태그 어디에든 친 글자가 있는 항목.
+  /// 이름, 별명, 형식, 번호, 차륜 배치, 설계자, 운영사, 제작사, 태그, 보존 상태 어디에든 친 글자가 있는 항목.
   /// '4-6-2' 는 '462' 로 쳐도 찾는다.
   static List<Locomotive> matches(Iterable<Locomotive> items, String typed) {
     final cho = isChoseongQuery(typed);

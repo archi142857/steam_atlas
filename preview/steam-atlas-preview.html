@@ -509,9 +509,12 @@ const initials=s=>[...s.normalize('NFC')].map(c=>{
   return n>=0?CHO[Math.floor(n/588)]:c===' '||c==='\t'?'':c.toLowerCase();
 }).join('');
 const onlyInitials=s=>/^[ㄱ-ㅎ]+$/.test(s.replace(/\s+/g,''));
+/** 보존 상태의 이름 말고도 찾아지게 하는 말. 운행하는 차량은 움직일 수 있으니 '동태 보존'으로도 찾는다 (Locomotive.searchIndex) */
+const ALSO={operational:['동태 보존','Operable','Preserved'],operable:['Preserved'],static:['Preserved']};
 for(const l of ALL){
   const words=[l.nameKo,l.nameEn,l.nicknameKo??'',l.nicknameEn??'',l.classDesignation??'',l.classDesignationEn??'',l.roadNumber??'',l.wheel.whyte,
-    l.wheel.typeName??'',l.designer??'',...l.operators,...l.builders,...l.tags,...(l.tagsEn||[])].join(' ').toLowerCase();
+    l.wheel.typeName??'',l.designer??'',...l.operators,...l.builders,...l.tags,...(l.tagsEn||[]),
+    ...STATUS[l.status],...(ALSO[l.status]||[])].join(' ').toLowerCase();
   l.typing=typingKey(words);
   l.initials=initials(words);
 }
