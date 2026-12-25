@@ -1,7 +1,11 @@
 {
  "schemaVersion": 2,
- "generated": "2026-10-23",
- "note": "Steam Atlas 76량 한영 항목 원고(자료조사 세션). 앱 locomotives.json 과 id 로 이어진다. 출처 번호는 항목마다 읽는 순서(뜻풀이→본문→제원→연혁→지금 있는 곳)로 다시 매겼다. head 는 표제란 값(앱 값에 정정안을 반영한 것), 근거 인용은 evidence.json, 앱 필드 정정안은 corrections.json.",
+ "generated": "2026-11-05",
+ "note": "Steam Atlas 76량 한영 항목 원고(자료조사 세션). 앱 locomotives.json 과 id 로 이어진다. 출처 번호는 항목마다 읽는 순서(뜻풀이→본문→제원→연혁→지금 있는 곳)로 다시 매겼다. head 는 표제란 값(앱 값에 정정안을 반영한 것), 근거 인용은 evidence.json, 앱 필드 정정안은 corrections.json. classDesignation 은 표제란 '형식' 칸 값({ko, en}, 형식이 없는 단일 기관차는 null). references 는 앱의 종합(general)·나라별(countries) 참고문헌을 한영 메모와 함께 옮긴 것.",
+ "classDesignationRule": {
+  "ko": "형식 칸(표제란 '형식')의 값. 한 형식에 속한 개체는 그 형식을 적는다. 영어는 '철도 약칭 + Class + 코드'(영국의 번호·이름 형식은 'GWR 6000 Class', 'LMS Princess Coronation Class'처럼 영국식 순서), 한국어는 '철도 약칭 + 코드 + 형'(이름 형식은 '급'). 로마자 약칭은 한국어에도 그대로 쓰고, 약칭이 없는 철도 이름은 우리말로 옮긴다(밀워키 로드, 빅토리아 철도, 중국철도). 한국 형식은 철도 이름 없이 '미카3형'. 형식이 없는 단일 기관차(초기 기관차, 단독 개조기 등)는 null.",
+  "en": "Value for the headword 'Class' field. An individual engine takes its class. English: railway abbreviation + Class + code (British numbered and named classes keep the British order, e.g. 'GWR 6000 Class', 'LMS Princess Coronation Class'). Korean: abbreviation + code + 형 (급 for named classes); Latin abbreviations are kept in Korean, railways without one are given in Korean. Korean classes carry no railway name. One-off engines with no class are null."
+ },
  "eras": [
   {
    "id": "pioneer",
@@ -266,8 +270,8 @@
    "id": "classic",
    "nameKo": "표준형",
    "nameEn": "Standard type",
-   "noteKo": "닫힌 운전실과 증기돔·모래돔을 갖춘 20세기의 일반적인 형태.",
-   "noteEn": "Closed cab with steam and sand domes, the common 20th-century form."
+   "noteKo": "닫힌 운전실에 증기돔과 모래돔을 갖춘 형태.",
+   "noteEn": "Closed cab with steam and sand domes."
   },
   {
    "id": "american",
@@ -475,6 +479,692 @@
    }
   }
  },
+ "references": {
+  "general": [
+   {
+    "kind": "book",
+    "author": "André Chapelon",
+    "title": "La locomotive à vapeur",
+    "publisher": "J.-B. Baillière et fils, Paris",
+    "year": 1938,
+    "lang": "fr",
+    "isbn": null,
+    "url": null,
+    "changed": [],
+    "noteKo": "샤플롱이 자신의 설계 원리를 정리한 증기기관차 설계서. 1938년 초판, 1952년 2판(648쪽)이 나왔고, 조지 카펜터의 영어 번역판이 2000년에 나왔다.",
+    "noteEn": "Chapelon's treatise setting out his principles of steam locomotive design: first edition 1938, second edition 1952 (648 pp.), English translation by George Carpenter 2000."
+   },
+   {
+    "kind": "book",
+    "author": "H. C. B. Rogers",
+    "title": "Chapelon: Genius of French Steam",
+    "publisher": "Ian Allan, London",
+    "year": 1972,
+    "lang": "en",
+    "isbn": "0711002819",
+    "url": null,
+    "changed": [],
+    "noteKo": "샤플롱의 평전이자 프랑스 증기기관차 설계의 역사. 프랑스어 번역판이 CNRS 출판부에서 나왔고, 크레시 출판사가 전자책으로 다시 냈다.",
+    "noteEn": "Biography of Chapelon and history of French steam design. A French translation was published by CNRS Éditions, and Crécy Publishing reissued the book as an ebook."
+   },
+   {
+    "kind": "book",
+    "author": "A. E. Durrant",
+    "title": "Garratt Locomotives of the World",
+    "publisher": "David & Charles, Newton Abbot",
+    "year": 1981,
+    "lang": "en",
+    "isbn": "0715376411",
+    "url": null,
+    "changed": [],
+    "noteKo": "세계의 가라트식 관절 기관차를 다룬 통사. 남아프리카 GL형이 들어 있다.",
+    "noteEn": "History of Garratt articulated locomotives worldwide, including the South African Class GL."
+   },
+   {
+    "kind": "book",
+    "author": "David Wardale",
+    "title": "The Red Devil and Other Tales from the Age of Steam",
+    "publisher": "D. Wardale, Inverness",
+    "year": 1998,
+    "lang": "en",
+    "isbn": "9780952999805",
+    "url": null,
+    "changed": [
+     "publisher"
+    ],
+    "noteKo": "증기기관차 기술자 데이비드 워데일의 책. 남아프리카 26형 '레드 데블' 개조와 중국 다퉁 공장에서 QJ형을 두고 한 작업을 기록했다. 2013년 캠던 출판사에서 다시 나왔다.",
+    "noteEn": "Steam engineer David Wardale's account of the South African Class 26 \"Red Devil\" rebuild and of his work on QJs at Datong Works in China; reissued by Camden in 2013."
+   },
+   {
+    "kind": "book",
+    "author": "Brian Hollingsworth, Arthur Cook",
+    "title": "Das Handbuch der Lokomotiven",
+    "publisher": "Bechtermünz/Weltbild, Augsburg",
+    "year": 1996,
+    "lang": "de",
+    "isbn": "3-86047-138-4",
+    "url": null,
+    "changed": [],
+    "noteKo": "세계의 여객용 증기기관차를 형식별로 소개한 책의 독일어판. 원서는 샐러맨더 출판사의 『The Illustrated Encyclopedia of the World's Steam Passenger Locomotives』다.",
+    "noteEn": "German edition of Salamander's Illustrated Encyclopedia of the World's Steam Passenger Locomotives, a class-by-class survey."
+   }
+  ],
+  "countries": {
+   "KR": [
+    {
+     "kind": "official",
+     "author": "철도청 편",
+     "title": "한국철도100년사",
+     "publisher": "철도청",
+     "year": 1999,
+     "lang": "ko",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "철도청이 펴낸 1899–1999년 한국 철도의 공식 역사. 기관차의 도입과 형식 변화를 다룬다.",
+     "noteEn": "Official history of Korean railways from 1899 to 1999, published by the Korean National Railroad; covers the acquisition of locomotives and changes of class."
+    },
+    {
+     "kind": "book",
+     "author": "이용상·임병국·정병현·轟博志·윤동희·배은선·최석중·김종만",
+     "title": "한국 철도의 역사와 발전 1",
+     "publisher": "북갤러리",
+     "year": 2011,
+     "lang": "ko",
+     "isbn": "9788964950234",
+     "url": null,
+     "changed": [],
+     "noteKo": "한국 철도의 역사와 영향, 문화, 인물을 다룬 연구서(전 3권 가운데 1권, 445쪽).",
+     "noteEn": "Study of the history, influence, culture and people of Korean railways (volume 1 of 3, 445 pp.)."
+    },
+    {
+     "kind": "official",
+     "author": "朝鮮総督府鉄道局",
+     "title": "朝鮮鉄道史 第1巻",
+     "publisher": "朝鮮総督府鉄道局",
+     "year": 1929,
+     "lang": "ja",
+     "isbn": null,
+     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000000763694",
+     "changed": [],
+     "noteKo": "조선총독부 철도국이 펴낸 조선 철도사의 1권. 경인선 개통 무렵의 건설과 모가형·터우형 같은 초기 기관차의 도입을 다룬다. 일본 국립국회도서관 디지털 컬렉션에서 볼 수 있다.",
+     "noteEn": "Volume 1 of the history of the railways of Korea published by the Railway Bureau of the Government-General, covering construction around the opening of the Gyeongin Line and the arrival of early engines such as the Moga and Teou. Viewable in the National Diet Library Digital Collections."
+    },
+    {
+     "kind": "book",
+     "author": "鮮交会 編",
+     "title": "朝鮮交通史 (本編·資料編)",
+     "publisher": "鮮交会, 東京",
+     "year": 1986,
+     "lang": "ja",
+     "isbn": null,
+     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001816992",
+     "changed": [],
+     "noteKo": "조선총독부 철도국 출신자 모임인 선교회가 엮은 조선 철도의 역사(본편)와 자료집(자료편). 미카형·파시형 등 형식별 배치와 제원 자료가 들어 있다.",
+     "noteEn": "History and source volume on the railways of colonial Korea compiled by the Senkōkai, an association of former Railway Bureau staff, with allocation and specification data by class (Mika, Pashi and others)."
+    },
+    {
+     "kind": "official",
+     "author": "철도차량기술검정단 한국철도차량 100년사 편찬위원회 편",
+     "title": "한국철도차량100년사",
+     "publisher": "철도차량기술검정단",
+     "year": 1999,
+     "lang": "ko",
+     "isbn": null,
+     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-Ia1000033298",
+     "changed": [],
+     "noteKo": "1899–1999년 한국 철도차량의 역사(1,582쪽). 1.2장이 증기기관차를 다룬다.",
+     "noteEn": "History of Korean railway rolling stock from 1899 to 1999 (1,582 pp.); chapter 1.2 covers steam locomotives."
+    },
+    {
+     "kind": "thesis",
+     "author": "하은하",
+     "title": "근대문화유산 경의선장단역증기기관차의 보존에 관한 연구 : 문화유산적 가치와 보존방침을 중심으로",
+     "publisher": "경기대학교 전통예술대학원 (석사학위논문)",
+     "year": 2008,
+     "lang": "ko",
+     "isbn": null,
+     "url": "https://dl.nanet.go.kr/SearchDetailView.do?cn=KDMT1200848550",
+     "changed": [],
+     "noteKo": "경의선 장단역 증기기관차(국가등록문화유산)의 보존 원칙을 다룬 석사 논문. 한국에 남은 증기기관차를 문화유산으로 보는 관점을 보여 준다.",
+     "noteEn": "Master's thesis on conservation principles for the Jangdan Station steam locomotive on the Gyeongui Line, a Registered Cultural Heritage; it takes a heritage view of Korea's surviving steam locomotives."
+    }
+   ],
+   "JP": [
+    {
+     "kind": "book",
+     "author": "髙木宏之",
+     "title": "国鉄蒸気機関車史",
+     "publisher": "ネコ・パブリッシング",
+     "year": 2015,
+     "lang": "ja",
+     "isbn": "978-4-7770-5379-7",
+     "url": null,
+     "changed": [],
+     "noteKo": "국철 증기기관차의 설계와 표준화를 다룬 통사. 도면과 당시 기록을 바탕으로 썼다.",
+     "noteEn": "History of the design and standardization of JNR steam locomotives, based on works drawings and contemporary records."
+    },
+    {
+     "kind": "book",
+     "author": "臼井茂信",
+     "title": "機関車の系譜図 1〜4",
+     "publisher": "交友社",
+     "year": 1972,
+     "lang": "ja",
+     "isbn": null,
+     "url": "https://ndlsearch.ndl.go.jp/books/R100000039-I12655624",
+     "changed": [],
+     "noteKo": "일본 증기기관차의 형식 계보를 정리한 책(전 4권, 1972–1978).",
+     "noteEn": "Four-volume genealogy of Japanese steam locomotive classes (1972–1978)."
+    },
+    {
+     "kind": "book",
+     "author": "国鉄SL図面編集委員会 編",
+     "title": "日本国有鉄道蒸気機関車設計図面集",
+     "publisher": "原書房",
+     "year": 1976,
+     "lang": "ja",
+     "isbn": null,
+     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001144266",
+     "changed": [],
+     "noteKo": "국철 증기기관차의 설계 도면을 모은 책. 제원을 도면에서 확인할 수 있다.",
+     "noteEn": "Collection of JNR steam locomotive design drawings, from which dimensions can be checked."
+    },
+    {
+     "kind": "official",
+     "author": "日本国有鉄道",
+     "title": "日本国有鉄道百年史 (全19巻)",
+     "publisher": "日本国有鉄道",
+     "year": 1969,
+     "lang": "ja",
+     "isbn": null,
+     "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000001167808",
+     "changed": [],
+     "noteKo": "일본국유철도가 1969–1974년에 펴낸 공식 백년사(전 19권). 1997년 세이잔도 서점에서 복각판이 나왔다.",
+     "noteEn": "Official centenary history of Japanese National Railways in 19 volumes, published 1969–1974; a facsimile edition was issued by Seizandō Shoten in 1997."
+    },
+    {
+     "kind": "book",
+     "author": "『旅と鉄道』編集部",
+     "title": "国鉄制式蒸気機関車のプロフィール",
+     "publisher": "イカロス出版",
+     "year": 2024,
+     "lang": "ja",
+     "isbn": "9784802214223",
+     "url": null,
+     "changed": [],
+     "noteKo": "일본 국철 증기기관차를 형식별로 해설한 책(144쪽). 9600·8620·C11·D51·C57·C58·C62형 등의 제조사, 개조, 보존 차량을 다룬다.",
+     "noteEn": "Class-by-class profiles of JNR steam locomotives (9600, 8620, C11, D51, C57, C58, C62 and others), covering builders, rebuilds and preserved engines (144 pp.)."
+    }
+   ],
+   "GB": [
+    {
+     "kind": "book",
+     "author": "RCTS (E. V. Fry, ed.)",
+     "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
+     "publisher": "Railway Correspondence and Travel Society",
+     "year": 1973,
+     "lang": "en",
+     "isbn": null,
+     "url": null,
+     "changed": [
+      "year",
+      "author"
+     ],
+     "noteKo": "RCTS의 LNER 기관차 형식사 2A권. A1–A10 퍼시픽형을 다루고 차량별 이력을 싣는다.",
+     "noteEn": "Part 2A of the RCTS history of LNER locomotives, covering the A1 to A10 Pacific classes with individual engine histories."
+    },
+    {
+     "kind": "book",
+     "author": "RCTS",
+     "title": "The Locomotives of the Great Western Railway, Part 8: Modern Passenger Classes",
+     "publisher": "Railway Correspondence and Travel Society",
+     "year": 1953,
+     "lang": "en",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "RCTS의 GWR 기관차 형식사 8권. 킹급을 비롯한 4-6-0·4-4-2·4-6-2 형식을 다룬다. 1960년에 2판이 나왔다.",
+     "noteEn": "Part 8 of the RCTS history of GWR locomotives, covering the 4-6-0, 4-4-2 and 4-6-2 classes, including the Kings. A second edition appeared in 1960."
+    },
+    {
+     "kind": "book",
+     "author": "O. S. Nock",
+     "title": "The British Steam Railway Locomotive 1925–1965",
+     "publisher": "Ian Allan, London",
+     "year": 1966,
+     "lang": "en",
+     "isbn": "0711001251",
+     "url": null,
+     "changed": [],
+     "noteKo": "1925–1965년 영국 증기기관차의 통사. 애런스가 쓴 1825–1925년 편을 잇는다. 1983년에 다시 나왔다.",
+     "noteEn": "History of British steam locomotives from 1925 to 1965, continuing Ahrons's volume on 1825–1925; reissued in 1983."
+    },
+    {
+     "kind": "book",
+     "author": "E. L. Ahrons",
+     "title": "The British Steam Railway Locomotive 1825–1925",
+     "publisher": "Locomotive Publishing Co., London",
+     "year": 1927,
+     "lang": "en",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "영국 증기기관차의 첫 100년(1825–1925)을 다룬 통사. 1927년에 처음 나왔다.",
+     "noteEn": "History of the first hundred years of British steam locomotives, 1825–1925; first published in 1927."
+    }
+   ],
+   "US": [
+    {
+     "kind": "book",
+     "author": "William L. Withuhn",
+     "title": "American Steam Locomotives: Design and Development, 1880–1960",
+     "publisher": "Indiana University Press, Bloomington",
+     "year": 2019,
+     "lang": "en",
+     "isbn": "978-0-253-03933-0",
+     "url": null,
+     "changed": [],
+     "noteKo": "스미스소니언 박물관 큐레이터였던 저자가 쓴 1880–1960년 미국 증기기관차의 설계사. 인디애나 대학 출판부에서 나왔다.",
+     "noteEn": "History of American steam locomotive design from 1880 to 1960 by a former Smithsonian curator, published by Indiana University Press."
+    },
+    {
+     "kind": "book",
+     "author": "George H. Drury",
+     "title": "Guide to North American Steam Locomotives",
+     "publisher": "Kalmbach Books, Waukesha",
+     "year": 1993,
+     "lang": "en",
+     "isbn": "9780890242063",
+     "url": null,
+     "changed": [],
+     "noteKo": "북미의 증기기관차를 철도 회사별로 정리한 편람(454쪽). 캐나다 철도도 들어 있다. 2015년에 개정 2판이 나왔다.",
+     "noteEn": "Railroad-by-railroad guide to North American steam locomotives (454 pp.), including Canadian railways; a revised second edition appeared in 2015."
+    },
+    {
+     "kind": "book",
+     "author": "William W. Kratville, Harold E. Ranks",
+     "title": "Motive Power of the Union Pacific",
+     "publisher": "Barnhart Press, Omaha",
+     "year": 1960,
+     "lang": "en",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "유니언 퍼시픽 철도의 동력차 전반을 다룬 책(300쪽). 빅보이와 FEF 계열의 배경을 다룬다.",
+     "noteEn": "Survey of Union Pacific motive power (300 pp.), with background to the Big Boy and FEF classes."
+    }
+   ],
+   "DE": [
+    {
+     "kind": "book",
+     "author": "Manfred Weisbrod, Hans Müller, Wolfgang Petznick",
+     "title": "Dampflokarchiv, Band 1",
+     "publisher": "transpress VEB Verlag für Verkehrswesen, Berlin",
+     "year": 1976,
+     "lang": "de",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "독일 증기기관차 형식 자료집(전 4권)의 1권. 급행·여객용 기관차를 다룬다.",
+     "noteEn": "Volume 1 of a four-volume reference on German steam locomotive classes, covering express and passenger engines."
+    },
+    {
+     "kind": "book",
+     "author": "Manfred Weisbrod, Dieter Bäzold, Horst J. Obermayer",
+     "title": "Das große Typenbuch deutscher Lokomotiven",
+     "publisher": "transpress",
+     "year": null,
+     "lang": "de",
+     "isbn": "3-344-70751-5",
+     "url": null,
+     "changed": [],
+     "noteKo": "독일 기관차의 형식 편람.",
+     "noteEn": "Handbook of German locomotive classes."
+    }
+   ],
+   "FR": [
+    {
+     "kind": "book",
+     "author": "Clive Lamming",
+     "title": "L'Âge d'or de la traction vapeur en France (1900/1950)",
+     "publisher": "Éditions Atlas",
+     "year": 2005,
+     "lang": "fr",
+     "isbn": "2-8302-2144-3",
+     "url": null,
+     "changed": [],
+     "noteKo": "1900–1950년 프랑스 증기 견인의 개설. 231 E를 비롯한 북부·PO·PLM 철도 형식의 배경을 다룬다.",
+     "noteEn": "General account of French steam traction from 1900 to 1950, with background on the Nord, PO and PLM classes, including the 231 E."
+    },
+    {
+     "kind": "book",
+     "author": "Jacques Payen (avec Bernard Escudié, Jean-Marc Combe)",
+     "title": "La Machine locomotive en France : des origines au milieu du XIXe siècle",
+     "publisher": "Presses universitaires de Lyon / Éditions du CNRS, Lyon–Paris",
+     "year": 1988,
+     "lang": "fr",
+     "isbn": "9782729703394",
+     "url": null,
+     "changed": [],
+     "noteKo": "19세기 중반까지 프랑스 초기 증기기관차의 역사를 다룬 학술서. 크램프턴 기관차가 쓰이던 시대의 배경을 다룬다.",
+     "noteEn": "Scholarly history of early French steam locomotives up to the mid-19th century, giving the background to the Crampton era."
+    }
+   ],
+   "PL": [
+    {
+     "kind": "book",
+     "author": "Bogdan Pokropiński",
+     "title": "Parowozy normalnotorowe produkcji polskiej",
+     "publisher": "Wydawnictwa Komunikacji i Łączności (WKŁ), Warszawa",
+     "year": null,
+     "lang": "pl",
+     "isbn": "978-83-206-1617-0",
+     "url": "https://www.wkl.com.pl/parowozy-normalnotorowe-produkcji-polskiej,1,1,437",
+     "changed": [
+      "year"
+     ],
+     "noteKo": "폴란드에서 만든 표준궤 증기기관차 총람(292쪽). Pm36형(112쪽), Ol49형(157쪽), Ty51형(161쪽)이 들어 있다.",
+     "noteEn": "Survey of standard-gauge steam locomotives built in Poland (292 pp.), including the Pm36 (p. 112), Ol49 (p. 157) and Ty51 (p. 161)."
+    },
+    {
+     "kind": "book",
+     "author": "Paweł Terczyński",
+     "title": "Atlas parowozów",
+     "publisher": "Poznański Klub Modelarzy Kolejowych, Poznań",
+     "year": 2003,
+     "lang": "pl",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "PKP 증기기관차의 형식 도감.",
+     "noteEn": "Illustrated atlas of PKP steam locomotive classes."
+    },
+    {
+     "kind": "book",
+     "author": "Jan Piwowoński",
+     "title": "Parowozy kolei polskich",
+     "publisher": "WKŁ, Warszawa",
+     "year": 1978,
+     "lang": "pl",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "폴란드 철도 증기기관차의 통사.",
+     "noteEn": "History of steam locomotives on Polish railways."
+    }
+   ],
+   "RU": [
+    {
+     "kind": "book",
+     "author": "В. А. Раков",
+     "title": "Локомотивы отечественных железных дорог (1845–1955 гг.)",
+     "publisher": "Транспорт, Москва",
+     "year": 1995,
+     "lang": "ru",
+     "isbn": "5-277-00821-7",
+     "url": null,
+     "changed": [],
+     "noteKo": "러시아·소련 기관차를 형식별로 정리한 편람(2판, 564쪽). E형, P36형, L형, AA20형이 모두 들어 있다.",
+     "noteEn": "Class-by-class reference on Russian and Soviet locomotives (2nd ed., 564 pp.), covering the E, P36, L and AA20."
+    },
+    {
+     "kind": "book",
+     "author": "Anthony J. Heywood, Ian D. C. Button",
+     "title": "Soviet Locomotive Types: The Union Legacy",
+     "publisher": "Luddenden Press / Frank Stenvall",
+     "year": 1995,
+     "lang": "en",
+     "isbn": "9172661321",
+     "url": null,
+     "changed": [],
+     "noteKo": "1,520 mm 궤간 기관차의 전 형식과 1992년 1월 기준 보존 현황을 정리한 영어 책.",
+     "noteEn": "English-language list of every 1,520 mm gauge locomotive class, with preservation status as of January 1992."
+    },
+    {
+     "kind": "book",
+     "author": "J. N. Westwood",
+     "title": "Soviet Locomotive Technology During Industrialization, 1928–1952",
+     "publisher": "Macmillan, London",
+     "year": 1982,
+     "lang": "en",
+     "isbn": "0333275160",
+     "url": null,
+     "changed": [],
+     "noteKo": "소련 공업화 시기의 기관차 기술사(영어 학술서). AA20의 실험과 표준화 정책을 다룬다.",
+     "noteEn": "Scholarly history of Soviet locomotive technology during industrialization, covering the AA20 experiment and standardization policy."
+    }
+   ],
+   "CN": [
+    {
+     "kind": "book",
+     "author": "严介生 编",
+     "title": "中国蒸汽机车世纪集影 (1876–2001)",
+     "publisher": "中国铁道出版社, 北京",
+     "year": 2001,
+     "lang": "zh",
+     "isbn": "9787113041472",
+     "url": "https://book.douban.com/subject/1434767/",
+     "changed": [],
+     "noteKo": "1876–2001년 중국 증기기관차를 사진으로 정리한 형식집(288쪽). QJ·JS·SY·JF·KF형이 들어 있다.",
+     "noteEn": "Photographic survey of Chinese steam locomotives, 1876–2001 (288 pp.), including the QJ, JS, SY, JF and KF classes."
+    }
+   ],
+   "IN": [
+    {
+     "kind": "book",
+     "author": "Hugh Hughes",
+     "title": "Indian Locomotives, Part 1: Broad Gauge 1851–1940",
+     "publisher": "Continental Railway Circle",
+     "year": 1990,
+     "lang": "en",
+     "isbn": "0950346985",
+     "url": null,
+     "changed": [],
+     "noteKo": "인도 광궤 증기기관차 형식사 1권(1851–1940). 페어리 퀸 같은 초기 수입 기관차를 다룬다.",
+     "noteEn": "Part 1 of a history of Indian broad gauge steam classes (1851–1940), covering early imports such as Fairy Queen."
+    },
+    {
+     "kind": "book",
+     "author": "Hugh Hughes",
+     "title": "Indian Locomotives, Part 3: Narrow Gauge 1863–1940",
+     "publisher": "Continental Railway Circle",
+     "year": 1994,
+     "lang": "en",
+     "isbn": "0952165503",
+     "url": null,
+     "changed": [],
+     "noteKo": "인도 협궤 증기기관차 형식사(1863–1940). 다르질링 히말라야 철도 B형이 들어 있다.",
+     "noteEn": "Volume on Indian narrow gauge steam classes (1863–1940), including the Darjeeling Himalayan Railway B class."
+    },
+    {
+     "kind": "book",
+     "author": "Hugh Hughes",
+     "title": "Indian Locomotives, Part 4: 1941–1990",
+     "publisher": "Continental Railway Circle",
+     "year": 1996,
+     "lang": "en",
+     "isbn": "0952165511",
+     "url": null,
+     "changed": [],
+     "noteKo": "인도 증기기관차 형식사 4권(1941–1990). 전후 표준형 WP형과 WG형을 다룬다.",
+     "noteEn": "Part 4 of a history of Indian steam classes (1941–1990), covering the post-war standard classes WP and WG."
+    }
+   ],
+   "ZA": [
+    {
+     "kind": "book",
+     "author": "D. F. Holland",
+     "title": "Steam Locomotives of the South African Railways, Vol. 1: 1859–1910",
+     "publisher": "David & Charles, Newton Abbot",
+     "year": 1971,
+     "lang": "en",
+     "isbn": "9780715353820",
+     "url": null,
+     "changed": [],
+     "noteKo": "남아프리카 철도 증기기관차 형식사 1권(1859–1910).",
+     "noteEn": "Volume 1 of a history of South African Railways steam locomotives (1859–1910)."
+    },
+    {
+     "kind": "book",
+     "author": "D. F. Holland",
+     "title": "Steam Locomotives of the South African Railways, Vol. 2: 1910–1955",
+     "publisher": "David & Charles, Newton Abbot",
+     "year": 1972,
+     "lang": "en",
+     "isbn": "978-0-7153-5427-8",
+     "url": null,
+     "changed": [],
+     "noteKo": "남아프리카 철도 증기기관차 형식사 2권(1910–1955). 15F·GL·25NC형 등 20세기 형식을 다룬다.",
+     "noteEn": "Volume 2 of a history of South African Railways steam locomotives (1910–1955), covering 20th-century classes including the 15F, GL and 25NC."
+    },
+    {
+     "kind": "book",
+     "author": "Leith Paxton, David Bourne",
+     "title": "Locomotives of the South African Railways: A Concise Guide",
+     "publisher": "Struik, Cape Town",
+     "year": 1985,
+     "lang": "en",
+     "isbn": "0869772112",
+     "url": null,
+     "changed": [],
+     "noteKo": "남아프리카 철도 기관차 전 형식을 짧게 정리한 편람.",
+     "noteEn": "Concise guide to every South African Railways locomotive class."
+    },
+    {
+     "kind": "book",
+     "author": "A. E. Durrant",
+     "title": "Twilight of South African Steam",
+     "publisher": "David & Charles, Newton Abbot",
+     "year": 1989,
+     "lang": "en",
+     "isbn": "0715386387",
+     "url": null,
+     "changed": [],
+     "noteKo": "1980년대 남아프리카 증기기관차의 마지막 시기를 기록한 책.",
+     "noteEn": "Record of the final years of South African steam in the 1980s."
+    }
+   ],
+   "AU": [
+    {
+     "kind": "book",
+     "author": "Leon Oberg",
+     "title": "Locomotives of Australia 1850s–2010",
+     "publisher": "Rosenberg Publishing, Kenthurst NSW",
+     "year": 2010,
+     "lang": "en",
+     "isbn": "9781921719011",
+     "url": null,
+     "changed": [],
+     "noteKo": "호주 모든 주의 기관차를 다룬 편람(5판).",
+     "noteEn": "Guide to the locomotives of every Australian state (5th edition)."
+    }
+   ],
+   "CA": [
+    {
+     "kind": "book",
+     "author": "Omer Lavallée (with Archie Williamson)",
+     "title": "Canadian Pacific Steam Locomotives",
+     "publisher": "Railfare, Toronto",
+     "year": 1985,
+     "lang": "en",
+     "isbn": "0919130348",
+     "url": null,
+     "changed": [
+      "author"
+     ],
+     "noteKo": "캐나다 태평양 철도의 증기기관차 전 형식사. 로열 허드슨(H1c–H1e)이 들어 있다.",
+     "noteEn": "History of every Canadian Pacific steam class, including the Royal Hudsons (H1c–H1e)."
+    },
+    {
+     "kind": "book",
+     "author": "Anthony Clegg, Ray Corley",
+     "title": "Canadian National Steam Power",
+     "publisher": "Railfare, Montreal",
+     "year": 1969,
+     "lang": "en",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "캐나다 국철의 증기기관차 형식사. U-1-f형이 들어 있다.",
+     "noteEn": "History of Canadian National steam classes, including the U-1-f."
+    }
+   ],
+   "CH": [
+    {
+     "kind": "book",
+     "author": "Alfred Moser (4. Aufl. bearb. Paul Winter u. a.)",
+     "title": "Der Dampfbetrieb der schweizerischen Eisenbahnen 1847–1966",
+     "publisher": "Birkhäuser, Basel",
+     "year": 1967,
+     "lang": "de",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "스위스 모든 철도의 증기기관차를 다룬 책(4판, 1967). E 3/3형과 HG 3/4형이 들어 있다.",
+     "noteEn": "Survey of steam locomotives on all Swiss railways (4th edition, 1967), including the E 3/3 and HG 3/4."
+    }
+   ],
+   "AR": [
+    {
+     "kind": "book",
+     "author": "Sergio Sepiurka, Jorge Miglioli",
+     "title": "La Trochita. Un viaje en el tiempo y la distancia en el Viejo Expreso Patagónico",
+     "publisher": null,
+     "year": 2001,
+     "lang": "es",
+     "isbn": null,
+     "url": null,
+     "changed": [
+      "publisher"
+     ],
+     "noteKo": "에스켈선 750 mm 협궤의 역사와 증언, 앞날을 다룬 책.",
+     "noteEn": "History, testimonies and outlook of the 750 mm gauge Esquel line."
+    },
+    {
+     "kind": "book",
+     "author": "Paul Theroux",
+     "title": "The Old Patagonian Express",
+     "publisher": "Houghton Mifflin, Boston",
+     "year": 1979,
+     "lang": "en",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "폴 서루가 이 노선을 타고 에스켈까지 가는 여정으로 끝나는 여행기. 1979년에 처음 나왔다.",
+     "noteEn": "Paul Theroux's travel book, which ends with a ride on this line to Esquel; first published in 1979."
+    }
+   ],
+   "IT": [
+    {
+     "kind": "book",
+     "author": "Giovanni Cornolò",
+     "title": "Locomotive a vapore FS",
+     "publisher": "Ermanno Albertelli, Parma",
+     "year": 1998,
+     "lang": "it",
+     "isbn": null,
+     "url": null,
+     "changed": [],
+     "noteKo": "FS 증기기관차 전 형식을 다룬 책(2판, 608쪽). 2014년에 여러 권으로 나뉘어 다시 나왔다.",
+     "noteEn": "Survey of every FS steam class (2nd edition, 608 pp.); reissued in several volumes in 2014."
+    },
+    {
+     "kind": "book",
+     "author": "P. M. Kalla-Bishop",
+     "title": "Italian State Railways Steam Locomotives",
+     "publisher": "Tourret Publishing, Abingdon",
+     "year": 1986,
+     "lang": "en",
+     "isbn": "0-905878-03-5",
+     "url": null,
+     "changed": [],
+     "noteKo": "FS 증기기관차의 형식사(영어).",
+     "noteEn": "English-language history of FS steam locomotive classes."
+    }
+   ]
+  }
+ },
  "entries": [
   {
    "id": "gb-trevithick-pendarren",
@@ -482,6 +1172,7 @@
    "nameEn": "Penydarren Locomotive",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1804,
     "builtTo": 1804,
@@ -874,6 +1565,7 @@
    "nameEn": "Locomotion No. 1",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1825,
     "builtTo": 1825,
@@ -1270,12 +1962,14 @@
      "kind": "book",
      "author": "L. T. C. Rolt",
      "title": "George and Robert Stephenson: The Railway Revolution",
-     "publisher": "Amberley, Stroud (초판 Longmans, London 1960)",
+     "publisher": "Amberley, Stroud",
      "year": 2009,
      "lang": "en",
      "isbn": "9781848681644",
      "url": null,
-     "changed": [],
+     "changed": [
+      "publisher"
+     ],
      "noteKo": "조지 스티븐슨과 로버트 스티븐슨 부자의 전기. 스톡턴·달링턴 철도와 로코모션 1호를 다룬다. 1960년에 처음 나왔고 2009년 앰벌리 출판사에서 다시 나왔다.",
      "noteEn": "Biography of George and Robert Stephenson, covering the Stockton and Darlington Railway and Locomotion No. 1. First published in 1960; reissued by Amberley in 2009.",
      "origin": "app"
@@ -1332,6 +2026,7 @@
    "nameEn": "Rocket",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1829,
     "builtTo": 1829,
@@ -1696,6 +2391,10 @@
    "nameEn": "Mallard",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "LNER A4형",
+    "en": "LNER Class A4"
+   },
    "head": {
     "builtFrom": 1938,
     "builtTo": 1938,
@@ -2066,7 +2765,7 @@
    "furtherReading": [
     {
      "kind": "book",
-     "author": "RCTS (E. V. Fry 편)",
+     "author": "RCTS (E. V. Fry, ed.)",
      "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
      "publisher": "Railway Correspondence and Travel Society",
      "year": 1973,
@@ -2074,7 +2773,8 @@
      "isbn": null,
      "url": null,
      "changed": [
-      "year"
+      "year",
+      "author"
      ],
      "noteKo": "RCTS의 LNER 기관차 형식사 2A권. A1–A10 퍼시픽형을 다루고 차량별 이력을 싣는다.",
      "noteEn": "Part 2A of the RCTS history of LNER locomotives, covering the A1 to A10 Pacific classes with individual engine histories.",
@@ -2102,6 +2802,10 @@
    "nameEn": "Flying Scotsman",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "LNER A3형",
+    "en": "LNER Class A3"
+   },
    "head": {
     "builtFrom": 1923,
     "builtTo": 1923,
@@ -2535,7 +3239,7 @@
    "furtherReading": [
     {
      "kind": "book",
-     "author": "RCTS (E. V. Fry 편)",
+     "author": "RCTS (E. V. Fry, ed.)",
      "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
      "publisher": "Railway Correspondence and Travel Society",
      "year": 1973,
@@ -2543,7 +3247,8 @@
      "isbn": null,
      "url": null,
      "changed": [
-      "year"
+      "year",
+      "author"
      ],
      "noteKo": "RCTS의 LNER 기관차 형식사 2A권. A1–A10 퍼시픽형을 다루고 차량별 이력을 싣는다.",
      "noteEn": "Part 2A of the RCTS history of LNER locomotives, covering the A1 to A10 Pacific classes with individual engine histories.",
@@ -2571,6 +3276,10 @@
    "nameEn": "LMS Princess Coronation Class",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "LMS 프린세스 코로네이션급",
+    "en": "LMS Princess Coronation Class"
+   },
    "head": {
     "builtFrom": 1937,
     "builtTo": 1948,
@@ -2997,6 +3706,10 @@
    "nameEn": "GWR King Class",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "GWR 6000형",
+    "en": "GWR 6000 Class"
+   },
    "head": {
     "builtFrom": 1927,
     "builtTo": 1930,
@@ -3422,6 +4135,10 @@
    "nameEn": "LMS Stanier Class 5",
    "nicknameKo": "블랙 파이브",
    "nicknameEn": "Black Five",
+   "classDesignation": {
+    "ko": "LMS 스태니어 5형",
+    "en": "LMS Stanier Class 5"
+   },
    "head": {
     "builtFrom": 1934,
     "builtTo": 1951,
@@ -3786,6 +4503,10 @@
    "nameEn": "BR Britannia Class",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "BR 표준 7형",
+    "en": "BR Standard Class 7"
+   },
    "head": {
     "builtFrom": 1951,
     "builtTo": 1954,
@@ -3869,6 +4590,13 @@
     "en": "No. 70000 as completed in 1951 (weight and length are class figures)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "4 ft 8½ in",
+     "src": [
+      1
+     ]
+    },
     "driverDiameterMm": {
      "value": 1880,
      "orig": "6 ft 2 in",
@@ -4144,14 +4872,16 @@
    "furtherReading": [
     {
      "kind": "book",
-     "author": "P. T. Gilbert (R. K. Taylor 편)",
+     "author": "P. T. Gilbert (R. K. Taylor, ed.)",
      "title": "A Detailed History of British Railways Standard Steam Locomotives, Volume One: Background to Standardisation and the Pacific Classes",
      "publisher": "Railway Correspondence and Travel Society",
      "year": 1994,
      "lang": "en",
      "isbn": "0901115819",
      "url": null,
-     "changed": [],
+     "changed": [
+      "author"
+     ],
      "noteKo": "RCTS의 영국 국철 표준형 증기기관차 형식사 1권. 표준화의 배경과 브리타니아급을 비롯한 퍼시픽형을 다룬다.",
      "noteEn": "Volume 1 of the RCTS history of British Railways standard steam locomotives, on the background to standardization and the Pacific classes, including the Britannias.",
      "origin": "app"
@@ -4164,6 +4894,10 @@
    "nameEn": "Tornado",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "LNER 페퍼콘 A1형",
+    "en": "LNER Peppercorn Class A1"
+   },
    "head": {
     "builtFrom": 2008,
     "builtTo": 2008,
@@ -4237,6 +4971,13 @@
     "en": "No. 60163 Tornado"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "4 ft 8½ in",
+     "src": [
+      2
+     ]
+    },
     "driverDiameterMm": {
      "value": 2032,
      "orig": "6 ft 8 in",
@@ -4532,7 +5273,7 @@
    "furtherReading": [
     {
      "kind": "book",
-     "author": "RCTS (E. V. Fry 편)",
+     "author": "RCTS (E. V. Fry, ed.)",
      "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
      "publisher": "Railway Correspondence and Travel Society",
      "year": 1973,
@@ -4540,7 +5281,8 @@
      "isbn": null,
      "url": null,
      "changed": [
-      "year"
+      "year",
+      "author"
      ],
      "noteKo": "RCTS의 LNER 기관차 형식사 2A권. A1–A10 퍼시픽형을 다루며, 토네이도의 원형인 페퍼콘 A1형이 들어 있다.",
      "noteEn": "Part 2A of the RCTS history of LNER locomotives, covering the A1 to A10 Pacific classes, including the Peppercorn A1s on which Tornado is based.",
@@ -4554,6 +5296,10 @@
    "nameEn": "Union Pacific 4014",
    "nicknameKo": "빅보이",
    "nicknameEn": "Big Boy",
+   "classDesignation": {
+    "ko": "UP 4000형",
+    "en": "UP Class 4000"
+   },
    "head": {
     "builtFrom": 1941,
     "builtTo": 1944,
@@ -5046,6 +5792,10 @@
    "nameEn": "Union Pacific 844",
    "nicknameKo": "리빙 레전드",
    "nicknameEn": "Living Legend",
+   "classDesignation": {
+    "ko": "UP FEF-3형",
+    "en": "UP Class FEF-3"
+   },
    "head": {
     "builtFrom": 1944,
     "builtTo": 1944,
@@ -5131,6 +5881,13 @@
     "en": "No. 844, oil-fired"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "4 ft 8½ in",
+     "src": [
+      3
+     ]
+    },
     "driverDiameterMm": {
      "value": 2032,
      "orig": "80 in",
@@ -5428,6 +6185,10 @@
    "nameEn": "Norfolk and Western 611",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "N&W J형",
+    "en": "N&W Class J"
+   },
    "head": {
     "builtFrom": 1941,
     "builtTo": 1950,
@@ -5515,6 +6276,13 @@
     "en": "No. 611 as built in 1950 (300 psi rating)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "4 ft 8½ in",
+     "src": [
+      5
+     ]
+    },
     "driverDiameterMm": {
      "value": 1778,
      "orig": "70 in",
@@ -5799,6 +6567,10 @@
    "nameEn": "Southern Pacific 4449",
    "nicknameKo": "데이라이트",
    "nicknameEn": "Daylight",
+   "classDesignation": {
+    "ko": "SP GS-4형",
+    "en": "SP Class GS-4"
+   },
    "head": {
     "builtFrom": 1941,
     "builtTo": 1942,
@@ -5890,6 +6662,13 @@
     "en": "No. 4449 (Class GS-4)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "4 ft 8½ in",
+     "src": [
+      3
+     ]
+    },
     "driverDiameterMm": {
      "value": 2032,
      "orig": "80 in",
@@ -6165,6 +6944,10 @@
    "nameEn": "PRR Class K4s",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "PRR K4s형",
+    "en": "PRR Class K4s"
+   },
    "head": {
     "builtFrom": 1914,
     "builtTo": 1928,
@@ -6633,6 +7416,10 @@
    "nameEn": "NYC Class J-3a",
    "nicknameKo": "슈퍼 허드슨",
    "nicknameEn": "Super Hudson",
+   "classDesignation": {
+    "ko": "NYC J-3a형",
+    "en": "NYC Class J-3a"
+   },
    "head": {
     "builtFrom": 1937,
     "builtTo": 1938,
@@ -6924,6 +7711,10 @@
    "nameEn": "C&O Class H-8",
    "nicknameKo": "앨러게이니",
    "nicknameEn": "Allegheny",
+   "classDesignation": {
+    "ko": "C&O H-8형",
+    "en": "C&O Class H-8"
+   },
    "head": {
     "builtFrom": 1941,
     "builtTo": 1948,
@@ -7342,6 +8133,10 @@
    "nameEn": "Milwaukee Road Class A",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "밀워키 로드 A형",
+    "en": "Milwaukee Road Class A"
+   },
    "head": {
     "builtFrom": 1935,
     "builtTo": 1937,
@@ -7665,6 +8460,10 @@
    "nameEn": "Santa Fe 3751",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "ATSF 3751형",
+    "en": "ATSF Class 3751"
+   },
    "head": {
     "builtFrom": 1927,
     "builtTo": 1927,
@@ -8045,6 +8844,10 @@
    "nameEn": "N&W Class Y6b",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "N&W Y6b형",
+    "en": "N&W Class Y6b"
+   },
    "head": {
     "builtFrom": 1948,
     "builtTo": 1952,
@@ -8113,7 +8916,7 @@
      ]
     },
     {
-     "ko": "같은 계열의 Y6a 2156호(1942년 제작)가 미주리주 커크우드의 국립교통박물관에 보존되어 있다.",
+     "ko": "같은 계열의 Y6a형 2156호(1942년 제작)가 미주리주 커크우드의 국립교통박물관에 보존되어 있다.",
      "en": "The related Y6a No. 2156, built in 1942, is preserved at the National Museum of Transportation in Kirkwood, Missouri.",
      "src": [
       2,
@@ -8127,6 +8930,13 @@
     "en": "Class Y6b (Nos. 2171–2200)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "4 ft 8½ in",
+     "src": [
+      1
+     ]
+    },
     "driverDiameterMm": {
      "value": 1473,
      "orig": "58 in",
@@ -8180,7 +8990,7 @@
     {
      "date": "1952-04",
      "approx": false,
-     "ko": "마지막 Y6b 2200호 완성",
+     "ko": "마지막 Y6b형 2200호 완성",
      "en": "Last Y6b, No. 2200, completed",
      "src": [
       1
@@ -8198,7 +9008,7 @@
     {
      "date": "1959-07",
      "approx": false,
-     "ko": "Y6a 2156호 퇴역, 국립교통박물관에 기증",
+     "ko": "Y6a형 2156호 퇴역, 국립교통박물관에 기증",
      "en": "Y6a No. 2156 retired and donated to the National Museum of Transportation",
      "src": [
       1,
@@ -8335,6 +9145,7 @@
    "nameEn": "Adler",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1835,
     "builtTo": 1835,
@@ -8784,6 +9595,10 @@
    "nameEn": "DRG Class 05",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "DRG 05형",
+    "en": "DRG Class 05"
+   },
    "head": {
     "builtFrom": 1935,
     "builtTo": 1937,
@@ -9250,6 +10065,10 @@
    "nameEn": "DRG Class 01",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "DRG 01형",
+    "en": "DRG Class 01"
+   },
    "head": {
     "builtFrom": 1926,
     "builtTo": 1938,
@@ -9768,6 +10587,10 @@
    "nameEn": "DRB Class 52",
    "nicknameKo": "전시 기관차",
    "nicknameEn": "Kriegslok",
+   "classDesignation": {
+    "ko": "DRB 52형",
+    "en": "DRB Class 52"
+   },
    "head": {
     "builtFrom": 1942,
     "builtTo": 1951,
@@ -9776,8 +10599,10 @@
     "wheel": "2-10-0",
     "roadNumber": null,
     "withdrawnYear": null,
-    "survivors": 200,
-    "changed": []
+    "survivors": 204,
+    "changed": [
+     "survivors"
+    ]
    },
    "quantityNote": {
     "ko": "7,000량 이상",
@@ -9856,6 +10681,13 @@
     "en": "52 5804 as accepted in 1944 (2'2' T 30 tub tender)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      3
+     ]
+    },
     "driverDiameterMm": {
      "value": 1400,
      "orig": "1 400 mm",
@@ -10129,6 +10961,7 @@
    "nameEn": "DR 18 201",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1960,
     "builtTo": 1961,
@@ -10215,6 +11048,13 @@
     "en": "After conversion to oil firing, 1967"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      1
+     ]
+    },
     "driverDiameterMm": {
      "value": 2300,
      "orig": "2,300 mm",
@@ -10509,6 +11349,10 @@
    "nameEn": "DRB Class 03.10",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "DRB 03.10형",
+    "en": "DRB Class 03.10"
+   },
    "head": {
     "builtFrom": 1939,
     "builtTo": 1941,
@@ -10595,6 +11439,13 @@
     "en": "Class 03.10 (figures not split by rebuild)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      1
+     ]
+    },
     "driverDiameterMm": {
      "value": 2000,
      "orig": "2.000 mm",
@@ -10635,9 +11486,14 @@
     "boilerPressureBar": {
      "value": 20.0,
      "orig": "20 bar",
-     "note": null,
+     "note": {
+      "ko": "제작 당시 값. 원래 보일러는 뒤에 16 bar로 낮췄고, 1957–1961년에 바꿔 단 새 보일러도 16 bar다",
+      "en": "As built; the original boilers were later derated to 16 bar, and the new boilers fitted from 1957 to 1961 also worked at 16 bar"
+     },
      "src": [
-      3
+      3,
+      8,
+      1
      ]
     },
     "waterL": {
@@ -10785,7 +11641,7 @@
      "en": "DB Museum branch in Halle closed and turned into a depot",
      "src": [
       4,
-      8
+      9
      ]
     },
     {
@@ -10811,7 +11667,7 @@
      4,
      1,
      7,
-     9
+     10
     ]
    },
    "sources": [
@@ -10886,6 +11742,16 @@
      "n": 7
     },
     {
+     "kind": "database",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "loco-info.com, 「German Reichsbahn class 03 10」",
+     "en": "loco-info.com, \"German Reichsbahn class 03 10\"",
+     "url": "https://www.loco-info.com/view.aspx?id=12889",
+     "accessed": "2026-11-05",
+     "n": 8
+    },
+    {
      "kind": "official",
      "tier": "primary",
      "lang": "de",
@@ -10893,7 +11759,7 @@
      "en": "Deutsche Bahn press release, \"DB Museum: Standort Halle (Saale) wird ab 2026 zum Depot\", September 26, 2025",
      "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-leipzig-de/aktuell/presseinformationen/DB-Museum-Standort-Halle-Saale-wird-ab-2026-zum-Depot-13567672",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 9
     },
     {
      "kind": "encyclopedia",
@@ -10903,7 +11769,7 @@
      "en": "Wikipedia, \"Halle (Saale) Hauptbahnhof\"",
      "url": "https://en.wikipedia.org/wiki/Halle_(Saale)_Hauptbahnhof",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 10
     }
    ],
    "furtherReading": [
@@ -10929,6 +11795,10 @@
    "nameEn": "DRG Class 44",
    "nicknameKo": "점보",
    "nicknameEn": "Jumbo",
+   "classDesignation": {
+    "ko": "DRG 44형",
+    "en": "DRG Class 44"
+   },
    "head": {
     "builtFrom": 1926,
     "builtTo": 1949,
@@ -11417,6 +12287,10 @@
    "nameEn": "DB Class 10",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "DB 10형",
+    "en": "DB Class 10"
+   },
    "head": {
     "builtFrom": 1957,
     "builtTo": 1957,
@@ -11888,6 +12762,10 @@
    "nameEn": "SNCF 242 A 1",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "SNCF 242 A형",
+    "en": "SNCF Class 242 A"
+   },
    "head": {
     "builtFrom": 1946,
     "builtTo": 1946,
@@ -12309,16 +13187,21 @@
    "nameEn": "SNCF Class 241 P",
    "nicknameKo": "그로스 페",
    "nicknameEn": "Grosses P",
+   "classDesignation": {
+    "ko": "SNCF 241 P형",
+    "en": "SNCF Class 241 P"
+   },
    "head": {
     "builtFrom": 1948,
     "builtTo": 1952,
     "quantityBuilt": 35,
-    "status": "operable",
+    "status": "restoration",
     "wheel": "4-8-2",
     "roadNumber": "241 P 17",
     "withdrawnYear": 1973,
     "survivors": 4,
     "changed": [
+     "status",
      "withdrawnYear"
     ]
    },
@@ -12801,6 +13684,10 @@
    "nameEn": "SNCF Class 231 E",
    "nicknameKo": "샤플롱 노르",
    "nicknameEn": "Chapelon Nord",
+   "classDesignation": {
+    "ko": "SNCF 231 E형",
+    "en": "SNCF Class 231 E"
+   },
    "head": {
     "builtFrom": 1934,
     "builtTo": 1938,
@@ -12882,6 +13769,13 @@
     "en": "As delivered to the Nord"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "voie normale",
+     "src": [
+      5
+     ]
+    },
     "driverDiameterMm": {
      "value": 1950,
      "orig": "1 950 mm",
@@ -12898,7 +13792,7 @@
      },
      "src": [
       1,
-      5
+      6
      ]
     },
     "boilerPressureBar": {
@@ -12917,7 +13811,7 @@
      },
      "src": [
       1,
-      5
+      6
      ]
     },
     "recordSpeedKmh": {
@@ -12929,7 +13823,7 @@
      },
      "src": [
       1,
-      5
+      6
      ]
     },
     "tractiveEffortKn": {
@@ -12964,7 +13858,7 @@
      },
      "src": [
       1,
-      5
+      6
      ]
     },
     "lengthMm": {
@@ -13061,7 +13955,7 @@
      "en": "No. 231 E 41 classified as a historic monument",
      "src": [
       3,
-      6
+      5
      ]
     }
    ],
@@ -13121,22 +14015,22 @@
      "n": 4
     },
     {
-     "kind": "museum",
-     "tier": "primary",
-     "lang": "fr",
-     "ko": "AAATV 생피에르데코르, 「La 231E41」",
-     "en": "AAATV Saint-Pierre-des-Corps, \"La 231E41\"",
-     "url": "https://231e41.fr/la231e41/",
-     "accessed": "2026-10-23",
-     "n": 5
-    },
-    {
      "kind": "official",
      "tier": "primary",
      "lang": "fr",
      "ko": "프랑스 문화부 POP(팔리시), 「locomotive à vapeur Fives-Lille, type Pacific, à tender séparé, à voie normale, 231 E 41」, PM37001085",
      "en": "French Ministry of Culture, POP (Palissy), \"locomotive à vapeur Fives-Lille, type Pacific, à tender séparé, à voie normale, 231 E 41\", PM37001085",
      "url": "https://pop.culture.gouv.fr/notice/palissy/PM37001085",
+     "accessed": "2026-10-23",
+     "n": 5
+    },
+    {
+     "kind": "museum",
+     "tier": "primary",
+     "lang": "fr",
+     "ko": "AAATV 생피에르데코르, 「La 231E41」",
+     "en": "AAATV Saint-Pierre-des-Corps, \"La 231E41\"",
+     "url": "https://231e41.fr/la231e41/",
      "accessed": "2026-10-23",
      "n": 6
     },
@@ -13258,6 +14152,7 @@
    "nameEn": "Crampton Locomotive",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1852,
     "builtTo": 1852,
@@ -13674,6 +14569,10 @@
    "nameEn": "SNCF Class 140 C",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "SNCF 140 C형",
+    "en": "SNCF Class 140 C"
+   },
    "head": {
     "builtFrom": 1913,
     "builtTo": 1920,
@@ -14102,6 +15001,10 @@
    "nameEn": "JGR Class 150",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "JGR 150형",
+    "en": "JGR Class 150"
+   },
    "head": {
     "builtFrom": 1871,
     "builtTo": 1871,
@@ -14480,6 +15383,10 @@
    "nameEn": "JNR Class C62",
    "nicknameKo": "시로쿠니",
    "nicknameEn": "Shirokuni",
+   "classDesignation": {
+    "ko": "JNR C62형",
+    "en": "JNR Class C62"
+   },
    "head": {
     "builtFrom": 1948,
     "builtTo": 1949,
@@ -14987,6 +15894,10 @@
    "nameEn": "JNR Class D51",
    "nicknameKo": "데고이치",
    "nicknameEn": "Degoichi",
+   "classDesignation": {
+    "ko": "JNR D51형",
+    "en": "JNR Class D51"
+   },
    "head": {
     "builtFrom": 1936,
     "builtTo": 1945,
@@ -15453,6 +16364,10 @@
    "nameEn": "JNR Class C57",
    "nicknameKo": "귀부인",
    "nicknameEn": "Kifujin",
+   "classDesignation": {
+    "ko": "JNR C57형",
+    "en": "JNR Class C57"
+   },
    "head": {
     "builtFrom": 1937,
     "builtTo": 1947,
@@ -15871,6 +16786,10 @@
    "nameEn": "JNR Class C11",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "JNR C11형",
+    "en": "JNR Class C11"
+   },
    "head": {
     "builtFrom": 1932,
     "builtTo": 1947,
@@ -16316,6 +17235,10 @@
    "nameEn": "JNR Class 8620",
    "nicknameKo": "하치로쿠",
    "nicknameEn": "Hachiroku",
+   "classDesignation": {
+    "ko": "JNR 8620형",
+    "en": "JNR Class 8620"
+   },
    "head": {
     "builtFrom": 1914,
     "builtTo": 1929,
@@ -16753,6 +17676,10 @@
    "nameEn": "JNR Class 9600",
    "nicknameKo": "큐로쿠",
    "nicknameEn": "Kyuroku",
+   "classDesignation": {
+    "ko": "JNR 9600형",
+    "en": "JNR Class 9600"
+   },
    "head": {
     "builtFrom": 1913,
     "builtTo": 1926,
@@ -17096,16 +18023,21 @@
    "nameEn": "JNR Class C58",
    "nicknameKo": "시고하치",
    "nicknameEn": "Shigohachi",
+   "classDesignation": {
+    "ko": "JNR C58형",
+    "en": "JNR Class C58"
+   },
    "head": {
     "builtFrom": 1938,
     "builtTo": 1947,
     "quantityBuilt": 427,
     "status": "operational",
     "wheel": "2-6-2",
-    "roadNumber": "C58 239",
+    "roadNumber": "C58 363",
     "withdrawnYear": null,
     "survivors": 40,
     "changed": [
+     "roadNumber",
      "withdrawnYear"
     ]
    },
@@ -17497,16 +18429,23 @@
    "nameEn": "Moga Class",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "모가형",
+    "en": "Moga Class"
+   },
    "head": {
-    "builtFrom": 1899,
-    "builtTo": 1899,
+    "builtFrom": 1897,
+    "builtTo": 1897,
     "quantityBuilt": 4,
     "status": "replica",
     "wheel": "2-6-0T",
     "roadNumber": null,
     "withdrawnYear": null,
     "survivors": 0,
-    "changed": []
+    "changed": [
+     "builtFrom",
+     "builtTo"
+    ]
    },
    "gloss": {
     "ko": "1899년 경인선 개통 때부터 달린 미국제 탱크 기관차.",
@@ -17891,6 +18830,10 @@
    "nameEn": "KNR Mika3-129",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "미카3형",
+    "en": "KNR Class Mika3"
+   },
    "head": {
     "builtFrom": 1940,
     "builtTo": 1940,
@@ -17899,7 +18842,7 @@
     "wheel": "2-8-2",
     "roadNumber": "129",
     "withdrawnYear": 1967,
-    "survivors": 6,
+    "survivors": 5,
     "changed": [
      "survivors"
     ]
@@ -17975,6 +18918,15 @@
      "orig": "1,435 mm",
      "src": [
       3
+     ]
+    },
+    "driverDiameterMm": {
+     "value": 1450,
+     "orig": "1,450 mm",
+     "src": [
+      10,
+      2,
+      11
      ]
     },
     "cylinderSize": {
@@ -18189,6 +19141,26 @@
      "url": "https://info.korail.com/info/selectBbsNttView.do?key=911&bbsNo=199&nttNo=5605",
      "accessed": "2026-10-23",
      "n": 9
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ja",
+     "ko": "위키백과(일본어), 「朝鮮総督府鉄道ミカサ形蒸気機関車」",
+     "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
+     "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A",
+     "accessed": "2026-11-04",
+     "n": 10
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
+     "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-11-04",
+     "n": 11
     }
    ],
    "furtherReading": [
@@ -18228,6 +19200,10 @@
    "nameEn": "KNR Mika3-161",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "미카3형",
+    "en": "KNR Class Mika3"
+   },
    "head": {
     "builtFrom": 1940,
     "builtTo": 1940,
@@ -18236,7 +19212,7 @@
     "wheel": "2-8-2",
     "roadNumber": "161",
     "withdrawnYear": 1967,
-    "survivors": 6,
+    "survivors": 5,
     "changed": [
      "survivors"
     ]
@@ -18276,10 +19252,18 @@
      ]
     },
     {
+     "ko": "중국철도박물관에도 같은 형식인 JF9형 3673호가 있다.",
+     "en": "The China Railway Museum in Beijing holds JF9 No. 3673 of the same class.",
+     "src": [
+      5,
+      3
+     ]
+    },
+    {
      "ko": "1988년 1월 26일 의왕 철도박물관이 문을 열 때부터 전시되어 있다.",
      "en": "It has been on display since the Railroad Museum opened at Uiwang on January 26, 1988.",
      "src": [
-      5,
+      6,
       4
      ]
     },
@@ -18287,7 +19271,7 @@
      "ko": "국가등록문화유산이 된 미카3형은 304호와 129호(2025년 말소)이며, 161호는 등록되지 않았다.",
      "en": "The Mika3 engines registered as national heritage are No. 304 and No. 129 (canceled in 2025); No. 161 is not registered.",
      "src": [
-      6
+      7
      ]
     }
    ],
@@ -18301,6 +19285,15 @@
      "orig": "1,435 mm",
      "src": [
       4
+     ]
+    },
+    "driverDiameterMm": {
+     "value": 1450,
+     "orig": "1,450 mm",
+     "src": [
+      5,
+      2,
+      8
      ]
     },
     "cylinderSize": {
@@ -18375,7 +19368,7 @@
      "ko": "의왕 철도박물관 신축 개관과 함께 전시",
      "en": "Put on display when the Railroad Museum opened at Uiwang",
      "src": [
-      5,
+      6,
       4
      ]
     }
@@ -18434,6 +19427,16 @@
      "n": 4
     },
     {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ja",
+     "ko": "위키백과(일본어), 「朝鮮総督府鉄道ミカサ形蒸気機関車」",
+     "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
+     "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A",
+     "accessed": "2026-11-04",
+     "n": 5
+    },
+    {
      "kind": "museum",
      "tier": "primary",
      "lang": "ko",
@@ -18441,7 +19444,7 @@
      "en": "Korail Railroad Museum, \"About: History\"",
      "url": "https://www.railroadmuseum.co.kr/page/history",
      "accessed": "2026-10-23",
-     "n": 5
+     "n": 6
     },
     {
      "kind": "official",
@@ -18451,7 +19454,17 @@
      "en": "Korea Heritage Service, open-data list, name search \"증기기관차\" (steam locomotive)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
+     "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-11-04",
+     "n": 8
     }
    ],
    "furtherReading": [
@@ -18491,6 +19504,10 @@
    "nameEn": "KNR Class Pasi5",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "파시5형",
+    "en": "KNR Class Pasi5"
+   },
    "head": {
     "builtFrom": 1939,
     "builtTo": 1944,
@@ -18824,6 +19841,10 @@
    "nameEn": "KNR Class Teou1",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "터우1형",
+    "en": "KNR Class Teou1"
+   },
    "head": {
     "builtFrom": 1906,
     "builtTo": 1906,
@@ -18846,10 +19867,18 @@
    },
    "body": [
     {
-     "ko": "볼드윈 기관차 공장이 만든 보클레인식 복식 기관차였다.",
-     "en": "They were Vauclain compounds from Baldwin Locomotive Works.",
+     "ko": "볼드윈 기관차 공장이 만든 4기통 평형 복식 기관차였다.",
+     "en": "They were four-cylinder balanced compounds built by the Baldwin Locomotive Works.",
      "src": [
-      1
+      4,
+      5
+     ]
+    },
+    {
+     "ko": "볼드윈이 1904년 같은 철도에 만든 단식 4-6-0 6량과 설계가 같고, 평형 복식인 점만 달랐다.",
+     "en": "Apart from being balanced compounds, they were identical to six simple-expansion 4-6-0s that Baldwin had built for the same railway in 1904.",
+     "src": [
+      4
      ]
     },
     {
@@ -18861,10 +19890,10 @@
      ]
     },
     {
-     "ko": "1929년 과열기를 달아 개조했다.",
-     "en": "They were rebuilt with superheaters in 1929.",
+     "ko": "1929–1934년에 화실을 고쳤고, 1937–1938년에는 과열기를 달면서 2기통 단식으로 바꿨다.",
+     "en": "Their fireboxes were modified in 1929–1934, and in 1937–1938 they were superheated and converted to two-cylinder simple expansion.",
      "src": [
-      1,
+      5,
       2
      ]
     },
@@ -18886,9 +19915,9 @@
      "ko": "터우1형은 남아 있지 않으며, 국내에 남은 터우형은 의왕의 터우5형 700호 1량이다.",
      "en": "No Teou1 survives; the one Teou-type engine left in Korea is Teou5 No. 700 at Uiwang.",
      "src": [
-      4,
-      5,
-      6
+      6,
+      7,
+      8
      ]
     }
    ],
@@ -18910,6 +19939,18 @@
      "src": [
       1,
       2
+     ]
+    },
+    "cylinders": {
+     "value": 4,
+     "orig": null,
+     "note": {
+      "ko": "제작 당시 4기통 평형 복식(고압 381 mm, 저압 635 mm, 행정 660 mm). 1937–1938년 2기통 단식으로 개조",
+      "en": "As built: four-cylinder balanced compound (381 mm high-pressure and 635 mm low-pressure cylinders, 660 mm stroke); converted to two-cylinder simple expansion in 1937–1938"
+     },
+     "src": [
+      4,
+      5
      ]
     },
     "boilerPressureBar": {
@@ -18950,11 +19991,12 @@
      "value": 18808,
      "orig": "18,808 mm",
      "note": {
-      "ko": "탄수차 포함",
-      "en": "With tender"
+      "ko": "탄수차 포함, 개조 뒤 값. 1945년 기준으로는 18,393 mm",
+      "en": "With tender, after rebuilding; 18,393 mm as of 1945"
      },
      "src": [
-      1
+      1,
+      5
      ]
     }
    },
@@ -18981,10 +20023,19 @@
     {
      "date": "1929",
      "approx": false,
-     "ko": "과열기 설치 개조",
-     "en": "Rebuilt with superheaters",
+     "ko": "화실 개조 시작(1934년까지)",
+     "en": "Firebox modifications began (completed 1934)",
      "src": [
-      1
+      5
+     ]
+    },
+    {
+     "date": "1937",
+     "approx": false,
+     "ko": "과열기 설치와 2기통 단식 개조 시작(1938년까지)",
+     "en": "Superheating and conversion to two-cylinder simple expansion began (completed 1938)",
+     "src": [
+      5
      ]
     },
     {
@@ -19002,9 +20053,9 @@
      "ko": "같은 계열 터우5형 700호 국가등록문화유산 등록",
      "en": "Teou5 No. 700 of the same family registered as national heritage",
      "src": [
-      4,
-      7,
-      6
+      6,
+      9,
+      8
      ]
     }
    ],
@@ -19041,6 +20092,26 @@
      "n": 3
     },
     {
+     "kind": "journal",
+     "tier": "primary",
+     "lang": "en",
+     "ko": "Railway Master Mechanic, 제30권 제4호(1906년 4월), 「Baldwin Balanced Compound, Seoul Fusan Railroad」, 112–113쪽",
+     "en": "Railway Master Mechanic, vol. 30, no. 4 (April 1906), \"Baldwin Balanced Compound, Seoul Fusan Railroad\", pp. 112–113",
+     "url": "https://archive.org/details/railwaymastermec30newy/page/n126/mode/1up",
+     "accessed": "2026-11-04",
+     "n": 4
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ja",
+     "ko": "위키백과(일본어), 「朝鮮総督府鉄道テホイ形蒸気機関車」",
+     "en": "Japanese Wikipedia, \"朝鮮総督府鉄道テホイ形蒸気機関車\"",
+     "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%86%E3%83%9B%E3%82%A4%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A",
+     "accessed": "2026-11-04",
+     "n": 5
+    },
+    {
      "kind": "official",
      "tier": "primary",
      "lang": "ko",
@@ -19048,7 +20119,7 @@
      "en": "Korea Heritage Service, open-data record \"Teou-5 Steam Locomotive No. 700\" (National Registered Heritage No. 827)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0008270000000&ccbaCtcd=31",
      "accessed": "2026-10-23",
-     "n": 4
+     "n": 6
     },
     {
      "kind": "encyclopedia",
@@ -19058,7 +20129,7 @@
      "en": "Wikipedia, \"Sentetsu Tehoko-class locomotive\"",
      "url": "https://en.wikipedia.org/wiki/Sentetsu_Tehoko-class_locomotive",
      "accessed": "2026-10-23",
-     "n": 5
+     "n": 7
     },
     {
      "kind": "official",
@@ -19068,7 +20139,7 @@
      "en": "Korea Heritage Service, open-data list, name search \"증기기관차\" (steam locomotive)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 8
     },
     {
      "kind": "museum",
@@ -19078,7 +20149,7 @@
      "en": "Korail Railroad Museum, \"About: History\"",
      "url": "https://www.railroadmuseum.co.kr/page/history",
      "accessed": "2026-10-23",
-     "n": 7
+     "n": 9
     }
    ],
    "furtherReading": [
@@ -19104,20 +20175,35 @@
    "nameEn": "KNR Class Hyeogi8",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "혀기8형",
+    "en": "KNR Class Hyeogi8"
+   },
    "head": {
     "builtFrom": 1934,
-    "builtTo": 1936,
+    "builtTo": 1945,
     "quantityBuilt": null,
     "status": "static",
     "wheel": "2-8-2T",
-    "roadNumber": null,
-    "withdrawnYear": 1972,
+    "roadNumber": "28",
+    "withdrawnYear": 1969,
     "survivors": 1,
-    "changed": []
+    "changed": [
+     "builtTo",
+     "withdrawnYear",
+     "roadNumber"
+    ]
+   },
+   "quantityNote": {
+    "ko": "28량 안팎",
+    "en": "About 28",
+    "src": [
+     1
+    ]
    },
    "gloss": {
-    "ko": "수인선·수려선 등 762 mm 협궤 철도에서 쓴 혀기형 증기기관차의 한 형식.",
-    "en": "Class of Korea's Hyeogi narrow-gauge steam locomotives, used on 762 mm lines such as the Suin and Suryeo.",
+    "ko": "1934–1945년 조선총독부 철도국용으로 만든 762 mm 협궤 2-8-2 탱크 기관차.",
+    "en": "2-8-2 tank engine for 762 mm gauge, built in 1934–1945 for the Chosen Government Railway.",
     "src": [
      1,
      2
@@ -19128,69 +20214,188 @@
      "ko": "일제강점기 형식명은 나키하형이었고, 해방 뒤 혀기8형으로 바뀌었다.",
      "en": "Its colonial-era designation was Nakiha; after liberation it was renamed Hyeogi8.",
      "src": [
-      2
-     ]
-    },
-    {
-     "ko": "수인선은 조선경동철도가 소래 일대의 소금을 실어 나르려고 1937년 8월 5일 수원–인천항 52.0 km를 개통한 노선이다.",
-     "en": "The Chosen Gyeongdong Railway opened the 52.0 km Suin Line from Suwon to Incheonhang on August 5, 1937, to carry salt from the Sorae area.",
-     "src": [
       3,
-      4
+      1
      ]
     },
     {
-     "ko": "협궤 증기기관차는 대부분 탱크식이었다.",
-     "en": "Korea's narrow-gauge steam locomotives were mostly tank engines.",
+     "ko": "북부의 백무선용으로 만든 형식으로, 1934–1945년 히타치 제작소 가사도 공장, 닛폰샤료, 조선총독부 철도국 경성공장이 28량 안팎을 만들었다.",
+     "en": "Built for the Baengmu Line in the north, about 28 were produced from 1934 to 1945 by Hitachi's Kasado Works, Nippon Sharyo and the Chosen Government Railway's Gyeongseong Works.",
      "src": [
-      5
+      1
      ]
     },
     {
-     "ko": "수인선의 증기기관차 운행은 1970년대 후반까지 이어졌다.",
-     "en": "Steam operation on the Suin Line continued into the late 1970s.",
+     "ko": "히타치가 만든 1량은 1937년 수인선·수려선에 들어왔다.",
+     "en": "One Hitachi-built engine went to the Suin and Suryeo lines in 1937.",
      "src": [
-      6,
-      3
+      1
+     ]
+    },
+    {
+     "ko": "이 기관차는 해방 뒤 혀기8-28로 이름을 바꿔 계속 쓰였고, 1969년 8월 철도청이 국립과학관에 기증했다.",
+     "en": "Renamed Hyeogi8-28 after liberation, it stayed in service until the Korean National Railroad donated it to the National Science Museum in August 1969.",
+     "src": [
+      1
+     ]
+    },
+    {
+     "ko": "북한에 남은 차량은 1995년까지 디젤기관차로 바뀌어 물러난 것으로 알려져 있다.",
+     "en": "Those left in North Korea are thought to have been replaced by diesels by 1995.",
+     "src": [
+      1
      ]
     },
     {
      "ko": "2021년 기준 국내에 남은 협궤 증기기관차는 6량이다.",
      "en": "As of 2021, six narrow-gauge steam locomotives survived in Korea.",
      "src": [
-      6
+      4
      ]
     },
     {
-     "ko": "그중 혀기11형 13호는 의왕 철도박물관에, 혀기7형은 인천 소래역사관 앞에 있다.",
-     "en": "Among them, Hyeogi11 No. 13 is at the Korail Railroad Museum in Uiwang, and a Hyeogi7 stands outside the Sorae History Museum in Incheon.",
+     "ko": "그중 혀기8-28은 서울 종로의 국립어린이과학관에, 혀기11형 13호는 의왕 철도박물관에, 혀기7형은 인천 소래역사관 앞에 있다.",
+     "en": "Among them, Hyeogi8-28 is at the National Children's Science Center in Jongno, Seoul, Hyeogi11 No. 13 at the Korail Railroad Museum in Uiwang, and a Hyeogi7 outside the Sorae History Museum in Incheon.",
      "src": [
+      2,
       5,
       6,
+      4,
       7
      ]
     }
    ],
-   "specsBasis": null,
+   "specsBasis": {
+    "ko": "나키하형 형식 값, 운전 정비 상태",
+    "en": "Nakiha class figures, in working order"
+   },
    "specs": {
     "gaugeMm": {
      "value": 762,
      "orig": "762 mm",
      "src": [
-      3,
+      8,
+      2
+     ]
+    },
+    "driverDiameterMm": {
+     "value": 800,
+     "orig": "800 mm",
+     "src": [
+      1,
+      9
+     ]
+    },
+    "cylinderSize": {
+     "value": "380 × 420",
+     "orig": "380 × 420 mm",
+     "src": [
+      9
+     ]
+    },
+    "boilerPressureBar": {
+     "value": 12.7,
+     "orig": "13.0 kg/cm²",
+     "src": [
+      1
+     ]
+    },
+    "topSpeedKmh": {
+     "value": 50,
+     "orig": null,
+     "src": [
+      1
+     ]
+    },
+    "tractiveEffortKn": {
+     "value": 82.2,
+     "orig": "8,380 kg",
+     "note": {
+      "ko": "최대 실린더 견인력",
+      "en": "Maximum cylinder tractive force"
+     },
+     "src": [
+      1
+     ]
+    },
+    "weightT": {
+     "value": 41.7,
+     "orig": "41.70 t",
+     "basis": "loco",
+     "note": {
+      "ko": "운전 정비 상태. 탱크 기관차라 기관차 중량이 전체 중량",
+      "en": "In working order; a tank engine, so this is the whole weight"
+     },
+     "src": [
+      1
+     ]
+    },
+    "lengthMm": {
+     "value": 9630,
+     "orig": "9,630 mm",
+     "note": {
+      "ko": "연결면 사이",
+      "en": "Over coupler faces"
+     },
+     "src": [
       1
      ]
     }
    },
    "history": [
     {
+     "date": "1934-03",
+     "approx": false,
+     "ko": "히타치 가사도 공장, 1차분 7량 제작 시작(1935년 10월까지)",
+     "en": "Hitachi's Kasado Works began the first batch of seven (to October 1935)",
+     "src": [
+      1
+     ]
+    },
+    {
+     "date": "1936-08",
+     "approx": false,
+     "ko": "2차분 10량 제작 시작(1940년 3월까지)",
+     "en": "Second batch of ten begun (to March 1940)",
+     "src": [
+      1
+     ]
+    },
+    {
+     "date": "1937",
+     "approx": false,
+     "ko": "히타치제 1량, 수인선·수려선 투입",
+     "en": "One Hitachi-built engine placed on the Suin and Suryeo lines",
+     "src": [
+      1
+     ]
+    },
+    {
      "date": "1937-08-05",
      "approx": false,
      "ko": "조선경동철도 수인선 수원–인천항 개통",
      "en": "Suin Line opened by the Chosen Gyeongdong Railway, Suwon–Incheonhang",
      "src": [
-      3,
-      4
+      8,
+      10
+     ]
+    },
+    {
+     "date": "1939",
+     "approx": false,
+     "ko": "형식 칭호 규정 개정으로 나키하81–95호를 나키하1–15호로 개번",
+     "en": "Renumbered from Nakiha 81–95 to Nakiha 1–15 under the revised classification rules",
+     "src": [
+      1
+     ]
+    },
+    {
+     "date": "1969-08",
+     "approx": false,
+     "ko": "철도청, 혀기8-28을 국립과학관에 기증",
+     "en": "Korean National Railroad donated Hyeogi8-28 to the National Science Museum",
+     "src": [
+      1
      ]
     },
     {
@@ -19199,8 +20404,8 @@
      "ko": "수인선 협궤 구간 운행 종료",
      "en": "Narrow-gauge service on the Suin Line ended",
      "src": [
-      3,
-      4
+      8,
+      10
      ]
     },
     {
@@ -19209,7 +20414,7 @@
      "ko": "혀기11형 13호 국가등록문화유산 제418호 등록",
      "en": "Hyeogi11 No. 13 registered as National Registered Heritage No. 418",
      "src": [
-      5
+      6
      ]
     },
     {
@@ -19218,13 +20423,35 @@
      "ko": "소래역사관의 혀기7형 인천광역시 등록문화유산 등록",
      "en": "Hyeogi7 at the Sorae History Museum registered as Incheon heritage",
      "src": [
-      6,
-      8
+      4,
+      11
      ]
     }
    ],
-   "location": null,
+   "location": {
+    "ko": "국립어린이과학관, 서울 종로",
+    "en": "National Children's Science Center, Seoul",
+    "noteKo": "혀기8-28 야외 정태 전시",
+    "noteEn": "Hyeogi8-28 on static display outdoors",
+    "lat": 37.582,
+    "lon": 126.997,
+    "query": "국립어린이과학관",
+    "src": [
+     5,
+     2
+    ]
+   },
    "sources": [
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ja",
+     "ko": "위키백과(일본어), 「朝鮮総督府鉄道ナキハ形蒸気機関車」",
+     "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ナキハ形蒸気機関車\"",
+     "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%8A%E3%82%AD%E3%83%8F%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A",
+     "accessed": "2026-11-04",
+     "n": 1
+    },
     {
      "kind": "encyclopedia",
      "tier": "encyclopedia",
@@ -19233,7 +20460,7 @@
      "en": "Korean Wikipedia, \"Hyeogi-type steam locomotive\"",
      "url": "https://ko.wikipedia.org/wiki/혀기형_증기_기관차",
      "accessed": "2026-10-23",
-     "n": 1
+     "n": 2
     },
     {
      "kind": "encyclopedia",
@@ -19243,37 +20470,7 @@
      "en": "Namuwiki, \"Hyeogi-type steam locomotive\"",
      "url": "https://namu.wiki/w/혀기형 증기기관차",
      "accessed": "2026-10-23",
-     "n": 2
-    },
-    {
-     "kind": "encyclopedia",
-     "tier": "encyclopedia",
-     "lang": "ja",
-     "ko": "위키백과(일본어), 「水仁線」",
-     "en": "Japanese Wikipedia, \"Suin Line\"",
-     "url": "https://ja.wikipedia.org/wiki/水仁線",
-     "accessed": "2026-10-23",
      "n": 3
-    },
-    {
-     "kind": "encyclopedia",
-     "tier": "encyclopedia",
-     "lang": "ko",
-     "ko": "위키백과(한국어), 「수인선」",
-     "en": "Korean Wikipedia, \"Suin Line\"",
-     "url": "https://ko.wikipedia.org/wiki/수인선",
-     "accessed": "2026-10-23",
-     "n": 4
-    },
-    {
-     "kind": "official",
-     "tier": "primary",
-     "lang": "ko",
-     "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 상세 기록 「협궤 증기기관차 13호」(국가등록문화유산 제418호)",
-     "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive No. 13\" (National Registered Heritage No. 418)",
-     "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0004180000000&ccbaCtcd=31",
-     "accessed": "2026-10-23",
-     "n": 5
     },
     {
      "kind": "official",
@@ -19282,6 +20479,26 @@
      "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 상세 기록 「협궤 증기기관차(혀기-7형)」(인천광역시 등록문화유산)",
      "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive (Hyeogi-7)\" (Incheon registered heritage)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=25&ccbaAsno=0000040000000&ccbaCtcd=23",
+     "accessed": "2026-10-23",
+     "n": 4
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "구로가네노미치, 「Preserved Steam Locomotives in South Korea」(2026년 6월 15일 갱신)",
+     "en": "Kurogane no Michi, \"Preserved Steam Locomotives in South Korea\" (updated June 15, 2026)",
+     "url": "https://kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html",
+     "accessed": "2026-11-04",
+     "n": 5
+    },
+    {
+     "kind": "official",
+     "tier": "primary",
+     "lang": "ko",
+     "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 상세 기록 「협궤 증기기관차 13호」(국가등록문화유산 제418호)",
+     "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive No. 13\" (National Registered Heritage No. 418)",
+     "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0004180000000&ccbaCtcd=31",
      "accessed": "2026-10-23",
      "n": 6
     },
@@ -19296,6 +20513,36 @@
      "n": 7
     },
     {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ja",
+     "ko": "위키백과(일본어), 「水仁線」",
+     "en": "Japanese Wikipedia, \"Suin Line\"",
+     "url": "https://ja.wikipedia.org/wiki/水仁線",
+     "accessed": "2026-10-23",
+     "n": 8
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
+     "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-11-04",
+     "n": 9
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ko",
+     "ko": "위키백과(한국어), 「수인선」",
+     "en": "Korean Wikipedia, \"Suin Line\"",
+     "url": "https://ko.wikipedia.org/wiki/수인선",
+     "accessed": "2026-10-23",
+     "n": 10
+    },
+    {
      "kind": "official",
      "tier": "primary",
      "lang": "ko",
@@ -19303,7 +20550,7 @@
      "en": "Korea Heritage Service, open-data list, name search \"협궤\" (narrow gauge)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%ED%98%91%EA%B6%A4&pageUnit=50",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 11
     }
    ],
    "furtherReading": [
@@ -19343,6 +20590,10 @@
    "nameEn": "China Railways Class QJ",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "중국철도 QJ형",
+    "en": "China Railways Class QJ"
+   },
    "head": {
     "builtFrom": 1956,
     "builtTo": 1988,
@@ -19859,6 +21110,10 @@
    "nameEn": "China Railways Class JS",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "중국철도 JS형",
+    "en": "China Railways Class JS"
+   },
    "head": {
     "builtFrom": 1957,
     "builtTo": 1988,
@@ -19867,9 +21122,10 @@
     "wheel": "2-8-2",
     "roadNumber": null,
     "withdrawnYear": 2024,
-    "survivors": 30,
+    "survivors": 31,
     "changed": [
-     "withdrawnYear"
+     "withdrawnYear",
+     "survivors"
     ]
    },
    "gloss": {
@@ -19936,6 +21192,14 @@
       6,
       7
      ]
+    },
+    {
+     "ko": "남은 차량은 중국에 30량, 미국에 1량(8419호)이다.",
+     "en": "Thirty survive in China and one, No. 8419, in the United States.",
+     "src": [
+      1,
+      2
+     ]
     }
    ],
    "specsBasis": {
@@ -19943,6 +21207,13 @@
     "en": "Original 1957 design (8000-series B type: engine 101.5 t)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      1
+     ]
+    },
     "driverDiameterMm": {
      "value": 1370,
      "orig": "1,370 mm",
@@ -20226,11 +21497,15 @@
    "nameEn": "China Railways Class SY",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "중국철도 SY형",
+    "en": "China Railways Class SY"
+   },
    "head": {
     "builtFrom": 1960,
     "builtTo": 1999,
     "quantityBuilt": 1800,
-    "status": "static",
+    "status": "operational",
     "wheel": "2-8-2",
     "roadNumber": null,
     "withdrawnYear": null,
@@ -20297,19 +21572,12 @@
      ]
     },
     {
-     "ko": "1989년 탕산 공장이 미국의 두 회사에 관광용으로 2량을 수출했다.",
-     "en": "In 1989 the Tangshan works exported two engines for tourist service to two companies in the United States.",
+     "ko": "1989년 탕산 공장이 미국의 두 회사에 관광용으로 2량을 수출했고, 1991년 미국으로 보낸 1량은 운송 도중 인도양에서 유실되었다.",
+     "en": "In 1989 the Tangshan works exported two engines for tourist service to two companies in the United States; another, shipped there in 1991, was lost at sea in the Indian Ocean.",
      "src": [
       1,
       3,
-      7
-     ]
-    },
-    {
-     "ko": "1991년 미국으로 보낸 1량은 운송 도중 인도양에서 유실되었다.",
-     "en": "Another, shipped to the United States in 1991, was lost at sea in the Indian Ocean.",
-     "src": [
-      3,
+      7,
       2
      ]
     },
@@ -20321,6 +21589,29 @@
       4,
       8
      ]
+    },
+    {
+     "ko": "미국에서는 뉴욕 서스쿼해나 앤드 웨스턴 철도 기술역사협회가 가진 142호가 2025년 9월 말 뉴저지주의 벨비디어·델라웨어강 철도에서 다시 관광열차를 끌기 시작했다.",
+     "en": "In the United States, No. 142, owned by the New York, Susquehanna and Western Technical Historical Society, returned to excursion service on the Belvidere and Delaware River Railway in New Jersey in late September 2025.",
+     "src": [
+      9
+     ]
+    },
+    {
+     "ko": "밸리 철도의 3025호는 2025년 12월 말 15년 정기 검사에 들어갔고, 철도는 이 기간에 기름 연소 장치를 달기로 했다.",
+     "en": "Valley Railroad No. 3025 went into its 15-year overhaul in late December 2025, and the railroad decided to fit an oil-burning system while it is out of service.",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "ko": "중국 랴오닝성 댜오빙산에서는 2026년 1월 29일–2월 1일 열린 증기기관차 관광 행사에서 1772호가 KD6형 487호와 중련으로 열차를 끌었다.",
+     "en": "At Diaobingshan in Liaoning, China, No. 1772 double-headed trains with KD6 No. 487 at a steam tourism festival held from January 29 to February 1, 2026.",
+     "src": [
+      12,
+      13
+     ]
     }
    ],
    "specsBasis": {
@@ -20328,6 +21619,13 @@
     "en": "Series production"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      2
+     ]
+    },
     "driverDiameterMm": {
      "value": 1370,
      "orig": "1,370 mm",
@@ -20507,6 +21805,35 @@
      "src": [
       1
      ]
+    },
+    {
+     "date": "2025-09",
+     "approx": false,
+     "ko": "NYS&W 142호, 벨비디어·델라웨어강 철도에서 관광열차 운행 재개",
+     "en": "NYS&W No. 142 returned to excursion service on the Belvidere and Delaware River Railway",
+     "src": [
+      9
+     ]
+    },
+    {
+     "date": "2025-12",
+     "approx": false,
+     "ko": "밸리 철도 3025호, 15년 정기 검사로 운행 중지",
+     "en": "Valley Railroad No. 3025 taken out of service for its 15-year overhaul",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "date": "2026-01-29",
+     "approx": false,
+     "ko": "댜오빙산 증기기관차 관광 행사, 1772호와 KD6형 487호 중련 운행",
+     "en": "No. 1772 double-headed with KD6 No. 487 at the Diaobingshan steam festival",
+     "src": [
+      12,
+      13
+     ]
     }
    ],
    "location": {
@@ -20602,6 +21929,56 @@
      "url": "https://namu.wiki/w/SY%ED%98%95%20%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD",
      "accessed": "2026-10-23",
      "n": 8
+    },
+    {
+     "kind": "journal",
+     "tier": "secondary",
+     "lang": "en",
+     "ko": "Railfan & Railroad, 「NYS&W 142 Returns to Service」(2025년 10월 13일)",
+     "en": "Railfan & Railroad, \"NYS&W 142 Returns to Service\", October 13, 2025",
+     "url": "https://railfan.com/nysw-142-returns-to-service/",
+     "accessed": "2026-11-05",
+     "n": 9
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "en",
+     "ko": "위키백과(영어), 「Valley Railroad 3025」",
+     "en": "Wikipedia, \"Valley Railroad 3025\"",
+     "url": "https://en.wikipedia.org/wiki/Valley_Railroad_3025",
+     "accessed": "2026-11-05",
+     "n": 10
+    },
+    {
+     "kind": "journal",
+     "tier": "secondary",
+     "lang": "en",
+     "ko": "Railfan & Railroad, 저스틴 프란츠, 「Valley Railroad to Convert 2-8-2 to Burn Oil」(2026년 1월 30일)",
+     "en": "Railfan & Railroad, Justin Franz, \"Valley Railroad to Convert 2-8-2 to Burn Oil\", January 30, 2026",
+     "url": "https://railfan.com/valley-railroad-to-convert-2-8-2-to-burn-oil/",
+     "accessed": "2026-11-05",
+     "n": 11
+    },
+    {
+     "kind": "newspaper",
+     "tier": "secondary",
+     "lang": "zh",
+     "ko": "지무 뉴스(펑황왕 전재), 「铁岭调兵山再现83岁蒸汽机车鸣笛喷雾」(2026년 1월 29일)",
+     "en": "Jimu News (via ifeng.com), \"铁岭调兵山再现83岁蒸汽机车鸣笛喷雾\", January 29, 2026",
+     "url": "https://news.ifeng.com/c/8qJK7sqcJiV",
+     "accessed": "2026-11-05",
+     "n": 12
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "International Steam Pages, 「Steam in China - News」(2024년 1월부터)",
+     "en": "International Steam Pages, \"Steam in China - News\" (from January 2024)",
+     "url": "https://internationalsteam.co.uk/syc/qjc/news.htm",
+     "accessed": "2026-11-05",
+     "n": 13
     }
    ],
    "furtherReading": []
@@ -20612,6 +21989,10 @@
    "nameEn": "China Railways Class JF1",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "중국철도 JF1형",
+    "en": "China Railways Class JF1"
+   },
    "head": {
     "builtFrom": 1918,
     "builtTo": 1960,
@@ -20691,8 +22072,15 @@
      ]
     },
     {
-     "ko": "중국철도박물관에는 '마오쩌둥', '주더' 이름판을 단 304호와 1191호를 비롯해 여러 량이 있다.",
-     "en": "The China Railway Museum holds several, including Nos. 304 and 1191, which carry the names Mao Zedong and Zhu De.",
+     "ko": "중국에는 JF1형 13량이 남아 있다.",
+     "en": "Thirteen JF1s survive in China.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "ko": "베이징의 중국철도박물관에는 '마오쩌둥', '주더' 이름판을 단 304호와 1191호를 비롯해 5량이 있다.",
+     "en": "The China Railway Museum in Beijing holds five, including Nos. 304 and 1191, which carry the names Mao Zedong and Zhu De.",
      "src": [
       5,
       2,
@@ -20707,6 +22095,13 @@
     "en": "Figures for the Manchukuo National Railway's derived Shin-Kokudai-Mika and the postwar JF1; the original Mikai: 98.72 t, 13.1 bar (13.4 kgf/cm²)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      1
+     ]
+    },
     "driverDiameterMm": {
      "value": 1370,
      "orig": "1,370 mm",
@@ -20959,6 +22354,10 @@
    "nameEn": "China Railways Class KF",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "중국철도 KF형",
+    "en": "China Railways Class KF"
+   },
    "head": {
     "builtFrom": 1935,
     "builtTo": 1936,
@@ -21020,8 +22419,15 @@
      ]
     },
     {
-     "ko": "KF7(원래 607호)은 1979년 중국 정부가 영국 국립철도박물관에 기증했고, 1981년 영국으로 옮겨졌다.",
-     "en": "KF7, originally No. 607, was presented by the Chinese government to the National Railway Museum in 1979 and shipped to Britain in 1981.",
+     "ko": "이 형식은 1977년 초까지 쓰였다.",
+     "en": "The class remained in service until early 1977.",
+     "src": [
+      4
+     ]
+    },
+    {
+     "ko": "KF7(원래 607호)은 1979년 중국 정부가 영국 국립철도박물관에 기증했고, 1981년 차적에서 빠져 영국으로 옮겨졌다.",
+     "en": "KF7, originally No. 607, was presented by the Chinese government to the National Railway Museum in 1979, withdrawn in 1981 and shipped to Britain that year.",
      "src": [
       2
      ]
@@ -21157,6 +22563,15 @@
      ]
     },
     {
+     "date": "1977",
+     "approx": false,
+     "ko": "형식 운행 종료",
+     "en": "Class withdrawn from service",
+     "src": [
+      4
+     ]
+    },
+    {
      "date": "1979",
      "approx": false,
      "ko": "중국 정부, KF7을 영국 국립철도박물관에 기증",
@@ -21262,6 +22677,7 @@
    "nameEn": "Fairy Queen",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1855,
     "builtTo": 1855,
@@ -21636,6 +23052,10 @@
    "nameEn": "DHR Class B",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "DHR B형",
+    "en": "DHR Class B"
+   },
    "head": {
     "builtFrom": 1889,
     "builtTo": 1927,
@@ -22133,6 +23553,10 @@
    "nameEn": "IR Class WP",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "IR WP형",
+    "en": "IR Class WP"
+   },
    "head": {
     "builtFrom": 1947,
     "builtTo": 1967,
@@ -22496,6 +23920,10 @@
    "nameEn": "IR Class WG",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "IR WG형",
+    "en": "IR Class WG"
+   },
    "head": {
     "builtFrom": 1950,
     "builtTo": 1970,
@@ -22822,6 +24250,10 @@
    "nameEn": "SAR Class 25NC",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "SAR 25NC형",
+    "en": "SAR Class 25NC"
+   },
    "head": {
     "builtFrom": 1953,
     "builtTo": 1954,
@@ -23228,6 +24660,10 @@
    "nameEn": "SAR Class 26",
    "nicknameKo": "레드 데블",
    "nicknameEn": "Red Devil",
+   "classDesignation": {
+    "ko": "SAR 26형",
+    "en": "SAR Class 26"
+   },
    "head": {
     "builtFrom": 1981,
     "builtTo": 1981,
@@ -23505,12 +24941,14 @@
      "kind": "book",
      "author": "David Wardale",
      "title": "The Red Devil and Other Tales from the Age of Steam",
-     "publisher": "D. Wardale (자비출판), Inverness",
+     "publisher": "D. Wardale, Inverness",
      "year": 1998,
      "lang": "en",
      "isbn": "9780952999805",
      "url": null,
-     "changed": [],
+     "changed": [
+      "publisher"
+     ],
      "noteKo": "26형 '레드 데블' 개조를 설계자 데이비드 워데일이 직접 기록한 책. 2013년 캠던 출판사에서 다시 나왔다.",
      "noteEn": "The designer David Wardale's own account of the Class 26 \"Red Devil\" rebuild; reissued by Camden in 2013.",
      "origin": "app"
@@ -23523,6 +24961,10 @@
    "nameEn": "SAR Class GL",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "SAR GL형",
+    "en": "SAR Class GL"
+   },
    "head": {
     "builtFrom": 1929,
     "builtTo": 1930,
@@ -23856,6 +25298,10 @@
    "nameEn": "SAR Class 15F",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "SAR 15F형",
+    "en": "SAR Class 15F"
+   },
    "head": {
     "builtFrom": 1938,
     "builtTo": 1948,
@@ -23864,8 +25310,9 @@
     "wheel": "4-8-2",
     "roadNumber": null,
     "withdrawnYear": null,
-    "survivors": 60,
+    "survivors": 30,
     "changed": [
+     "survivors",
      "status"
     ]
    },
@@ -23918,6 +25365,13 @@
     {
      "ko": "약 60량이 21세기까지 남았으나 2000년 이후 많은 수가 해체되었다.",
      "en": "About 60 survived into the 21st century, but many have been scrapped since 2000.",
+     "src": [
+      2
+     ]
+    },
+    {
+     "ko": "2019년 1월 기준으로 30량이 남아 있었고, 그중 2량은 일부가 해체된 상태였다.",
+     "en": "As of January 2019, 30 remained, two of them partly scrapped.",
      "src": [
       2
      ]
@@ -24213,6 +25667,10 @@
    "nameEn": "SZD Class P36",
    "nicknameKo": "장군",
    "nicknameEn": "General",
+   "classDesignation": {
+    "ko": "SZD P36형",
+    "en": "SZD Class P36"
+   },
    "head": {
     "builtFrom": 1950,
     "builtTo": 1956,
@@ -24303,11 +25761,11 @@
    },
    "specs": {
     "gaugeMm": {
-     "value": 1520,
+     "value": 1524,
      "orig": "1,524 mm (5 ft)",
      "note": {
-      "ko": "제작 당시 1,524 mm. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
-      "en": "Built to 1,524 mm; Soviet Railways redefined the gauge as 1,520 mm in 1970"
+      "ko": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+      "en": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970"
      },
      "src": [
       2,
@@ -24679,6 +26137,10 @@
    "nameEn": "SZD Class L",
    "nicknameKo": "레베댠카",
    "nicknameEn": "Lebedyanka",
+   "classDesignation": {
+    "ko": "SZD L형",
+    "en": "SZD Class L"
+   },
    "head": {
     "builtFrom": 1945,
     "builtTo": 1955,
@@ -24764,14 +26226,13 @@
    },
    "specs": {
     "gaugeMm": {
-     "value": 1520,
-     "orig": "1,520 mm",
+     "value": 1524,
+     "orig": "1,524 mm",
      "note": {
-      "ko": "제작 당시 1,524 mm. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
-      "en": "Built to 1,524 mm; Soviet Railways redefined the gauge as 1,520 mm in 1970"
+      "ko": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+      "en": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970"
      },
      "src": [
-      3,
       6
      ]
     },
@@ -25043,6 +26504,10 @@
    "nameEn": "SZD AA20-1",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "SZD AA20형",
+    "en": "SZD Class AA20"
+   },
    "head": {
     "builtFrom": 1934,
     "builtTo": 1934,
@@ -25133,12 +26598,13 @@
      "value": 1524,
      "orig": "1,524 mm (5 ft)",
      "note": {
-      "ko": "제작 당시 소련 궤간",
-      "en": "Soviet gauge at the time of building"
+      "ko": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+      "en": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970"
      },
      "src": [
       1,
-      2
+      2,
+      6
      ]
     },
     "driverDiameterMm": {
@@ -25325,6 +26791,16 @@
      "url": "https://loco-info.com/view.aspx?id=13530",
      "accessed": "2026-10-23",
      "n": 5
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "en",
+     "ko": "위키백과(영어), 「Russian gauge」",
+     "en": "Wikipedia, \"Russian gauge\"",
+     "url": "https://en.wikipedia.org/wiki/Russian_gauge",
+     "accessed": "2026-11-04",
+     "n": 6
     }
    ],
    "furtherReading": [
@@ -25364,6 +26840,10 @@
    "nameEn": "Russian Class E",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "러시아 E형",
+    "en": "Russian Class E"
+   },
    "head": {
     "builtFrom": 1912,
     "builtTo": 1957,
@@ -25449,14 +26929,13 @@
    },
    "specs": {
     "gaugeMm": {
-     "value": 1520,
-     "orig": "1,520 mm",
+     "value": 1524,
+     "orig": "1524",
      "note": {
-      "ko": "제작 당시 1,524 mm. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
-      "en": "Built to 1,524 mm; Soviet Railways redefined the gauge as 1,520 mm in 1970"
+      "ko": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+      "en": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970"
      },
      "src": [
-      2,
       3,
       5
      ]
@@ -25702,6 +27181,10 @@
    "nameEn": "PKP Class Ol49",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "PKP Ol49형",
+    "en": "PKP Class Ol49"
+   },
    "head": {
     "builtFrom": 1951,
     "builtTo": 1954,
@@ -25772,11 +27255,18 @@
      ]
     },
     {
-     "ko": "2026년 3월 볼슈틴의 정기 증기 열차가 다시 다니기 시작했을 때 Ol49-69는 2월에 새 보일러가 완성돼 복귀를 기다리고 있었다.",
-     "en": "When scheduled steam trains from Wolsztyn resumed in March 2026, Ol49-69 was awaiting its return with a new boiler completed in February.",
+     "ko": "2026년 3월 볼슈틴의 정기 증기 열차가 다시 다니기 시작했을 때 열차는 Pt47-65가 끌었고, Ol49-69는 2월에 새 보일러가 완성돼 복귀를 기다리고 있었다.",
+     "en": "When scheduled steam trains from Wolsztyn resumed in March 2026, they were hauled by Pt47-65, while Ol49-69 was awaiting its return with a new boiler completed in February.",
      "src": [
       5,
       6
+     ]
+    },
+    {
+     "ko": "2026년 11월 기관고가 낸 운행 일정에도 정기 증기 열차를 끄는 기관차는 Pt47-65뿐이다.",
+     "en": "The depot's November 2026 timetable lists Pt47-65 as the only engine on the scheduled steam trains.",
+     "src": [
+      7
      ]
     }
    ],
@@ -25789,14 +27279,14 @@
      "value": 1435,
      "orig": "1,435 mm",
      "src": [
-      7
+      8
      ]
     },
     "driverDiameterMm": {
      "value": 1750,
      "orig": "1750 mm",
      "src": [
-      7,
+      8,
       4
      ]
     },
@@ -25806,14 +27296,14 @@
      "strokeMm": 630,
      "orig": "500 mm × 630 mm",
      "src": [
-      7,
+      8,
       4
      ]
     },
     "cylinders": {
      "value": 2,
      "src": [
-      7
+      8
      ]
     },
     "waterL": {
@@ -25869,7 +27359,7 @@
      "en": "Production began",
      "src": [
       3,
-      7,
+      8,
       4
      ]
     },
@@ -25881,7 +27371,7 @@
      "src": [
       2,
       3,
-      7
+      8
      ]
     },
     {
@@ -25937,6 +27427,15 @@
      "src": [
       5,
       6
+     ]
+    },
+    {
+     "date": "2026-06-03",
+     "approx": false,
+     "ko": "Ol49-69의 프레임, 수리를 마치고 볼슈틴에 돌아옴",
+     "en": "Ol49-69's frame returned to Wolsztyn after overhaul",
+     "src": [
+      9
      ]
     }
    ],
@@ -26016,6 +27515,16 @@
      "n": 6
     },
     {
+     "kind": "museum",
+     "tier": "primary",
+     "lang": "pl",
+     "ko": "볼슈틴 기관고 웹사이트, 「Listopadowy kalendarz parowozowy」(2026년 11월 3일)",
+     "en": "Parowozownia Wolsztyn website, \"Listopadowy kalendarz parowozowy\" (November steam calendar), November 3, 2026",
+     "url": "https://parowozowniawolsztyn.pl/?p=3641",
+     "accessed": "2026-11-05",
+     "n": 7
+    },
+    {
      "kind": "encyclopedia",
      "tier": "encyclopedia",
      "lang": "en",
@@ -26023,7 +27532,17 @@
      "en": "Wikipedia, \"PKP class Ol49\"",
      "url": "https://en.wikipedia.org/wiki/PKP_class_Ol49",
      "accessed": "2026-10-23",
-     "n": 7
+     "n": 8
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "pl",
+     "ko": "parowozy.com.pl(볼슈틴 기관고 비공식 사이트), 「Aktualności」 2026년 기록",
+     "en": "parowozy.com.pl (unofficial Wolsztyn depot site), news log for 2026",
+     "url": "https://parowozy.com.pl/news.htm",
+     "accessed": "2026-11-04",
+     "n": 9
     }
    ],
    "furtherReading": [
@@ -26063,6 +27582,10 @@
    "nameEn": "PKP Pm36-2",
    "nicknameKo": "아름다운 헬레나",
    "nicknameEn": "Piękna Helena",
+   "classDesignation": {
+    "ko": "PKP Pm36형",
+    "en": "PKP Class Pm36"
+   },
    "head": {
     "builtFrom": 1937,
     "builtTo": 1937,
@@ -26439,6 +27962,10 @@
    "nameEn": "PKP Class Ty51",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "PKP Ty51형",
+    "en": "PKP Class Ty51"
+   },
    "head": {
     "builtFrom": 1953,
     "builtTo": 1958,
@@ -26759,6 +28286,10 @@
    "nameEn": "NSWGR 3801",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "NSWGR C38형",
+    "en": "NSWGR Class C38"
+   },
    "head": {
     "builtFrom": 1943,
     "builtTo": 1949,
@@ -27308,17 +28839,22 @@
    "nameEn": "Victorian Railways Class R",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "빅토리아 철도 R형",
+    "en": "Victorian Railways Class R"
+   },
    "head": {
     "builtFrom": 1951,
     "builtTo": 1952,
     "quantityBuilt": 70,
     "status": "operational",
     "wheel": "4-6-4",
-    "roadNumber": "R707",
+    "roadNumber": "R 707",
     "withdrawnYear": 1974,
     "survivors": 7,
     "changed": [
-     "builtTo"
+     "builtTo",
+     "roadNumber"
     ]
    },
    "gloss": {
@@ -27337,7 +28873,7 @@
      ]
     },
     {
-     "ko": "1951년 5월부터 기관차가 도착해 R 703호가 6월 27일 가장 먼저 영업에 들어갔고, 마지막 R 769호는 1953년 9월 23일 투입됐다.",
+     "ko": "1951년 5월부터 기관차가 도착해 R 703이 6월 27일 가장 먼저 영업에 들어갔고, 마지막 R 769는 1953년 9월 23일 투입됐다.",
      "en": "Deliveries began in May 1951; R 703 entered service first, on June 27, 1951, and the last, R 769, on September 23, 1953.",
      "src": [
       1
@@ -27351,14 +28887,14 @@
      ]
     },
     {
-     "ko": "정기 운행은 1967년 8월 10일 R 748호의 퇴역으로 끝났고, 특별열차용으로 남은 R 707호와 R 761호도 1974년 보일러 검사 기한이 끝나 운행을 멈췄다.",
+     "ko": "정기 운행은 1967년 8월 10일 R 748의 퇴역으로 끝났고, 특별열차용으로 남은 R 707과 R 761도 1974년 보일러 검사 기한이 끝나 운행을 멈췄다.",
      "en": "General service ended when R 748 was withdrawn on August 10, 1967; R 707 and R 761, kept for special trains, stopped in 1974 when their boiler certificates expired.",
      "src": [
       1
      ]
     },
     {
-     "ko": "7량이 보존되었고, 1998–2004년에는 웨스트코스트 철도가 R 711호와 R 766호를 정기 여객열차에 썼다.",
+     "ko": "7량이 보존되었고, 1998–2004년에는 웨스트코스트 철도가 R 711과 R 766을 정기 여객열차에 썼다.",
      "en": "Seven survive, and between 1998 and 2004 West Coast Railway ran R 711 and R 766 on regular passenger trains.",
      "src": [
       1,
@@ -27366,14 +28902,14 @@
      ]
     },
     {
-     "ko": "R 707호는 1980년 결성된 자원봉사 단체 707 오퍼레이션스가 1981년부터 복원했고, 1985년 7월 바커스마시 왕복 열차로 운행을 재개했다.",
+     "ko": "R 707은 1980년 결성된 자원봉사 단체 707 오퍼레이션스가 1981년부터 복원했고, 1985년 7월 바커스마시 왕복 열차로 운행을 재개했다.",
      "en": "R 707 was restored from 1981 by 707 Operations, a volunteer group formed in 1980, and returned to traffic with a round trip to Bacchus Marsh in July 1985.",
      "src": [
       3
      ]
     },
     {
-     "ko": "'시티 오브 멜버른'이라는 이름을 단 R 707호는 2024년 9월 시 레이크행 관광열차를 끌었다.",
+     "ko": "'시티 오브 멜버른'이라는 이름을 단 R 707은 2024년 9월 시 레이크행 관광열차를 끌었다.",
      "en": "Named City of Melbourne, R 707 hauled a tour train to Sea Lake in September 2024.",
      "src": [
       4,
@@ -27391,7 +28927,7 @@
      "value": 1600,
      "orig": "5 ft 3 in",
      "note": {
-      "ko": "R 766호는 1,435 mm로 개궤",
+      "ko": "R 766은 1,435 mm로 개궤",
       "en": "R 766 regauged to 1,435 mm"
      },
      "src": [
@@ -27503,7 +29039,7 @@
     {
      "date": "1951-06-27",
      "approx": false,
-     "ko": "R 703호, 형식 첫 영업 운행",
+     "ko": "R 703, 형식 첫 영업 운행",
      "en": "R 703 entered service, the first of the class",
      "src": [
       1
@@ -27512,7 +29048,7 @@
     {
      "date": "1953-09-23",
      "approx": false,
-     "ko": "마지막 R 769호 영업 시작",
+     "ko": "마지막 R 769 영업 시작",
      "en": "R 769, the last of the class, entered service",
      "src": [
       1
@@ -27521,7 +29057,7 @@
     {
      "date": "1967-08-10",
      "approx": false,
-     "ko": "R 748호 퇴역, 정기 운행 종료",
+     "ko": "R 748 퇴역, 정기 운행 종료",
      "en": "R 748 withdrawn, ending general service",
      "src": [
       1
@@ -27530,7 +29066,7 @@
     {
      "date": "1974",
      "approx": false,
-     "ko": "R 707호와 R 761호, 보일러 검사 만료로 운행 중단",
+     "ko": "R 707과 R 761, 보일러 검사 만료로 운행 중단",
      "en": "R 707 and R 761 withdrawn as their boiler certificates expired",
      "src": [
       1
@@ -27539,7 +29075,7 @@
     {
      "date": "1985-07",
      "approx": false,
-     "ko": "R 707호, 바커스마시 왕복 열차로 운행 재개",
+     "ko": "R 707, 바커스마시 왕복 열차로 운행 재개",
      "en": "R 707 returned to traffic with a round trip to Bacchus Marsh",
      "src": [
       3
@@ -27548,7 +29084,7 @@
     {
      "date": "1998-11-21",
      "approx": false,
-     "ko": "R 711호, 웨스트코스트 철도 정기 열차 투입",
+     "ko": "R 711, 웨스트코스트 철도 정기 열차 투입",
      "en": "R 711 entered regular service with West Coast Railway",
      "src": [
       1,
@@ -27558,7 +29094,7 @@
     {
      "date": "2012-07-22",
      "approx": false,
-     "ko": "R 711호, 스팀레일 빅토리아의 첫 공개 본선 관광열차 견인",
+     "ko": "R 711, 스팀레일 빅토리아의 첫 공개 본선 관광열차 견인",
      "en": "R 711 ran its first public mainline tour with Steamrail Victoria",
      "src": [
       1,
@@ -27568,7 +29104,7 @@
     {
      "date": "2022-03",
      "approx": false,
-     "ko": "표준궤로 바꾼 R 766호, 뉴사우스웨일스에서 관광열차 운행 시작",
+     "ko": "표준궤로 바꾼 R 766, 뉴사우스웨일스에서 관광열차 운행 시작",
      "en": "R 766, regauged to standard gauge, began tours in New South Wales",
      "src": [
       1
@@ -27577,7 +29113,7 @@
     {
      "date": "2024-09",
      "approx": false,
-     "ko": "R 707호, 시 레이크행 관광열차 견인",
+     "ko": "R 707, 시 레이크행 관광열차 견인",
      "en": "R 707 hauled a tour train to Sea Lake",
      "src": [
       4,
@@ -27588,7 +29124,7 @@
    "location": {
     "ko": "뉴포트 공장 서쪽 구역, 멜버른",
     "en": "Newport Workshops West Block, Melbourne",
-    "noteKo": "R 707호 기지, 동태 보존",
+    "noteKo": "R 707 기지, 동태 보존",
     "noteEn": "Base of R 707, operational",
     "lat": -37.85,
     "lon": 144.884,
@@ -27684,6 +29220,10 @@
    "nameEn": "Victorian Railways Class NA",
    "nicknameKo": "퍼핑 빌리",
    "nicknameEn": "Puffing Billy",
+   "classDesignation": {
+    "ko": "빅토리아 철도 NA형",
+    "en": "Victorian Railways Class NA"
+   },
    "head": {
     "builtFrom": 1898,
     "builtTo": 1915,
@@ -28066,6 +29606,10 @@
    "nameEn": "Royal Hudson 2860",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "CPR H1e형",
+    "en": "CPR Class H1e"
+   },
    "head": {
     "builtFrom": 1937,
     "builtTo": 1940,
@@ -28436,14 +29980,16 @@
    "furtherReading": [
     {
      "kind": "book",
-     "author": "Omer Lavallée (Archie Williamson 협력)",
+     "author": "Omer Lavallée (with Archie Williamson)",
      "title": "Canadian Pacific Steam Locomotives",
      "publisher": "Railfare, Toronto",
      "year": 1985,
      "lang": "en",
      "isbn": "0919130348",
      "url": null,
-     "changed": [],
+     "changed": [
+      "author"
+     ],
      "noteKo": "캐나다 태평양 철도의 증기기관차 전 형식사. 로열 허드슨(H1c–H1e)이 들어 있다.",
      "noteEn": "History of every Canadian Pacific steam class, including the Royal Hudsons (H1c–H1e).",
      "origin": "app"
@@ -28470,6 +30016,10 @@
    "nameEn": "Canadian National 6060",
    "nicknameKo": "불릿 노즈 베티",
    "nicknameEn": "Bullet-Nosed Betty",
+   "classDesignation": {
+    "ko": "CN U-1-f형",
+    "en": "CN Class U-1-f"
+   },
    "head": {
     "builtFrom": 1944,
     "builtTo": 1945,
@@ -28880,6 +30430,10 @@
    "nameEn": "BFD Class HG 3/4",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "BFD HG 3/4형",
+    "en": "BFD Class HG 3/4"
+   },
    "head": {
     "builtFrom": 1913,
     "builtTo": 1914,
@@ -29304,6 +30858,10 @@
    "nameEn": "SBB Class E 3/3",
    "nicknameKo": "티거리",
    "nicknameEn": "Tigerli",
+   "classDesignation": {
+    "ko": "SBB E 3/3형",
+    "en": "SBB Class E 3/3"
+   },
    "head": {
     "builtFrom": 1896,
     "builtTo": 1915,
@@ -29617,6 +31175,7 @@
    "nameEn": "La Trochita 2-8-2",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": null,
    "head": {
     "builtFrom": 1922,
     "builtTo": 1922,
@@ -29948,12 +31507,14 @@
      "kind": "book",
      "author": "Sergio Sepiurka, Jorge Miglioli",
      "title": "La Trochita. Un viaje en el tiempo y la distancia en el Viejo Expreso Patagónico",
-     "publisher": "(아르헨티나)",
+     "publisher": null,
      "year": 2001,
      "lang": "es",
      "isbn": null,
      "url": null,
-     "changed": [],
+     "changed": [
+      "publisher"
+     ],
      "noteKo": "에스켈선 750 mm 협궤의 역사와 증언, 앞날을 다룬 책.",
      "noteEn": "History, testimonies and outlook of the 750 mm gauge Esquel line.",
      "origin": "app"
@@ -29980,6 +31541,10 @@
    "nameEn": "FS Class 685",
    "nicknameKo": null,
    "nicknameEn": null,
+   "classDesignation": {
+    "ko": "FS 685형",
+    "en": "FS Class 685"
+   },
    "head": {
     "builtFrom": 1912,
     "builtTo": 1928,
@@ -30067,6 +31632,13 @@
     "en": "New-built engines (685.0)"
    },
    "specs": {
+    "gaugeMm": {
+     "value": 1435,
+     "orig": "1,435 mm",
+     "src": [
+      3
+     ]
+    },
     "driverDiameterMm": {
      "value": 1850,
      "orig": "m. 1,850",

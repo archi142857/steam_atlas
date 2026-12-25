@@ -22,11 +22,14 @@ Steam Atlas — 참고문헌 (서적·논문·공식 간행물)
       note      무엇을 다루는지 / 왜 이 기관차·국가에 붙였는지 (한국어)
       via       서지 확인 경로 (NDL, 국회도서관, SearchWorks, 出版社, de.wikipedia 문헌목록 …)
 
-COUNTRY_REFS : 국가 코드 → 그 나라 증기기관차 전반을 다루는 표준 문헌. "*" 는 여러 나라에 걸친 종합서.
+GENERAL      : 여러 나라에 걸친 종합서.
+COUNTRY_REFS : 국가 코드 → 그 나라 증기기관차 전반을 다루는 표준 문헌.
 LOCO_REFS    : 기관차 id → 그 형식·개체를 직접 다루는 문헌.
-               2026-10-23 부터 앱의 기관차별 문헌은 자료조사 원고의 '더 읽을거리'(furtherReading)다. 원고가 이 목록
-               109건의 서지를 고치고 메모를 한영으로 다시 쓴 뒤 63건을 더했다. 여기 목록은 서지 확인 경로(via)의
-               기록으로 남겨 두고, 빌드는 원고 항목에 via 만 이어 붙인다(tools/manuscript.py).
+
+앱에 나가는 서지와 메모는 이제 자료조사 원고(tools/manuscript/entries.json)가 정한다. 기관차별 문헌은 2026-10-23 부터
+'더 읽을거리'(furtherReading)이고, 종합·나라별 문헌은 2026-11-05 부터 맨 위 references 다. 원고가 서지를 고치고 메모를
+한영으로 다시 썼다. 여기 목록은 서지를 어디서 확인했는지(via)의 기록으로 남겨 두고, 빌드는 원고 항목에 via 만 이어 붙인다
+(tools/manuscript.py). 원고에 종합·나라별 문헌이 새로 들어오면 여기에도 via 와 함께 적어야 빌드된다.
 """
 
 NDL = "https://ndlsearch.ndl.go.jp/books/"
@@ -485,14 +488,11 @@ LOCO_REFS = {
 }
 
 
-def attach(locos, countries):
-    """기관차·국가 dict 에 references 를 붙인다. 알 수 없는 id 는 오류."""
+def attach(locos):
+    """기관차 dict 에 앱 문헌 기록을 붙인다. 원고 병합이 확인 경로(via)를 찾는 데 쓰고 지운다. 알 수 없는 id 는 오류."""
     by_id = {l["id"]: l for l in locos}
     unknown = [k for k in LOCO_REFS if k not in by_id]
     if unknown:
         raise ValueError(f"references.py 에 있는데 LOCOS 에 없는 id: {unknown}")
     for l in locos:
         l["references"] = LOCO_REFS.get(l["id"], [])
-    for c in countries:
-        c["references"] = COUNTRY_REFS.get(c["code"], [])
-    return sum(1 for l in locos if l["references"]), sum(len(v) for v in COUNTRY_REFS.values()) + len(GENERAL)

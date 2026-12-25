@@ -49,10 +49,10 @@ def main():
     n_all = len(data["locomotives"])
     out = []
     out.append("# Steam Atlas — 고증 대조 기록 (tools/verified.py 요약)\n")
-    out.append(f"2026-09-12 1차 대조, 2026-09-16~17 재대조 + 2차 대조 10량, 2026-10-23 자료조사 원고 반영. {n_all}량 전부 출처와 대조했다. "
+    out.append(f"2026-09-12 1차 대조, 2026-09-16~17 재대조 + 2차 대조 10량, 2026-10-23·11-05 자료조사 원고 반영. {n_all}량 전부 출처와 대조했다. "
                f"✅ = `verified=true`({n_ver}량), ⚠️ = 출처 충돌·자료 부족으로 미확정({n_all - n_ver}량).")
     out.append("원본은 `steam_atlas/tools/verified.py` (`VERIFIED` 1차 대조본 + `RECHECK` 재대조본 + `RESEARCH` 원고 반영, 각각 `_why`/`_src` 포함; "
-               "2차 대조는 `_why_2`, 원고 반영은 칸마다 `_whyBy`). 이름·설명 글·제원 주석·위치·출처는 원고(`tools/manuscript/entries.json`)가 정한다. "
+               "2차 대조는 `_why_2`, 원고 반영은 칸마다 `_whyBy`). 이름·형식 기호·설명 글·제원 주석·위치·출처는 원고(`tools/manuscript/entries.json`)가 정한다. "
                "서적·논문·공식 자료는 `참고문헌.md` 에 따로 있다. 이 문서는 `tools/export_verified_md.py` 가 만든다 — 손으로 고치지 말 것.\n")
     out.append("규칙: 초안(`build_seed.py`)의 값은 추정일 수 있다. 출처로 확인한 값만 대조본에 적고, 확인 불가면 `None`(앱에서 `—`)으로 비운다. 추론으로 값을 고르지 않는다.")
     out.append("**단위도 본다** — long ton·lbf·kgf/cm²·psi 는 반드시 t·kN·bar 로 환산하고, 중량에는 기준(기관차 단독 / +탄수차)을 붙인다. "
@@ -66,7 +66,8 @@ def main():
         final_ok = next((l.get("verified") for l in data["locomotives"] if l["id"] == lid), None)
         st = "✅" if e.get("_verified", True) else "⚠️ 미확정"
         if not e.get("_verified", True) and final_ok:
-            st = "⚠️→✅ (2차에서 확정)"
+            second_ok = (v.RECHECK.get(lid) or {}).get("_verified")
+            st = "⚠️→✅ (2차에서 확정)" if second_ok else "⚠️→✅ (원고 반영 때 확정)"
         out.append(f"| `{lid}` | {names.get(lid, '')} | {st} | {_cell(e.get('_why'))} | {_fields(e)} | {_src(e)} |")
 
     # 재대조
@@ -101,11 +102,11 @@ def main():
 
     # 자료조사 원고 반영
     research = getattr(v, "RESEARCH", {})
-    out.append(f"\n## 자료조사 원고 반영 (2026-10-23) — {len(research)}량, "
+    out.append(f"\n## 자료조사 원고 반영 (2026-10-23, 2026-11-05) — {len(research)}량, "
                f"{sum(len([k for k in e if not k.startswith('_')]) for e in research.values())}칸\n")
     out.append("자료조사 세션이 1차 자료·현지어 자료·당대 잡지 스캔본까지 다시 대조한 원고(`tools/manuscript/entries.json`)와 "
-               "정정안(576건)에서 채택한 값. 표제란·궤간·기존 제원은 원고와 같게 맞췄고(빌드 때 대조), "
-               "원고에 없는 앱 칸(제조사·운영·설계·형식 기호·UIC·탄수차 축수·용도·생김새·태그)은 정정안에서 고른 것만 넣었다. "
+               "정정안에서 채택한 값. 표제란·궤간·기존 제원은 원고와 같게 맞췄고(빌드 때 대조), "
+               "원고에 없는 앱 칸(제조사·운영·설계·UIC·탄수차 축수·용도·생김새·태그)은 정정안에서 고른 것만 넣었다. "
                "최고속도는 설계·허용 값만 두고, 시험·운행 기록은 새 칸 `recordSpeedKmh`(기록 속도)로 옮겼다.\n")
     out.append("| id | 이름 | 칸 | 값 | 이유 |")
     out.append("|---|---|---|---|---|")
@@ -116,6 +117,12 @@ def main():
                 continue
             shown = "비움" if val is None else (", ".join(val) if isinstance(val, list) else val)
             out.append(f"| `{lid}` | {names.get(lid, '')} | `{k}` | {_cell(str(shown))} | {_cell(why_by.get(k))} |")
+
+    again_judged = [(lid, e) for lid, e in research.items() if "_verified" in e]
+    if again_judged:
+        out.append("\n### 확정 여부를 다시 본 항목\n")
+        for lid, e in again_judged:
+            out.append(f"- {'✅' if e['_verified'] else '⚠️'} `{lid}` {names.get(lid, '')} — {_cell(e.get('_whyVerified'))}")
 
     # 미확정
     left = [l for l in data["locomotives"] if not l.get("verified")]
@@ -128,6 +135,9 @@ def main():
             parts.append(f"재대조: {again['_why']}")
         if again.get("_why_2"):
             parts.append(f"2차: {again['_why_2']}")
+        last = research.get(l["id"]) or {}
+        if last.get("_whyVerified"):
+            parts.append(f"원고 반영: {last['_whyVerified']}")
         out.append(f"- `{l['id']}` {l['nameKo']} — " + " / ".join(parts))
 
     out.append("\n## 접근이 막혔던 출처")

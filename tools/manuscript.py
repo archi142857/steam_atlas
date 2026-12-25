@@ -7,9 +7,10 @@ Steam Atlas — 자료조사 원고 병합 (tools/manuscript/entries.json)
 (verified.py 의 VERIFIED → RECHECK → RESEARCH)를 마친 뒤 부른다.
 
 원고가 정하는 것 (그대로 가져온다)
-    이름·별명(한영), 뜻풀이·본문·연혁(한영 문장 짝 + 출처 번호), 제원 주석(원래 단위·단서·출처 번호),
+    이름·별명·형식 기호(한영), 뜻풀이·본문·연혁(한영 문장 짝 + 출처 번호), 제원 주석(원래 단위·단서·출처 번호),
     새 제원(기록 속도, 선륜·종륜 지름, 실린더 크기, 축거, 물탱크), 제원 기준, 표제란 수량 문구(quantityNote),
-    지금 있는 곳(한영 + 좌표·지도 검색어), 출처 목록, 더 읽을거리, 시대·나라·생김새 설명(한영), 태그 영어 이름.
+    지금 있는 곳(한영 + 좌표·지도 검색어), 출처 목록, 더 읽을거리, 나라별·종합 문헌, 시대·나라·생김새 설명(한영),
+    태그 영어 이름.
 
 앱이 정하고 원고와 같아야 하는 것 (check 가 비교한다)
     표제란(제작·수량·보존 상태·퇴역·현존·차량 번호·차륜 배치), 궤간, 기존 제원 8칸과 중량 기준.
@@ -105,13 +106,10 @@ ORIG_DISPLAY = {
     ("ch-hg34", "topSpeedKmh"): None,
     ("fr-242a1", "powerKw"): "4,000 PS",
     ("fr-241p", "powerKw"): "4,000 PS",
-    ("fr-241p", "tractiveEffortKn"): "20,434 kgf",
     ("fr-crampton", "weightT"): None,
     ("fr-140c", "weightT"): None,
     ("it-fs685", "powerKw"): "1,250 PS",
     ("ru-aa20", "tractiveEffortKn"): "32.0 Mp",
-    ("jp-c62", "tractiveEffortKn"): "13,870 kgf",
-    ("jp-c57", "tractiveEffortKn"): "12,820 kgf",
     # 영국에서 만든 기관차는 출처가 미터법을 앞에 적었어도 원래 단위(피트·인치·psi·영국 갤런)를 붙인다
     ("jp-class150", "boilerPressureBar"): "140 psi",
     ("jp-class150", "waterL"): "450 imp gal",
@@ -147,6 +145,8 @@ def orig_display(lid, key, orig):
     s = _LEAD.sub("", orig.strip())
     m = _PRIMARY_END.search(s)
     primary = (s[:m.start()] if m else s).strip()
+    if key == "tractiveEffortKn":
+        primary = re.sub(r"\bkg\b", "kgf", primary)  # 견인력의 kg 은 힘(kgf)이다
     if not primary or not _NONMETRIC.search(primary):
         return None
     primary = (primary.replace("lb/sq in", "psi").replace("PSi", "PS")
@@ -158,7 +158,6 @@ def orig_display(lid, key, orig):
     if key == "tractiveEffortKn":
         primary = re.sub(r"\blb\b", "lbf", primary)
     primary = re.sub(r"(\d),(\d{1,2})\b", r"\1.\2", primary)  # 소수점 쉼표(21,1) → 21.1
-    primary = re.sub(r"\b(\d[\d,.]*) kg\b", r"\1 kgf", primary)
     primary = re.sub(r"(?<=\d)(\d{3}) PS", r"\1 PS", primary)
     primary = _num_fix(primary)
     # 네 자리 이상 숫자에 쉼표 (원문이 "3077 л. с." 처럼 붙여 쓴 경우)
@@ -193,6 +192,10 @@ def check(locos, doc):
         mb = m["specs"]["weightT"].get("basis") if "weightT" in m["specs"] else None
         if not _same(l["specs"]["weightBasis"], mb):
             errs.append(f"{p} specs.weightBasis: 앱 {l['specs']['weightBasis']!r} / 원고 {mb!r}")
+        # 형식 칸은 형식이 없는 단일 기관차면 null, 있으면 한국어와 영어가 다 있어야 한다
+        cd = m.get("classDesignation", "없음")
+        if cd is not None and not (isinstance(cd, dict) and cd.get("ko") and cd.get("en")):
+            errs.append(f"{p} classDesignation: 원고 값이 한영 짝도 null 도 아니다 ({cd!r})")
         errs += _check_numbering(m)
     return errs
 
@@ -242,6 +245,9 @@ def merge(locos, doc, tag_keep):
         l["nameKo"], l["nameEn"] = m["nameKo"], m["nameEn"]
         l.pop("nickname", None)
         l["nicknameKo"], l["nicknameEn"] = m["nicknameKo"], m["nicknameEn"]
+        # 형식 기호. 한 형식에 속한 개체는 그 형식을 적고, 형식이 없는 단일 기관차는 둘 다 null
+        cd = m["classDesignation"] or {"ko": None, "en": None}
+        l["classDesignation"], l["classDesignationEn"] = cd["ko"], cd["en"]
         qn = m.get("quantityNote")
         l["quantityNote"] = _pair(qn) if qn else None
         # 새 제원 칸 (값은 원고 그대로)
@@ -274,7 +280,8 @@ def merge(locos, doc, tag_keep):
                          "src": list(h["src"])} for h in m["history"]]
         l["sources"] = [{"n": s["n"], "kind": s.get("kind"), "tier": s.get("tier"), "lang": s.get("lang"),
                          "ko": s["ko"], "en": s["en"], "url": s.get("url")} for s in sorted(m["sources"], key=lambda s: s["n"])]
-        l["furtherReading"] = [_reading(r, l.get("references") or []) for r in m["furtherReading"]
+        l["furtherReading"] = [_reading(r, _via(r, l.get("references") or []) if r.get("origin") == "app" else None)
+                               for r in m["furtherReading"]
                                if not (l["id"] in JANGDAN_DROP and r["title"] == JANGDAN_THESIS)]
         # 태그: 평가어(원고 태그표의 keep=false)는 뺀다
         l["tags"] = [t for t in l["tags"] if tag_keep.get(t, {}).get("keep", True)]
@@ -284,15 +291,17 @@ def merge(locos, doc, tag_keep):
     return ms
 
 
-def _reading(r, app_refs):
-    """더 읽을거리 한 건. 앱 참고문헌에서 온 것은 서지 확인 경로(via)를 이어받는다."""
-    via = None
-    if r.get("origin") == "app":
-        for a in app_refs:
-            if (a["title"] == r["title"] or (a.get("isbn") and a.get("isbn") == r.get("isbn"))
-                    or (a.get("url") and a.get("url") == r.get("url"))):
-                via = a.get("via")
-                break
+def _via(r, app_refs):
+    """앱 문헌 기록(tools/references.py)에서 같은 문헌을 찾아 서지 확인 경로(via)를 돌려준다. 없으면 None."""
+    for a in app_refs:
+        if (a["title"] == r["title"] or (a.get("isbn") and a.get("isbn") == r.get("isbn"))
+                or (a.get("url") and a.get("url") == r.get("url"))):
+            return a.get("via")
+    return None
+
+
+def _reading(r, via):
+    """문헌 한 건 — 서지와 한영 메모는 원고 그대로."""
     return {
         "kind": r.get("kind") or "book",
         "author": r.get("author") or "",
@@ -306,6 +315,31 @@ def _reading(r, app_refs):
         "noteEn": r.get("noteEn") or "",
         "via": via,
     }
+
+
+def shared_references(doc, app_general, app_countries):
+    """여러 나라에 걸친 종합 문헌과 나라별 표준 문헌 → (종합 목록, {나라 코드: 목록}).
+
+    서지와 한영 메모는 원고가 정하고, 서지 확인 경로(via)는 앱 문헌 기록에서 이어받는다. 기록에 없는 문헌이
+    원고에 새로 들어오면 확인 경로가 비므로 실패시킨다 — references.py 에 경로와 함께 적고 다시 빌드한다.
+    """
+    missing = []
+
+    def convert(items, app_refs, where):
+        out = []
+        for r in items:
+            via = _via(r, app_refs)
+            if not via:
+                missing.append(f"{where}: {r['title']}")
+            out.append(_reading(r, via))
+        return out
+
+    general = convert(doc["references"]["general"], app_general, "종합")
+    countries = {code: convert(items, app_countries.get(code, []), code)
+                 for code, items in doc["references"]["countries"].items()}
+    if missing:
+        raise ValueError(f"tools/references.py 에 확인 경로(via)가 없는 문헌: {missing}")
+    return general, countries
 
 
 def tag_table(doc):

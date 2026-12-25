@@ -5,15 +5,15 @@ Steam Atlas — 시드 데이터 생성기
 assets/data/countries.json, assets/data/locomotives.json (schemaVersion 2) 을 생성한다.
 
 세 겹으로 만든다.
-  1. 이 파일의 LOCOS — 초안. 도색·생김새·탄수차 축수처럼 그림에 쓰는 값과 형식 기호·제조사·운영 철도.
+  1. 이 파일의 LOCOS — 초안. 도색·생김새·탄수차 축수처럼 그림에 쓰는 값과 제조사·운영 철도.
   2. tools/verified.py — 출처로 확인한 값만 덧씌운다(VERIFIED → RECHECK → RESEARCH, 값마다 이유와 출처).
-  3. tools/manuscript/entries.json — 자료조사 원고. 이름·별명, 뜻풀이·본문·연혁(한영), 제원 주석,
-     새 제원, 지금 있는 곳, 출처, 더 읽을거리, 시대·나라·생김새 설명. tools/manuscript.py 가 병합한다.
+  3. tools/manuscript/entries.json — 자료조사 원고. 이름·별명·형식 기호, 뜻풀이·본문·연혁(한영), 제원 주석,
+     새 제원, 지금 있는 곳, 출처, 더 읽을거리, 나라별·종합 문헌, 시대·나라·생김새 설명. tools/manuscript.py 가 병합한다.
      표제란과 제원 값은 2 의 결과가 원고와 같아야 하고, 다르면 빌드가 실패한다.
 
 `python3 tools/build_seed.py` 로 다시 뽑는다. JSON 을 손으로 고치지 않는다(스키마가 어긋나기 쉽다).
 """
-import colorsys, json, os, sys
+import colorsys, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # tools/verified.py
 
@@ -297,6 +297,7 @@ def loco(id, nameKo, nameEn, cls, country, era, whyte, **kw):
         # 이름·별명·위치·설명 글은 원고(tools/manuscript)가 정한다 — 아래 초안 값은 병합 때 덮인다.
         # 별명은 원고의 nicknameKo/nicknameEn 으로 바뀐다(공인 형식명이 아닌 이름은 이름 칸에 넣지 않는다).
         "nickname": kw.get("nickname"),
+        # 형식 기호도 원고의 한영 값으로 바뀐다(classDesignation / classDesignationEn). 초안 값은 기록으로 둔다.
         "classDesignation": cls,
         "roadNumber": kw.get("no"),
         "countryCode": country,
@@ -1174,13 +1175,18 @@ def validate(locos):
             v = l["gaugeMm"] if k == "gaugeMm" else sp.get(k)
             if v is None:
                 errs.append(f"{p} 값이 없는 제원 칸({k})에 주석이 있음")
-        for k, v in sp.items():
+        for k, v in list(sp.items()) + [("gaugeMm", l["gaugeMm"])]:
             if v is not None and k != "weightBasis" and k not in l["specNotes"]:
                 errs.append(f"{p} 제원 {k} 에 출처(주석)가 없음")
         if not l["gloss"]["ko"] or not l["gloss"]["en"]:
             errs.append(f"{p} 뜻풀이가 비었음")
-        if l["classDesignation"] is not None and not l["classDesignation"].strip():
-            errs.append(f"{p} classDesignation 이 빈 문자열 — 없으면 None")
+        cls = (l["classDesignation"], l["classDesignationEn"])
+        if cls != (None, None) and not all(c and c.strip() for c in cls):
+            errs.append(f"{p} 형식 기호가 한영 짝이 아님: {cls} — 형식이 없으면 둘 다 None")
+        # UIC 는 축 배치와 기호(h 과열·n 포화, 실린더 수, v 복식) 사이를 한 칸 띄운다: 2'C1' h3
+        uic = l["wheel"]["uic"]
+        if uic is not None and not re.fullmatch(r"[^\shn]+( [hn]\d+v?)?", uic):
+            errs.append(f"{p} UIC 표기 이상: {uic!r}")
         ta = l["tenderAxles"]
         if ta is not None and not (0 <= ta <= 8):
             errs.append(f"{p} 탄수차 차축 수 범위 이상: {ta}")
@@ -1218,7 +1224,7 @@ def validate(locos):
 
 # 기관차 한 량의 JSON 칸 순서 (schemaVersion 2)
 LOCO_KEYS = [
-    "id", "nameKo", "nameEn", "nicknameKo", "nicknameEn", "classDesignation", "roadNumber",
+    "id", "nameKo", "nameEn", "nicknameKo", "nicknameEn", "classDesignation", "classDesignationEn", "roadNumber",
     "countryCode", "era", "operators", "builders", "designer",
     "builtFrom", "builtTo", "quantityBuilt", "quantityNote", "withdrawnYear",
     "wheel", "gaugeMm", "tenderAxles", "livery", "shape", "serviceType", "status", "survivors",
@@ -1250,12 +1256,15 @@ def main():
         for e in errs:
             print("  -", e)
         sys.exit(1)
-    # 3) 서적·논문(tools/references.py) — 나라별·종합 문헌. 기관차별 문헌은 원고의 더 읽을거리가 대신하고,
-    #    앱 문헌에서 온 항목은 서지 확인 경로(via)를 이어받는다.
+    # 3) 서적·논문 — 종합·나라별 문헌도, 기관차별 '더 읽을거리'도 원고가 정한다. 앱 문헌 기록(tools/references.py)에
+    #    있던 항목은 서지 확인 경로(via)를 이어받는다.
     countries = [c for c in country_objs(manuscript.country_blurbs(doc))
                  if c["code"] in {l["countryCode"] for l in LOCOS}]
-    references.attach(LOCOS, countries)
-    # 4) 원고 병합 — 이름·별명, 뜻풀이·본문·연혁, 제원 주석, 새 제원, 위치, 출처, 더 읽을거리
+    general_refs, country_refs = manuscript.shared_references(doc, references.GENERAL, references.COUNTRY_REFS)
+    for c in countries:
+        c["references"] = country_refs[c["code"]]
+    references.attach(LOCOS)
+    # 4) 원고 병합 — 이름·별명·형식 기호, 뜻풀이·본문·연혁, 제원 주석, 새 제원, 위치, 출처, 더 읽을거리
     manuscript.merge(LOCOS, doc, manuscript.tag_table(doc))
     era_moved = assign_eras(LOCOS)        # 시대는 (대조본 적용 후의) 제작 시작 연도로 결정한다
     errs = validate(LOCOS)
@@ -1273,13 +1282,14 @@ def main():
         "liveries": livery_objs(),
         "shapes": shape_objs(manuscript.shape_texts(doc)),
         # 여러 나라에 걸친 종합 문헌. 국가별 문헌은 countries.json 의 references, 기관차별은 각 항목의 furtherReading.
-        "references": references.GENERAL,
+        "references": general_refs,
         "locomotives": [ordered(l) for l in LOCOS],
     }
-    with open(os.path.join(OUT, "locomotives.json"), "w", encoding="utf-8") as f:
+    # 줄바꿈은 어느 운영체제에서 빌드해도 LF 로 쓴다(윈도우에서 CRLF 로 바뀌어 전체가 바뀐 것처럼 보이지 않게)
+    with open(os.path.join(OUT, "locomotives.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    with open(os.path.join(OUT, "countries.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT, "countries.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"schemaVersion": 2, "countries": countries}, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
@@ -1297,7 +1307,8 @@ def main():
     n_rec = sum(1 for l in LOCOS if l["specs"]["recordSpeedKmh"] is not None)
     n_qn = sum(1 for l in LOCOS if l["quantityNote"])
     print(f"  기록 속도 {n_rec}량 · 수량 문구(quantityNote) {n_qn}량")
-    print(f"  참고문헌(나라별+종합): {sum(len(c['references']) for c in countries) + len(references.GENERAL)}건 (tools/references.py)")
+    print(f"  참고문헌(나라별+종합): {sum(len(c['references']) for c in countries) + len(general_refs)}건")
+    print(f"  형식 기호 {sum(1 for l in LOCOS if l['classDesignation'])}량 (나머지는 형식이 없는 단일 기관차)")
     n_loc = sum(1 for l in LOCOS if l["location"])
     n_pt = sum(1 for l in LOCOS if l["location"] and l["location"]["lat"] is not None)
     n_q = sum(1 for l in LOCOS if l["location"] and l["location"]["query"])

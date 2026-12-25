@@ -258,7 +258,7 @@ enum ServiceType {
 /// 차륜 배치. Whyte 표기가 1차 키.
 class Wheel {
   final String whyte; // 예: "4-6-2"
-  final String? uic; // 예: "2'C1'h3"
+  final String? uic; // 예: "2'C1' h3"
   final String? typeName; // 예: "Pacific"
 
   const Wheel({required this.whyte, this.uic, this.typeName});
@@ -765,8 +765,10 @@ class Locomotive {
   final String? nicknameKo;
   final String? nicknameEn;
 
-  /// 형식 기호. 출처로 뒷받침되는 기호가 없으면 null(라 트로치타).
+  /// 형식 기호(한국어 / 영어) — "LNER A4형" / "LNER Class A4". 화면에는 [classOf] 를 쓴다.
+  /// 형식이 없는 단일 기관차(로켓호, 18 201)와 출처로 뒷받침되는 기호가 없는 항목은 둘 다 null 이다.
   final String? classDesignation;
+  final String? classDesignationEn;
 
   /// 대표 차량 번호. 항목이 한 량을 가리킬 때만 있다("C57 1", "4014").
   final String? roadNumber;
@@ -834,6 +836,7 @@ class Locomotive {
     this.nicknameKo,
     this.nicknameEn,
     required this.classDesignation,
+    this.classDesignationEn,
     required this.roadNumber,
     required this.countryCode,
     required this.eraId,
@@ -875,6 +878,7 @@ class Locomotive {
         nicknameKo: j['nicknameKo'] as String?,
         nicknameEn: j['nicknameEn'] as String?,
         classDesignation: j['classDesignation'] as String?,
+        classDesignationEn: j['classDesignationEn'] as String?,
         roadNumber: j['roadNumber'] as String?,
         countryCode: j['countryCode'] as String,
         eraId: j['era'] as String,
@@ -920,6 +924,9 @@ class Locomotive {
 
   String nameOf(Lang lang) => lang == Lang.en ? nameEn : nameKo;
   String? nicknameOf(Lang lang) => lang == Lang.en ? nicknameEn : nicknameKo;
+
+  /// 표제란의 형식. 형식이 없으면 null.
+  String? classOf(Lang lang) => lang == Lang.en ? classDesignationEn : classDesignation;
 
   /// 별명(한국어). 예전 이름을 쓰는 코드를 위한 별칭.
   String? get nickname => nicknameKo;
@@ -979,6 +986,7 @@ class Locomotive {
         nicknameKo ?? '',
         nicknameEn ?? '',
         classDesignation ?? '',
+        classDesignationEn ?? '',
         roadNumber ?? '',
         wheel.whyte,
         wheel.typeName ?? '',
@@ -1027,8 +1035,9 @@ class Era {
 
 /// 참고문헌 — 서적·논문·공식 간행물. 항목 글의 번호 붙은 출처([SourceRef])와 구분한다.
 ///
-/// 기관차별 '더 읽을거리'는 자료조사 원고에서, 나라별·종합 문헌은 `tools/references.py` 에서 온다.
-/// [via] 는 서지를 어디서 확인했는지(원고가 새로 찾은 문헌은 비어 있다), [note] 는 무엇을 다루는지.
+/// 기관차별 '더 읽을거리'도, 나라별·종합 문헌도 자료조사 원고에서 온다(서지와 한영 메모).
+/// [via] 는 서지를 어디서 확인했는지(`tools/references.py` 의 기록. 원고가 새로 찾은 문헌은 비어 있다),
+/// [note] 는 무엇을 다루는지.
 class Reference {
   final String kind; // book | article | journal | thesis | official | catalog | report | web
   final String title;

@@ -56,9 +56,9 @@ FACTS = [
     ("de-drg-52",      "nicknameEn",            "Kriegslok", "별명 칸(영어)"),
     ("pl-pm36",        "nameKo",                "Pm36-2",   "Piękna Helena 는 별명"),
     ("ch-e33",         "nameKo",                "E 3/3",    "Tigerli 는 별명"),
-    ("fr-231e",        "classDesignation",      "Nord 3.1111–3.1130, 3.1171–3.1198 / SNCF 2-231 E 1–48",
-     "노르 시절에는 '231 E' 기호를 쓰지 않았다 (2026-10-23)"),
-    ("de-dr-18201",    "classDesignation",      "DR 18 201", "형식이 아니라 단일 차호"),
+    ("fr-231e",        "classDesignation",      "SNCF 231 E형", "'231 E'는 국철 시절의 형식 기호다. 노르 시절에는 쓰지 않았다"),
+    ("fr-231e",        "classDesignationEn",    "SNCF Class 231 E", "위 값의 영어"),
+    ("de-dr-18201",    "classDesignation",      None,       "형식이 없는 단일 기관차 — 18 201 은 차호다 (2026-11-05)"),
     # 제원
     ("gb-gwr-king",    "specs.driverDiameterMm", 1981,     "6ft 6in"),
     ("gb-lms-duchess", "tenderAxles",            3,        "스태니어 표준 탄수차 6륜"),
@@ -109,6 +109,34 @@ FACTS += [
     ("de-drg-52",          "quantityNote.ko",     "7,000량 이상", "자료마다 수량이 달라 숫자 하나로 쓰지 않는다"),
     ("cn-qj",              "tenderAxles",         4,       "전장 26,000 mm 는 4축 탄수차 기준"),
     ("ru-class-l",         "location.lat",        None,    "'러시아 각지' — 좌표 없이 글로만"),
+]
+
+# 자료조사 원고 반영 (2026-11-05)
+FACTS += [
+    ("kr-moga",            "builtFrom",           1897,    "RMM 1898년 3월호: 4량 인도 1897년 12월. 1899 는 인천 조립·개업 연도"),
+    ("kr-moga",            "builtTo",             1897,    "위와 같음"),
+    ("kr-mika3-129",       "specs.driverDiameterMm", 1450, "일본어·영어 위키와 철도청 기관차 표. 1,400 은 미카7형 값"),
+    ("kr-mika3-161",       "specs.driverDiameterMm", 1450, "위와 같음"),
+    ("kr-mika3-161",       "builtFrom",           1940,    "닛폰샤료 제조번호 817–841. 1939 는 나무위키에만 있다"),
+    ("kr-mika3-129",       "survivors",           5,       "한국 4량 + 중국 JF9 3673"),
+    ("kr-teou",            "specs.cylinders",     4,       "제작 당시 4기통 평형 복식"),
+    ("kr-teou",            "tenderAxles",         4,       "1906년 볼드윈 명세: 탄수차 바퀴 8개"),
+    ("kr-hyeogi",          "builtTo",             1945,    "3차분 1945년 8월까지"),
+    ("kr-hyeogi",          "withdrawnYear",       1969,    "8-28 국립과학관 기증. 1972 는 수려선이 문을 닫은 해"),
+    ("kr-hyeogi",          "specs.boilerPressureBar", 12.7, "13.0 kg/cm² = 12.7 bar"),
+    ("kr-hyeogi",          "specs.tractiveEffortKn", 82.2, "8,380 kgf = 82.2 kN"),
+    ("kr-hyeogi",          "specNotes.tractiveEffortKn.orig", "8,380 kgf", "견인력의 kg 은 힘의 단위라 kgf 로 붙인다"),
+    ("jp-c58",             "roadNumber",          "C58 363", "대표 차량은 지치부 철도의 363호. 239호는 2025년 뒤 소재 미확인"),
+    ("fr-241p",            "status",              "restoration", "241 P 17 은 수리 중(협회 2026년 일정)"),
+    ("cn-sy",              "status",              "operational", "보존기가 2025–2026년에도 관광열차를 끈다"),
+    ("de-drg-52",          "survivors",           204,     "2025년 1월 1일 집계"),
+    ("cn-js",              "survivors",           31,      "중국 30 + 미국 1(8419호)"),
+    ("za-class15f",        "survivors",           30,      "2019년 1월 기준 목록. 60 은 2000년 무렵의 수"),
+    ("ru-class-p36",       "gaugeMm",             1524,    "궤간은 제작 당시 값. 1,520 은 1970년에 다시 정한 값"),
+    ("ru-class-l",         "gaugeMm",             1524,    "위와 같음"),
+    ("ru-class-e",         "gaugeMm",             1524,    "위와 같음"),
+    ("au-vr-r",            "roadNumber",          "R 707", "형식 기호와 번호를 띄어 쓴다"),
+    ("de-drg-0310",        "specs.boilerPressureBar", 20.0, "제작 당시 값. 16 은 뒤에 낮춘 값과 새 보일러의 값"),
 ]
 
 # 장단역 증기기관차 석사 논문은 그 기관차와 무관한 형식에서 뺀다 (자료조사 권고)

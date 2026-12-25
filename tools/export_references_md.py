@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """참고문헌 정리본 `참고문헌.md` 를 만든다 (프로젝트 문서용).
 
-종합·나라별 문헌은 tools/references.py, 기관차별 '더 읽을거리'는 자료조사 원고(tools/manuscript/entries.json)에서 온다.
+종합·나라별 문헌도, 기관차별 '더 읽을거리'도 자료조사 원고(tools/manuscript/entries.json)에서 온다.
+'확인' 칸(via)은 tools/references.py 의 기록이다.
 
     python3 tools/export_references_md.py > /tmp/참고문헌.md
 
-빌드된 JSON(assets/data)을 읽으므로 먼저 build_seed.py 를 돌릴 것. 손으로 고치지 말고 references.py 를 고친 뒤 다시 생성한다.
+빌드된 JSON(assets/data)을 읽으므로 먼저 build_seed.py 를 돌릴 것. 손으로 고치지 않는다.
 """
 import json
 import os
@@ -57,7 +58,7 @@ def main():
 
     out = []
     out.append("# Steam Atlas — 참고문헌 (서적·논문·공식 자료)\n")
-    out.append(f"원고 {d.get('manuscript', {}).get('generated', '')} 기준. 종합·나라별은 `steam_atlas/tools/references.py`, 기관차별은 자료조사 원고의 '더 읽을거리'다 — "
+    out.append(f"원고 {d.get('manuscript', {}).get('generated', '')} 기준. 서지와 메모는 자료조사 원고에서 오고, 확인 경로는 `steam_atlas/tools/references.py` 에 있다 — "
                f"종합 {len(general)} · 국가별 {n_country} · 기관차별 {n_loco}량(항목 {n_total}건, 같은 책이 여러 량에 걸리면 각각 셈). "
                "항목 글에 번호로 단 출처(웹 페이지·잡지·공문서)는 원고의 출처 목록에 있다. 이 문서는 `tools/export_references_md.py` 가 만든다.\n")
     out.append("**원칙**")

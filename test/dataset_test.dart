@@ -183,7 +183,6 @@ void main() {
         expect(l.specNotes[k]!.src, isNotEmpty, reason: '${l.id}: $k 출처 번호');
       }
       for (final e in values.entries) {
-        if (e.key == 'gaugeMm') continue; // 궤간은 원고에 없을 수도 있다(14량)
         if (e.value != null) {
           expect(l.specNotes.containsKey(e.key), isTrue, reason: '${l.id}: ${e.key} 값에 출처가 없음');
         }
@@ -207,7 +206,44 @@ void main() {
     expect(repo.byId('de-drg-52')!.quantityLabel(Lang.en), 'More than 7,000');
     expect(repo.byId('kr-moga')!.quantityLabel(Lang.ko), '4량');
     expect(repo.byId('jp-d51')!.quantityLabel(Lang.ko), '1,115량');
-    expect(repo.all.where((l) => l.quantityNote != null).length, 5);
+    expect(repo.byId('kr-hyeogi')!.quantityLabel(Lang.ko), '28량 안팎');
+    expect(repo.all.where((l) => l.quantityNote != null).length, 6);
+  });
+
+  test('형식 기호: 한영이 짝으로 있고, 형식이 없는 단일 기관차는 둘 다 비어 있다', () {
+    for (final l in repo.all) {
+      final ko = l.classOf(Lang.ko), en = l.classOf(Lang.en);
+      expect(ko == null, en == null, reason: '${l.id}: 한영 가운데 하나만 있음 ($ko / $en)');
+      if (ko == null || en == null) continue;
+      expect(ko.trim(), isNotEmpty, reason: l.id);
+      // 영어 칸에 한글이 남으면 영어 화면에 그대로 나온다
+      expect(en, isNot(matches(RegExp('[가-힣]'))), reason: '${l.id}: $en');
+    }
+    final mallard = repo.byId('gb-lner-a4-mallard')!;
+    expect(mallard.classOf(Lang.ko), 'LNER A4형');
+    expect(mallard.classOf(Lang.en), 'LNER Class A4');
+    expect({for (final l in repo.all) if (l.classOf(Lang.ko) == null) l.id}, {
+      'gb-trevithick-pendarren',
+      'gb-locomotion-1',
+      'gb-rocket',
+      'de-adler',
+      'de-dr-18201',
+      'fr-crampton',
+      'in-fairyqueen',
+      'ar-latrochita',
+    });
+    // 영어 형식 이름으로도 찾아진다
+    expect(repo.query(const FilterQuery(text: 'LNER Class A4')).map((l) => l.id),
+        contains('gb-lner-a4-mallard'));
+  });
+
+  test('UIC 축 배치와 기호 사이는 한 칸 띄운다', () {
+    for (final l in repo.all) {
+      final uic = l.wheel.uic;
+      if (uic == null) continue;
+      expect(uic, matches(RegExp(r'^[^\shn]+( [hn]\d+v?)?$')), reason: '${l.id}: $uic');
+    }
+    expect(repo.byId('gb-lner-a4-mallard')!.wheel.uic, "2'C1' h3");
   });
 
   test('연혁 날짜 표기', () {
@@ -239,9 +275,13 @@ void main() {
 
   test('참고문헌: 서지 필수 항목이 채워져 있고 모든 나라에 표준 문헌이 있다', () {
     const kinds = {'book', 'article', 'thesis', 'official', 'catalog'};
+    // 출판사를 확인하지 못해 비워 둔 문헌. 다른 문헌에서 비면 실수다.
+    const noPublisher = {'La Trochita. Un viaje en el tiempo y la distancia en el Viejo Expreso Patagónico'};
     void check(Reference r, String where) {
       expect(r.title, isNotEmpty, reason: '$where: 제목 없음');
-      expect(r.publisher, isNotEmpty, reason: '$where: 출판사 없음 (${r.title})');
+      expect(r.publisher.isEmpty, noPublisher.contains(r.title), reason: '$where: 출판사 칸 (${r.title})');
+      expect(r.noteOf(Lang.ko), isNotEmpty, reason: '$where: 한국어 메모 없음 (${r.title})');
+      expect(r.noteEn, isNotEmpty, reason: '$where: 영어 메모 없음 (${r.title})');
       expect(r.via, isNotEmpty, reason: '$where: 서지 확인 경로 없음 (${r.title})');
       expect(kinds, contains(r.kind), reason: '$where: kind ${r.kind}');
       if (r.year != null) {
@@ -386,7 +426,7 @@ void main() {
 
   test('현존 없음(scrapped)인데 보존 위치가 있으면 안 된다', () {
     for (final l in repo.all.where((l) => l.status == LocoStatus.scrapped)) {
-      expect(l.location, isNull, reason: '${l.id}');
+      expect(l.location, isNull, reason: l.id);
     }
   });
 

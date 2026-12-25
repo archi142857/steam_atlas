@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedBy": "tools/build_seed.py",
   "manuscript": {
-    "generated": "2026-10-23",
+    "generated": "2026-11-05",
     "path": "tools/manuscript/entries.json"
   },
   "eras": [
@@ -718,8 +718,8 @@
       "lamp": false,
       "pilot": false,
       "cylinder": "outside",
-      "noteKo": "닫힌 운전실과 증기돔·모래돔을 갖춘 20세기의 일반적인 형태.",
-      "noteEn": "Closed cab with steam and sand domes, the common 20th-century form."
+      "noteKo": "닫힌 운전실에 증기돔과 모래돔을 갖춘 형태.",
+      "noteEn": "Closed cab with steam and sand domes."
     },
     {
       "id": "american",
@@ -781,62 +781,67 @@
   "references": [
     {
       "kind": "book",
-      "title": "La locomotive à vapeur",
       "author": "André Chapelon",
+      "title": "La locomotive à vapeur",
       "publisher": "J.-B. Baillière et fils, Paris",
       "year": 1938,
       "lang": "fr",
       "isbn": null,
       "url": null,
-      "note": "증기기관차 설계의 고전. 1952년 제2판(648쪽). 영역판 George Carpenter 역, Camden Miniature Steam Services 2000 (ISBN 9780953652303, 2024 재쇄). 242 A 1·231 E 등 샤플롱 설계의 원리가 여기 있다.",
+      "noteKo": "샤플롱이 자신의 설계 원리를 정리한 증기기관차 설계서. 1938년 초판, 1952년 2판(648쪽)이 나왔고, 조지 카펜터의 영어 번역판이 2000년에 나왔다.",
+      "noteEn": "Chapelon's treatise setting out his principles of steam locomotive design: first edition 1938, second edition 1952 (648 pp.), English translation by George Carpenter 2000.",
       "via": "AbeBooks 판본 목록(1938/1952/영역판 2000)"
     },
     {
       "kind": "book",
-      "title": "Chapelon: Genius of French Steam",
       "author": "H. C. B. Rogers",
+      "title": "Chapelon: Genius of French Steam",
       "publisher": "Ian Allan, London",
       "year": 1972,
       "lang": "en",
       "isbn": "0711002819",
       "url": null,
-      "note": "샤플롱 평전이자 프랑스 증기 설계사. SBN 7110 0281 9. 불역판 «André Chapelon, 1892-1978 : le génie français de la vapeur» (CNRS Éditions, ISBN 978-2-222-04748-3).",
+      "noteKo": "샤플롱의 평전이자 프랑스 증기기관차 설계의 역사. 프랑스어 번역판이 CNRS 출판부에서 나왔고, 크레시 출판사가 전자책으로 다시 냈다.",
+      "noteEn": "Biography of Chapelon and history of French steam design. A French translation was published by CNRS Éditions, and Crécy Publishing reissued the book as an ebook.",
       "via": "advanced-steam.org 서지 / fr.wikipedia 문헌목록"
     },
     {
       "kind": "book",
-      "title": "Garratt Locomotives of the World",
       "author": "A. E. Durrant",
+      "title": "Garratt Locomotives of the World",
       "publisher": "David & Charles, Newton Abbot",
       "year": 1981,
       "lang": "en",
       "isbn": "0715376411",
       "url": null,
-      "note": "가라트식 관절기관차의 표준 통사. 남아공 GL형 등 전 세계 가라트를 다룬다.",
+      "noteKo": "세계의 가라트식 관절 기관차를 다룬 통사. 남아프리카 GL형이 들어 있다.",
+      "noteEn": "History of Garratt articulated locomotives worldwide, including the South African Class GL.",
       "via": "AbeBooks/Amazon 서지(ISBN 0715376411)"
     },
     {
       "kind": "book",
-      "title": "The Red Devil and Other Tales from the Age of Steam",
       "author": "David Wardale",
-      "publisher": "D. Wardale (자비출판), Inverness",
+      "title": "The Red Devil and Other Tales from the Age of Steam",
+      "publisher": "D. Wardale, Inverness",
       "year": 1998,
       "lang": "en",
       "isbn": "9780952999805",
       "url": null,
-      "note": "남아공 26형 '레드 데블' 개조를 설계자가 직접 기록한 현대증기(Modern Steam)의 1차 자료. 2013년 Camden 재판(ISBN 9781909358010).",
+      "noteKo": "증기기관차 기술자 데이비드 워데일의 책. 남아프리카 26형 '레드 데블' 개조와 중국 다퉁 공장에서 QJ형을 두고 한 작업을 기록했다. 2013년 캠던 출판사에서 다시 나왔다.",
+      "noteEn": "Steam engineer David Wardale's account of the South African Class 26 \"Red Devil\" rebuild and of his work on QJs at Datong Works in China; reissued by Camden in 2013.",
       "via": "Biblio/AbeBooks 서지(ISBN 9780952999805)"
     },
     {
       "kind": "book",
-      "title": "Das Handbuch der Lokomotiven",
       "author": "Brian Hollingsworth, Arthur Cook",
+      "title": "Das Handbuch der Lokomotiven",
       "publisher": "Bechtermünz/Weltbild, Augsburg",
       "year": 1996,
       "lang": "de",
       "isbn": "3-86047-138-4",
       "url": null,
-      "note": "세계 여객용 증기기관차 백과(Salamander 'Illustrated Encyclopedia of the World's Steam Passenger Locomotives' 독역판). 국가별 대표 형식의 제원 비교에 유용.",
+      "noteKo": "세계의 여객용 증기기관차를 형식별로 소개한 책의 독일어판. 원서는 샐러맨더 출판사의 『The Illustrated Encyclopedia of the World's Steam Passenger Locomotives』다.",
+      "noteEn": "German edition of Salamander's Illustrated Encyclopedia of the World's Steam Passenger Locomotives, a class-by-class survey.",
       "via": "de.wikipedia 'LEG – Adler und Pfeil' 문헌목록"
     }
   ],
@@ -847,7 +852,8 @@
       "nameEn": "Penydarren Locomotive",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Trevithick Penydarren",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": null,
       "countryCode": "GB",
       "era": "pioneer",
@@ -1255,7 +1261,8 @@
       "nameEn": "Locomotion No. 1",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Stockton & Darlington",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": "1",
       "countryCode": "GB",
       "era": "pioneer",
@@ -1671,7 +1678,7 @@
           "kind": "book",
           "author": "L. T. C. Rolt",
           "title": "George and Robert Stephenson: The Railway Revolution",
-          "publisher": "Amberley, Stroud (초판 Longmans, London 1960)",
+          "publisher": "Amberley, Stroud",
           "year": 2009,
           "lang": "en",
           "isbn": "9781848681644",
@@ -1728,7 +1735,8 @@
       "nameEn": "Rocket",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Rocket",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": null,
       "countryCode": "GB",
       "era": "pioneer",
@@ -2113,7 +2121,8 @@
       "nameEn": "Mallard",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "LNER Class A4",
+      "classDesignation": "LNER A4형",
+      "classDesignationEn": "LNER Class A4",
       "roadNumber": "4468",
       "countryCode": "GB",
       "era": "golden",
@@ -2132,7 +2141,7 @@
       "withdrawnYear": 1963,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h3",
+        "uic": "2'C1' h3",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -2515,7 +2524,7 @@
       "furtherReading": [
         {
           "kind": "book",
-          "author": "RCTS (E. V. Fry 편)",
+          "author": "RCTS (E. V. Fry, ed.)",
           "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
           "publisher": "Railway Correspondence and Travel Society",
           "year": 1973,
@@ -2548,7 +2557,8 @@
       "nameEn": "Flying Scotsman",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "LNER Class A3",
+      "classDesignation": "LNER A3형",
+      "classDesignationEn": "LNER Class A3",
       "roadNumber": "60103",
       "countryCode": "GB",
       "era": "golden",
@@ -2567,7 +2577,7 @@
       "withdrawnYear": 1963,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h3",
+        "uic": "2'C1' h3",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -3005,7 +3015,7 @@
       "furtherReading": [
         {
           "kind": "book",
-          "author": "RCTS (E. V. Fry 편)",
+          "author": "RCTS (E. V. Fry, ed.)",
           "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
           "publisher": "Railway Correspondence and Travel Society",
           "year": 1973,
@@ -3038,7 +3048,8 @@
       "nameEn": "LMS Princess Coronation Class",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "LMS Princess Coronation",
+      "classDesignation": "LMS 프린세스 코로네이션급",
+      "classDesignationEn": "LMS Princess Coronation Class",
       "roadNumber": "6229 Duchess of Hamilton",
       "countryCode": "GB",
       "era": "golden",
@@ -3057,7 +3068,7 @@
       "withdrawnYear": 1964,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h4",
+        "uic": "2'C1' h4",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -3489,7 +3500,8 @@
       "nameEn": "GWR King Class",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "GWR 6000 Class",
+      "classDesignation": "GWR 6000형",
+      "classDesignationEn": "GWR 6000 Class",
       "roadNumber": "6000 King George V",
       "countryCode": "GB",
       "era": "golden",
@@ -3937,7 +3949,8 @@
       "nameEn": "LMS Stanier Class 5",
       "nicknameKo": "블랙 파이브",
       "nicknameEn": "Black Five",
-      "classDesignation": "LMS Stanier Class 5",
+      "classDesignation": "LMS 스태니어 5형",
+      "classDesignationEn": "LMS Stanier Class 5",
       "roadNumber": null,
       "countryCode": "GB",
       "era": "golden",
@@ -4330,7 +4343,8 @@
       "nameEn": "BR Britannia Class",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "BR Standard Class 7",
+      "classDesignation": "BR 표준 7형",
+      "classDesignationEn": "BR Standard Class 7",
       "roadNumber": "70000",
       "countryCode": "GB",
       "era": "twilight",
@@ -4380,6 +4394,14 @@
         "en": "No. 70000 as completed in 1951 (weight and length are class figures)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": "4 ft 8½ in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
         "driverDiameterMm": {
           "orig": "6 ft 2 in",
           "noteKo": null,
@@ -4718,7 +4740,7 @@
       "furtherReading": [
         {
           "kind": "book",
-          "author": "P. T. Gilbert (R. K. Taylor 편)",
+          "author": "P. T. Gilbert (R. K. Taylor, ed.)",
           "title": "A Detailed History of British Railways Standard Steam Locomotives, Volume One: Background to Standardisation and the Pacific Classes",
           "publisher": "Railway Correspondence and Travel Society",
           "year": 1994,
@@ -4738,7 +4760,8 @@
       "nameEn": "Tornado",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "LNER Peppercorn Class A1",
+      "classDesignation": "LNER 페퍼콘 A1형",
+      "classDesignationEn": "LNER Peppercorn Class A1",
       "roadNumber": "60163",
       "countryCode": "GB",
       "era": "revival",
@@ -4788,6 +4811,14 @@
         "en": "No. 60163 Tornado"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": "4 ft 8½ in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            2
+          ]
+        },
         "driverDiameterMm": {
           "orig": "6 ft 8 in",
           "noteKo": null,
@@ -5134,7 +5165,7 @@
       "furtherReading": [
         {
           "kind": "book",
-          "author": "RCTS (E. V. Fry 편)",
+          "author": "RCTS (E. V. Fry, ed.)",
           "title": "Locomotives of the L.N.E.R., Part 2A: Tender Engines — Classes A1 to A10",
           "publisher": "Railway Correspondence and Travel Society",
           "year": 1973,
@@ -5154,7 +5185,8 @@
       "nameEn": "Union Pacific 4014",
       "nicknameKo": "빅보이",
       "nicknameEn": "Big Boy",
-      "classDesignation": "Union Pacific Class 4000",
+      "classDesignation": "UP 4000형",
+      "classDesignationEn": "UP Class 4000",
       "roadNumber": "4014",
       "countryCode": "US",
       "era": "golden",
@@ -5666,7 +5698,8 @@
       "nameEn": "Union Pacific 844",
       "nicknameKo": "리빙 레전드",
       "nicknameEn": "Living Legend",
-      "classDesignation": "Union Pacific FEF-3",
+      "classDesignation": "UP FEF-3형",
+      "classDesignationEn": "UP Class FEF-3",
       "roadNumber": "844",
       "countryCode": "US",
       "era": "golden",
@@ -5716,6 +5749,14 @@
         "en": "No. 844, oil-fired"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": "4 ft 8½ in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            3
+          ]
+        },
         "driverDiameterMm": {
           "orig": "80 in",
           "noteKo": null,
@@ -6081,7 +6122,8 @@
       "nameEn": "Norfolk and Western 611",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "N&W Class J",
+      "classDesignation": "N&W J형",
+      "classDesignationEn": "N&W Class J",
       "roadNumber": "611",
       "countryCode": "US",
       "era": "golden",
@@ -6131,6 +6173,14 @@
         "en": "No. 611 as built in 1950 (300 psi rating)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": "4 ft 8½ in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            5
+          ]
+        },
         "driverDiameterMm": {
           "orig": "70 in",
           "noteKo": null,
@@ -6486,7 +6536,8 @@
       "nameEn": "Southern Pacific 4449",
       "nicknameKo": "데이라이트",
       "nicknameEn": "Daylight",
-      "classDesignation": "Southern Pacific GS-4",
+      "classDesignation": "SP GS-4형",
+      "classDesignationEn": "SP Class GS-4",
       "roadNumber": "4449",
       "countryCode": "US",
       "era": "golden",
@@ -6536,6 +6587,14 @@
         "en": "No. 4449 (Class GS-4)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": "4 ft 8½ in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            3
+          ]
+        },
         "driverDiameterMm": {
           "orig": "80 in",
           "noteKo": null,
@@ -6884,7 +6943,8 @@
       "nameEn": "PRR Class K4s",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "PRR K4s",
+      "classDesignation": "PRR K4s형",
+      "classDesignationEn": "PRR Class K4s",
       "roadNumber": "1361",
       "countryCode": "US",
       "era": "classic",
@@ -7379,7 +7439,8 @@
       "nameEn": "NYC Class J-3a",
       "nicknameKo": "슈퍼 허드슨",
       "nicknameEn": "Super Hudson",
-      "classDesignation": "NYC J-3a",
+      "classDesignation": "NYC J-3a형",
+      "classDesignationEn": "NYC Class J-3a",
       "roadNumber": null,
       "countryCode": "US",
       "era": "golden",
@@ -7703,7 +7764,8 @@
       "nameEn": "C&O Class H-8",
       "nicknameKo": "앨러게이니",
       "nicknameEn": "Allegheny",
-      "classDesignation": "C&O Class H-8",
+      "classDesignation": "C&O H-8형",
+      "classDesignationEn": "C&O Class H-8",
       "roadNumber": "1601",
       "countryCode": "US",
       "era": "golden",
@@ -8150,7 +8212,8 @@
       "nameEn": "Milwaukee Road Class A",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Milwaukee Road Class A",
+      "classDesignation": "밀워키 로드 A형",
+      "classDesignationEn": "Milwaukee Road Class A",
       "roadNumber": null,
       "countryCode": "US",
       "era": "golden",
@@ -8509,7 +8572,8 @@
       "nameEn": "Santa Fe 3751",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "ATSF 3751 Class",
+      "classDesignation": "ATSF 3751형",
+      "classDesignationEn": "ATSF Class 3751",
       "roadNumber": "3751",
       "countryCode": "US",
       "era": "golden",
@@ -8909,7 +8973,8 @@
       "nameEn": "N&W Class Y6b",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "N&W Class Y6b",
+      "classDesignation": "N&W Y6b형",
+      "classDesignationEn": "N&W Class Y6b",
       "roadNumber": null,
       "countryCode": "US",
       "era": "twilight",
@@ -8959,6 +9024,14 @@
         "en": "Class Y6b (Nos. 2171–2200)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": "4 ft 8½ in",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
         "driverDiameterMm": {
           "orig": "58 in",
           "noteKo": null,
@@ -9056,7 +9129,7 @@
           ]
         },
         {
-          "ko": "같은 계열의 Y6a 2156호(1942년 제작)가 미주리주 커크우드의 국립교통박물관에 보존되어 있다.",
+          "ko": "같은 계열의 Y6a형 2156호(1942년 제작)가 미주리주 커크우드의 국립교통박물관에 보존되어 있다.",
           "en": "The related Y6a No. 2156, built in 1942, is preserved at the National Museum of Transportation in Kirkwood, Missouri.",
           "src": [
             2,
@@ -9078,7 +9151,7 @@
         {
           "date": "1952-04",
           "approx": false,
-          "ko": "마지막 Y6b 2200호 완성",
+          "ko": "마지막 Y6b형 2200호 완성",
           "en": "Last Y6b, No. 2200, completed",
           "src": [
             1
@@ -9096,7 +9169,7 @@
         {
           "date": "1959-07",
           "approx": false,
-          "ko": "Y6a 2156호 퇴역, 국립교통박물관에 기증",
+          "ko": "Y6a형 2156호 퇴역, 국립교통박물관에 기증",
           "en": "Y6a No. 2156 retired and donated to the National Museum of Transportation",
           "src": [
             1,
@@ -9233,7 +9306,8 @@
       "nameEn": "Adler",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Adler",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": null,
       "countryCode": "DE",
       "era": "pioneer",
@@ -9707,7 +9781,8 @@
       "nameEn": "DRG Class 05",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "DRG Baureihe 05",
+      "classDesignation": "DRG 05형",
+      "classDesignationEn": "DRG Class 05",
       "roadNumber": "05 002",
       "countryCode": "DE",
       "era": "golden",
@@ -9726,7 +9801,7 @@
       "withdrawnYear": 1958,
       "wheel": {
         "whyte": "4-6-4",
-        "uic": "2'C2'h3",
+        "uic": "2'C2' h3",
         "typeName": "Hudson"
       },
       "gaugeMm": 1435,
@@ -10191,7 +10266,8 @@
       "nameEn": "DRG Class 01",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "DRG Baureihe 01",
+      "classDesignation": "DRG 01형",
+      "classDesignationEn": "DRG Class 01",
       "roadNumber": null,
       "countryCode": "DE",
       "era": "golden",
@@ -10216,7 +10292,7 @@
       "withdrawnYear": 1982,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h2",
+        "uic": "2'C1' h2",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -10726,7 +10802,8 @@
       "nameEn": "DRB Class 52",
       "nicknameKo": "전시 기관차",
       "nicknameEn": "Kriegslok",
-      "classDesignation": "DRB Baureihe 52",
+      "classDesignation": "DRB 52형",
+      "classDesignationEn": "DRB Class 52",
       "roadNumber": null,
       "countryCode": "DE",
       "era": "golden",
@@ -10755,7 +10832,7 @@
       "withdrawnYear": null,
       "wheel": {
         "whyte": "2-10-0",
-        "uic": "1'Eh2",
+        "uic": "1'E h2",
         "typeName": "Decapod"
       },
       "gaugeMm": 1435,
@@ -10764,7 +10841,7 @@
       "shape": "classic",
       "serviceType": "freight",
       "status": "operational",
-      "survivors": 200,
+      "survivors": 204,
       "specs": {
         "lengthMm": 22975,
         "weightT": 84.0,
@@ -10787,6 +10864,14 @@
         "en": "52 5804 as accepted in 1944 (2'2' T 30 tub tender)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            3
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -11118,7 +11203,8 @@
       "nameEn": "DR 18 201",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "DR 18 201",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": "18 201",
       "countryCode": "DE",
       "era": "twilight",
@@ -11139,7 +11225,7 @@
       "withdrawnYear": null,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h3",
+        "uic": "2'C1' h3",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -11171,6 +11257,14 @@
         "en": "After conversion to oil firing, 1967"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -11522,7 +11616,8 @@
       "nameEn": "DRB Class 03.10",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "DRG Baureihe 03.10",
+      "classDesignation": "DRB 03.10형",
+      "classDesignationEn": "DRB Class 03.10",
       "roadNumber": null,
       "countryCode": "DE",
       "era": "golden",
@@ -11545,7 +11640,7 @@
       "withdrawnYear": 1980,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h3",
+        "uic": "2'C1' h3",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -11577,6 +11672,14 @@
         "en": "Class 03.10 (figures not split by rebuild)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -11620,10 +11723,12 @@
         },
         "boilerPressureBar": {
           "orig": null,
-          "noteKo": null,
-          "noteEn": null,
+          "noteKo": "제작 당시 값. 원래 보일러는 뒤에 16 bar로 낮췄고, 1957–1961년에 바꿔 단 새 보일러도 16 bar다",
+          "noteEn": "As built; the original boilers were later derated to 16 bar, and the new boilers fitted from 1957 to 1961 also worked at 16 bar",
           "src": [
-            3
+            3,
+            8,
+            1
           ]
         },
         "waterL": {
@@ -11674,7 +11779,7 @@
           4,
           1,
           7,
-          9
+          10
         ]
       },
       "iconic": false,
@@ -11848,7 +11953,7 @@
           "en": "DB Museum branch in Halle closed and turned into a depot",
           "src": [
             4,
-            8
+            9
           ]
         },
         {
@@ -11934,6 +12039,15 @@
         },
         {
           "n": 8,
+          "kind": "database",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "loco-info.com, 「German Reichsbahn class 03 10」",
+          "en": "loco-info.com, \"German Reichsbahn class 03 10\"",
+          "url": "https://www.loco-info.com/view.aspx?id=12889"
+        },
+        {
+          "n": 9,
           "kind": "official",
           "tier": "primary",
           "lang": "de",
@@ -11942,7 +12056,7 @@
           "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-leipzig-de/aktuell/presseinformationen/DB-Museum-Standort-Halle-Saale-wird-ab-2026-zum-Depot-13567672"
         },
         {
-          "n": 9,
+          "n": 10,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -11974,7 +12088,8 @@
       "nameEn": "DRG Class 44",
       "nicknameKo": "점보",
       "nicknameEn": "Jumbo",
-      "classDesignation": "DRG Baureihe 44",
+      "classDesignation": "DRG 44형",
+      "classDesignationEn": "DRG Class 44",
       "roadNumber": null,
       "countryCode": "DE",
       "era": "golden",
@@ -12003,7 +12118,7 @@
       "withdrawnYear": 1982,
       "wheel": {
         "whyte": "2-10-0",
-        "uic": "1'Eh3",
+        "uic": "1'E h3",
         "typeName": "Decapod"
       },
       "gaugeMm": 1435,
@@ -12490,7 +12605,8 @@
       "nameEn": "DB Class 10",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "DB Baureihe 10",
+      "classDesignation": "DB 10형",
+      "classDesignationEn": "DB Class 10",
       "roadNumber": null,
       "countryCode": "DE",
       "era": "twilight",
@@ -12508,7 +12624,7 @@
       "withdrawnYear": 1968,
       "wheel": {
         "whyte": "4-6-2",
-        "uic": "2'C1'h3",
+        "uic": "2'C1' h3",
         "typeName": "Pacific"
       },
       "gaugeMm": 1435,
@@ -12979,7 +13095,8 @@
       "nameEn": "SNCF 242 A 1",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "SNCF 242 A 1",
+      "classDesignation": "SNCF 242 A형",
+      "classDesignationEn": "SNCF Class 242 A",
       "roadNumber": "242 A 1",
       "countryCode": "FR",
       "era": "twilight",
@@ -12998,7 +13115,7 @@
       "withdrawnYear": 1960,
       "wheel": {
         "whyte": "4-8-4",
-        "uic": "2'D2'h3v",
+        "uic": "2'D2' h3v",
         "typeName": "Northern"
       },
       "gaugeMm": 1435,
@@ -13418,7 +13535,8 @@
       "nameEn": "SNCF Class 241 P",
       "nicknameKo": "그로스 페",
       "nicknameEn": "Grosses P",
-      "classDesignation": "SNCF 241 P",
+      "classDesignation": "SNCF 241 P형",
+      "classDesignationEn": "SNCF Class 241 P",
       "roadNumber": "241 P 17",
       "countryCode": "FR",
       "era": "twilight",
@@ -13436,7 +13554,7 @@
       "withdrawnYear": 1973,
       "wheel": {
         "whyte": "4-8-2",
-        "uic": "2'D1'h4v",
+        "uic": "2'D1' h4v",
         "typeName": "Mountain"
       },
       "gaugeMm": 1435,
@@ -13444,7 +13562,7 @@
       "livery": "sncf-green",
       "shape": "classic",
       "serviceType": "express",
-      "status": "operable",
+      "status": "restoration",
       "survivors": 4,
       "specs": {
         "lengthMm": 27117,
@@ -13921,7 +14039,8 @@
       "nameEn": "SNCF Class 231 E",
       "nicknameKo": "샤플롱 노르",
       "nicknameEn": "Chapelon Nord",
-      "classDesignation": "Nord 3.1111–3.1130, 3.1171–3.1198 / SNCF 2-231 E 1–48",
+      "classDesignation": "SNCF 231 E형",
+      "classDesignationEn": "SNCF Class 231 E",
       "roadNumber": null,
       "countryCode": "FR",
       "era": "golden",
@@ -13973,6 +14092,14 @@
         "en": "As delivered to the Nord"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            5
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -13987,7 +14114,7 @@
           "noteEn": "Two high-pressure outside, two low-pressure inside the frames",
           "src": [
             1,
-            5
+            6
           ]
         },
         "boilerPressureBar": {
@@ -14004,7 +14131,7 @@
           "noteEn": "Service maximum before the formation of French National Railways (SNCF); 130 km/h under the SNCF",
           "src": [
             1,
-            5
+            6
           ]
         },
         "recordSpeedKmh": {
@@ -14013,7 +14140,7 @@
           "noteEn": "Pushing an electric locomotive in pantograph tests",
           "src": [
             1,
-            5
+            6
           ]
         },
         "tractiveEffortKn": {
@@ -14038,7 +14165,7 @@
           "noteEn": "Engine 102 t, tender 80 t",
           "src": [
             1,
-            5
+            6
           ]
         },
         "lengthMm": {
@@ -14210,7 +14337,7 @@
           "en": "No. 231 E 41 classified as a historic monument",
           "src": [
             3,
-            6
+            5
           ]
         }
       ],
@@ -14259,21 +14386,21 @@
         },
         {
           "n": 5,
-          "kind": "museum",
-          "tier": "primary",
-          "lang": "fr",
-          "ko": "AAATV 생피에르데코르, 「La 231E41」",
-          "en": "AAATV Saint-Pierre-des-Corps, \"La 231E41\"",
-          "url": "https://231e41.fr/la231e41/"
-        },
-        {
-          "n": 6,
           "kind": "official",
           "tier": "primary",
           "lang": "fr",
           "ko": "프랑스 문화부 POP(팔리시), 「locomotive à vapeur Fives-Lille, type Pacific, à tender séparé, à voie normale, 231 E 41」, PM37001085",
           "en": "French Ministry of Culture, POP (Palissy), \"locomotive à vapeur Fives-Lille, type Pacific, à tender séparé, à voie normale, 231 E 41\", PM37001085",
           "url": "https://pop.culture.gouv.fr/notice/palissy/PM37001085"
+        },
+        {
+          "n": 6,
+          "kind": "museum",
+          "tier": "primary",
+          "lang": "fr",
+          "ko": "AAATV 생피에르데코르, 「La 231E41」",
+          "en": "AAATV Saint-Pierre-des-Corps, \"La 231E41\"",
+          "url": "https://231e41.fr/la231e41/"
         },
         {
           "n": 7,
@@ -14386,7 +14513,8 @@
       "nameEn": "Crampton Locomotive",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Est n° 80 «Le Continent» (크램프턴식)",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": "80 Le Continent",
       "countryCode": "FR",
       "era": "expansion",
@@ -14812,7 +14940,8 @@
       "nameEn": "SNCF Class 140 C",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "SNCF 140 C",
+      "classDesignation": "SNCF 140 C형",
+      "classDesignationEn": "SNCF Class 140 C",
       "roadNumber": null,
       "countryCode": "FR",
       "era": "classic",
@@ -15264,7 +15393,8 @@
       "nameEn": "JGR Class 150",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "JGR Class 150",
+      "classDesignation": "JGR 150형",
+      "classDesignationEn": "JGR Class 150",
       "roadNumber": "150",
       "countryCode": "JP",
       "era": "expansion",
@@ -15677,7 +15807,8 @@
       "nameEn": "JNR Class C62",
       "nicknameKo": "시로쿠니",
       "nicknameEn": "Shirokuni",
-      "classDesignation": "JNR C62",
+      "classDesignation": "JNR C62형",
+      "classDesignationEn": "JNR Class C62",
       "roadNumber": "C62 2",
       "countryCode": "JP",
       "era": "twilight",
@@ -16190,7 +16321,8 @@
       "nameEn": "JNR Class D51",
       "nicknameKo": "데고이치",
       "nicknameEn": "Degoichi",
-      "classDesignation": "JNR D51",
+      "classDesignation": "JNR D51형",
+      "classDesignationEn": "JNR Class D51",
       "roadNumber": "D51 200",
       "countryCode": "JP",
       "era": "golden",
@@ -16685,7 +16817,8 @@
       "nameEn": "JNR Class C57",
       "nicknameKo": "귀부인",
       "nicknameEn": "Kifujin",
-      "classDesignation": "JNR C57",
+      "classDesignation": "JNR C57형",
+      "classDesignationEn": "JNR Class C57",
       "roadNumber": "C57 1",
       "countryCode": "JP",
       "era": "golden",
@@ -17128,7 +17261,8 @@
       "nameEn": "JNR Class C11",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "JNR C11",
+      "classDesignation": "JNR C11형",
+      "classDesignationEn": "JNR Class C11",
       "roadNumber": null,
       "countryCode": "JP",
       "era": "golden",
@@ -17600,7 +17734,8 @@
       "nameEn": "JNR Class 8620",
       "nicknameKo": "하치로쿠",
       "nicknameEn": "Hachiroku",
-      "classDesignation": "JNR 8620",
+      "classDesignation": "JNR 8620형",
+      "classDesignationEn": "JNR Class 8620",
       "roadNumber": "58654",
       "countryCode": "JP",
       "era": "classic",
@@ -18059,7 +18194,8 @@
       "nameEn": "JNR Class 9600",
       "nicknameKo": "큐로쿠",
       "nicknameEn": "Kyuroku",
-      "classDesignation": "JNR 9600",
+      "classDesignation": "JNR 9600형",
+      "classDesignationEn": "JNR Class 9600",
       "roadNumber": "9633",
       "countryCode": "JP",
       "era": "classic",
@@ -18431,8 +18567,9 @@
       "nameEn": "JNR Class C58",
       "nicknameKo": "시고하치",
       "nicknameEn": "Shigohachi",
-      "classDesignation": "JNR C58",
-      "roadNumber": "C58 239",
+      "classDesignation": "JNR C58형",
+      "classDesignationEn": "JNR Class C58",
+      "roadNumber": "C58 363",
       "countryCode": "JP",
       "era": "golden",
       "operators": [
@@ -18853,7 +18990,8 @@
       "nameEn": "Moga Class",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "모가형 (Moga)",
+      "classDesignation": "모가형",
+      "classDesignationEn": "Moga Class",
       "roadNumber": null,
       "countryCode": "KR",
       "era": "classic",
@@ -18868,8 +19006,8 @@
         "Brooks Locomotive Works (조립은 경인철도 인천 공장)"
       ],
       "designer": null,
-      "builtFrom": 1899,
-      "builtTo": 1899,
+      "builtFrom": 1897,
+      "builtTo": 1897,
       "quantityBuilt": 4,
       "quantityNote": null,
       "withdrawnYear": null,
@@ -19261,7 +19399,8 @@
       "nameEn": "KNR Mika3-129",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "미카3형 (Mika3)",
+      "classDesignation": "미카3형",
+      "classDesignationEn": "KNR Class Mika3",
       "roadNumber": "129",
       "countryCode": "KR",
       "era": "golden",
@@ -19290,12 +19429,12 @@
       "shape": "american",
       "serviceType": "freight",
       "status": "static",
-      "survivors": 6,
+      "survivors": 5,
       "specs": {
         "lengthMm": 22094,
         "weightT": 90.65,
         "weightBasis": "loco",
-        "driverDiameterMm": null,
+        "driverDiameterMm": 1450,
         "boilerPressureBar": null,
         "cylinders": 2,
         "tractiveEffortKn": null,
@@ -19319,6 +19458,16 @@
           "noteEn": null,
           "src": [
             3
+          ]
+        },
+        "driverDiameterMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            10,
+            2,
+            11
           ]
         },
         "cylinderSize": {
@@ -19580,6 +19729,24 @@
           "ko": "한국철도공사, 보도자료 「코레일, 국립대전현충원에 호국철도기념관 개관」, 2013년 5월 29일",
           "en": "Korail, press release \"Korail Opens Hoguk Railway Memorial at Daejeon National Cemetery\", May 29, 2013",
           "url": "https://info.korail.com/info/selectBbsNttView.do?key=911&bbsNo=199&nttNo=5605"
+        },
+        {
+          "n": 10,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「朝鮮総督府鉄道ミカサ形蒸気機関車」",
+          "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
+        },
+        {
+          "n": 11,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
+          "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
+          "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm"
         }
       ],
       "furtherReading": [
@@ -19618,7 +19785,8 @@
       "nameEn": "KNR Mika3-161",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "미카3형 (Mika3)",
+      "classDesignation": "미카3형",
+      "classDesignationEn": "KNR Class Mika3",
       "roadNumber": "161",
       "countryCode": "KR",
       "era": "golden",
@@ -19646,12 +19814,12 @@
       "shape": "american",
       "serviceType": "freight",
       "status": "static",
-      "survivors": 6,
+      "survivors": 5,
       "specs": {
         "lengthMm": null,
         "weightT": 90.65,
         "weightBasis": "loco",
-        "driverDiameterMm": null,
+        "driverDiameterMm": 1450,
         "boilerPressureBar": null,
         "cylinders": 2,
         "tractiveEffortKn": null,
@@ -19675,6 +19843,16 @@
           "noteEn": null,
           "src": [
             4
+          ]
+        },
+        "driverDiameterMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            5,
+            2,
+            8
           ]
         },
         "cylinderSize": {
@@ -19767,10 +19945,18 @@
           ]
         },
         {
+          "ko": "중국철도박물관에도 같은 형식인 JF9형 3673호가 있다.",
+          "en": "The China Railway Museum in Beijing holds JF9 No. 3673 of the same class.",
+          "src": [
+            5,
+            3
+          ]
+        },
+        {
           "ko": "1988년 1월 26일 의왕 철도박물관이 문을 열 때부터 전시되어 있다.",
           "en": "It has been on display since the Railroad Museum opened at Uiwang on January 26, 1988.",
           "src": [
-            5,
+            6,
             4
           ]
         },
@@ -19778,7 +19964,7 @@
           "ko": "국가등록문화유산이 된 미카3형은 304호와 129호(2025년 말소)이며, 161호는 등록되지 않았다.",
           "en": "The Mika3 engines registered as national heritage are No. 304 and No. 129 (canceled in 2025); No. 161 is not registered.",
           "src": [
-            6
+            7
           ]
         }
       ],
@@ -19807,7 +19993,7 @@
           "ko": "의왕 철도박물관 신축 개관과 함께 전시",
           "en": "Put on display when the Railroad Museum opened at Uiwang",
           "src": [
-            5,
+            6,
             4
           ]
         }
@@ -19853,6 +20039,15 @@
         },
         {
           "n": 5,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「朝鮮総督府鉄道ミカサ形蒸気機関車」",
+          "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
+        },
+        {
+          "n": 6,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -19861,13 +20056,22 @@
           "url": "https://www.railroadmuseum.co.kr/page/history"
         },
         {
-          "n": 6,
+          "n": 7,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
           "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 목록, 명칭 검색 「증기기관차」",
           "en": "Korea Heritage Service, open-data list, name search \"증기기관차\" (steam locomotive)",
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50"
+        },
+        {
+          "n": 8,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
+          "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
+          "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm"
         }
       ],
       "furtherReading": [
@@ -19898,7 +20102,7 @@
           "via": null
         }
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "kr-pashi5",
@@ -19906,7 +20110,8 @@
       "nameEn": "KNR Class Pasi5",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "파시5형 (Pasi5)",
+      "classDesignation": "파시5형",
+      "classDesignationEn": "KNR Class Pasi5",
       "roadNumber": "23",
       "countryCode": "KR",
       "era": "golden",
@@ -20271,7 +20476,8 @@
       "nameEn": "KNR Class Teou1",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "터우1형 (Teou1)",
+      "classDesignation": "터우1형",
+      "classDesignationEn": "KNR Class Teou1",
       "roadNumber": null,
       "countryCode": "KR",
       "era": "classic",
@@ -20294,7 +20500,7 @@
         "typeName": "Ten-wheeler"
       },
       "gaugeMm": 1435,
-      "tenderAxles": 3,
+      "tenderAxles": 4,
       "livery": "korail-black",
       "shape": "american",
       "serviceType": "passenger",
@@ -20306,7 +20512,7 @@
         "weightBasis": "loco",
         "driverDiameterMm": 1680,
         "boilerPressureBar": 13.7,
-        "cylinders": null,
+        "cylinders": 4,
         "tractiveEffortKn": 119.0,
         "powerKw": null,
         "topSpeedKmh": 95,
@@ -20337,6 +20543,15 @@
           "src": [
             1,
             2
+          ]
+        },
+        "cylinders": {
+          "orig": null,
+          "noteKo": "제작 당시 4기통 평형 복식(고압 381 mm, 저압 635 mm, 행정 660 mm). 1937–1938년 2기통 단식으로 개조",
+          "noteEn": "As built: four-cylinder balanced compound (381 mm high-pressure and 635 mm low-pressure cylinders, 660 mm stroke); converted to two-cylinder simple expansion in 1937–1938",
+          "src": [
+            4,
+            5
           ]
         },
         "boilerPressureBar": {
@@ -20374,10 +20589,11 @@
         },
         "lengthMm": {
           "orig": null,
-          "noteKo": "탄수차 포함",
-          "noteEn": "With tender",
+          "noteKo": "탄수차 포함, 개조 뒤 값. 1945년 기준으로는 18,393 mm",
+          "noteEn": "With tender, after rebuilding; 18,393 mm as of 1945",
           "src": [
-            1
+            1,
+            5
           ]
         }
       },
@@ -20394,10 +20610,18 @@
       },
       "body": [
         {
-          "ko": "볼드윈 기관차 공장이 만든 보클레인식 복식 기관차였다.",
-          "en": "They were Vauclain compounds from Baldwin Locomotive Works.",
+          "ko": "볼드윈 기관차 공장이 만든 4기통 평형 복식 기관차였다.",
+          "en": "They were four-cylinder balanced compounds built by the Baldwin Locomotive Works.",
           "src": [
-            1
+            4,
+            5
+          ]
+        },
+        {
+          "ko": "볼드윈이 1904년 같은 철도에 만든 단식 4-6-0 6량과 설계가 같고, 평형 복식인 점만 달랐다.",
+          "en": "Apart from being balanced compounds, they were identical to six simple-expansion 4-6-0s that Baldwin had built for the same railway in 1904.",
+          "src": [
+            4
           ]
         },
         {
@@ -20409,10 +20633,10 @@
           ]
         },
         {
-          "ko": "1929년 과열기를 달아 개조했다.",
-          "en": "They were rebuilt with superheaters in 1929.",
+          "ko": "1929–1934년에 화실을 고쳤고, 1937–1938년에는 과열기를 달면서 2기통 단식으로 바꿨다.",
+          "en": "Their fireboxes were modified in 1929–1934, and in 1937–1938 they were superheated and converted to two-cylinder simple expansion.",
           "src": [
-            1,
+            5,
             2
           ]
         },
@@ -20434,9 +20658,9 @@
           "ko": "터우1형은 남아 있지 않으며, 국내에 남은 터우형은 의왕의 터우5형 700호 1량이다.",
           "en": "No Teou1 survives; the one Teou-type engine left in Korea is Teou5 No. 700 at Uiwang.",
           "src": [
-            4,
-            5,
-            6
+            6,
+            7,
+            8
           ]
         }
       ],
@@ -20463,10 +20687,19 @@
         {
           "date": "1929",
           "approx": false,
-          "ko": "과열기 설치 개조",
-          "en": "Rebuilt with superheaters",
+          "ko": "화실 개조 시작(1934년까지)",
+          "en": "Firebox modifications began (completed 1934)",
           "src": [
-            1
+            5
+          ]
+        },
+        {
+          "date": "1937",
+          "approx": false,
+          "ko": "과열기 설치와 2기통 단식 개조 시작(1938년까지)",
+          "en": "Superheating and conversion to two-cylinder simple expansion began (completed 1938)",
+          "src": [
+            5
           ]
         },
         {
@@ -20484,9 +20717,9 @@
           "ko": "같은 계열 터우5형 700호 국가등록문화유산 등록",
           "en": "Teou5 No. 700 of the same family registered as national heritage",
           "src": [
-            4,
-            7,
-            6
+            6,
+            9,
+            8
           ]
         }
       ],
@@ -20522,6 +20755,24 @@
         },
         {
           "n": 4,
+          "kind": "journal",
+          "tier": "primary",
+          "lang": "en",
+          "ko": "Railway Master Mechanic, 제30권 제4호(1906년 4월), 「Baldwin Balanced Compound, Seoul Fusan Railroad」, 112–113쪽",
+          "en": "Railway Master Mechanic, vol. 30, no. 4 (April 1906), \"Baldwin Balanced Compound, Seoul Fusan Railroad\", pp. 112–113",
+          "url": "https://archive.org/details/railwaymastermec30newy/page/n126/mode/1up"
+        },
+        {
+          "n": 5,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「朝鮮総督府鉄道テホイ形蒸気機関車」",
+          "en": "Japanese Wikipedia, \"朝鮮総督府鉄道テホイ形蒸気機関車\"",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%86%E3%83%9B%E3%82%A4%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
+        },
+        {
+          "n": 6,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -20530,7 +20781,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0008270000000&ccbaCtcd=31"
         },
         {
-          "n": 5,
+          "n": 7,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -20539,7 +20790,7 @@
           "url": "https://en.wikipedia.org/wiki/Sentetsu_Tehoko-class_locomotive"
         },
         {
-          "n": 6,
+          "n": 8,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -20548,7 +20799,7 @@
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50"
         },
         {
-          "n": 7,
+          "n": 9,
           "kind": "museum",
           "tier": "primary",
           "lang": "ko",
@@ -20566,8 +20817,9 @@
       "nameEn": "KNR Class Hyeogi8",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "혀기8형 (Hyeogi8)",
-      "roadNumber": null,
+      "classDesignation": "혀기8형",
+      "classDesignationEn": "KNR Class Hyeogi8",
+      "roadNumber": "28",
       "countryCode": "KR",
       "era": "golden",
       "operators": [
@@ -20575,15 +20827,22 @@
         "대한민국 교통부"
       ],
       "builders": [
-        "히타치",
-        "니혼샤료"
+        "히타치 제작소 가사도 공장",
+        "닛폰샤료",
+        "조선총독부 철도국 경성공장"
       ],
       "designer": null,
       "builtFrom": 1934,
-      "builtTo": 1936,
+      "builtTo": 1945,
       "quantityBuilt": null,
-      "quantityNote": null,
-      "withdrawnYear": 1972,
+      "quantityNote": {
+        "ko": "28량 안팎",
+        "en": "About 28",
+        "src": [
+          1
+        ]
+      },
+      "withdrawnYear": 1969,
       "wheel": {
         "whyte": "2-8-2T",
         "uic": null,
@@ -20597,39 +20856,111 @@
       "status": "static",
       "survivors": 1,
       "specs": {
-        "lengthMm": null,
-        "weightT": null,
-        "weightBasis": null,
-        "driverDiameterMm": null,
-        "boilerPressureBar": null,
+        "lengthMm": 9630,
+        "weightT": 41.7,
+        "weightBasis": "loco",
+        "driverDiameterMm": 800,
+        "boilerPressureBar": 12.7,
         "cylinders": null,
-        "tractiveEffortKn": null,
+        "tractiveEffortKn": 82.2,
         "powerKw": null,
-        "topSpeedKmh": null,
+        "topSpeedKmh": 50,
         "recordSpeedKmh": null,
         "leadingWheelDiameterMm": null,
         "trailingWheelDiameterMm": null,
-        "cylinderSize": null,
+        "cylinderSize": "380 × 420",
         "wheelbaseMm": null,
         "waterL": null
       },
-      "specsBasis": null,
+      "specsBasis": {
+        "ko": "나키하형 형식 값, 운전 정비 상태",
+        "en": "Nakiha class figures, in working order"
+      },
       "specNotes": {
         "gaugeMm": {
           "orig": null,
           "noteKo": null,
           "noteEn": null,
           "src": [
-            3,
+            8,
+            2
+          ]
+        },
+        "driverDiameterMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1,
+            9
+          ]
+        },
+        "cylinderSize": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            9
+          ]
+        },
+        "boilerPressureBar": {
+          "orig": "13.0 kgf/cm²",
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
+        "topSpeedKmh": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
+        "tractiveEffortKn": {
+          "orig": "8,380 kgf",
+          "noteKo": "최대 실린더 견인력",
+          "noteEn": "Maximum cylinder tractive force",
+          "src": [
+            1
+          ]
+        },
+        "weightT": {
+          "orig": null,
+          "noteKo": "운전 정비 상태. 탱크 기관차라 기관차 중량이 전체 중량",
+          "noteEn": "In working order; a tank engine, so this is the whole weight",
+          "src": [
+            1
+          ]
+        },
+        "lengthMm": {
+          "orig": null,
+          "noteKo": "연결면 사이",
+          "noteEn": "Over coupler faces",
+          "src": [
             1
           ]
         }
       },
-      "location": null,
+      "location": {
+        "nameKo": "국립어린이과학관, 서울 종로",
+        "nameEn": "National Children's Science Center, Seoul",
+        "noteKo": "혀기8-28 야외 정태 전시",
+        "noteEn": "Hyeogi8-28 on static display outdoors",
+        "lat": 37.582,
+        "lon": 126.997,
+        "query": "국립어린이과학관",
+        "src": [
+          5,
+          2
+        ]
+      },
       "iconic": false,
       "gloss": {
-        "ko": "수인선·수려선 등 762 mm 협궤 철도에서 쓴 혀기형 증기기관차의 한 형식.",
-        "en": "Class of Korea's Hyeogi narrow-gauge steam locomotives, used on 762 mm lines such as the Suin and Suryeo.",
+        "ko": "1934–1945년 조선총독부 철도국용으로 만든 762 mm 협궤 2-8-2 탱크 기관차.",
+        "en": "2-8-2 tank engine for 762 mm gauge, built in 1934–1945 for the Chosen Government Railway.",
         "src": [
           1,
           2
@@ -20640,58 +20971,111 @@
           "ko": "일제강점기 형식명은 나키하형이었고, 해방 뒤 혀기8형으로 바뀌었다.",
           "en": "Its colonial-era designation was Nakiha; after liberation it was renamed Hyeogi8.",
           "src": [
-            2
-          ]
-        },
-        {
-          "ko": "수인선은 조선경동철도가 소래 일대의 소금을 실어 나르려고 1937년 8월 5일 수원–인천항 52.0 km를 개통한 노선이다.",
-          "en": "The Chosen Gyeongdong Railway opened the 52.0 km Suin Line from Suwon to Incheonhang on August 5, 1937, to carry salt from the Sorae area.",
-          "src": [
             3,
-            4
+            1
           ]
         },
         {
-          "ko": "협궤 증기기관차는 대부분 탱크식이었다.",
-          "en": "Korea's narrow-gauge steam locomotives were mostly tank engines.",
+          "ko": "북부의 백무선용으로 만든 형식으로, 1934–1945년 히타치 제작소 가사도 공장, 닛폰샤료, 조선총독부 철도국 경성공장이 28량 안팎을 만들었다.",
+          "en": "Built for the Baengmu Line in the north, about 28 were produced from 1934 to 1945 by Hitachi's Kasado Works, Nippon Sharyo and the Chosen Government Railway's Gyeongseong Works.",
           "src": [
-            5
+            1
           ]
         },
         {
-          "ko": "수인선의 증기기관차 운행은 1970년대 후반까지 이어졌다.",
-          "en": "Steam operation on the Suin Line continued into the late 1970s.",
+          "ko": "히타치가 만든 1량은 1937년 수인선·수려선에 들어왔다.",
+          "en": "One Hitachi-built engine went to the Suin and Suryeo lines in 1937.",
           "src": [
-            6,
-            3
+            1
+          ]
+        },
+        {
+          "ko": "이 기관차는 해방 뒤 혀기8-28로 이름을 바꿔 계속 쓰였고, 1969년 8월 철도청이 국립과학관에 기증했다.",
+          "en": "Renamed Hyeogi8-28 after liberation, it stayed in service until the Korean National Railroad donated it to the National Science Museum in August 1969.",
+          "src": [
+            1
+          ]
+        },
+        {
+          "ko": "북한에 남은 차량은 1995년까지 디젤기관차로 바뀌어 물러난 것으로 알려져 있다.",
+          "en": "Those left in North Korea are thought to have been replaced by diesels by 1995.",
+          "src": [
+            1
           ]
         },
         {
           "ko": "2021년 기준 국내에 남은 협궤 증기기관차는 6량이다.",
           "en": "As of 2021, six narrow-gauge steam locomotives survived in Korea.",
           "src": [
-            6
+            4
           ]
         },
         {
-          "ko": "그중 혀기11형 13호는 의왕 철도박물관에, 혀기7형은 인천 소래역사관 앞에 있다.",
-          "en": "Among them, Hyeogi11 No. 13 is at the Korail Railroad Museum in Uiwang, and a Hyeogi7 stands outside the Sorae History Museum in Incheon.",
+          "ko": "그중 혀기8-28은 서울 종로의 국립어린이과학관에, 혀기11형 13호는 의왕 철도박물관에, 혀기7형은 인천 소래역사관 앞에 있다.",
+          "en": "Among them, Hyeogi8-28 is at the National Children's Science Center in Jongno, Seoul, Hyeogi11 No. 13 at the Korail Railroad Museum in Uiwang, and a Hyeogi7 outside the Sorae History Museum in Incheon.",
           "src": [
+            2,
             5,
             6,
+            4,
             7
           ]
         }
       ],
       "history": [
         {
+          "date": "1934-03",
+          "approx": false,
+          "ko": "히타치 가사도 공장, 1차분 7량 제작 시작(1935년 10월까지)",
+          "en": "Hitachi's Kasado Works began the first batch of seven (to October 1935)",
+          "src": [
+            1
+          ]
+        },
+        {
+          "date": "1936-08",
+          "approx": false,
+          "ko": "2차분 10량 제작 시작(1940년 3월까지)",
+          "en": "Second batch of ten begun (to March 1940)",
+          "src": [
+            1
+          ]
+        },
+        {
+          "date": "1937",
+          "approx": false,
+          "ko": "히타치제 1량, 수인선·수려선 투입",
+          "en": "One Hitachi-built engine placed on the Suin and Suryeo lines",
+          "src": [
+            1
+          ]
+        },
+        {
           "date": "1937-08-05",
           "approx": false,
           "ko": "조선경동철도 수인선 수원–인천항 개통",
           "en": "Suin Line opened by the Chosen Gyeongdong Railway, Suwon–Incheonhang",
           "src": [
-            3,
-            4
+            8,
+            10
+          ]
+        },
+        {
+          "date": "1939",
+          "approx": false,
+          "ko": "형식 칭호 규정 개정으로 나키하81–95호를 나키하1–15호로 개번",
+          "en": "Renumbered from Nakiha 81–95 to Nakiha 1–15 under the revised classification rules",
+          "src": [
+            1
+          ]
+        },
+        {
+          "date": "1969-08",
+          "approx": false,
+          "ko": "철도청, 혀기8-28을 국립과학관에 기증",
+          "en": "Korean National Railroad donated Hyeogi8-28 to the National Science Museum",
+          "src": [
+            1
           ]
         },
         {
@@ -20700,8 +21084,8 @@
           "ko": "수인선 협궤 구간 운행 종료",
           "en": "Narrow-gauge service on the Suin Line ended",
           "src": [
-            3,
-            4
+            8,
+            10
           ]
         },
         {
@@ -20710,7 +21094,7 @@
           "ko": "혀기11형 13호 국가등록문화유산 제418호 등록",
           "en": "Hyeogi11 No. 13 registered as National Registered Heritage No. 418",
           "src": [
-            5
+            6
           ]
         },
         {
@@ -20719,8 +21103,8 @@
           "ko": "소래역사관의 혀기7형 인천광역시 등록문화유산 등록",
           "en": "Hyeogi7 at the Sorae History Museum registered as Incheon heritage",
           "src": [
-            6,
-            8
+            4,
+            11
           ]
         }
       ],
@@ -20735,13 +21119,22 @@
           "n": 1,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「朝鮮総督府鉄道ナキハ形蒸気機関車」",
+          "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ナキハ形蒸気機関車\"",
+          "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%8A%E3%82%AD%E3%83%8F%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
+        },
+        {
+          "n": 2,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
           "lang": "ko",
           "ko": "위키백과(한국어), 「혀기형 증기 기관차」",
           "en": "Korean Wikipedia, \"Hyeogi-type steam locomotive\"",
           "url": "https://ko.wikipedia.org/wiki/혀기형_증기_기관차"
         },
         {
-          "n": 2,
+          "n": 3,
           "kind": "encyclopedia",
           "tier": "enthusiast",
           "lang": "ko",
@@ -20750,40 +21143,31 @@
           "url": "https://namu.wiki/w/혀기형 증기기관차"
         },
         {
-          "n": 3,
-          "kind": "encyclopedia",
-          "tier": "encyclopedia",
-          "lang": "ja",
-          "ko": "위키백과(일본어), 「水仁線」",
-          "en": "Japanese Wikipedia, \"Suin Line\"",
-          "url": "https://ja.wikipedia.org/wiki/水仁線"
-        },
-        {
           "n": 4,
-          "kind": "encyclopedia",
-          "tier": "encyclopedia",
-          "lang": "ko",
-          "ko": "위키백과(한국어), 「수인선」",
-          "en": "Korean Wikipedia, \"Suin Line\"",
-          "url": "https://ko.wikipedia.org/wiki/수인선"
-        },
-        {
-          "n": 5,
-          "kind": "official",
-          "tier": "primary",
-          "lang": "ko",
-          "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 상세 기록 「협궤 증기기관차 13호」(국가등록문화유산 제418호)",
-          "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive No. 13\" (National Registered Heritage No. 418)",
-          "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0004180000000&ccbaCtcd=31"
-        },
-        {
-          "n": 6,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
           "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 상세 기록 「협궤 증기기관차(혀기-7형)」(인천광역시 등록문화유산)",
           "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive (Hyeogi-7)\" (Incheon registered heritage)",
           "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=25&ccbaAsno=0000040000000&ccbaCtcd=23"
+        },
+        {
+          "n": 5,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "구로가네노미치, 「Preserved Steam Locomotives in South Korea」(2026년 6월 15일 갱신)",
+          "en": "Kurogane no Michi, \"Preserved Steam Locomotives in South Korea\" (updated June 15, 2026)",
+          "url": "https://kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html"
+        },
+        {
+          "n": 6,
+          "kind": "official",
+          "tier": "primary",
+          "lang": "ko",
+          "ko": "국가유산청, 국가유산 공공데이터(오픈 API) 상세 기록 「협궤 증기기관차 13호」(국가등록문화유산 제418호)",
+          "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive No. 13\" (National Registered Heritage No. 418)",
+          "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0004180000000&ccbaCtcd=31"
         },
         {
           "n": 7,
@@ -20796,6 +21180,33 @@
         },
         {
           "n": 8,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「水仁線」",
+          "en": "Japanese Wikipedia, \"Suin Line\"",
+          "url": "https://ja.wikipedia.org/wiki/水仁線"
+        },
+        {
+          "n": 9,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
+          "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
+          "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm"
+        },
+        {
+          "n": 10,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ko",
+          "ko": "위키백과(한국어), 「수인선」",
+          "en": "Korean Wikipedia, \"Suin Line\"",
+          "url": "https://ko.wikipedia.org/wiki/수인선"
+        },
+        {
+          "n": 11,
           "kind": "official",
           "tier": "primary",
           "lang": "ko",
@@ -20819,7 +21230,7 @@
           "via": null
         }
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "cn-qj",
@@ -20827,7 +21238,8 @@
       "nameEn": "China Railways Class QJ",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "China Railways QJ",
+      "classDesignation": "중국철도 QJ형",
+      "classDesignationEn": "China Railways Class QJ",
       "roadNumber": null,
       "countryCode": "CN",
       "era": "twilight",
@@ -21360,7 +21772,8 @@
       "nameEn": "China Railways Class JS",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "China Railways JS",
+      "classDesignation": "중국철도 JS형",
+      "classDesignationEn": "China Railways Class JS",
       "roadNumber": null,
       "countryCode": "CN",
       "era": "twilight",
@@ -21392,7 +21805,7 @@
       "shape": "headlamp",
       "serviceType": "freight",
       "status": "operable",
-      "survivors": 30,
+      "survivors": 31,
       "specs": {
         "lengthMm": 23370,
         "weightT": 104.0,
@@ -21415,6 +21828,14 @@
         "en": "Original 1957 design (8000-series B type: engine 101.5 t)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -21561,6 +21982,14 @@
             1,
             6,
             7
+          ]
+        },
+        {
+          "ko": "남은 차량은 중국에 30량, 미국에 1량(8419호)이다.",
+          "en": "Thirty survive in China and one, No. 8419, in the United States.",
+          "src": [
+            1,
+            2
           ]
         }
       ],
@@ -21758,7 +22187,8 @@
       "nameEn": "China Railways Class SY",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "China Railways SY",
+      "classDesignation": "중국철도 SY형",
+      "classDesignationEn": "China Railways Class SY",
       "roadNumber": null,
       "countryCode": "CN",
       "era": "twilight",
@@ -21796,7 +22226,7 @@
       "livery": "cr-black",
       "shape": "headlamp",
       "serviceType": "freight",
-      "status": "static",
+      "status": "operational",
       "survivors": 61,
       "specs": {
         "lengthMm": 21643,
@@ -21820,6 +22250,14 @@
         "en": "Series production"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            2
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -21956,19 +22394,12 @@
           ]
         },
         {
-          "ko": "1989년 탕산 공장이 미국의 두 회사에 관광용으로 2량을 수출했다.",
-          "en": "In 1989 the Tangshan works exported two engines for tourist service to two companies in the United States.",
+          "ko": "1989년 탕산 공장이 미국의 두 회사에 관광용으로 2량을 수출했고, 1991년 미국으로 보낸 1량은 운송 도중 인도양에서 유실되었다.",
+          "en": "In 1989 the Tangshan works exported two engines for tourist service to two companies in the United States; another, shipped there in 1991, was lost at sea in the Indian Ocean.",
           "src": [
             1,
             3,
-            7
-          ]
-        },
-        {
-          "ko": "1991년 미국으로 보낸 1량은 운송 도중 인도양에서 유실되었다.",
-          "en": "Another, shipped to the United States in 1991, was lost at sea in the Indian Ocean.",
-          "src": [
-            3,
+            7,
             2
           ]
         },
@@ -21979,6 +22410,29 @@
             2,
             4,
             8
+          ]
+        },
+        {
+          "ko": "미국에서는 뉴욕 서스쿼해나 앤드 웨스턴 철도 기술역사협회가 가진 142호가 2025년 9월 말 뉴저지주의 벨비디어·델라웨어강 철도에서 다시 관광열차를 끌기 시작했다.",
+          "en": "In the United States, No. 142, owned by the New York, Susquehanna and Western Technical Historical Society, returned to excursion service on the Belvidere and Delaware River Railway in New Jersey in late September 2025.",
+          "src": [
+            9
+          ]
+        },
+        {
+          "ko": "밸리 철도의 3025호는 2025년 12월 말 15년 정기 검사에 들어갔고, 철도는 이 기간에 기름 연소 장치를 달기로 했다.",
+          "en": "Valley Railroad No. 3025 went into its 15-year overhaul in late December 2025, and the railroad decided to fit an oil-burning system while it is out of service.",
+          "src": [
+            10,
+            11
+          ]
+        },
+        {
+          "ko": "중국 랴오닝성 댜오빙산에서는 2026년 1월 29일–2월 1일 열린 증기기관차 관광 행사에서 1772호가 KD6형 487호와 중련으로 열차를 끌었다.",
+          "en": "At Diaobingshan in Liaoning, China, No. 1772 double-headed trains with KD6 No. 487 at a steam tourism festival held from January 29 to February 1, 2026.",
+          "src": [
+            12,
+            13
           ]
         }
       ],
@@ -22075,6 +22529,35 @@
           "src": [
             1
           ]
+        },
+        {
+          "date": "2025-09",
+          "approx": false,
+          "ko": "NYS&W 142호, 벨비디어·델라웨어강 철도에서 관광열차 운행 재개",
+          "en": "NYS&W No. 142 returned to excursion service on the Belvidere and Delaware River Railway",
+          "src": [
+            9
+          ]
+        },
+        {
+          "date": "2025-12",
+          "approx": false,
+          "ko": "밸리 철도 3025호, 15년 정기 검사로 운행 중지",
+          "en": "Valley Railroad No. 3025 taken out of service for its 15-year overhaul",
+          "src": [
+            10,
+            11
+          ]
+        },
+        {
+          "date": "2026-01-29",
+          "approx": false,
+          "ko": "댜오빙산 증기기관차 관광 행사, 1772호와 KD6형 487호 중련 운행",
+          "en": "No. 1772 double-headed with KD6 No. 487 at the Diaobingshan steam festival",
+          "src": [
+            12,
+            13
+          ]
         }
       ],
       "tags": [
@@ -22157,6 +22640,51 @@
           "ko": "나무위키, 「SY형 증기기관차/대한민국」",
           "en": "Namuwiki, \"SY형 증기기관차/대한민국\" (SY steam locomotive in South Korea)",
           "url": "https://namu.wiki/w/SY%ED%98%95%20%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD"
+        },
+        {
+          "n": 9,
+          "kind": "journal",
+          "tier": "secondary",
+          "lang": "en",
+          "ko": "Railfan & Railroad, 「NYS&W 142 Returns to Service」(2025년 10월 13일)",
+          "en": "Railfan & Railroad, \"NYS&W 142 Returns to Service\", October 13, 2025",
+          "url": "https://railfan.com/nysw-142-returns-to-service/"
+        },
+        {
+          "n": 10,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "en",
+          "ko": "위키백과(영어), 「Valley Railroad 3025」",
+          "en": "Wikipedia, \"Valley Railroad 3025\"",
+          "url": "https://en.wikipedia.org/wiki/Valley_Railroad_3025"
+        },
+        {
+          "n": 11,
+          "kind": "journal",
+          "tier": "secondary",
+          "lang": "en",
+          "ko": "Railfan & Railroad, 저스틴 프란츠, 「Valley Railroad to Convert 2-8-2 to Burn Oil」(2026년 1월 30일)",
+          "en": "Railfan & Railroad, Justin Franz, \"Valley Railroad to Convert 2-8-2 to Burn Oil\", January 30, 2026",
+          "url": "https://railfan.com/valley-railroad-to-convert-2-8-2-to-burn-oil/"
+        },
+        {
+          "n": 12,
+          "kind": "newspaper",
+          "tier": "secondary",
+          "lang": "zh",
+          "ko": "지무 뉴스(펑황왕 전재), 「铁岭调兵山再现83岁蒸汽机车鸣笛喷雾」(2026년 1월 29일)",
+          "en": "Jimu News (via ifeng.com), \"铁岭调兵山再现83岁蒸汽机车鸣笛喷雾\", January 29, 2026",
+          "url": "https://news.ifeng.com/c/8qJK7sqcJiV"
+        },
+        {
+          "n": 13,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "International Steam Pages, 「Steam in China - News」(2024년 1월부터)",
+          "en": "International Steam Pages, \"Steam in China - News\" (from January 2024)",
+          "url": "https://internationalsteam.co.uk/syc/qjc/news.htm"
         }
       ],
       "furtherReading": [],
@@ -22168,7 +22696,8 @@
       "nameEn": "China Railways Class JF1",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "China Railways JF1 (원 만철 ミカイ 계열)",
+      "classDesignation": "중국철도 JF1형",
+      "classDesignationEn": "China Railways Class JF1",
       "roadNumber": "JF1 304",
       "countryCode": "CN",
       "era": "classic",
@@ -22228,6 +22757,14 @@
         "en": "Figures for the Manchukuo National Railway's derived Shin-Kokudai-Mika and the postwar JF1; the original Mikai: 98.72 t, 13.1 bar (13.4 kgf/cm²)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            1
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
@@ -22368,8 +22905,15 @@
           ]
         },
         {
-          "ko": "중국철도박물관에는 '마오쩌둥', '주더' 이름판을 단 304호와 1191호를 비롯해 여러 량이 있다.",
-          "en": "The China Railway Museum holds several, including Nos. 304 and 1191, which carry the names Mao Zedong and Zhu De.",
+          "ko": "중국에는 JF1형 13량이 남아 있다.",
+          "en": "Thirteen JF1s survive in China.",
+          "src": [
+            2
+          ]
+        },
+        {
+          "ko": "베이징의 중국철도박물관에는 '마오쩌둥', '주더' 이름판을 단 304호와 1191호를 비롯해 5량이 있다.",
+          "en": "The China Railway Museum in Beijing holds five, including Nos. 304 and 1191, which carry the names Mao Zedong and Zhu De.",
           "src": [
             5,
             2,
@@ -22547,7 +23091,8 @@
       "nameEn": "China Railways Class KF",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "China Railways KF (원 번호 601–624)",
+      "classDesignation": "중국철도 KF형",
+      "classDesignationEn": "China Railways Class KF",
       "roadNumber": "KF7",
       "countryCode": "CN",
       "era": "golden",
@@ -22739,8 +23284,15 @@
           ]
         },
         {
-          "ko": "KF7(원래 607호)은 1979년 중국 정부가 영국 국립철도박물관에 기증했고, 1981년 영국으로 옮겨졌다.",
-          "en": "KF7, originally No. 607, was presented by the Chinese government to the National Railway Museum in 1979 and shipped to Britain in 1981.",
+          "ko": "이 형식은 1977년 초까지 쓰였다.",
+          "en": "The class remained in service until early 1977.",
+          "src": [
+            4
+          ]
+        },
+        {
+          "ko": "KF7(원래 607호)은 1979년 중국 정부가 영국 국립철도박물관에 기증했고, 1981년 차적에서 빠져 영국으로 옮겨졌다.",
+          "en": "KF7, originally No. 607, was presented by the Chinese government to the National Railway Museum in 1979, withdrawn in 1981 and shipped to Britain that year.",
           "src": [
             2
           ]
@@ -22780,6 +23332,15 @@
           "approx": false,
           "ko": "2차분 8량 제작",
           "en": "Second batch of eight built",
+          "src": [
+            4
+          ]
+        },
+        {
+          "date": "1977",
+          "approx": false,
+          "ko": "형식 운행 종료",
+          "en": "Class withdrawn from service",
           "src": [
             4
           ]
@@ -22875,7 +23436,8 @@
       "nameEn": "Fairy Queen",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "EIR No. 22",
+      "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": "22",
       "countryCode": "IN",
       "era": "expansion",
@@ -23278,7 +23840,8 @@
       "nameEn": "DHR Class B",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "DHR B Class",
+      "classDesignation": "DHR B형",
+      "classDesignationEn": "DHR Class B",
       "roadNumber": null,
       "countryCode": "IN",
       "era": "classic",
@@ -23796,7 +24359,8 @@
       "nameEn": "IR Class WP",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Indian Railways WP",
+      "classDesignation": "IR WP형",
+      "classDesignationEn": "IR Class WP",
       "roadNumber": null,
       "countryCode": "IN",
       "era": "twilight",
@@ -24193,7 +24757,8 @@
       "nameEn": "IR Class WG",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Indian Railways WG",
+      "classDesignation": "IR WG형",
+      "classDesignationEn": "IR Class WG",
       "roadNumber": null,
       "countryCode": "IN",
       "era": "twilight",
@@ -24562,7 +25127,8 @@
       "nameEn": "SAR Class 25NC",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "SAR Class 25NC",
+      "classDesignation": "SAR 25NC형",
+      "classDesignationEn": "SAR Class 25NC",
       "roadNumber": null,
       "countryCode": "ZA",
       "era": "twilight",
@@ -24995,7 +25561,8 @@
       "nameEn": "SAR Class 26",
       "nicknameKo": "레드 데블",
       "nicknameEn": "Red Devil",
-      "classDesignation": "SAR Class 26",
+      "classDesignation": "SAR 26형",
+      "classDesignationEn": "SAR Class 26",
       "roadNumber": "3450",
       "countryCode": "ZA",
       "era": "revival",
@@ -25308,7 +25875,7 @@
           "kind": "book",
           "author": "David Wardale",
           "title": "The Red Devil and Other Tales from the Age of Steam",
-          "publisher": "D. Wardale (자비출판), Inverness",
+          "publisher": "D. Wardale, Inverness",
           "year": 1998,
           "lang": "en",
           "isbn": "9780952999805",
@@ -25326,7 +25893,8 @@
       "nameEn": "SAR Class GL",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "SAR Class GL",
+      "classDesignation": "SAR GL형",
+      "classDesignationEn": "SAR Class GL",
       "roadNumber": null,
       "countryCode": "ZA",
       "era": "golden",
@@ -25692,7 +26260,8 @@
       "nameEn": "SAR Class 15F",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "SAR Class 15F",
+      "classDesignation": "SAR 15F형",
+      "classDesignationEn": "SAR Class 15F",
       "roadNumber": null,
       "countryCode": "ZA",
       "era": "golden",
@@ -25722,7 +26291,7 @@
       "shape": "classic",
       "serviceType": "mixed",
       "status": "static",
-      "survivors": 60,
+      "survivors": 30,
       "specs": {
         "lengthMm": 22401,
         "weightT": 110.3,
@@ -25887,6 +26456,13 @@
         {
           "ko": "약 60량이 21세기까지 남았으나 2000년 이후 많은 수가 해체되었다.",
           "en": "About 60 survived into the 21st century, but many have been scrapped since 2000.",
+          "src": [
+            2
+          ]
+        },
+        {
+          "ko": "2019년 1월 기준으로 30량이 남아 있었고, 그중 2량은 일부가 해체된 상태였다.",
+          "en": "As of January 2019, 30 remained, two of them partly scrapped.",
           "src": [
             2
           ]
@@ -26078,7 +26654,8 @@
       "nameEn": "SZD Class P36",
       "nicknameKo": "장군",
       "nicknameEn": "General",
-      "classDesignation": "SŽD П36 (P36)",
+      "classDesignation": "SZD P36형",
+      "classDesignationEn": "SZD Class P36",
       "roadNumber": null,
       "countryCode": "RU",
       "era": "twilight",
@@ -26099,7 +26676,7 @@
         "uic": null,
         "typeName": "Northern"
       },
-      "gaugeMm": 1520,
+      "gaugeMm": 1524,
       "tenderAxles": 6,
       "livery": "soviet-green",
       "shape": "headlamp",
@@ -26130,8 +26707,8 @@
       "specNotes": {
         "gaugeMm": {
           "orig": null,
-          "noteKo": "제작 당시 1,524 mm. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
-          "noteEn": "Built to 1,524 mm; Soviet Railways redefined the gauge as 1,520 mm in 1970",
+          "noteKo": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+          "noteEn": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970",
           "src": [
             2,
             10
@@ -26563,7 +27140,8 @@
       "nameEn": "SZD Class L",
       "nicknameKo": "레베댠카",
       "nicknameEn": "Lebedyanka",
-      "classDesignation": "SŽD Л (L)",
+      "classDesignation": "SZD L형",
+      "classDesignationEn": "SZD Class L",
       "roadNumber": null,
       "countryCode": "RU",
       "era": "golden",
@@ -26586,7 +27164,7 @@
         "uic": null,
         "typeName": "Decapod"
       },
-      "gaugeMm": 1520,
+      "gaugeMm": 1524,
       "tenderAxles": 4,
       "livery": "soviet-black",
       "shape": "headlamp",
@@ -26617,10 +27195,9 @@
       "specNotes": {
         "gaugeMm": {
           "orig": null,
-          "noteKo": "제작 당시 1,524 mm. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
-          "noteEn": "Built to 1,524 mm; Soviet Railways redefined the gauge as 1,520 mm in 1970",
+          "noteKo": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+          "noteEn": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970",
           "src": [
-            3,
             6
           ]
         },
@@ -26950,7 +27527,8 @@
       "nameEn": "SZD AA20-1",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Soviet Railways AA20",
+      "classDesignation": "SZD AA20형",
+      "classDesignationEn": "SZD Class AA20",
       "roadNumber": "AA20-1",
       "countryCode": "RU",
       "era": "golden",
@@ -27002,11 +27580,12 @@
       "specNotes": {
         "gaugeMm": {
           "orig": null,
-          "noteKo": "제작 당시 소련 궤간",
-          "noteEn": "Soviet gauge at the time of building",
+          "noteKo": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+          "noteEn": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970",
           "src": [
             1,
-            2
+            2,
+            6
           ]
         },
         "driverDiameterMm": {
@@ -27261,6 +27840,15 @@
           "ko": "loco-info.com, 「Soviet Railways series AA 20」",
           "en": "loco-info.com, \"Soviet Railways series AA 20\"",
           "url": "https://loco-info.com/view.aspx?id=13530"
+        },
+        {
+          "n": 6,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "en",
+          "ko": "위키백과(영어), 「Russian gauge」",
+          "en": "Wikipedia, \"Russian gauge\"",
+          "url": "https://en.wikipedia.org/wiki/Russian_gauge"
         }
       ],
       "furtherReading": [
@@ -27299,7 +27887,8 @@
       "nameEn": "Russian Class E",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "Russian/SŽD Э (E)",
+      "classDesignation": "러시아 E형",
+      "classDesignationEn": "Russian Class E",
       "roadNumber": null,
       "countryCode": "RU",
       "era": "classic",
@@ -27321,7 +27910,7 @@
         "uic": null,
         "typeName": null
       },
-      "gaugeMm": 1520,
+      "gaugeMm": 1524,
       "tenderAxles": 4,
       "livery": "soviet-black",
       "shape": "headlamp",
@@ -27352,10 +27941,9 @@
       "specNotes": {
         "gaugeMm": {
           "orig": null,
-          "noteKo": "제작 당시 1,524 mm. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
-          "noteEn": "Built to 1,524 mm; Soviet Railways redefined the gauge as 1,520 mm in 1970",
+          "noteKo": "제작 당시 궤간. 소련은 1970년 궤간을 1,520 mm로 다시 정했다",
+          "noteEn": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970",
           "src": [
-            2,
             3,
             5
           ]
@@ -27653,7 +28241,8 @@
       "nameEn": "PKP Class Ol49",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "PKP Ol49",
+      "classDesignation": "PKP Ol49형",
+      "classDesignationEn": "PKP Class Ol49",
       "roadNumber": null,
       "countryCode": "PL",
       "era": "twilight",
@@ -27708,7 +28297,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7
+            8
           ]
         },
         "driverDiameterMm": {
@@ -27716,7 +28305,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7,
+            8,
             4
           ]
         },
@@ -27725,7 +28314,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7,
+            8,
             4
           ]
         },
@@ -27734,7 +28323,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7
+            8
           ]
         },
         "waterL": {
@@ -27840,11 +28429,18 @@
           ]
         },
         {
-          "ko": "2026년 3월 볼슈틴의 정기 증기 열차가 다시 다니기 시작했을 때 Ol49-69는 2월에 새 보일러가 완성돼 복귀를 기다리고 있었다.",
-          "en": "When scheduled steam trains from Wolsztyn resumed in March 2026, Ol49-69 was awaiting its return with a new boiler completed in February.",
+          "ko": "2026년 3월 볼슈틴의 정기 증기 열차가 다시 다니기 시작했을 때 열차는 Pt47-65가 끌었고, Ol49-69는 2월에 새 보일러가 완성돼 복귀를 기다리고 있었다.",
+          "en": "When scheduled steam trains from Wolsztyn resumed in March 2026, they were hauled by Pt47-65, while Ol49-69 was awaiting its return with a new boiler completed in February.",
           "src": [
             5,
             6
+          ]
+        },
+        {
+          "ko": "2026년 11월 기관고가 낸 운행 일정에도 정기 증기 열차를 끄는 기관차는 Pt47-65뿐이다.",
+          "en": "The depot's November 2026 timetable lists Pt47-65 as the only engine on the scheduled steam trains.",
+          "src": [
+            7
           ]
         }
       ],
@@ -27866,7 +28462,7 @@
           "en": "Production began",
           "src": [
             3,
-            7,
+            8,
             4
           ]
         },
@@ -27878,7 +28474,7 @@
           "src": [
             2,
             3,
-            7
+            8
           ]
         },
         {
@@ -27934,6 +28530,15 @@
           "src": [
             5,
             6
+          ]
+        },
+        {
+          "date": "2026-06-03",
+          "approx": false,
+          "ko": "Ol49-69의 프레임, 수리를 마치고 볼슈틴에 돌아옴",
+          "en": "Ol49-69's frame returned to Wolsztyn after overhaul",
+          "src": [
+            9
           ]
         }
       ],
@@ -28000,12 +28605,30 @@
         },
         {
           "n": 7,
+          "kind": "museum",
+          "tier": "primary",
+          "lang": "pl",
+          "ko": "볼슈틴 기관고 웹사이트, 「Listopadowy kalendarz parowozowy」(2026년 11월 3일)",
+          "en": "Parowozownia Wolsztyn website, \"Listopadowy kalendarz parowozowy\" (November steam calendar), November 3, 2026",
+          "url": "https://parowozowniawolsztyn.pl/?p=3641"
+        },
+        {
+          "n": 8,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
           "ko": "위키백과(영어), 「PKP class Ol49」",
           "en": "Wikipedia, \"PKP class Ol49\"",
           "url": "https://en.wikipedia.org/wiki/PKP_class_Ol49"
+        },
+        {
+          "n": 9,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "pl",
+          "ko": "parowozy.com.pl(볼슈틴 기관고 비공식 사이트), 「Aktualności」 2026년 기록",
+          "en": "parowozy.com.pl (unofficial Wolsztyn depot site), news log for 2026",
+          "url": "https://parowozy.com.pl/news.htm"
         }
       ],
       "furtherReading": [
@@ -28044,7 +28667,8 @@
       "nameEn": "PKP Pm36-2",
       "nicknameKo": "아름다운 헬레나",
       "nicknameEn": "Piękna Helena",
-      "classDesignation": "PKP Pm36",
+      "classDesignation": "PKP Pm36형",
+      "classDesignationEn": "PKP Class Pm36",
       "roadNumber": "Pm36-2",
       "countryCode": "PL",
       "era": "golden",
@@ -28449,7 +29073,8 @@
       "nameEn": "PKP Class Ty51",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "PKP Ty51",
+      "classDesignation": "PKP Ty51형",
+      "classDesignationEn": "PKP Class Ty51",
       "roadNumber": null,
       "countryCode": "PL",
       "era": "twilight",
@@ -28802,7 +29427,8 @@
       "nameEn": "NSWGR 3801",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "NSWGR C38",
+      "classDesignation": "NSWGR C38형",
+      "classDesignationEn": "NSWGR Class C38",
       "roadNumber": "3801",
       "countryCode": "AU",
       "era": "golden",
@@ -29365,8 +29991,9 @@
       "nameEn": "Victorian Railways Class R",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "VR R Class",
-      "roadNumber": "R707",
+      "classDesignation": "빅토리아 철도 R형",
+      "classDesignationEn": "Victorian Railways Class R",
+      "roadNumber": "R 707",
       "countryCode": "AU",
       "era": "twilight",
       "operators": [
@@ -29417,7 +30044,7 @@
       "specNotes": {
         "gaugeMm": {
           "orig": "5 ft 3 in",
-          "noteKo": "R 766호는 1,435 mm로 개궤",
+          "noteKo": "R 766은 1,435 mm로 개궤",
           "noteEn": "R 766 regauged to 1,435 mm",
           "src": [
             1
@@ -29499,7 +30126,7 @@
       "location": {
         "nameKo": "뉴포트 공장 서쪽 구역, 멜버른",
         "nameEn": "Newport Workshops West Block, Melbourne",
-        "noteKo": "R 707호 기지, 동태 보존",
+        "noteKo": "R 707 기지, 동태 보존",
         "noteEn": "Base of R 707, operational",
         "lat": -37.85,
         "lon": 144.884,
@@ -29527,7 +30154,7 @@
           ]
         },
         {
-          "ko": "1951년 5월부터 기관차가 도착해 R 703호가 6월 27일 가장 먼저 영업에 들어갔고, 마지막 R 769호는 1953년 9월 23일 투입됐다.",
+          "ko": "1951년 5월부터 기관차가 도착해 R 703이 6월 27일 가장 먼저 영업에 들어갔고, 마지막 R 769는 1953년 9월 23일 투입됐다.",
           "en": "Deliveries began in May 1951; R 703 entered service first, on June 27, 1951, and the last, R 769, on September 23, 1953.",
           "src": [
             1
@@ -29541,14 +30168,14 @@
           ]
         },
         {
-          "ko": "정기 운행은 1967년 8월 10일 R 748호의 퇴역으로 끝났고, 특별열차용으로 남은 R 707호와 R 761호도 1974년 보일러 검사 기한이 끝나 운행을 멈췄다.",
+          "ko": "정기 운행은 1967년 8월 10일 R 748의 퇴역으로 끝났고, 특별열차용으로 남은 R 707과 R 761도 1974년 보일러 검사 기한이 끝나 운행을 멈췄다.",
           "en": "General service ended when R 748 was withdrawn on August 10, 1967; R 707 and R 761, kept for special trains, stopped in 1974 when their boiler certificates expired.",
           "src": [
             1
           ]
         },
         {
-          "ko": "7량이 보존되었고, 1998–2004년에는 웨스트코스트 철도가 R 711호와 R 766호를 정기 여객열차에 썼다.",
+          "ko": "7량이 보존되었고, 1998–2004년에는 웨스트코스트 철도가 R 711과 R 766을 정기 여객열차에 썼다.",
           "en": "Seven survive, and between 1998 and 2004 West Coast Railway ran R 711 and R 766 on regular passenger trains.",
           "src": [
             1,
@@ -29556,14 +30183,14 @@
           ]
         },
         {
-          "ko": "R 707호는 1980년 결성된 자원봉사 단체 707 오퍼레이션스가 1981년부터 복원했고, 1985년 7월 바커스마시 왕복 열차로 운행을 재개했다.",
+          "ko": "R 707은 1980년 결성된 자원봉사 단체 707 오퍼레이션스가 1981년부터 복원했고, 1985년 7월 바커스마시 왕복 열차로 운행을 재개했다.",
           "en": "R 707 was restored from 1981 by 707 Operations, a volunteer group formed in 1980, and returned to traffic with a round trip to Bacchus Marsh in July 1985.",
           "src": [
             3
           ]
         },
         {
-          "ko": "'시티 오브 멜버른'이라는 이름을 단 R 707호는 2024년 9월 시 레이크행 관광열차를 끌었다.",
+          "ko": "'시티 오브 멜버른'이라는 이름을 단 R 707은 2024년 9월 시 레이크행 관광열차를 끌었다.",
           "en": "Named City of Melbourne, R 707 hauled a tour train to Sea Lake in September 2024.",
           "src": [
             4,
@@ -29603,7 +30230,7 @@
         {
           "date": "1951-06-27",
           "approx": false,
-          "ko": "R 703호, 형식 첫 영업 운행",
+          "ko": "R 703, 형식 첫 영업 운행",
           "en": "R 703 entered service, the first of the class",
           "src": [
             1
@@ -29612,7 +30239,7 @@
         {
           "date": "1953-09-23",
           "approx": false,
-          "ko": "마지막 R 769호 영업 시작",
+          "ko": "마지막 R 769 영업 시작",
           "en": "R 769, the last of the class, entered service",
           "src": [
             1
@@ -29621,7 +30248,7 @@
         {
           "date": "1967-08-10",
           "approx": false,
-          "ko": "R 748호 퇴역, 정기 운행 종료",
+          "ko": "R 748 퇴역, 정기 운행 종료",
           "en": "R 748 withdrawn, ending general service",
           "src": [
             1
@@ -29630,7 +30257,7 @@
         {
           "date": "1974",
           "approx": false,
-          "ko": "R 707호와 R 761호, 보일러 검사 만료로 운행 중단",
+          "ko": "R 707과 R 761, 보일러 검사 만료로 운행 중단",
           "en": "R 707 and R 761 withdrawn as their boiler certificates expired",
           "src": [
             1
@@ -29639,7 +30266,7 @@
         {
           "date": "1985-07",
           "approx": false,
-          "ko": "R 707호, 바커스마시 왕복 열차로 운행 재개",
+          "ko": "R 707, 바커스마시 왕복 열차로 운행 재개",
           "en": "R 707 returned to traffic with a round trip to Bacchus Marsh",
           "src": [
             3
@@ -29648,7 +30275,7 @@
         {
           "date": "1998-11-21",
           "approx": false,
-          "ko": "R 711호, 웨스트코스트 철도 정기 열차 투입",
+          "ko": "R 711, 웨스트코스트 철도 정기 열차 투입",
           "en": "R 711 entered regular service with West Coast Railway",
           "src": [
             1,
@@ -29658,7 +30285,7 @@
         {
           "date": "2012-07-22",
           "approx": false,
-          "ko": "R 711호, 스팀레일 빅토리아의 첫 공개 본선 관광열차 견인",
+          "ko": "R 711, 스팀레일 빅토리아의 첫 공개 본선 관광열차 견인",
           "en": "R 711 ran its first public mainline tour with Steamrail Victoria",
           "src": [
             1,
@@ -29668,7 +30295,7 @@
         {
           "date": "2022-03",
           "approx": false,
-          "ko": "표준궤로 바꾼 R 766호, 뉴사우스웨일스에서 관광열차 운행 시작",
+          "ko": "표준궤로 바꾼 R 766, 뉴사우스웨일스에서 관광열차 운행 시작",
           "en": "R 766, regauged to standard gauge, began tours in New South Wales",
           "src": [
             1
@@ -29677,7 +30304,7 @@
         {
           "date": "2024-09",
           "approx": false,
-          "ko": "R 707호, 시 레이크행 관광열차 견인",
+          "ko": "R 707, 시 레이크행 관광열차 견인",
           "en": "R 707 hauled a tour train to Sea Lake",
           "src": [
             4,
@@ -29770,7 +30397,8 @@
       "nameEn": "Victorian Railways Class NA",
       "nicknameKo": "퍼핑 빌리",
       "nicknameEn": "Puffing Billy",
-      "classDesignation": "VR NA Class",
+      "classDesignation": "빅토리아 철도 NA형",
+      "classDesignationEn": "Victorian Railways Class NA",
       "roadNumber": null,
       "countryCode": "AU",
       "era": "classic",
@@ -30187,7 +30815,8 @@
       "nameEn": "Royal Hudson 2860",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "CPR H1e",
+      "classDesignation": "CPR H1e형",
+      "classDesignationEn": "CPR Class H1e",
       "roadNumber": "2860",
       "countryCode": "CA",
       "era": "golden",
@@ -30587,7 +31216,7 @@
       "furtherReading": [
         {
           "kind": "book",
-          "author": "Omer Lavallée (Archie Williamson 협력)",
+          "author": "Omer Lavallée (with Archie Williamson)",
           "title": "Canadian Pacific Steam Locomotives",
           "publisher": "Railfare, Toronto",
           "year": 1985,
@@ -30620,7 +31249,8 @@
       "nameEn": "Canadian National 6060",
       "nicknameKo": "불릿 노즈 베티",
       "nicknameEn": "Bullet-Nosed Betty",
-      "classDesignation": "CN Class U-1-f",
+      "classDesignation": "CN U-1-f형",
+      "classDesignationEn": "CN Class U-1-f",
       "roadNumber": "6060",
       "countryCode": "CA",
       "era": "golden",
@@ -31063,7 +31693,8 @@
       "nameEn": "BFD Class HG 3/4",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "BFD HG 3/4",
+      "classDesignation": "BFD HG 3/4형",
+      "classDesignationEn": "BFD Class HG 3/4",
       "roadNumber": null,
       "countryCode": "CH",
       "era": "classic",
@@ -31514,7 +32145,8 @@
       "nameEn": "SBB Class E 3/3",
       "nicknameKo": "티거리",
       "nicknameEn": "Tigerli",
-      "classDesignation": "SBB E 3/3",
+      "classDesignation": "SBB E 3/3형",
+      "classDesignationEn": "SBB Class E 3/3",
       "roadNumber": null,
       "countryCode": "CH",
       "era": "classic",
@@ -31857,6 +32489,7 @@
       "nicknameKo": null,
       "nicknameEn": null,
       "classDesignation": null,
+      "classDesignationEn": null,
       "roadNumber": null,
       "countryCode": "AR",
       "era": "golden",
@@ -32214,7 +32847,7 @@
           "kind": "book",
           "author": "Sergio Sepiurka, Jorge Miglioli",
           "title": "La Trochita. Un viaje en el tiempo y la distancia en el Viejo Expreso Patagónico",
-          "publisher": "(아르헨티나)",
+          "publisher": "",
           "year": 2001,
           "lang": "es",
           "isbn": null,
@@ -32245,7 +32878,8 @@
       "nameEn": "FS Class 685",
       "nicknameKo": null,
       "nicknameEn": null,
-      "classDesignation": "FS Gruppo 685",
+      "classDesignation": "FS 685형",
+      "classDesignationEn": "FS Class 685",
       "roadNumber": null,
       "countryCode": "IT",
       "era": "classic",
@@ -32299,6 +32933,14 @@
         "en": "New-built engines (685.0)"
       },
       "specNotes": {
+        "gaugeMm": {
+          "orig": null,
+          "noteKo": null,
+          "noteEn": null,
+          "src": [
+            3
+          ]
+        },
         "driverDiameterMm": {
           "orig": null,
           "noteKo": null,
