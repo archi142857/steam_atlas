@@ -110,6 +110,7 @@ ORIG_DISPLAY = {
     ("fr-140c", "weightT"): None,
     ("it-fs685", "powerKw"): "1,250 PS",
     ("ru-aa20", "tractiveEffortKn"): "32.0 Mp",
+    ("ru-class-p36", "tractiveEffortKn"): "17.9 tf",
     # 영국에서 만든 기관차는 출처가 미터법을 앞에 적었어도 원래 단위(피트·인치·psi·영국 갤런)를 붙인다
     ("jp-class150", "boilerPressureBar"): "140 psi",
     ("jp-class150", "waterL"): "450 imp gal",

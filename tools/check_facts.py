@@ -27,7 +27,7 @@ FACTS = [
     ("jp-c62",             "survivors",         5,       "C62 보존 1·2·3·17·26 = 5량"),
     ("ca-royalhudson",     "quantityBuilt",     45,      "로열 허드슨 칭호는 H1c·d·e 45량 전체"),
     # 2차 재대조 (2026-09-17)
-    ("us-nw-y6b",          "specs.weightT",     None,    "436.1 t 는 Y6/Y6a 값 — Y6b 값은 확인하지 못해 비움 (2026-10-23)"),
+    ("us-nw-y6b",          "specs.weightT",     277.4,   "기관차만 611,520 lb (2026-12-25, 이전에는 비움). 436.1 t 는 Y6/Y6a 의 탄수차 포함 값"),
     ("us-co-allegheny",    "specs.weightT",     349.9,   "기관차만 771,300 lb. 탄수차가 세 종류라 합계는 쓰지 않는다 (2026-10-23, 이전 545.7)"),
     ("us-co-allegheny",    "specs.weightBasis", "loco",  "위 값의 기준"),
     ("fr-crampton",        "specs.driverDiameterMm", 2300, "Cail 1852년형 동륜 2,300 mm (초기형 2,100 아님)"),

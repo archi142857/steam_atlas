@@ -431,7 +431,7 @@ LOCO_REFS = {
         ref("book", "La Locomotive Crampton (Les Carnets du Musée des arts et métiers)", "Clive Lamming (rédaction)", "Musée des arts et métiers (CNAM), Paris", None, "fr",
             "박물관 소장 크램프턴(동부철도 80호)의 해설 소책자(8쪽). 발행연도 미표기.",
             "fr.wikipedia 문헌목록 / 박물관 PDF(carnet_crampton.pdf) 표지와 서지", isbn="2908207427",
-            url="http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf"),
+            url="https://web.archive.org/web/20170105083749/http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf"),
         _TNS_CRAMPTON1, _TNS_CRAMPTON2,
     ],
     "us-atsf-3751": [

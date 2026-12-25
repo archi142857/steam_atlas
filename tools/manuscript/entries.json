@@ -353,24 +353,12 @@
     "en": "New build",
     "keep": true
    },
-   "복제품": {
-    "en": "Replica",
-    "keep": true
-   },
    "문화재": {
     "en": "Heritage-listed",
     "keep": true
    },
    "세계유산": {
     "en": "World Heritage",
-    "keep": true
-   },
-   "현존없음": {
-    "en": "None preserved",
-    "keep": true
-   },
-   "동태보존": {
-    "en": "Working preserved",
     "keep": true
    },
    "산업용": {
@@ -2228,8 +2216,8 @@
      "basis": "loco",
      "orig": "4 tons 5 cwt",
      "note": {
-      "ko": "레인힐에서 계량, 탄수차 제외",
-      "en": "Weighed at Rainhill, without tender"
+      "ko": "레인힐에서 계량",
+      "en": "Weighed at Rainhill"
      },
      "src": [
       2,
@@ -2647,7 +2635,7 @@
      "orig": "71 ft 0⅜ in",
      "note": {
       "ko": "완충기 사이, 탄수차 포함",
-      "en": "Over buffers, including tender"
+      "en": "Over buffers, with tender"
      },
      "src": [
       1,
@@ -5631,8 +5619,8 @@
      "value": 40484,
      "orig": "132 ft 9⅞ in",
      "note": {
-      "ko": "기관차와 탄수차, 연결기 사이",
-      "en": "Engine and tender, over couplers"
+      "ko": "탄수차 포함, 연결기 사이",
+      "en": "With tender, over couplers"
      },
      "src": [
       6
@@ -5823,7 +5811,7 @@
      "kind": "database",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "돈 스트랙, utahrails.net 「Union Pacific Steam Big Boy Differences」(유니언 퍼시픽 형식도 비교)",
+     "ko": "돈 스트랙, utahrails.net 「Union Pacific Steam Big Boy Differences」(유니언 퍼시픽 도면 비교)",
      "en": "Don Strack, utahrails.net, \"Union Pacific Steam Big Boy Differences\" (comparison of UP diagram sheets)",
      "url": "https://utahrails.net/up/up-steam-big-boy-differences.php",
      "accessed": "2026-10-23",
@@ -6190,8 +6178,8 @@
      "value": 34814,
      "orig": "114 ft 2⅝ in",
      "note": {
-      "ko": "기관차와 탄수차",
-      "en": "Engine and tender"
+      "ko": "탄수차 포함",
+      "en": "With tender"
      },
      "src": [
       5,
@@ -7160,10 +7148,10 @@
      "kind": "web",
      "tier": "primary",
      "lang": "en",
-     "ko": "프렌즈 오브 SP 4449, 「SP 4449 News」",
-     "en": "Friends of SP 4449, \"SP 4449 News\"",
-     "url": "http://www.4449.com/sp4449news.html",
-     "accessed": "2026-10-23",
+     "ko": "프렌즈 오브 SP 4449, 「SP 4449 News」(웨이백 머신 보관본)",
+     "en": "Friends of SP 4449, \"SP 4449 News\" (archived copy)",
+     "url": "https://web.archive.org/web/20220629012915/https://www.4449.com/sp4449news.html",
+     "accessed": "2026-12-25",
      "n": 6
     }
    ],
@@ -7397,6 +7385,20 @@
       2,
       10
      ]
+    },
+    "weightT": {
+     "value": 138.3,
+     "basis": "loco",
+     "orig": "305,000 lb",
+     "note": {
+      "ko": "1914년 시제차. 1920년대 후반 제작분은 140.1 t(308,900 lb)",
+      "en": "1914 prototype; 140.1 t (308,900 lb) for engines built in the late 1920s"
+     },
+     "src": [
+      1,
+      11,
+      10
+     ]
     }
    },
    "history": [
@@ -7502,8 +7504,8 @@
      "ko": "스트래스버그 철도 공장에서 1361호 동륜 검사와 정비",
      "en": "No. 1361's driving wheels inspected and conditioned at the Strasburg Rail Road shop",
      "src": [
-      11,
-      12
+      12,
+      13
      ]
     }
    ],
@@ -7516,9 +7518,9 @@
     "lon": -78.3992,
     "query": "Railroaders Memorial Museum Altoona",
     "src": [
-     11,
+     12,
      7,
-     13
+     14
     ]
    },
    "sources": [
@@ -7529,7 +7531,7 @@
      "ko": "Railway Age Gazette, Mechanical Edition, 88권 7호(1914년 7월), 343쪽 이하, 「Pennsylvania Mikado Type Locomotive」",
      "en": "Railway Age Gazette, Mechanical Edition, vol. 88, no. 7 (July 1914), pp. 343 ff., \"Pennsylvania Mikado Type Locomotive\"",
      "url": "https://archive.org/details/sim_railway-locomotives-and-cars_1914-07_88_7",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 1
     },
     {
@@ -7619,8 +7621,18 @@
      "ko": "Railroad Archive(railarchive.net), 「PRR 5492」",
      "en": "Railroad Archive (railarchive.net), \"PRR 5492\"",
      "url": "https://railarchive.net/randomsteam/prr5492.htm",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 10
+    },
+    {
+     "kind": "database",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "steamlocomotive.com, Locobase 159 「Class K4s」(1930년판 Locomotive Cyclopedia에 따른 값)",
+     "en": "steamlocomotive.com, Locobase 159, \"Class K4s\" (figures from the 1930 Locomotive Cyclopedia)",
+     "url": "https://www.steamlocomotive.com/locobase.php?country=USA&wheel=4-6-2&railroad=prr",
+     "accessed": "2026-12-25",
+     "n": 11
     },
     {
      "kind": "journal",
@@ -7630,7 +7642,7 @@
      "en": "Railfan & Railroad, \"Strasburg Joins K4 Restoration Effort,\" January 20, 2025",
      "url": "https://railfan.com/strasburg-joins-k4-restoration-effort/",
      "accessed": "2026-10-23",
-     "n": 11
+     "n": 12
     },
     {
      "kind": "journal",
@@ -7640,7 +7652,7 @@
      "en": "Dan Cupper, \"PRR K4s 1361 restoration moves past halfway point,\" Trains, January 17, 2025",
      "url": "https://www.trains.com/trn/news-reviews/news-wire/prr-k4s-1361-restoration-moves-past-halfway-point/",
      "accessed": "2026-10-23",
-     "n": 12
+     "n": 13
     },
     {
      "kind": "encyclopedia",
@@ -7650,7 +7662,7 @@
      "en": "Wikipedia, \"Railroaders Memorial Museum\"",
      "url": "https://en.wikipedia.org/wiki/Railroaders_Memorial_Museum",
      "accessed": "2026-10-23",
-     "n": 13
+     "n": 14
     }
    ],
    "furtherReading": [
@@ -7857,6 +7869,19 @@
       1,
       2
      ]
+    },
+    "weightT": {
+     "value": 163.3,
+     "basis": "loco",
+     "orig": "360,000 lb",
+     "note": {
+      "ko": "유선형 10량은 165.8 t(365,500 lb)",
+      "en": "165.8 t (365,500 lb) for the ten streamliners"
+     },
+     "src": [
+      2,
+      8
+     ]
     }
    },
    "history": [
@@ -7936,8 +7961,8 @@
      "lang": "en",
      "ko": "칼 F. 캔톨라, 「New York Central Streamlined Steam Locomotives」, 뉴욕 센트럴 시스템 역사학회 간행물 발췌, 8~30쪽",
      "en": "Carl F. Kantola, \"New York Central Streamlined Steam Locomotives,\" New York Central System Historical Society publication (excerpt), pp. 8-30",
-     "url": "https://nycshs.files.wordpress.com/2014/07/pages-from-1981q3.pdf",
-     "accessed": "2026-10-23",
+     "url": "https://nycshs.wordpress.com/wp-content/uploads/2014/07/pages-from-1981q3.pdf",
+     "accessed": "2026-12-25",
      "n": 2
     },
     {
@@ -7989,6 +8014,16 @@
      "url": "https://railarchive.net/nyccollection/nyc5446_rdl.htm",
      "accessed": "2026-12-25",
      "n": 7
+    },
+    {
+     "kind": "database",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "steamlocomotive.com, Locobase 186 「Class J3a」와 15868 「Class J3a-Dreyfuss」(뉴욕 센트럴 철도의 1944년과 1946년 기관차 도면집에 따른 값)",
+     "en": "steamlocomotive.com, Locobase 186 \"Class J3a\" and 15868 \"Class J3a-Dreyfuss\" (figures from the New York Central locomotive diagrams of 1944 and 1946)",
+     "url": "https://www.steamlocomotive.com/locobase.php?country=USA&wheel=4-6-4&railroad=nyc",
+     "accessed": "2026-12-25",
+     "n": 8
     }
    ],
    "furtherReading": [
@@ -8615,10 +8650,7 @@
      "value": 127.0,
      "basis": "loco",
      "orig": "280,000 lb",
-     "note": {
-      "ko": "기관차만",
-      "en": "Engine only"
-     },
+     "note": null,
      "src": [
       1
      ]
@@ -9240,15 +9272,23 @@
      ]
     },
     {
-     "ko": "단식으로 운전할 때의 정격 견인력은 738.4 kN(166,000 lbf)이었다.",
-     "en": "Working simple, it was rated at 738.4 kN (166,000 lbf) of tractive effort.",
+     "ko": "증기를 실린더에서 한 번만 쓰는 단식과 두 번 쓰는 복식을 어느 속도에서나 바꿔 가며 운전할 수 있었다.",
+     "en": "The engine could be switched at any speed between simple working, which used the steam once, and compound working, which used it twice.",
      "src": [
       1
      ]
     },
     {
-     "ko": "2197호는 부스터 밸브를 달고 나와 견인력이 756.2 kN(170,000 lbf)으로 높아졌다.",
-     "en": "No. 2197 was built with a booster valve that raised its tractive effort to 756.2 kN (170,000 lbf).",
+     "ko": "노퍽 앤드 웨스턴 철도가 계산한 견인력은 단식 운전 때 677.0 kN(152,206 lbf), 복식 운전 때 564.2 kN(126,838 lbf)이었다.",
+     "en": "The railroad calculated the Y6b's tractive effort at 677.0 kN (152,206 lbf) working simple and 564.2 kN (126,838 lbf) working compound.",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "ko": "2197호는 부스터 밸브를 달고 나와 단식 운전 때의 견인력이 756.2 kN(170,000 lbf)으로 높아졌다.",
+     "en": "No. 2197 was built with a booster valve that raised its tractive effort to 756.2 kN (170,000 lbf) working simple.",
      "src": [
       1
      ]
@@ -9279,7 +9319,7 @@
      "en": "The related Y6a No. 2156, built in 1942, is preserved at the National Museum of Transportation in Kirkwood, Missouri.",
      "src": [
       2,
-      5,
+      7,
       1
      ]
     }
@@ -9318,20 +9358,50 @@
      ]
     },
     "waterL": {
-     "value": 75708,
-     "orig": "20,000 US gal",
+     "value": 83279,
+     "orig": "22,000 US gal",
+     "note": null,
      "src": [
-      1
+      5,
+      6
      ]
     },
     "tractiveEffortKn": {
-     "value": 738.4,
-     "orig": "166,000 lbf (simple expansion)",
+     "value": 677.0,
+     "orig": "152,206 lbf (simple expansion)",
      "note": {
-      "ko": "단식 운전 기준. 2197호와 개조된 차량은 756.2 kN(170,000 lbf)",
-      "en": "Simple expansion; 756.2 kN (170,000 lbf) for No. 2197 and after rebuilding"
+      "ko": "단식 운전 기준. 복식 운전 때 564.2 kN(126,838 lbf). 2197호와 개조된 차량은 단식 운전 때 756.2 kN(170,000 lbf)",
+      "en": "Simple expansion; 564.2 kN (126,838 lbf) in compound working; 756.2 kN (170,000 lbf) in simple working for No. 2197 and rebuilt engines"
      },
      "src": [
+      5,
+      6,
+      1
+     ]
+    },
+    "weightT": {
+     "value": 277.4,
+     "basis": "loco",
+     "orig": "611,520 lb",
+     "note": {
+      "ko": "탄수차 포함 449.1 t(990,120 lb)",
+      "en": "449.1 t (990,120 lb) with tender"
+     },
+     "src": [
+      5,
+      8,
+      6
+     ]
+    },
+    "lengthMm": {
+     "value": 35014,
+     "orig": "114 ft 10½ in",
+     "note": {
+      "ko": "탄수차 포함, 연결기 사이",
+      "en": "With tender, over couplers"
+     },
+     "src": [
+      6,
       1
      ]
     }
@@ -9371,7 +9441,7 @@
      "en": "Y6a No. 2156 retired and donated to the National Museum of Transportation",
      "src": [
       1,
-      5
+      7
      ]
     },
     {
@@ -9380,8 +9450,8 @@
      "ko": "2190호를 끝으로 본선 증기 운행 종료",
      "en": "Regular main-line steam operation ended with No. 2190",
      "src": [
-      6,
-      7
+      9,
+      6
      ]
     },
     {
@@ -9399,9 +9469,9 @@
      "ko": "2156호, 로어노크의 버지니아 교통박물관에 대여",
      "en": "No. 2156 leased to the Virginia Museum of Transportation in Roanoke",
      "src": [
-      5,
+      7,
       2,
-      8
+      10
      ]
     },
     {
@@ -9423,7 +9493,7 @@
      "ko": "위키백과(영어), 「Norfolk and Western classes Y6, Y6a and Y6b」",
      "en": "Wikipedia, \"Norfolk and Western classes Y6, Y6a and Y6b\"",
      "url": "https://en.wikipedia.org/wiki/Norfolk_and_Western_classes_Y6,_Y6a_and_Y6b",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 1
     },
     {
@@ -9443,7 +9513,7 @@
      "ko": "railarchive.net, Random Steam 페이지(N&W 2171호)",
      "en": "railarchive.net, Random Steam page on N&W No. 2171",
      "url": "https://railarchive.net/randomsteam/nw2171.htm",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 3
     },
     {
@@ -9457,24 +9527,14 @@
      "n": 4
     },
     {
-     "kind": "journal",
-     "tier": "primary",
+     "kind": "database",
+     "tier": "enthusiast",
      "lang": "en",
-     "ko": "Trains, 크리스 앤더슨, 「N&W Y6a to return to St. Louis after five years in Virginia」, 2020년 5월 19일",
-     "en": "Trains, Chris Anderson, \"N&W Y6a to return to St. Louis after five years in Virginia\", May 19, 2020",
-     "url": "https://www.trains.com/trn/news-reviews/news-wire/19-nw-y6a-to-return-to-st-louis-after-five-years-in-virginia/",
-     "accessed": "2026-10-23",
-     "n": 5
-    },
-    {
-     "kind": "web",
-     "tier": "secondary",
-     "lang": "en",
-     "ko": "American-Rails.com, 「Norfolk & Western Steam Roster (Post 1900)」(조지 H. 드루리의 북미 증기기관차 안내서를 바탕으로 한 표)",
-     "en": "American-Rails.com, \"Norfolk & Western Steam Roster (Post 1900)\" (after George H. Drury's Guide to North American Steam Locomotives)",
-     "url": "https://www.american-rails.com/nwsteam.html",
+     "ko": "steamlocomotive.com, Locobase 1422 「Class Y6b」(노퍽 앤드 웨스턴 철도의 1955년 3월 기관차 도면집에 따른 값)",
+     "en": "steamlocomotive.com, Locobase 1422, \"Class Y6b\" (figures from the N&W locomotive diagram book of March 1955)",
+     "url": "https://www.steamlocomotive.com/locobase.php?country=USA&wheel=2-8-8-2&railroad=nw",
      "accessed": "2026-12-25",
-     "n": 6
+     "n": 5
     },
     {
      "kind": "web",
@@ -9484,7 +9544,37 @@
      "en": "Roanoke Railwalk marker, \"Power Behind the Nation\" (erected 2007), Historical Marker Database",
      "url": "https://www.hmdb.org/m.asp?m=15346",
      "accessed": "2026-12-25",
+     "n": 6
+    },
+    {
+     "kind": "journal",
+     "tier": "primary",
+     "lang": "en",
+     "ko": "Trains, 크리스 앤더슨, 「N&W Y6a to return to St. Louis after five years in Virginia」, 2020년 5월 19일",
+     "en": "Trains, Chris Anderson, \"N&W Y6a to return to St. Louis after five years in Virginia\", May 19, 2020",
+     "url": "https://www.trains.com/trn/news-reviews/news-wire/19-nw-y6a-to-return-to-st-louis-after-five-years-in-virginia/",
+     "accessed": "2026-10-23",
      "n": 7
+    },
+    {
+     "kind": "database",
+     "tier": "secondary",
+     "lang": "en",
+     "ko": "노퍽 앤드 웨스턴 역사학회, 증기기관차 기록 「N&W Rwy 2188」",
+     "en": "Norfolk and Western Historical Society, steam locomotive record \"N&W Rwy 2188\"",
+     "url": "https://www.nwhs.org/data/steam/view.php?ID=2367",
+     "accessed": "2026-12-25",
+     "n": 8
+    },
+    {
+     "kind": "web",
+     "tier": "secondary",
+     "lang": "en",
+     "ko": "American-Rails.com, 「Norfolk & Western Steam Roster (Post 1900)」(조지 H. 드루리의 북미 증기기관차 안내서를 바탕으로 한 표)",
+     "en": "American-Rails.com, \"Norfolk & Western Steam Roster (Post 1900)\" (after George H. Drury's Guide to North American Steam Locomotives)",
+     "url": "https://www.american-rails.com/nwsteam.html",
+     "accessed": "2026-12-25",
+     "n": 9
     },
     {
      "kind": "encyclopedia",
@@ -9494,7 +9584,7 @@
      "en": "Wikipedia, \"Virginia Museum of Transportation\"",
      "url": "https://en.wikipedia.org/wiki/Virginia_Museum_of_Transportation",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 10
     }
    ],
    "furtherReading": [
@@ -9888,10 +9978,10 @@
      "kind": "web",
      "tier": "secondary",
      "lang": "de",
-     "ko": "뉘른베르크 소방박물관, 「Brand im Eisenbahndepot des DB-Museums」(2005년 화재 기록)",
-     "en": "Feuerwehrmuseum Nürnberg, \"Brand im Eisenbahndepot des DB-Museums\" (account of the 2005 fire)",
-     "url": "http://feuerwehrmuseum-nuernberg.de/Geschichte/Historische-Braende/Lokschuppen-Nuernberg.html",
-     "accessed": "2026-10-23",
+     "ko": "뉘른베르크 소방박물관, 「Brand im Eisenbahndepot des DB-Museums」(2005년 화재 기록, 웨이백 머신 보관본)",
+     "en": "Feuerwehrmuseum Nürnberg, \"Brand im Eisenbahndepot des DB-Museums\" (account of the 2005 fire, archived copy)",
+     "url": "https://web.archive.org/web/20170306104148/http://feuerwehrmuseum-nuernberg.de/Geschichte/Historische-Braende/Lokschuppen-Nuernberg.html",
+     "accessed": "2026-12-25",
      "n": 6
     },
     {
@@ -9908,10 +9998,10 @@
      "kind": "official",
      "tier": "primary",
      "lang": "de",
-     "ko": "도이체 반(DB), 보도자료 「DB Museum feiert Adlergeburtstag」, 2024년 12월 3일",
-     "en": "Deutsche Bahn, press release \"DB Museum feiert Adlergeburtstag,\" December 3, 2024",
-     "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/DB-Museum-feiert-Adlergeburtstag-13156562",
-     "accessed": "2026-10-23",
+     "ko": "도이체 반(DB), 보도자료 「DB Museum feiert Adlergeburtstag」, 2024년 12월 3일(웨이백 머신 보관본)",
+     "en": "Deutsche Bahn, press release \"DB Museum feiert Adlergeburtstag,\" December 3, 2024 (archived copy)",
+     "url": "https://web.archive.org/web/20260515143618/https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/DB-Museum-feiert-Adlergeburtstag-13156562",
+     "accessed": "2026-12-25",
      "n": 8
     },
     {
@@ -10214,8 +10304,8 @@
      "basis": "loco",
      "orig": "129.9 t",
      "note": {
-      "ko": "기관차 운전 정비 중량, 탄수차 제외",
-      "en": "Engine in working order, without tender"
+      "ko": "운전 정비 중량",
+      "en": "In working order"
      },
      "src": [
       1,
@@ -10669,10 +10759,7 @@
      "value": 111.1,
      "basis": "loco",
      "orig": "111,1 t",
-     "note": {
-      "ko": "01 102부터, 탄수차 제외",
-      "en": "From 01 102, engine without tender"
-     },
+     "note": null,
      "src": [
       1,
       2
@@ -11182,8 +11269,8 @@
      "basis": "loco",
      "orig": "84 Mp",
      "note": {
-      "ko": "기관차 운전 정비 중량, 탄수차 제외",
-      "en": "Engine in working order, without tender"
+      "ko": "운전 정비 중량",
+      "en": "In working order"
      },
      "src": [
       2,
@@ -11592,8 +11679,8 @@
      "basis": "loco",
      "orig": "113.6 t",
      "note": {
-      "ko": "기관차 운전 정비 중량, 탄수차 제외. 탄수차 포함 186.8 t",
-      "en": "Engine in working order, without tender; 186.8 t with tender"
+      "ko": "운전 정비 중량. 탄수차 포함 186.8 t",
+      "en": "In working order; 186.8 t with tender"
      },
      "src": [
       2
@@ -11987,8 +12074,8 @@
      "basis": "loco",
      "orig": "103,2 t",
      "note": {
-      "ko": "탄수차 제외. 개조 차량은 104 t(DR), 104.2 t(DB 새 보일러)",
-      "en": "Without tender; rebuilt engines 104 t (DR) and 104.2 t (DB, new boiler)"
+      "ko": "개조 차량은 104 t(DR), 104.2 t(DB 새 보일러)",
+      "en": "Rebuilt engines 104 t (DR) and 104.2 t (DB, new boiler)"
      },
      "src": [
       3,
@@ -12495,8 +12582,8 @@
      "basis": "loco",
      "orig": "110 Mp",
      "note": {
-      "ko": "기관차 운전 정비 중량, 탄수차 제외",
-      "en": "Engine in working order, without tender"
+      "ko": "운전 정비 중량",
+      "en": "In working order"
      },
      "src": [
       1,
@@ -13016,8 +13103,8 @@
      "basis": "loco",
      "orig": "118,9 Mp",
      "note": {
-      "ko": "기관차 운전 정비 중량, 탄수차 제외",
-      "en": "Engine in working order, without tender"
+      "ko": "운전 정비 중량",
+      "en": "In working order"
      },
      "src": [
       1,
@@ -13468,8 +13555,8 @@
      "basis": "locoAndTender",
      "orig": "226 tonnes",
      "note": {
-      "ko": "기관차와 탄수차. 기관차만 148 t(운전 정비)",
-      "en": "Engine and tender; engine alone 148 t in working order"
+      "ko": "기관차만 148 t(운전 정비)",
+      "en": "Engine alone 148 t in working order"
      },
      "src": [
       1,
@@ -13925,8 +14012,8 @@
      "basis": "loco",
      "orig": "131,4 t",
      "note": {
-      "ko": "기관차 운전 정비 중량",
-      "en": "Engine in working order"
+      "ko": "운전 정비 중량",
+      "en": "In working order"
      },
      "src": [
       1,
@@ -14137,10 +14224,10 @@
      "kind": "museum",
      "tier": "primary",
      "lang": "fr",
-     "ko": "AJECTA, 「La 241 P 30」",
-     "en": "AJECTA, \"La 241 P 30\"",
-     "url": "https://www.ajecta.fr/?page_id=3093",
-     "accessed": "2026-10-23",
+     "ko": "AJECTA, 「241 P 30」",
+     "en": "AJECTA, \"241 P 30\"",
+     "url": "https://ajecta.fr/patrimoine/241-p-30/",
+     "accessed": "2026-12-25",
      "n": 7
     },
     {
@@ -15018,10 +15105,10 @@
      "kind": "museum",
      "tier": "secondary",
      "lang": "fr",
-     "ko": "클라이브 라밍 집필, 『La locomotive Crampton』, 국립공예박물관(Musée des arts et métiers) 소책자, ISBN 2-908207-42-7",
-     "en": "Clive Lamming (text), La locomotive Crampton, Musée des arts et métiers booklet, ISBN 2-908207-42-7",
-     "url": "http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf",
-     "accessed": "2026-10-23",
+     "ko": "클라이브 라밍 집필, 『La locomotive Crampton』, 국립공예박물관(Musée des arts et métiers) 소책자, ISBN 2-908207-42-7(웨이백 머신 보관본)",
+     "en": "Clive Lamming (text), La locomotive Crampton, Musée des arts et métiers booklet, ISBN 2-908207-42-7 (archived copy)",
+     "url": "https://web.archive.org/web/20170105083749/http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf",
+     "accessed": "2026-12-25",
      "n": 3
     },
     {
@@ -15084,8 +15171,10 @@
      "year": null,
      "lang": "fr",
      "isbn": "2908207427",
-     "url": "http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf",
-     "changed": [],
+     "url": "https://web.archive.org/web/20170105083749/http://www.arts-et-metiers.net/sites/arts-et-metiers.net/files/asset/document/carnet_crampton.pdf",
+     "changed": [
+      "url"
+     ],
      "noteKo": "파리 공예 박물관이 펴낸 크램프턴 기관차 해설 소책자(8쪽). 프랑스의 크램프턴 기관차 전반을 다룬다.",
      "noteEn": "Eight-page booklet by the Musée des arts et métiers on the Crampton engines in France.",
      "origin": "app"
@@ -15326,7 +15415,7 @@
      "orig": "73,2 à 77,4 tonnes",
      "note": {
       "ko": "운전 정비 중량, 차량에 따라 73.2~77.4 t",
-      "en": "Working order; 73.2-77.4 t depending on the engine"
+      "en": "In working order; 73.2-77.4 t depending on the engine"
      },
      "src": [
       1
@@ -15678,6 +15767,13 @@
      ]
     },
     {
+     "ko": "1880년 고베로 옮긴 뒤 그곳 공장에서 보일러 위치를 바꾸고 증기돔을 키웠으며 굴뚝과 운전실 모양도 고쳤다.",
+     "en": "After its transfer to Kobe in 1880, the works there moved its boiler, enlarged the steam dome and reshaped the chimney and cab.",
+     "src": [
+      1
+     ]
+    },
+    {
      "ko": "1909년 150형 150호가 되었다가 1911년 4월 1일 나가사키현의 시마바라 철도로 넘어갔다.",
      "en": "In 1909 it became No. 150 of Class 150, and on April 1, 1911, it passed to the Shimabara Railway in Nagasaki Prefecture.",
      "src": [
@@ -15726,14 +15822,26 @@
     }
    ],
    "specsBasis": {
-    "ko": "보존된 1호",
-    "en": "No. 1 as preserved"
+    "ko": "개조 후(1909년 도면)",
+    "en": "As rebuilt (1909 class diagram)"
    },
    "specs": {
     "gaugeMm": {
      "value": 1067,
      "orig": "3 ft 6 in",
      "src": [
+      5
+     ]
+    },
+    "driverDiameterMm": {
+     "value": 1321,
+     "orig": "52 in",
+     "note": {
+      "ko": "1892년 도면에는 1,295 mm(51 in)",
+      "en": "1,295 mm (51 in) in the 1892 class diagram"
+     },
+     "src": [
+      4,
       5
      ]
     },
@@ -15778,8 +15886,12 @@
      "value": 23.45,
      "basis": "loco",
      "orig": "23.45 t",
-     "note": null,
+     "note": {
+      "ko": "운전 정비 중량",
+      "en": "In working order"
+     },
      "src": [
+      4,
       5
      ]
     },
@@ -15948,7 +16060,7 @@
      "ko": "위키백과(일본어), 「国鉄150形蒸気機関車」",
      "en": "Japanese Wikipedia, \"JNR Class 150 steam locomotive\"",
      "url": "https://ja.wikipedia.org/wiki/国鉄150形蒸気機関車",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 4
     },
     {
@@ -15958,7 +16070,7 @@
      "ko": "위키백과(영어), 「JGR Class 150」",
      "en": "Wikipedia, \"JGR Class 150\"",
      "url": "https://en.wikipedia.org/wiki/JGR_Class_150",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 5
     },
     {
@@ -16010,7 +16122,7 @@
      "lang": "ja",
      "isbn": null,
      "url": "https://doi.org/10.11501/12660744",
-     "noteKo": "150형 형식도와 제원을 실은 일본 증기기관차 형식도 모음(20~21쪽).",
+     "noteKo": "150형 도면과 제원을 실은 일본 증기기관차 도면집(20~21쪽).",
      "noteEn": "Collection of Japanese locomotive diagrams with the Class 150 drawing and data (pp. 20-21).",
      "origin": "new",
      "changed": []
@@ -16211,7 +16323,7 @@
      "orig": "88.83 t + 56.34 t",
      "note": {
       "ko": "운전 정비 중량. 기관차 88.83 t, 탄수차 56.34 t",
-      "en": "Working order: engine 88.83 t, tender 56.34 t"
+      "en": "In working order: engine 88.83 t, tender 56.34 t"
      },
      "src": [
       7,
@@ -16223,7 +16335,7 @@
      "orig": "21,475 mm",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Including tender"
+      "en": "With tender"
      },
      "src": [
       3,
@@ -16727,7 +16839,7 @@
      "orig": "19,730 mm",
      "note": {
       "ko": "탄수차 포함. 초기형 D51 1은 19,500 mm",
-      "en": "Including tender; the early-type D51 1 measures 19,500 mm"
+      "en": "With tender; the early-type D51 1 measures 19,500 mm"
      },
      "src": [
       2,
@@ -16909,10 +17021,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "Kurogane no Michi, 「D51」 형식 해설",
-     "en": "Kurogane no Michi, \"D51\" class page",
-     "url": "https://kurogane-rail.jp/kurogane-doc/sl/elocod51.html",
-     "accessed": "2026-10-23",
+     "ko": "Kurogane no Michi, 「D51」 형식 해설(웨이백 머신 보관본)",
+     "en": "Kurogane no Michi, \"D51\" class page (archived copy)",
+     "url": "https://web.archive.org/web/20240918184350/https://kurogane-rail.jp/kurogane-doc/sl/elocod51.html",
+     "accessed": "2026-12-25",
      "n": 5
     },
     {
@@ -17186,7 +17298,7 @@
      "orig": "20,280 mm",
      "note": {
       "ko": "탄수차 포함, C57 1",
-      "en": "Including tender, C57 1"
+      "en": "With tender, C57 1"
      },
      "src": [
       10,
@@ -18063,8 +18175,8 @@
      "basis": "loco",
      "orig": "48.83 t",
      "note": {
-      "ko": "기관차만. 탄수차 34.50 t을 더하면 83.33 t",
-      "en": "Engine only; with the 34.50 t tender, 83.33 t"
+      "ko": "탄수차 34.50 t을 더하면 83.33 t",
+      "en": "With the 34.50 t tender, 83.33 t"
      },
      "src": [
       4,
@@ -18076,7 +18188,7 @@
      "orig": "16,765 mm",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Including tender"
+      "en": "With tender"
      },
      "src": [
       2,
@@ -18486,8 +18598,8 @@
      "basis": "loco",
      "orig": "60.35 t",
      "note": {
-      "ko": "기관차만. 탄수차 34.50 t",
-      "en": "Engine only; tender 34.50 t"
+      "ko": "탄수차 34.50 t",
+      "en": "Tender 34.50 t"
      },
      "src": [
       6,
@@ -18499,7 +18611,7 @@
      "orig": "16,563 mm",
      "note": {
       "ko": "탄수차 포함, 9633",
-      "en": "Including tender, 9633"
+      "en": "With tender, 9633"
      },
      "src": [
       2,
@@ -18873,7 +18985,7 @@
      "orig": "18,275 mm",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Including tender"
+      "en": "With tender"
      },
      "src": [
       8,
@@ -19660,8 +19772,8 @@
      "basis": "loco",
      "orig": "90.65 t",
      "note": {
-      "ko": "기관차만. 탄수차 65.80 t",
-      "en": "Engine only; tender 65.80 t"
+      "ko": "탄수차 65.80 t",
+      "en": "Tender 65.80 t"
      },
      "src": [
       10,
@@ -19850,10 +19962,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
-     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
-     "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
-     "accessed": "2026-11-04",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표, 웨이백 머신 보관본)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
+     "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-12-25",
      "n": 11
     }
    ],
@@ -20068,8 +20180,8 @@
      "basis": "loco",
      "orig": "90.65 t",
      "note": {
-      "ko": "기관차만. 탄수차 65.80 t",
-      "en": "Engine only; tender 65.80 t"
+      "ko": "탄수차 65.80 t",
+      "en": "Tender 65.80 t"
      },
      "src": [
       8,
@@ -20254,10 +20366,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
-     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
-     "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
-     "accessed": "2026-11-04",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표, 웨이백 머신 보관본)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
+     "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-12-25",
      "n": 10
     }
    ],
@@ -20420,8 +20532,8 @@
      "value": 110,
      "note": null,
      "src": [
-      2,
-      3
+      7,
+      2
      ]
     },
     "tractiveEffortKn": {
@@ -20436,8 +20548,8 @@
      "basis": "loco",
      "orig": "112.00 t",
      "note": {
-      "ko": "기관차만. 탄수차 84.00 t",
-      "en": "Engine only; tender 84.00 t"
+      "ko": "탄수차 84.00 t",
+      "en": "Tender 84.00 t"
      },
      "src": [
       2
@@ -20596,6 +20708,16 @@
      "url": "https://www.redaily.co.kr/news/articleView.html?idxno=10163",
      "accessed": "2026-10-23",
      "n": 6
+    },
+    {
+     "kind": "official",
+     "tier": "primary",
+     "lang": "ko",
+     "ko": "문화재청, 『근대문화유산 교통(철도)분야 목록화 조사보고서』(2007년 11월), 114쪽 「증기기관차 파시5 23」",
+     "en": "Cultural Heritage Administration, inventory survey of modern heritage in rail transport (November 2007), p. 114, \"Steam Locomotive Pasi5 23\"",
+     "url": "https://m.korea.kr/expertWeb/resources/files/data/document_file/2007/근대문화유산_교통%28철도%29분야_목록화조사_보고서.hwp.pdf#page=122",
+     "accessed": "2026-12-25",
+     "n": 7
     }
    ],
    "furtherReading": [
@@ -20784,8 +20906,8 @@
      "basis": "loco",
      "orig": "78.10 t",
      "note": {
-      "ko": "기관차만. 탄수차 41.52 t",
-      "en": "Engine only; tender 41.52 t"
+      "ko": "탄수차 41.52 t",
+      "en": "Tender 41.52 t"
      },
      "src": [
       1
@@ -21347,10 +21469,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표)",
-     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table)",
-     "url": "https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
-     "accessed": "2026-11-04",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표, 웨이백 머신 보관본)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
+     "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-12-25",
      "n": 10
     },
     {
@@ -21636,7 +21758,7 @@
      "orig": "26 m",
      "note": {
       "ko": "4축 탄수차 포함. 6축 탄수차 포함 29,181 mm",
-      "en": "Including four-axle tender; 29,181 mm with six-axle tender"
+      "en": "With four-axle tender; 29,181 mm with six-axle tender"
      },
      "src": [
       3,
@@ -22174,7 +22296,7 @@
      "orig": "23,370 mm",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Including tender"
+      "en": "With tender"
      },
      "src": [
       1
@@ -22608,8 +22730,8 @@
      "basis": "loco",
      "orig": "84 t",
      "note": {
-      "ko": "기관차만. 탄수차 54.5 t",
-      "en": "Engine only; tender 54.5 t"
+      "ko": "탄수차 54.5 t",
+      "en": "Tender 54.5 t"
      },
      "src": [
       2
@@ -22620,7 +22742,7 @@
      "orig": "21,643 mm",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Including tender"
+      "en": "With tender"
      },
      "src": [
       2,
@@ -23135,7 +23257,7 @@
      "orig": "21,906 mm",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Including tender"
+      "en": "With tender"
      },
      "src": [
       1
@@ -23513,7 +23635,7 @@
      "orig": "28,410 mm (93 ft 2½ in)",
      "note": {
       "ko": "탄수차 포함",
-      "en": "Engine and tender"
+      "en": "With tender"
      },
      "src": [
       2,
@@ -23994,10 +24116,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "S. 샹카르, 「National Rail Museum: Fairy Queen」(angelfire.com)",
-     "en": "S. Shankar, \"National Rail Museum: Fairy Queen\" (angelfire.com)",
-     "url": "https://www.angelfire.com/ak5/nrmindia/fairyqn.htm",
-     "accessed": "2026-10-23",
+     "ko": "S. 샹카르, 「National Rail Museum: Fairy Queen」(angelfire.com, 웨이백 머신 보관본)",
+     "en": "S. Shankar, \"National Rail Museum: Fairy Queen\" (angelfire.com, archived copy)",
+     "url": "https://web.archive.org/web/20241214211731/https://www.angelfire.com/ak5/nrmindia/fairyqn.htm",
+     "accessed": "2026-12-25",
      "n": 4
     },
     {
@@ -24759,8 +24881,8 @@
      "basis": "locoAndTender",
      "orig": "101.5 + 72.0 long tons",
      "note": {
-      "ko": "기관차 103.1 t + 탄수차 73.2 t",
-      "en": "Engine 103.1 t plus tender 73.2 t"
+      "ko": "기관차 103.1 t, 탄수차 73.2 t",
+      "en": "Engine 103.1 t, tender 73.2 t"
      },
      "src": [
       3,
@@ -24869,10 +24991,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "IRFCA, 「WP Glory」(존 레이시와 테리 케이스 제공, 브라이언 홀링스워스 『Modern Trains』 인용)",
-     "en": "IRFCA, \"WP Glory\" (inputs by John Lacey and Terry Case, quoting Brian Hollingsworth, Modern Trains)",
-     "url": "http://www.irfca.org/~shankie/wpglory/wpglorymain.htm",
-     "accessed": "2026-10-23",
+     "ko": "IRFCA, 「WP Glory」(존 레이시와 테리 케이스 제공, 브라이언 홀링스워스 『Modern Trains』 인용, 웨이백 머신 보관본)",
+     "en": "IRFCA, \"WP Glory\" (inputs by John Lacey and Terry Case, quoting Brian Hollingsworth, Modern Trains, archived copy)",
+     "url": "https://web.archive.org/web/20161126124807/http://www.irfca.org/~shankie/wpglory/wpglorymain.htm",
+     "accessed": "2026-12-25",
      "n": 2
     },
     {
@@ -24889,10 +25011,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "IRFCA, 「Indian Steam Locomotives: Post-war Steam」",
-     "en": "IRFCA, \"Indian Steam Locomotives: Post-war Steam\"",
-     "url": "http://www.irfca.org/steam/postwar.html",
-     "accessed": "2026-10-23",
+     "ko": "IRFCA, 「Indian Steam Locomotives: Post-war Steam」(웨이백 머신 보관본)",
+     "en": "IRFCA, \"Indian Steam Locomotives: Post-war Steam\" (archived copy)",
+     "url": "https://web.archive.org/web/20180120231754/http://www.irfca.org/steam/postwar.html",
+     "accessed": "2026-12-25",
      "n": 4
     },
     {
@@ -25131,8 +25253,8 @@
      "basis": "locoAndTender",
      "orig": "173 long tons 13 cwt",
      "note": {
-      "ko": "기관차 103.5 t + 탄수차 73.0 t",
-      "en": "Engine 103.5 t plus tender 73.0 t"
+      "ko": "기관차 103.5 t, 탄수차 73.0 t",
+      "en": "Engine 103.5 t, tender 73.0 t"
      },
      "src": [
       3
@@ -25227,10 +25349,10 @@
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "IRFCA, 「Indian Steam Locomotives: Post-war Steam」",
-     "en": "IRFCA, \"Indian Steam Locomotives: Post-war Steam\"",
-     "url": "http://www.irfca.org/steam/postwar.html",
-     "accessed": "2026-10-23",
+     "ko": "IRFCA, 「Indian Steam Locomotives: Post-war Steam」(웨이백 머신 보관본)",
+     "en": "IRFCA, \"Indian Steam Locomotives: Post-war Steam\" (archived copy)",
+     "url": "https://web.archive.org/web/20180120231754/http://www.irfca.org/steam/postwar.html",
+     "accessed": "2026-12-25",
      "n": 1
     },
     {
@@ -26218,6 +26340,16 @@
       2
      ]
     },
+    "weightT": {
+     "value": 214.4,
+     "basis": "loco",
+     "orig": "211 LT 1 cwt",
+     "note": null,
+     "src": [
+      1,
+      6
+     ]
+    },
     "lengthMm": {
      "value": 27632,
      "orig": "90 ft 7⅞ in",
@@ -26321,17 +26453,17 @@
      "ko": "위키백과(영어), 「South African Class GL 4-8-2+2-8-4」",
      "en": "Wikipedia, \"South African Class GL 4-8-2+2-8-4\"",
      "url": "https://en.wikipedia.org/wiki/South_African_Class_GL_4-8-2%2B2-8-4",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 1
     },
     {
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
-     "ko": "Les Pivnic, 「Soul of A Railway, System 6: The New Main Line from Rossburgh to Pietermaritzburg」",
-     "en": "Les Pivnic, \"Soul of A Railway, System 6: The New Main Line from Rossburgh to Pietermaritzburg\"",
-     "url": "https://sites.google.com/site/soulorailway/home/system-6-1/the-new-main-line-from-rossburgh-to-pietermaritzburg",
-     "accessed": "2026-10-23",
+     "ko": "Les Pivnic, 「Soul of A Railway, System 6: The New Main Line from Rossburgh to Pietermaritzburg」(웨이백 머신 보관본)",
+     "en": "Les Pivnic, \"Soul of A Railway, System 6: The New Main Line from Rossburgh to Pietermaritzburg\" (archived copy)",
+     "url": "https://web.archive.org/web/20201024151629/https://sites.google.com/site/soulorailway/home/system-6-1/the-new-main-line-from-rossburgh-to-pietermaritzburg",
+     "accessed": "2026-12-25",
      "n": 2
     },
     {
@@ -26363,6 +26495,16 @@
      "url": "https://en.wikipedia.org/wiki/Outeniqua_Transport_Museum",
      "accessed": "2026-10-23",
      "n": 5
+    },
+    {
+     "kind": "database",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "steamlocomotive.com, Locobase 766 「Class GL」(홀랜드의 1972년 책과 베이어 피콕의 1931년 책자에 따른 값)",
+     "en": "steamlocomotive.com, Locobase 766, \"Class GL\" (figures from Holland, 1972, and a Beyer, Peacock booklet of 1931)",
+     "url": "https://www.steamlocomotive.com/locobase.php?country=South_Africa&wheel=Beyer-Garratt&railroad=sar",
+     "accessed": "2026-12-25",
+     "n": 6
     }
    ],
    "furtherReading": [
@@ -26577,8 +26719,8 @@
      "basis": "loco",
      "orig": "108 LT 12 cwt",
      "note": {
-      "ko": "초기형 기관차만. 후기형은 115.4 t(113 롱톤 11 cwt)",
-      "en": "Early engines, engine only; later engines 115.4 t (113 long tons 11 cwt)"
+      "ko": "후기형은 115.4 t(113 롱톤 11 cwt)",
+      "en": "115.4 t (113 long tons 11 cwt) for later engines"
      },
      "src": [
       2,
@@ -26966,6 +27108,17 @@
       2
      ]
     },
+    "tractiveEffortKn": {
+     "value": 175.5,
+     "orig": "17,9 т",
+     "note": {
+      "ko": "최대 견인력",
+      "en": "Maximum"
+     },
+     "src": [
+      8
+     ]
+    },
     "powerKw": {
      "value": 2263,
      "orig": "3077 л. с.",
@@ -26976,6 +27129,19 @@
      "src": [
       4,
       1
+     ]
+    },
+    "weightT": {
+     "value": 133.2,
+     "basis": "loco",
+     "orig": "133,2 т",
+     "note": {
+      "ko": "시제차 P36-0001은 135 t",
+      "en": "135 t for the prototype, P36-0001"
+     },
+     "src": [
+      8,
+      12
      ]
     },
     "lengthMm": {
@@ -27048,7 +27214,7 @@
      "ko": "P36-0123, 독일 뤼겐섬으로 이전",
      "en": "P36-0123 moved to the island of Rügen, Germany",
      "src": [
-      12,
+      13,
       6
      ]
     },
@@ -27077,7 +27243,7 @@
      "ko": "P36-0044, '러시아의 증기기관차' 박물관으로 이전",
      "en": "P36-0044 moved to the Steam Locomotives of Russia museum",
      "src": [
-      13
+      14
      ]
     }
    ],
@@ -27091,7 +27257,7 @@
     "query": "Музей железных дорог России",
     "src": [
      1,
-     14
+     15
     ]
    },
    "sources": [
@@ -27208,12 +27374,22 @@
     {
      "kind": "database",
      "tier": "enthusiast",
+     "lang": "en",
+     "ko": "steamlocomotive.com, Locobase 739 「Class P36」",
+     "en": "steamlocomotive.com, Locobase 739, \"Class P36\"",
+     "url": "https://www.steamlocomotive.com/locobase.php?country=Russia&wheel=4-8-4&railroad=ss",
+     "accessed": "2026-12-25",
+     "n": 12
+    },
+    {
+     "kind": "database",
+     "tier": "enthusiast",
      "lang": "ru",
      "ko": "railgallery.ru, 차량 기록 「П36-0123」",
      "en": "railgallery.ru, vehicle record \"P36-0123\"",
      "url": "https://railgallery.ru/railcar/37589/?lang=en",
      "accessed": "2026-10-23",
-     "n": 12
+     "n": 13
     },
     {
      "kind": "database",
@@ -27223,7 +27399,7 @@
      "en": "railgallery.ru, vehicle record \"P36-0044\"",
      "url": "https://railgallery.ru/railcar/87088?lang=en",
      "accessed": "2026-10-23",
-     "n": 13
+     "n": 14
     },
     {
      "kind": "museum",
@@ -27233,7 +27409,7 @@
      "en": "Russian Railways Museum, \"Contacts\"",
      "url": "https://rzd-museum.ru/visiting/contacts",
      "accessed": "2026-10-23",
-     "n": 14
+     "n": 15
     }
    ],
    "furtherReading": [
@@ -27468,8 +27644,8 @@
      "basis": "loco",
      "orig": "103 t",
      "note": {
-      "ko": "기관차 운전 정비 중량. 공차 93 t",
-      "en": "Engine in working order; empty 93 t"
+      "ko": "운전 정비 중량. 공차 93 t",
+      "en": "In working order; empty 93 t"
      },
      "src": [
       3,
@@ -27842,8 +28018,8 @@
      "basis": "loco",
      "orig": "206 t (service weight); 206,0 Mp",
      "note": {
-      "ko": "기관차 운전 정비 중량, 탄수차 제외. 동륜 위 중량 138.8 t",
-      "en": "Engine in working order, without tender; 138.8 t on the drivers"
+      "ko": "운전 정비 중량. 동륜 위 중량 138.8 t",
+      "en": "In working order; 138.8 t on the drivers"
      },
      "src": [
       5,
@@ -28198,8 +28374,8 @@
      "basis": "loco",
      "orig": "81.2 t",
      "note": {
-      "ko": "기관차 운전 정비 중량(전부 동륜 위). Em형 82.9 t, Er형 85.8 t",
-      "en": "Engine in working order, all on the drivers; Em 82.9 t, Er 85.8 t"
+      "ko": "운전 정비 중량(전부 동륜 위). Em형 82.9 t, Er형 85.8 t",
+      "en": "In working order, all on the drivers; Em 82.9 t, Er 85.8 t"
      },
      "src": [
       2
@@ -28514,6 +28690,20 @@
       4
      ]
     },
+    "leadingWheelDiameterMm": {
+     "value": 850,
+     "orig": "850 mm",
+     "src": [
+      2
+     ]
+    },
+    "trailingWheelDiameterMm": {
+     "value": 850,
+     "orig": "850 mm",
+     "src": [
+      2
+     ]
+    },
     "cylinderSize": {
      "value": "500 × 630",
      "boreMm": 500,
@@ -28530,6 +28720,15 @@
       8
      ]
     },
+    "boilerPressureBar": {
+     "value": 15.7,
+     "orig": "16 at",
+     "note": null,
+     "src": [
+      9,
+      4
+     ]
+    },
     "waterL": {
      "value": 25000,
      "orig": "25,0 m³",
@@ -28538,6 +28737,7 @@
       "en": "Type 25D49 tender"
      },
      "src": [
+      2,
       4
      ]
     },
@@ -28548,19 +28748,49 @@
       4
      ]
     },
+    "tractiveEffortKn": {
+     "value": 122.6,
+     "orig": "12 500 kgf",
+     "note": {
+      "ko": "최대 견인력. 볼슈틴 기관고의 2023년 도록에는 94.1 kN(9,600 kgf)",
+      "en": "Maximum; the Wolsztyn depot's 2023 catalog gives 94.1 kN (9,600 kgf)"
+     },
+     "src": [
+      9,
+      2
+     ]
+    },
     "powerKw": {
      "value": 949,
      "orig": "1290 KM",
      "note": null,
      "src": [
-      4
+      4,
+      2
+     ]
+    },
+    "weightT": {
+     "value": 83.25,
+     "basis": "loco",
+     "orig": "83,25 t",
+     "note": {
+      "ko": "탄수차 포함 145.25 t",
+      "en": "145.25 t with tender"
+     },
+     "src": [
+      2,
+      9
      ]
     },
     "lengthMm": {
      "value": 20675,
      "orig": "20 675 mm",
-     "note": null,
+     "note": {
+      "ko": "탄수차 포함",
+      "en": "With tender"
+     },
      "src": [
+      2,
       4
      ]
     }
@@ -28659,7 +28889,7 @@
      "ko": "Ol49-69의 프레임, 수리를 마치고 볼슈틴에 돌아옴",
      "en": "Ol49-69's frame returned to Wolsztyn after overhaul",
      "src": [
-      9
+      10
      ]
     }
    ],
@@ -28695,7 +28925,7 @@
      "ko": "볼슈틴 기관고, 알라모 문화진흥회, 『Historia parą napisana - ostatnia taka parowozownia』, 2023(전자책)",
      "en": "Parowozownia Wolsztyn and TIK ALAMO, Historia parą napisana - ostatnia taka parowozownia, 2023 (e-book)",
      "url": "http://parowozowniawolsztyn.pl/wp-content/uploads/2024/10/ebook.pdf",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 2
     },
     {
@@ -28715,7 +28945,7 @@
      "ko": "parowozy.pl(하부프카 철도차량 야외박물관 소개 사이트), 「Ol49」",
      "en": "parowozy.pl (private site on the Chabówka rolling-stock museum), \"Ol49\"",
      "url": "https://www.parowozy.pl/ekspozycja/lokomotywy-parowe/ol49/",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 4
     },
     {
@@ -28759,6 +28989,16 @@
      "n": 8
     },
     {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "pl",
+     "ko": "위키백과(폴란드어), 「Ol49」",
+     "en": "Polish Wikipedia, \"Ol49\"",
+     "url": "https://pl.wikipedia.org/wiki/Ol49",
+     "accessed": "2026-12-25",
+     "n": 9
+    },
+    {
      "kind": "web",
      "tier": "enthusiast",
      "lang": "pl",
@@ -28766,7 +29006,7 @@
      "en": "parowozy.com.pl (unofficial Wolsztyn depot site), news log for 2026",
      "url": "https://parowozy.com.pl/news.htm",
      "accessed": "2026-11-04",
-     "n": 9
+     "n": 10
     }
    ],
    "furtherReading": [
@@ -28914,8 +29154,8 @@
     }
    ],
    "specsBasis": {
-    "ko": "Pm36형. 최고 속도는 Pm36-2",
-    "en": "Class Pm36; top speed for Pm36-2"
+    "ko": "Pm36-2",
+    "en": "Pm36-2"
    },
    "specs": {
     "gaugeMm": {
@@ -28968,12 +29208,24 @@
       3
      ]
     },
+    "waterL": {
+     "value": 32000,
+     "orig": "32,0 m³",
+     "note": {
+      "ko": "32D36-2형 탄수차",
+      "en": "Type 32D36-2 tender"
+     },
+     "src": [
+      2,
+      6
+     ]
+    },
     "topSpeedKmh": {
      "value": 130,
      "orig": "130 km/h",
      "note": {
-      "ko": "Pm36-2. 유선형 Pm36-1은 140 km/h",
-      "en": "Pm36-2; 140 km/h for the streamlined Pm36-1"
+      "ko": "유선형 Pm36-1은 140 km/h",
+      "en": "140 km/h for the streamlined Pm36-1"
      },
      "src": [
       3,
@@ -28982,36 +29234,47 @@
      ]
     },
     "tractiveEffortKn": {
-     "value": 147.5,
-     "orig": "147.5 kN",
+     "value": 125.5,
+     "orig": "12 800 kgf",
+     "note": {
+      "ko": "바퀴가 헛돌지 않고 낼 수 있는 최대 견인력. 볼슈틴 기관고의 2023년 도록에는 104.0 kN(10,600 kgf)",
+      "en": "Maximum, limited by adhesion; the Wolsztyn depot's 2023 catalog gives 104.0 kN (10,600 kgf)"
+     },
      "src": [
-      3
+      6,
+      2
      ]
     },
     "powerKw": {
      "value": 1325,
      "orig": "1,325 kW (1,780 hp)",
      "src": [
+      2,
       3
      ]
     },
     "weightT": {
-     "value": 166.9,
-     "basis": "locoAndTender",
-     "orig": "94.0 t + 72.9 t",
+     "value": 94.0,
+     "basis": "loco",
+     "orig": "94 t",
      "note": {
-      "ko": "기관차 94.0 t, 탄수차 72.9 t",
-      "en": "Engine 94.0 t, tender 72.9 t"
+      "ko": "탄수차 72.9 t",
+      "en": "Tender 72.9 t"
      },
      "src": [
+      2,
       3
      ]
     },
     "lengthMm": {
-     "value": 24843,
-     "orig": "24.843 m",
+     "value": 23820,
+     "orig": "23 820 mm",
+     "note": {
+      "ko": "완충기 사이, 탄수차 포함",
+      "en": "Over buffers, with tender"
+     },
      "src": [
-      3
+      2
      ]
     }
    },
@@ -29119,7 +29382,7 @@
      "ko": "볼슈틴 기관고, 알라모 문화진흥회, 『Historia parą napisana - ostatnia taka parowozownia』, 2023(전자책)",
      "en": "Parowozownia Wolsztyn and TIK ALAMO, Historia parą napisana - ostatnia taka parowozownia, 2023 (e-book)",
      "url": "http://parowozowniawolsztyn.pl/wp-content/uploads/2024/10/ebook.pdf",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 2
     },
     {
@@ -29129,7 +29392,7 @@
      "ko": "위키백과(영어), 「PKP class Pm36」",
      "en": "Wikipedia, \"PKP class Pm36\"",
      "url": "https://en.wikipedia.org/wiki/PKP_class_Pm36",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 3
     },
     {
@@ -29151,6 +29414,16 @@
      "url": "https://railwayworld.net/2026/03/21/daily-steam-services-resume-at-wolsztyn/",
      "accessed": "2026-10-23",
      "n": 5
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "pl",
+     "ko": "위키백과(폴란드어), 「Pm36」",
+     "en": "Polish Wikipedia, \"Pm36\"",
+     "url": "https://pl.wikipedia.org/wiki/Pm36",
+     "accessed": "2026-12-25",
+     "n": 6
     }
    ],
    "furtherReading": [
@@ -29327,11 +29600,40 @@
       3
      ]
     },
+    "cylinderSize": {
+     "value": "630 × 700",
+     "boreMm": 630,
+     "strokeMm": 700,
+     "orig": "630 mm × 700 mm",
+     "src": [
+      2,
+      1
+     ]
+    },
+    "cylinders": {
+     "value": 2,
+     "src": [
+      1
+     ]
+    },
     "boilerPressureBar": {
      "value": 15.7,
      "orig": "16 at",
      "src": [
-      3
+      3,
+      5
+     ]
+    },
+    "waterL": {
+     "value": 27000,
+     "orig": "27,0 m³",
+     "note": {
+      "ko": "27D51형 탄수차",
+      "en": "Type 27D51 tender"
+     },
+     "src": [
+      2,
+      5
      ]
     },
     "topSpeedKmh": {
@@ -29339,6 +29641,18 @@
      "orig": "80 km/h",
      "src": [
       3
+     ]
+    },
+    "tractiveEffortKn": {
+     "value": 235.4,
+     "orig": "24 000 kgf",
+     "note": {
+      "ko": "볼슈틴 기관고의 2023년 도록에는 180.4 kN(18,400 kgf)",
+      "en": "The Wolsztyn depot's 2023 catalog gives 180.4 kN (18,400 kgf)"
+     },
+     "src": [
+      5,
+      2
      ]
     },
     "powerKw": {
@@ -29357,7 +29671,20 @@
       "en": "Engine with type 27D51 tender (79.0 t), in working order; empty 131.8 t"
      },
      "src": [
-      3
+      3,
+      2
+     ]
+    },
+    "lengthMm": {
+     "value": 23025,
+     "orig": "23 025 mm",
+     "note": {
+      "ko": "완충기 사이, 탄수차 포함",
+      "en": "Over buffers, with tender"
+     },
+     "src": [
+      2,
+      1
      ]
     }
    },
@@ -29475,7 +29802,7 @@
      "ko": "위키백과(독일어), 「PKP-Baureihe Ty51」",
      "en": "German Wikipedia, \"PKP-Baureihe Ty51\"",
      "url": "https://de.wikipedia.org/wiki/PKP-Baureihe_Ty51",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 1
     },
     {
@@ -29485,7 +29812,7 @@
      "ko": "볼슈틴 기관고, 알라모 문화진흥회, 『Historia parą napisana - ostatnia taka parowozownia』, 2023(전자책)",
      "en": "Parowozownia Wolsztyn and TIK ALAMO, Historia parą napisana - ostatnia taka parowozownia, 2023 (e-book)",
      "url": "http://parowozowniawolsztyn.pl/wp-content/uploads/2024/10/ebook.pdf",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 2
     },
     {
@@ -29507,6 +29834,16 @@
      "url": "https://www.wkl.com.pl/parowozy-normalnotorowe-produkcji-polskiej,1,1,437",
      "accessed": "2026-10-23",
      "n": 4
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "pl",
+     "ko": "위키백과(폴란드어), 「Ty51」",
+     "en": "Polish Wikipedia, \"Ty51\"",
+     "url": "https://pl.wikipedia.org/wiki/Ty51",
+     "accessed": "2026-12-25",
+     "n": 5
     }
    ],
    "furtherReading": [
@@ -29718,10 +30055,7 @@
      "value": 199.1,
      "basis": "locoAndTender",
      "orig": "196 tons (engine and tender)",
-     "note": {
-      "ko": "기관차와 탄수차, 1943년 출고 당시",
-      "en": "Engine and tender as built, 1943"
-     },
+     "note": null,
      "src": [
       1
      ]
@@ -29975,10 +30309,10 @@
      "kind": "museum",
      "tier": "primary",
      "lang": "en",
-     "ko": "트랜스포트 헤리티지 NSW, 「Locomotive 3801 Project」",
-     "en": "Transport Heritage NSW, \"Locomotive 3801 Project\"",
-     "url": "https://www.thnsw.com.au/3801-project",
-     "accessed": "2026-10-23",
+     "ko": "트랜스포트 헤리티지 NSW, 소장 차량 「Locomotive 3801」",
+     "en": "Transport Heritage NSW, collection page \"Locomotive 3801\"",
+     "url": "https://www.thnsw.com.au/collection/fleet/locomotive-3801",
+     "accessed": "2026-12-25",
      "n": 11
     },
     {
@@ -31275,8 +31609,8 @@
      "lang": "en",
      "ko": "잉제니움(캐나다 과학기술박물관), 소장품 기록 1967.0006.001 「Locomotive」(H-1D)",
      "en": "Ingenium (Canada Science and Technology Museum), collection record 1967.0006.001 \"Locomotive\" (H-1D)",
-     "url": "https://collections.ingeniumcanada.org/item/1967.0006.001",
-     "accessed": "2026-10-23",
+     "url": "https://collection.ingenium.ca/en/id/1967.0006.001/",
+     "accessed": "2026-12-25",
      "n": 6
     },
     {
@@ -31490,12 +31824,13 @@
      "basis": "loco",
      "orig": "355,700 lb",
      "note": {
-      "ko": "기관차만. 탄수차 127.8 t(281,840 lb)",
-      "en": "Engine only; tender 127.8 t (281,840 lb)"
+      "ko": "탄수차 127.8 t(281,840 lb)",
+      "en": "Tender 127.8 t (281,840 lb)"
      },
      "src": [
       3,
-      2
+      2,
+      6
      ]
     },
     "lengthMm": {
@@ -31695,7 +32030,7 @@
      "ko": "로키 마운틴 철도협회, 「Press Kit and FAQs」",
      "en": "Rocky Mountain Rail Society, \"Press Kit and FAQs\"",
      "url": "https://6060.org/press-kit-and-faqs",
-     "accessed": "2026-10-23",
+     "accessed": "2026-12-25",
      "n": 6
     },
     {
@@ -31907,7 +32242,7 @@
      "orig": "42.0 t",
      "note": {
       "ko": "운전 정비 중량",
-      "en": "Weight in working order"
+      "en": "In working order"
      },
      "src": [
       2
