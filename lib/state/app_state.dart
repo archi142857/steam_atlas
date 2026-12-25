@@ -49,10 +49,8 @@ class AppState extends ChangeNotifier {
 
   /// 온라인 지도 타일 사용 여부.
   ///
-  /// **기본은 꺼짐.** 켜면 지도가 도로·지명까지 보이지만 네트워크를 쓰고,
-  /// 타일 제공자의 사용 정책을 따라야 한다. 공개 OSM 타일은 앱 프로덕션
-  /// 트래픽용이 아니므로, 출시 전에 반드시 자체/상용 타일 URL로 바꿀 것.
-  /// (RELEASE.md '지도 타일' 항목 참조)
+  /// 기본은 꺼짐. 켜면 도로와 지명까지 보이지만 네트워크를 쓰고 타일 제공자의 사용 정책을 따라야 한다.
+  /// RELEASE.md 의 '지도 타일'을 본다.
   bool _onlineTiles = false;
   bool get onlineTiles => _onlineTiles;
 

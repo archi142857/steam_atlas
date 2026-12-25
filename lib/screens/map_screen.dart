@@ -270,10 +270,8 @@ class _MapState extends State<_Map> with SingleTickerProviderStateMixin {
                   Polygon(points: _southCap, color: c.land),
                 ],
               ),
-            // 온라인 타일은 설정에서 켰을 때만 올린다(기본 꺼짐).
-            //
-            // 여기 박힌 공개 OSM 타일 URL 은 개발 확인용이다. OSM Foundation 의 타일 사용 정책상
-            // 앱 프로덕션 트래픽에는 쓸 수 없다. 출시 전에 자체/상용 타일 URL 로 바꾼다(RELEASE.md).
+            // 온라인 타일은 설정에서 켰을 때만 올린다(기본 꺼짐). 타일 주소와 앱 ID 는 출시 전에 정한다.
+            // RELEASE.md 의 '지도 타일'을 본다.
             //
             // 타일 레이어는 배경을 칠하지 않으므로, 아직 안 온 자리에는 폴리곤 밑그림이 비쳐 보인다.
             if (online)

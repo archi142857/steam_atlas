@@ -371,6 +371,7 @@ class _TitleBlock extends StatelessWidget {
     const top = EdgeInsets.fromLTRB(10, 8, 10, 10);
     const bottom = EdgeInsets.fromLTRB(10, 6, 10, 8);
     final quantity = l.quantityLabel(lang);
+    final classLine = l.classLine(lang);
     final nickname = l.nicknameOf(lang);
 
     return Container(
@@ -408,6 +409,7 @@ class _TitleBlock extends StatelessWidget {
                             ),
                         ],
                       ),
+                      if (classLine != null) KeepText(classLine, style: AtlasType.text(13, 20, color: c.faint)),
                       if (nickname != null)
                         KeepText('${context.t(Msg.nickname)} $nickname',
                             style: AtlasType.text(13, 20, color: c.faint)),

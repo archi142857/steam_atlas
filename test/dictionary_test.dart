@@ -107,4 +107,14 @@ void main() {
     expect(mallard.countsClass, isTrue);
     expect(moga.countsClass, isFalse);
   });
+
+  test('표제란의 형식 줄: 이름에 형식이 없을 때만 적는다', () {
+    String? line(String id, [Lang lang = Lang.ko]) => repo.byId(id)!.classLine(lang);
+    expect([line('gb-lner-a4-mallard'), line('gb-lner-a4-mallard', Lang.en)], ['LNER A4형', 'LNER Class A4']);
+    expect(line('gb-gwr-king'), 'GWR 6000형');
+    expect(line('kr-mika3-129'), '미카3형');
+    expect([line('kr-moga'), line('de-drg-05'), line('de-drg-05', Lang.en)], [null, null, null]);
+    expect([line('gb-rocket'), line('ar-latrochita')], [null, null]); // 형식이 없는 기관차
+    expect([line('jp-class150'), line('jp-class150', Lang.en)], ['JGR 150형', null]); // 영어 이름이 형식 이름이다
+  });
 }
