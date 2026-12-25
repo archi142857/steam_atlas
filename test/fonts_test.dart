@@ -19,8 +19,8 @@ void main() {
   test('데이터와 문구의 글자가 본문 글꼴에 있다', () {
     final used = <int>{};
     void walk(Object? o, [String key = '']) {
-      // 화면에 나오지 않는 칸: 링크, 지도 앱에 넘기는 검색어, 국기 이모지
-      if (const {'url', 'query', 'flag'}.contains(key)) return;
+      // 화면에 나오지 않는 칸: 링크, 지도 앱에 넘기는 검색어
+      if (const {'url', 'query'}.contains(key)) return;
       if (o is String) used.addAll(o.runes);
       if (o is Map) o.forEach((k, v) => walk(v, '$k'));
       if (o is List) o.forEach(walk);

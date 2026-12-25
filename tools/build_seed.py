@@ -37,23 +37,23 @@ ERAS = [
 # 국가 (countries)
 # ─────────────────────────────────────────────────────────────
 COUNTRIES = [
-    # (코드, 한국어 이름, 영어 이름, 국기 이모지, 지도 중심 위도, 경도). 나라 설명(한영)은 원고(countries)가 정한다.
-    ("GB", "영국", "United Kingdom", "🇬🇧", 54.0, -2.0),
-    ("US", "미국", "United States", "🇺🇸", 39.5, -98.0),
-    ("DE", "독일", "Germany", "🇩🇪", 51.0, 10.0),
-    ("FR", "프랑스", "France", "🇫🇷", 46.5, 2.5),
-    ("JP", "일본", "Japan", "🇯🇵", 36.5, 138.0),
-    ("KR", "한국", "Korea", "🇰🇷", 36.5, 127.8),
-    ("CN", "중국", "China", "🇨🇳", 35.0, 105.0),
-    ("IN", "인도", "India", "🇮🇳", 22.0, 79.0),
-    ("ZA", "남아프리카", "South Africa", "🇿🇦", -29.0, 24.5),
-    ("RU", "러시아와 소련", "Russia / USSR", "🇷🇺", 60.0, 90.0),
-    ("PL", "폴란드", "Poland", "🇵🇱", 52.0, 19.5),
-    ("AU", "호주", "Australia", "🇦🇺", -25.5, 134.0),
-    ("CA", "캐나다", "Canada", "🇨🇦", 56.0, -106.0),
-    ("CH", "스위스", "Switzerland", "🇨🇭", 46.8, 8.2),
-    ("AR", "아르헨티나", "Argentina", "🇦🇷", -38.0, -64.0),
-    ("IT", "이탈리아", "Italy", "🇮🇹", 42.8, 12.5),
+    # (코드, 한국어 이름, 영어 이름, 지도 중심 위도, 경도). 나라 설명(한영)은 원고(countries)가 정한다.
+    ("GB", "영국", "United Kingdom", 54.0, -2.0),
+    ("US", "미국", "United States", 39.5, -98.0),
+    ("DE", "독일", "Germany", 51.0, 10.0),
+    ("FR", "프랑스", "France", 46.5, 2.5),
+    ("JP", "일본", "Japan", 36.5, 138.0),
+    ("KR", "한국", "Korea", 36.5, 127.8),
+    ("CN", "중국", "China", 35.0, 105.0),
+    ("IN", "인도", "India", 22.0, 79.0),
+    ("ZA", "남아프리카", "South Africa", -29.0, 24.5),
+    ("RU", "러시아와 소련", "Russia / USSR", 60.0, 90.0),
+    ("PL", "폴란드", "Poland", 52.0, 19.5),
+    ("AU", "호주", "Australia", -25.5, 134.0),
+    ("CA", "캐나다", "Canada", 56.0, -106.0),
+    ("CH", "스위스", "Switzerland", 46.8, 8.2),
+    ("AR", "아르헨티나", "Argentina", -38.0, -64.0),
+    ("IT", "이탈리아", "Italy", 42.8, 12.5),
 ]
 
 
@@ -63,9 +63,9 @@ def country_objs(blurbs):
     if missing:
         raise ValueError(f"원고에 나라 설명이 없다: {missing}")
     return [
-        {"code": c, "nameKo": ko, "nameEn": en, "flag": f,
+        {"code": c, "nameKo": ko, "nameEn": en,
          "lat": lat, "lon": lon, "blurbKo": blurbs[c]["ko"], "blurbEn": blurbs[c]["en"]}
-        for (c, ko, en, f, lat, lon) in COUNTRIES
+        for (c, ko, en, lat, lon) in COUNTRIES
     ]
 
 
@@ -348,6 +348,7 @@ def loco(id, nameKo, nameEn, cls, country, era, whyte, **kw):
         "location": ({"name": kw["place"], "lat": kw["lat"], "lon": kw["lon"], "query": None}
                      if kw.get("place") else None),
         "iconic": kw.get("iconic", False),
+        # 검색에만 쓰는 말. 보존 상태를 뜻하는 말은 적지 않는다(앱이 상태 칸의 이름으로도 찾는다).
         "tags": kw.get("tags", []),
         "sources": kw.get("sources", []),
         "verified": kw.get("verified", False),
@@ -406,7 +407,7 @@ LOCOS += [
          uic="2'C1'h3", wheelName="Pacific", service="express",
          weight=157.0, driver=2032, pressure=15.5, cyl=3, te=131.0, speed=160,
          withdrawn=1963, status="operational", survivors=1, iconic=True,
-         tags=["명차", "동태보존", "아이콘"], verified=True, **NRM, tender=4, livery="lner-apple-green", shape="classic"),
+         tags=["명차", "아이콘"], verified=True, **NRM, tender=4, livery="lner-apple-green", shape="classic"),
 
     loco("gb-lms-duchess",  "프린세스 코로네이션급", "Princess Coronation Class",
          "LMS Princess Coronation", "GB", "golden", "4-6-2",
@@ -467,7 +468,7 @@ LOCOS += [
          length=40470, weight=548.0, driver=1727, pressure=20.0, cyl=4,
          te=602.0, power=4700, speed=129,
          withdrawn=1962, status="operational", survivors=8, iconic=True,
-         tags=["최대", "관절식", "명차", "동태보존"], verified=True,
+         tags=["최대", "관절식", "명차"], verified=True,
          sources=["https://railfan.com/union-pacific-2026-big-boy-eastern-tour/"],
          **{"place": "유니언 퍼시픽 증기기관고, 샤이엔 (WY)", "lat": 41.1400, "lon": -104.8200}, tender=7, livery="up-black", shape="american"),
 
@@ -477,7 +478,7 @@ LOCOS += [
          wheelName="Northern", service="express",
          weight=417.0, driver=2032, pressure=21.4, cyl=2, te=282.0, speed=193,
          status="operational", survivors=3, iconic=True,
-         tags=["동태보존", "명차"], verified=False,
+         tags=["명차"], verified=False,
          **{"place": "유니언 퍼시픽 증기기관고, 샤이엔 (WY)", "lat": 41.1400, "lon": -104.8200}, livery="up-black", shape="american"),
 
     loco("us-nw-611", "N&W J형 611", "Norfolk & Western Class J 611",
@@ -486,7 +487,7 @@ LOCOS += [
          operators=["Norfolk and Western Railway"], wheelName="Northern", service="express",
          weight=436.0, driver=1778, pressure=20.0, cyl=2, te=356.0, speed=177,
          withdrawn=1959, status="operational", survivors=1, iconic=True,
-         tags=["유선형", "명차", "동태보존"], verified=False,
+         tags=["유선형", "명차"], verified=False,
          **{"place": "버지니아 교통박물관, 로어노크", "lat": 37.2740, "lon": -79.9440}, livery="nw-tuxedo-black", shape="streamlined"),
 
     loco("us-sp-4449", "데이라이트 4449", "Daylight 4449",
@@ -495,7 +496,7 @@ LOCOS += [
          operators=["Southern Pacific"], wheelName="Northern", service="express",
          weight=413.0, driver=2032, pressure=20.0, cyl=2, te=282.0, speed=177,
          withdrawn=1957, status="operational", survivors=2, iconic=True,
-         tags=["유선형", "명차", "동태보존"], verified=False,
+         tags=["유선형", "명차"], verified=False,
          **{"place": "오리건 철도유산센터, 포틀랜드", "lat": 45.5060, "lon": -122.6650}, livery="sp-daylight", shape="semi"),
 
     loco("us-prr-k4", "PRR K4s", "Pennsylvania K4s",
@@ -513,7 +514,7 @@ LOCOS += [
          operators=["New York Central"], wheelName="Hudson", service="express",
          weight=331.0, driver=2007, pressure=18.6, cyl=2, te=196.0, speed=180,
          withdrawn=1956, status="scrapped", survivors=0, iconic=True,
-         tags=["유선형", "현존없음", "명차"], verified=False, livery="nyc-black", shape="streamlined"),
+         tags=["유선형", "명차"], verified=False, livery="nyc-black", shape="streamlined"),
 
     loco("us-co-allegheny",  "앨러게이니", "Allegheny",
          "C&O Class H-8", "US", "golden", "2-6-6-6",
@@ -530,7 +531,7 @@ LOCOS += [
          wheelName="Atlantic", service="express",
          weight=245.0, driver=2134, pressure=20.0, cyl=2, te=133.0, speed=193,
          withdrawn=1951, status="scrapped", survivors=0,
-         tags=["유선형", "고속", "현존없음"], verified=False, livery="milw-gray", shape="streamlined"),
+         tags=["유선형", "고속"], verified=False, livery="milw-gray", shape="streamlined"),
 
     loco("us-atsf-3751", "ATSF 3751", "Santa Fe 3751",
          "ATSF 3751 Class", "US", "golden", "4-8-4",
@@ -538,7 +539,7 @@ LOCOS += [
          operators=["Atchison, Topeka and Santa Fe"], wheelName="Northern", service="express",
          weight=433.0, driver=2032, pressure=15.5, cyl=2, te=294.0, speed=161,
          withdrawn=1957, status="operable", survivors=1,
-         tags=["동태보존"], verified=False,
+         tags=[], verified=False,
          **{"place": "San Bernardino History & Railroad Museum (CA)", "lat": 34.1060, "lon": -117.2960}, livery="atsf-black", shape="american"),
 
     loco("us-nw-y6b", "N&W Y6b", "Norfolk & Western Y6b",
@@ -559,7 +560,7 @@ LOCOS += [
          builders=["Robert Stephenson and Company"], operators=["Ludwigseisenbahn"],
          service="express", weight=14.0, speed=65,
          status="replica", survivors=0, iconic=True,
-         tags=["최초", "복제품"], verified=False,
+         tags=["최초"], verified=False,
          **{"place": "DB 박물관, 뉘른베르크", "lat": 49.4450, "lon": 11.0740}, tender=2, livery="adler-green", shape="early"),
 
     loco("de-drg-05", "05형", "DRG Class 05",
@@ -579,7 +580,7 @@ LOCOS += [
          service="express", weight=170.0, driver=2000, pressure=16.0, cyl=2,
          te=162.0, power=1650, speed=130,
          withdrawn=1982, status="operational", survivors=30,
-         tags=["표준형", "동태보존"], verified=False,
+         tags=["표준형"], verified=False,
          **{"place": "다수 보존 (예: DB 박물관 / 각 보존회)", "lat": 49.4450, "lon": 11.0740}, livery="drg-black", shape="classic"),
 
     loco("de-drg-52", "52형 전시표준형", "Kriegslokomotive Class 52",
@@ -598,7 +599,7 @@ LOCOS += [
          builders=["Raw Meiningen"], uic="2'C1'h3", wheelName="Pacific", service="express",
          weight=148.0, driver=2300, pressure=16.0, cyl=3, speed=182.4,
          status="operational", survivors=1, iconic=True,
-         tags=["고속", "동태보존", "명차"], verified=False,
+         tags=["고속", "명차"], verified=False,
          **{"place": "독일 (특별열차 운행)", "lat": 51.1657, "lon": 10.4515}, livery="drg-red", shape="semi"),
 
     loco("de-drg-0310", "03.10형", "DRG Class 03.10",
@@ -636,7 +637,7 @@ LOCOS += [
          uic="2'D2'h3", wheelName="Northern", service="express",
          weight=222.0, driver=1950, pressure=20.0, cyl=3, power=4000, speed=140,
          withdrawn=1960, status="scrapped", survivors=0, iconic=True,
-         tags=["최고출력", "현존없음", "명차"], verified=False, livery="sncf-green", shape="classic"),
+         tags=["최고출력", "명차"], verified=False, livery="sncf-green", shape="classic"),
 
     loco("fr-241p", "241 P형", "SNCF 241 P",
          "SNCF 241 P", "FR", "twilight", "4-8-2",
@@ -644,7 +645,7 @@ LOCOS += [
          operators=["SNCF"], uic="2'D1'h4v", wheelName="Mountain", service="express",
          weight=213.0, driver=2020, pressure=20.0, cyl=4, power=2650, speed=120,
          withdrawn=1969, status="operable", survivors=3,
-         tags=["복식팽창", "동태보존"], verified=False,
+         tags=["복식팽창"], verified=False,
          **{"place": "Cité du Train, 뮐루즈 / 르 크뢰조", "lat": 47.7490, "lon": 7.3210}, livery="sncf-green", shape="classic"),
 
     loco("fr-231e", "231 E형", "PO/SNCF 231 E",
@@ -703,7 +704,7 @@ LOCOS += [
          operators=["일본국유철도"], uic="1'D1'", wheelName="Mikado", gauge=1067, service="freight",
          weight=125.8, driver=1400, pressure=15.0, cyl=2, te=157.0, speed=85,
          withdrawn=1976, status="operational", survivors=170, iconic=True,
-         tags=["대량생산", "협궤", "명차", "동태보존"], verified=False, **KYOTO, tender=4, livery="jnr-black", shape="classic"),
+         tags=["대량생산", "협궤", "명차"], verified=False, **KYOTO, tender=4, livery="jnr-black", shape="classic"),
 
     loco("jp-c57", "C57형 귀부인", "JNR Class C57",
          "JNR C57", "JP", "golden", "4-6-2",
@@ -711,7 +712,7 @@ LOCOS += [
          operators=["일본국유철도"], wheelName="Pacific", gauge=1067, service="express",
          weight=115.5, driver=1750, pressure=16.0, cyl=2, te=120.0, speed=100,
          withdrawn=1975, status="operational", survivors=20, iconic=True,
-         tags=["협궤", "동태보존", "명차"], verified=False, **OMIYA, livery="jnr-black", shape="classic"),
+         tags=["협궤", "명차"], verified=False, **OMIYA, livery="jnr-black", shape="classic"),
 
     loco("jp-c11", "C11형", "JNR Class C11",
          "JNR C11", "JP", "golden", "2-6-4T",
@@ -719,7 +720,7 @@ LOCOS += [
          operators=["일본국유철도"], gauge=1067, service="tank",
          weight=68.1, driver=1520, pressure=15.0, cyl=2, speed=85,
          withdrawn=1975, status="operational", survivors=50,
-         tags=["탱크식", "동태보존"], verified=False,
+         tags=["탱크식"], verified=False,
          **{"place": "오이가와 철도 (시즈오카)", "lat": 34.8180, "lon": 138.1300}, livery="jnr-black", shape="classic"),
 
     loco("jp-8620", "8620형 하치로쿠", "JNR Class 8620",
@@ -745,7 +746,7 @@ LOCOS += [
          operators=["일본국유철도"], wheelName="Prairie", gauge=1067, service="mixed",
          weight=100.2, driver=1520, pressure=16.0, cyl=2, speed=85,
          withdrawn=1975, status="operational", survivors=40,
-         tags=["동태보존"], verified=False,
+         tags=[], verified=False,
          **{"place": "이와테 (JR 동일본)", "lat": 39.7020, "lon": 141.1360}, livery="jnr-black", shape="classic"),
 
     # ── 한국 ────────────────────────────────────────────────
@@ -834,7 +835,7 @@ LOCOS += [
          operators=["중국 산업철도"], wheelName="Mikado", service="freight",
          weight=140.0, driver=1370, pressure=13.0, cyl=2, te=170.0, speed=80,
          status="operational", survivors=200,
-         tags=["산업용", "동태보존"], verified=False,
+         tags=["산업용"], verified=False,
          **{"place": "중국 각지 산업철도 / 해외 보존 철도", "lat": 39.6300, "lon": 118.1800}, livery="cr-black", shape="headlamp"),
 
     loco("cn-jf", "제팡(解放) JF형", "JF Class",
@@ -862,7 +863,7 @@ LOCOS += [
          operators=["East Indian Railway", "Indian Railways"], service="express",
          weight=26.0, driver=1830, speed=40,
          status="operable", survivors=1, iconic=True,
-         tags=["최고령", "동태보존", "명차"], verified=True,
+         tags=["최고령", "명차"], verified=True,
          sources=["https://www.guinnessworldrecords.com/world-records/62971-oldest-steam-locomotive-in-use"],
          **{"place": "레와리 증기기관고 / 국립철도박물관, 뉴델리", "lat": 28.1990, "lon": 76.6180}, tender=2, livery="ir-green", shape="victorian"),
 
@@ -872,7 +873,7 @@ LOCOS += [
          operators=["Darjeeling Himalayan Railway"], gauge=610, service="narrow",
          weight=14.0, driver=660, pressure=9.7, cyl=2, speed=20,
          status="operational", survivors=12, iconic=True,
-         tags=["협궤", "세계유산", "동태보존", "명차"], verified=False,
+         tags=["협궤", "세계유산", "명차"], verified=False,
          **{"place": "다르질링 히말라야 철도, 서벵골", "lat": 27.0410, "lon": 88.2630}, livery="dhr-blue", shape="victorian"),
 
     loco("in-wp", "WP형", "WP Class",
@@ -938,7 +939,7 @@ LOCOS += [
          operators=["소련 철도(SZD)"], gauge=1520, wheelName="Northern", service="express",
          weight=235.0, driver=1850, pressure=15.0, cyl=3, te=180.0, speed=125,
          withdrawn=1974, status="operational", survivors=20, iconic=True,
-         tags=["광궤", "동태보존"], verified=False,
+         tags=["광궤"], verified=False,
          **{"place": "러시아 철도박물관, 상트페테르부르크", "lat": 59.9070, "lon": 30.2950}, livery="soviet-green", shape="headlamp"),
 
     loco("ru-class-l", "L형", "Class L",
@@ -956,7 +957,7 @@ LOCOS += [
          operators=["소련 철도(SZD)"], gauge=1520, service="freight",
          weight=209.0, driver=1600, pressure=15.0, cyl=2, te=400.0, speed=70,
          withdrawn=1960, status="scrapped", survivors=0,
-         tags=["실험작", "현존없음"], verified=False, livery="soviet-black", shape="headlamp"),
+         tags=["실험작"], verified=False, livery="soviet-black", shape="headlamp"),
 
     loco("ru-class-e", "E형", "Class E",
          "Russian Railways E", "RU", "classic", "0-10-0",
@@ -976,7 +977,7 @@ LOCOS += [
          operators=["PKP"], wheelName="Prairie", service="mixed",
          weight=142.0, driver=1720, pressure=15.0, cyl=2, te=130.0, speed=100,
          status="operational", survivors=15, iconic=True,
-         tags=["정기운행", "동태보존", "명차"], verified=True,
+         tags=["정기운행", "명차"], verified=True,
          sources=["https://railwayworld.net/2026/03/21/daily-steam-services-resume-at-wolsztyn/"],
          **{"place": "볼슈틴 기관고 (Parowozownia Wolsztyn)", "lat": 52.1120, "lon": 16.1200}, livery="pkp-black", shape="classic"),
 
@@ -1005,7 +1006,7 @@ LOCOS += [
          operators=["New South Wales Government Railways"], wheelName="Pacific", service="express",
          weight=201.0, driver=1753, pressure=17.2, cyl=2, te=161.0, speed=130,
          withdrawn=1975, status="operational", survivors=4, iconic=True,
-         tags=["유선형", "동태보존", "명차"], verified=False,
+         tags=["유선형", "명차"], verified=False,
          **{"place": "NSW 철도박물관, 설미어", "lat": -34.2100, "lon": 150.5600}, livery="nswgr-green", shape="streamlined"),
 
     loco("au-vr-r", "R형", "Victorian Railways R Class",
@@ -1023,7 +1024,7 @@ LOCOS += [
          operators=["Victorian Railways", "Puffing Billy Railway"], gauge=762, service="narrow",
          weight=34.0, driver=838, pressure=11.7, cyl=2, speed=40,
          status="operational", survivors=6,
-         tags=["협궤", "동태보존"], verified=False,
+         tags=["협궤"], verified=False,
          **{"place": "퍼핑 빌리 철도, 벨그레이브", "lat": -37.9080, "lon": 145.3540}, livery="vr-black", shape="victorian"),
 
     # ── 캐나다 ──────────────────────────────────────────────
@@ -1033,7 +1034,7 @@ LOCOS += [
          operators=["Canadian Pacific Railway"], wheelName="Hudson", service="express",
          weight=300.0, driver=1905, pressure=19.3, cyl=2, te=201.0, speed=145,
          withdrawn=1960, status="operable", survivors=5, iconic=True,
-         tags=["명차", "동태보존"], verified=False,
+         tags=["명차"], verified=False,
          **{"place": "West Coast Railway Heritage Park, 스쿼미시", "lat": 49.7100, "lon": -123.1500}, livery="cpr-royal-hudson", shape="semi"),
 
     loco("ca-cn-6060", "CN 6060", "Canadian National 6060",
@@ -1042,7 +1043,7 @@ LOCOS += [
          operators=["Canadian National Railway"], wheelName="Mountain", service="mixed",
          weight=291.0, driver=1880, pressure=17.9, cyl=2, te=200.0, speed=120,
          withdrawn=1959, status="operable", survivors=5,
-         tags=["동태보존"], verified=False,
+         tags=[], verified=False,
          **{"place": "앨버타주 보존", "lat": 53.5460, "lon": -113.4940}, livery="cn-green", shape="semi"),
 
     # ── 스위스 ──────────────────────────────────────────────
@@ -1052,7 +1053,7 @@ LOCOS += [
          operators=["Furka Oberalp Bahn", "Dampfbahn Furka-Bergstrecke"],
          gauge=1000, service="rack", weight=42.0, driver=910, pressure=14.0, cyl=4, speed=45,
          status="operational", survivors=8, iconic=True,
-         tags=["치차", "협궤", "동태보존", "명차"], verified=False,
+         tags=["치차", "협궤", "명차"], verified=False,
          **{"place": "Dampfbahn Furka-Bergstrecke, 레알프", "lat": 46.5900, "lon": 8.4800}, livery="sbb-black", shape="classic"),
 
     loco("ch-e33", "E 3/3 티거리", "E 3/3 Tigerli",
@@ -1071,7 +1072,7 @@ LOCOS += [
          gauge=750, wheelName="Mikado", service="narrow",
          weight=52.0, driver=825, pressure=12.0, cyl=2, speed=45,
          status="operational", survivors=20, iconic=True,
-         tags=["협궤", "동태보존", "명차"], verified=False,
+         tags=["협궤", "명차"], verified=False,
          **{"place": "에스켈, 추부트주", "lat": -42.9110, "lon": -71.3200}, livery="fcaf-black", shape="classic"),
 
     loco("it-fs685", "FS 685형", "FS Class 685",
@@ -1299,7 +1300,7 @@ def main():
     print(f"기관차 {len(LOCOS)}량 / 국가 {len(countries)}개 저장 완료 (원고 {doc['generated']})")
     for c in sorted(countries, key=lambda x: x["code"]):
         n = sum(1 for l in LOCOS if l["countryCode"] == c["code"])
-        print(f"  {c['flag']} {c['nameKo']:<10} {n:>2}량")
+        print(f"  {c['nameKo']:<10} {n:>2}량")
     print(f"  도색(livery) {len(LIVERIES)}종 · 실루엣(shape) {len(SHAPES)}종 사용")
     print(f"  출처 대조본 적용: 1차 {fixed}량 + 재대조 {len(verified.RECHECK)}량 + 원고 반영 {len(verified.RESEARCH)}량 (tools/verified.py)")
     n_body = sum(len(l["body"]) for l in LOCOS)

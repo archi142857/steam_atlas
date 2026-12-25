@@ -217,6 +217,18 @@ enum LocoStatus {
 
   String label(Lang lang) => lang == Lang.en ? labelEn : labelKo;
 
+  /// 검색 글에 넣는 말. 화면에 나오는 이름에, 같은 뜻으로 찾을 만한 말을 더한다.
+  ///
+  /// 운행하는 차량도 움직일 수 있으므로 '동태 보존'으로 찾아도 나온다. 영어 이름에는 '보존'에 해당하는 말이
+  /// 없어서 Preserved 를 더한다. 낱말의 일부만 쳐도 찾으므로 '현존 없음'처럼 부정하는 말은 넣지 않는다.
+  /// 넣으면 '현존'을 쳤을 때 거꾸로 남은 차량이 없는 것만 나온다.
+  List<String> get searchWords => [
+        labelKo,
+        labelEn,
+        if (this == LocoStatus.operational) ...[LocoStatus.operable.labelKo, LocoStatus.operable.labelEn],
+        if (isAlive || this == LocoStatus.static_) 'Preserved',
+      ];
+
   /// 실제로 증기를 올릴 수 있는 상태인가.
   bool get isAlive => this == LocoStatus.operational || this == LocoStatus.operable;
 }
@@ -981,6 +993,7 @@ class Locomotive {
         ...builders,
         ...tags,
         ...tagsEn,
+        ...status.searchWords,
       ].join(' ').toLowerCase();
 }
 
@@ -1097,7 +1110,6 @@ class Country {
   final String code;
   final String nameKo;
   final String nameEn;
-  final String flag;
   final double lat;
   final double lon;
 
@@ -1112,7 +1124,6 @@ class Country {
     required this.code,
     required this.nameKo,
     required this.nameEn,
-    required this.flag,
     required this.lat,
     required this.lon,
     required this.blurb,
@@ -1124,7 +1135,6 @@ class Country {
         code: j['code'] as String,
         nameKo: j['nameKo'] as String,
         nameEn: j['nameEn'] as String,
-        flag: j['flag'] as String,
         lat: (j['lat'] as num).toDouble(),
         lon: (j['lon'] as num).toDouble(),
         blurb: (j['blurbKo'] ?? j['blurb']) as String? ?? '',

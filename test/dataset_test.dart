@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_atlas/core/dictionary.dart';
 import 'package:steam_atlas/core/hangul.dart';
 import 'package:steam_atlas/data/locomotive_repository.dart';
 import 'package:steam_atlas/models/filter_query.dart';
@@ -101,6 +102,23 @@ void main() {
     // 별명으로도 찾아진다 (이름 칸에는 없어도)
     expect(repo.query(const FilterQuery(text: '티거리')).map((l) => l.id),
         contains('ch-e33'));
+  });
+
+  test('보존 상태의 이름으로 찾으면 그 상태의 항목만 모두 나온다', () {
+    Set<String> found(String typed) => {for (final l in Dictionary.matches(repo.all, typed)) l.id};
+    Set<String> having(bool Function(LocoStatus) test) =>
+        {for (final l in repo.all.where((l) => test(l.status))) l.id};
+    for (final s in LocoStatus.values) {
+      // 운행하는 차량도 움직일 수 있으므로 '동태 보존'으로 찾으면 함께 나온다
+      final expected = having(s == LocoStatus.operable ? (x) => x.isAlive : (x) => x == s);
+      expect(expected, isNotEmpty, reason: s.name);
+      expect(found(s.labelKo), expected, reason: s.labelKo);
+      expect(found(s.labelEn), expected, reason: s.labelEn);
+    }
+    for (final typed in ['보존', 'preserved']) {
+      expect(found(typed), having((s) => s.isAlive || s == LocoStatus.static_), reason: typed);
+    }
+    expect(found('현존'), isEmpty); // '현존 없음'을 넣으면 남은 차량이 없는 것만 나온다
   });
 
   test('별명은 이름 칸에 섞여 들어가지 않는다 (공인 형식명 유지)', () {

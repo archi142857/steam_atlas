@@ -196,6 +196,10 @@ def check(locos, doc):
         cd = m.get("classDesignation", "없음")
         if cd is not None and not (isinstance(cd, dict) and cd.get("ko") and cd.get("en")):
             errs.append(f"{p} classDesignation: 원고 값이 한영 짝도 null 도 아니다 ({cd!r})")
+        # 태그표에 없는 태그는 영어로 옮길 말이 없다
+        unknown = [t for t in l["tags"] if t not in tag_table(doc)]
+        if unknown:
+            errs.append(f"{p} tags: 원고 태그표(tags.map)에 없는 태그 {unknown}")
         errs += _check_numbering(m)
     return errs
 
@@ -286,8 +290,8 @@ def merge(locos, doc, tag_keep):
                                for r in m["furtherReading"]
                                if not (l["id"] in JANGDAN_DROP and r["title"] == JANGDAN_THESIS)]
         # 태그: 평가어(원고 태그표의 keep=false)는 뺀다
-        l["tags"] = [t for t in l["tags"] if tag_keep.get(t, {}).get("keep", True)]
-        l["tagsEn"] = [tag_keep[t]["en"] if t in tag_keep else t for t in l["tags"]]
+        l["tags"] = [t for t in l["tags"] if tag_keep[t].get("keep", True)]
+        l["tagsEn"] = [tag_keep[t]["en"] for t in l["tags"]]
         for old in ("summary", "highlights", "references"):
             l.pop(old, None)
     return ms

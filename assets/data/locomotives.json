@@ -2961,12 +2961,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -5679,12 +5675,10 @@
         }
       ],
       "tags": [
-        "관절식",
-        "동태보존"
+        "관절식"
       ],
       "tagsEn": [
-        "Articulated",
-        "Working preserved"
+        "Articulated"
       ],
       "sources": [
         {
@@ -6249,12 +6243,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -6653,12 +6643,10 @@
         }
       ],
       "tags": [
-        "유선형",
-        "동태보존"
+        "유선형"
       ],
       "tagsEn": [
-        "Streamlined",
-        "Working preserved"
+        "Streamlined"
       ],
       "sources": [
         {
@@ -7081,12 +7069,10 @@
         }
       ],
       "tags": [
-        "유선형",
-        "동태보존"
+        "유선형"
       ],
       "tagsEn": [
-        "Streamlined",
-        "Working preserved"
+        "Streamlined"
       ],
       "sources": [
         {
@@ -7948,12 +7934,8 @@
           ]
         }
       ],
-      "tags": [
-        "현존없음"
-      ],
-      "tagsEn": [
-        "None preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -8786,12 +8768,10 @@
         }
       ],
       "tags": [
-        "유선형",
-        "현존없음"
+        "유선형"
       ],
       "tagsEn": [
-        "Streamlined",
-        "None preserved"
+        "Streamlined"
       ],
       "sources": [
         {
@@ -9206,12 +9186,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -9997,12 +9973,8 @@
           ]
         }
       ],
-      "tags": [
-        "복제품"
-      ],
-      "tagsEn": [
-        "Replica"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -11023,12 +10995,10 @@
         }
       ],
       "tags": [
-        "표준형",
-        "동태보존"
+        "표준형"
       ],
       "tagsEn": [
-        "Standard design",
-        "Working preserved"
+        "Standard design"
       ],
       "sources": [
         {
@@ -11949,12 +11919,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -13879,12 +13845,10 @@
         }
       ],
       "tags": [
-        "복식팽창",
-        "현존없음"
+        "복식팽창"
       ],
       "tagsEn": [
-        "Compound",
-        "None preserved"
+        "Compound"
       ],
       "sources": [
         {
@@ -14395,12 +14359,10 @@
         }
       ],
       "tags": [
-        "복식팽창",
-        "동태보존"
+        "복식팽창"
       ],
       "tagsEn": [
-        "Compound",
-        "Working preserved"
+        "Compound"
       ],
       "sources": [
         {
@@ -17282,13 +17244,11 @@
       ],
       "tags": [
         "대량생산",
-        "협궤",
-        "동태보존"
+        "협궤"
       ],
       "tagsEn": [
         "Mass-produced",
-        "Narrow gauge",
-        "Working preserved"
+        "Narrow gauge"
       ],
       "sources": [
         {
@@ -17727,12 +17687,10 @@
         }
       ],
       "tags": [
-        "협궤",
-        "동태보존"
+        "협궤"
       ],
       "tagsEn": [
-        "Narrow gauge",
-        "Working preserved"
+        "Narrow gauge"
       ],
       "sources": [
         {
@@ -18209,12 +18167,10 @@
         }
       ],
       "tags": [
-        "탱크식",
-        "동태보존"
+        "탱크식"
       ],
       "tagsEn": [
-        "Tank engine",
-        "Working preserved"
+        "Tank engine"
       ],
       "sources": [
         {
@@ -19498,12 +19454,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -23429,12 +23381,10 @@
         }
       ],
       "tags": [
-        "산업용",
-        "동태보존"
+        "산업용"
       ],
       "tagsEn": [
-        "Industrial",
-        "Working preserved"
+        "Industrial"
       ],
       "sources": [
         {
@@ -24685,12 +24635,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -25101,13 +25047,11 @@
       ],
       "tags": [
         "협궤",
-        "세계유산",
-        "동태보존"
+        "세계유산"
       ],
       "tagsEn": [
         "Narrow gauge",
-        "World Heritage",
-        "Working preserved"
+        "World Heritage"
       ],
       "sources": [
         {
@@ -28035,12 +27979,10 @@
         }
       ],
       "tags": [
-        "광궤",
-        "동태보존"
+        "광궤"
       ],
       "tagsEn": [
-        "Broad gauge",
-        "Working preserved"
+        "Broad gauge"
       ],
       "sources": [
         {
@@ -28887,12 +28829,10 @@
         }
       ],
       "tags": [
-        "실험작",
-        "현존없음"
+        "실험작"
       ],
       "tagsEn": [
-        "Experimental",
-        "None preserved"
+        "Experimental"
       ],
       "sources": [
         {
@@ -29691,12 +29631,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -30958,12 +30894,10 @@
         }
       ],
       "tags": [
-        "유선형",
-        "동태보존"
+        "유선형"
       ],
       "tagsEn": [
-        "Streamlined",
-        "Working preserved"
+        "Streamlined"
       ],
       "sources": [
         {
@@ -31959,12 +31893,10 @@
         }
       ],
       "tags": [
-        "협궤",
-        "동태보존"
+        "협궤"
       ],
       "tagsEn": [
-        "Narrow gauge",
-        "Working preserved"
+        "Narrow gauge"
       ],
       "sources": [
         {
@@ -32376,12 +32308,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -32822,12 +32750,8 @@
           ]
         }
       ],
-      "tags": [
-        "동태보존"
-      ],
-      "tagsEn": [
-        "Working preserved"
-      ],
+      "tags": [],
+      "tagsEn": [],
       "sources": [
         {
           "n": 1,
@@ -33265,13 +33189,11 @@
       ],
       "tags": [
         "치차",
-        "협궤",
-        "동태보존"
+        "협궤"
       ],
       "tagsEn": [
         "Rack",
-        "Narrow gauge",
-        "Working preserved"
+        "Narrow gauge"
       ],
       "sources": [
         {
@@ -34021,12 +33943,10 @@
         }
       ],
       "tags": [
-        "협궤",
-        "동태보존"
+        "협궤"
       ],
       "tagsEn": [
-        "Narrow gauge",
-        "Working preserved"
+        "Narrow gauge"
       ],
       "sources": [
         {

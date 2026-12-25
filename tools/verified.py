@@ -130,7 +130,7 @@ VERIFIED = {
         "shape": "american", "livery": "nyc-black",
         "specs.weightT": 356.3, "specs.weightBasis": "locoAndTender", "specs.topSpeedKmh": 177,
         "designer": "Paul Kiefer (설계) / Henry Dreyfuss (유선형 10량 외장)",
-        "tags": ["현존없음", "명차"],
+        "tags": ["명차"],
         "summary": "1937~38년 제작된 J-3a 50량 중 '20세기 특급' 전용 10량(5445~5454)만 헨리 드레이퍼스의 "
                    "유선형 외장을 받았고, 나머지 40량은 일반 외형의 검은 기관차였다. 디젤 전환이 워낙 빨라 "
                    "보존 논의가 시작되기도 전에 전량 고철이 됐다.",
@@ -1199,14 +1199,14 @@ RESEARCH = {
         "specs.powerKw": 2942,
         "builders": ["Fives-Lille (1932, 241-101)", "Marine-Homécourt, Saint-Chamond (1943~1946 개조)"],
         "wheel.uic": "2'D2' h3v",
-        "tags": ["복식팽창", "현존없음"],
+        "tags": ["복식팽창"],
         "_why": "자료조사 원고(2026-10-23, 2026-11-05) 반영: 5개 칸. 칸마다 이유는 _whyBy.",
         "_whyBy": {
             "specs.tractiveEffortKn": "265 kN(프랑스어 위키), 199–239 kN(loco-info), 206–292 kN(영어 위키)로 엇갈린다.",
             "specs.powerKw": "지시 출력은 자료마다 3,680–4,100 kW로 엇갈린다. 자료가 일치하는 연결기 출력 4,000 ch(2,942 kW)를 기준을 밝혀 표시한다.",
             "builders": "개조는 생샤몽의 마린-오메쿠르사 공장에서 했다 [1, 3]. 바티뇰은 241-101이 잠시 있던 파리의 기관구 이름이다 [1].",
             "wheel.uic": "복식 기관차이므로 v를 붙인다. 축 배치와 기호(h 과열, 실린더 수, v 복식) 사이를 한 칸 띄운다. 값은 그대로다.",
-            "tags": "'명차'는 평가어, '최고출력'은 출처가 엇갈려 뺀다. 복식 기관차라 '복식팽창'을 단다.",
+            "tags": "'명차'는 평가어, '최고출력'은 출처가 엇갈려 뺀다. 복식 기관차라 '복식팽창'을 단다. 남은 차량이 없다는 것은 상태 칸에 있어 태그로 적지 않는다.",
         },
         "_src": ["https://fr.wikipedia.org/wiki/242_A_1", "https://en.wikipedia.org/wiki/4-8-4", "https://www.loco-info.com/view.aspx?id=11051", "https://de.wikipedia.org/wiki/SNCF_242_A_1", "https://trainconsultant.com/2021/11/15/lage-chapelon-excellence-de-la-vapeur-francaise/"],
     },
