@@ -1,0 +1,177 @@
+{
+  "asOf": "2026-11-05",
+  "fileName": "<id>.<style><variant><size>.svg",
+  "styles": {
+    "shaded": "상세 화면 (3 음영)",
+    "silhouette": "목록·연표 (6 실루엣)"
+  },
+  "sizes": [
+    {
+      "suffix": "",
+      "minWidth": 280
+    },
+    {
+      "suffix": ".m",
+      "minWidth": 150
+    },
+    {
+      "suffix": ".s",
+      "minWidth": 0
+    }
+  ],
+  "phases": {
+    "built": {
+      "ko": "조립 당시",
+      "en": "As built"
+    },
+    "service": {
+      "ko": "운행 당시",
+      "en": "In service"
+    },
+    "preserved": {
+      "ko": "보존 모습",
+      "en": "As preserved"
+    }
+  },
+  "fallback": {
+    "built": [
+      "built",
+      "service",
+      "preserved"
+    ],
+    "service": [
+      "service",
+      "built",
+      "preserved"
+    ],
+    "preserved": [
+      "preserved",
+      "service",
+      "built"
+    ]
+  },
+  "defaultPhase": "built",
+  "status": {
+    "provisional": "근거가 틀렸거나 모자라 다시 그릴 그림. 써도 되지만 파일과 설명이 바뀐다."
+  },
+  "viewBox": "단위 mm. x 는 맨 앞 차축이 0 이고 뒤로 커진다. y 는 레일 윗면이 0 이고 위가 음수다. 모두 왼쪽을 본다.",
+  "locomotives": [
+    {
+      "id": "kr-hyeogi",
+      "variants": [
+        {
+          "variant": "",
+          "phase": "built",
+          "caption": {
+            "ko": "혀기8형 28호, 1934년 조립 당시",
+            "en": "Hyeogi8-28 as built, 1934"
+          }
+        },
+        {
+          "variant": ".service",
+          "phase": "preserved",
+          "caption": {
+            "ko": "혀기8형 28호, 보존 모습",
+            "en": "Hyeogi8-28 as preserved"
+          }
+        }
+      ],
+      "note": "사진이 오른쪽 면뿐이라 좌우를 뒤집어 그렸다"
+    },
+    {
+      "id": "kr-mika3-129",
+      "status": "provisional",
+      "issue": "꼴은 161호를 따랐는데, 161호를 잰 연천역 사진이 모형이었다. 칠과 번호판은 대전의 실물 129호 사진이다.",
+      "variants": [
+        {
+          "variant": "",
+          "phase": "built",
+          "caption": {
+            "ko": "미카3형 129호, 1940년 조립 당시",
+            "en": "Mika3-129 as built, 1940"
+          }
+        },
+        {
+          "variant": ".service",
+          "phase": "preserved",
+          "caption": {
+            "ko": "미카3형 129호, 보존 모습",
+            "en": "Mika3-129 as preserved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kr-mika3-161",
+      "status": "provisional",
+      "issue": "꼴을 잰 연천역 사진이 실물이 아니라 번호 단 모형이었다. 의왕 철도박물관의 실물 161호 사진으로 다시 맞춘다.",
+      "variants": [
+        {
+          "variant": "",
+          "phase": "built",
+          "caption": {
+            "ko": "미카3형 161호, 1940년 조립 당시",
+            "en": "Mika3-161 as built, 1940"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kr-moga",
+      "variants": [
+        {
+          "variant": "",
+          "phase": "built",
+          "caption": {
+            "ko": "모가형 2호, 1897년 브룩스 출고 당시",
+            "en": "Moga Class No. 2 as built by Brooks, 1897"
+          }
+        },
+        {
+          "variant": ".service",
+          "phase": "service",
+          "caption": {
+            "ko": "모가형 2호, 경인철도 운행 당시",
+            "en": "Moga Class No. 2 in Gyeongin Railway service"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kr-pashi5",
+      "variants": [
+        {
+          "variant": "",
+          "phase": "built",
+          "caption": {
+            "ko": "파시5형 23호, 조선총독부 철도국 시절",
+            "en": "Pasi5-23 in Chosen Government Railway service"
+          }
+        },
+        {
+          "variant": ".service",
+          "phase": "preserved",
+          "caption": {
+            "ko": "파시5형 23호, 보존 모습",
+            "en": "Pasi5-23 as preserved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kr-teou",
+      "status": "provisional",
+      "issue": "1906년 볼드윈 명세와 어긋난다. 기관차와 탄수차 축거가 명세 16,764 mm 보다 8% 길고, 실린더는 4기통 평형 복식(고압은 대 안쪽)인데 위아래로 겹친 꼴로 그렸다. 명세로 다시 맞춘다.",
+      "variants": [
+        {
+          "variant": "",
+          "phase": "built",
+          "caption": {
+            "ko": "터우1형 303호, 1906년 경부철도 조립 당시",
+            "en": "Teou1 No. 303, assembled for the Gyeongbu Railway in 1906"
+          }
+        }
+      ]
+    }
+  ]
+}

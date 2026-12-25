@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/illustrations.dart';
 import '../data/locomotive_repository.dart';
 import '../models/filter_query.dart';
 import '../models/locomotive.dart';
@@ -10,7 +11,8 @@ import '../models/locomotive.dart';
 ///
 /// - 데이터 로딩 라이프사이클
 /// - 화면들이 공유하는 [FilterQuery]
-/// - 테마 모드, 즐겨찾기, 단위 표시 (shared_preferences 로 영속화)
+/// - 언어, 밝기, 저장한 항목, 최근 본 항목, 단위 표시, 삽화 기본 모습 (shared_preferences 에 남긴다)
+/// - 삽화 목록(디자인이 넘긴 `assets/illustrations/index.json`)
 class AppState extends ChangeNotifier {
   AppState({LocomotiveSource? source})
       : _source = source ?? const AssetLocomotiveSource();
@@ -19,6 +21,12 @@ class AppState extends ChangeNotifier {
   static const _kFavorites = 'favorites';
   static const _kOnlineTiles = 'onlineTiles';
   static const _kOriginalUnits = 'originalUnits';
+  static const _kIllustrationPhase = 'illustrationPhase';
+  static const _kLang = 'lang';
+  static const _kRecent = 'recent';
+
+  /// '최근 본 항목'에 남기는 수.
+  static const recentLimit = 20;
 
   final LocomotiveSource _source;
   SharedPreferences? _prefs;
@@ -52,12 +60,35 @@ class AppState extends ChangeNotifier {
   bool _showOriginalUnits = true;
   bool get showOriginalUnits => _showOriginalUnits;
 
-  /// 설명 글의 언어. 데이터는 한영 짝으로 들어 있지만 화면 문구가 아직 한국어뿐이라 한국어로 고정한다.
-  /// 영어 화면(처음 실행 때 언어 선택, 설정의 언어)은 새 디자인을 옮길 때 이 값을 바꾸게 한다.
-  Lang get lang => Lang.ko;
+  /// 화면과 글의 언어. 처음에는 기기 언어를 따르고(한국어가 아니면 영어), 첫 실행 언어 창과 설정에서 바꾼다.
+  Lang _lang = _deviceLang();
+  Lang get lang => _lang;
 
+  /// 언어를 고른 적이 있는가. 없으면 첫 실행 언어 창을 띄운다.
+  bool _langChosen = false;
+  bool get needsLanguageChoice => isReady && !_langChosen;
+
+  static Lang _deviceLang() =>
+      PlatformDispatcher.instance.locale.languageCode == 'ko' ? Lang.ko : Lang.en;
+
+  /// 저장한 순서대로(먼저 저장한 것이 앞).
   final Set<String> _favorites = <String>{};
   Set<String> get favorites => Set.unmodifiable(_favorites);
+
+  /// 최근에 본 것이 앞.
+  final List<String> _recent = <String>[];
+  List<String> get recentIds => List.unmodifiable(_recent);
+
+  /// 삽화 목록. 못 읽으면 비어 있고, 그러면 모든 기관차를 차륜 도식으로 그린다.
+  IllustrationIndex _illustrations = IllustrationIndex.empty;
+  IllustrationIndex get illustrations => _illustrations;
+
+  /// 설정 '삽화 기본 모습'(조립 당시 · 운행 당시 · 보존 모습). 고르지 않았으면 목록의 기본값(조립 당시).
+  IllustrationPhase? _illustrationPhase;
+  IllustrationPhase get illustrationPhase => _illustrationPhase ?? _illustrations.defaultPhase;
+
+  /// 이 기관차에 그릴 삽화 판본. 고른 모습이 없으면 목록의 `fallback` 순서로. 삽화가 없으면 null(→ 차륜 도식).
+  IllustrationVariant? illustrationFor(String id) => _illustrations.pick(id, illustrationPhase);
 
   Future<void> init() async {
     if (_loading || _repo != null) return;
@@ -69,11 +100,34 @@ class AppState extends ChangeNotifier {
     try {
       _prefs = await SharedPreferences.getInstance();
       _themeMode = _parseTheme(_prefs!.getString(_kTheme));
-      _favorites.addAll(_prefs!.getStringList(_kFavorites) ?? const []);
+      // '다시 시도'로 또 불려도 두 번 들어가지 않게 비우고 넣는다
+      _favorites
+        ..clear()
+        ..addAll(_prefs!.getStringList(_kFavorites) ?? const []);
       _onlineTiles = _prefs!.getBool(_kOnlineTiles) ?? false;
       _showOriginalUnits = _prefs!.getBool(_kOriginalUnits) ?? true;
+      _illustrationPhase = IllustrationPhase.parse(_prefs!.getString(_kIllustrationPhase));
+      _recent
+        ..clear()
+        ..addAll(_prefs!.getStringList(_kRecent) ?? const []);
+      final lang = switch (_prefs!.getString(_kLang)) {
+        'ko' => Lang.ko,
+        'en' => Lang.en,
+        _ => null,
+      };
+      if (lang != null) {
+        _lang = lang;
+        _langChosen = true;
+      }
     } catch (e) {
       debugPrint('설정을 불러오지 못했습니다 (기본값 사용): $e');
+    }
+
+    // 삽화 목록도 실패해도 앱은 뜬다 — 그때는 차륜 도식만 그린다.
+    try {
+      _illustrations = await IllustrationIndex.load();
+    } catch (e) {
+      debugPrint('삽화 목록을 불러오지 못했습니다 (차륜 도식만 그림): $e');
     }
 
     try {
@@ -98,6 +152,23 @@ class AppState extends ChangeNotifier {
         ThemeMode.dark => 'dark',
       };
 
+  // ── 언어 ────────────────────────────────────────────────
+  /// 화면 언어를 바꾼다. 첫 실행 언어 창에서 누르는 동안은 화면만 바뀌고, [confirmLang] 을 불러야 남는다.
+  void setLang(Lang value) {
+    if (_lang == value) return;
+    _lang = value;
+    notifyListeners();
+    if (_langChosen) _prefs?.setString(_kLang, value.name);
+  }
+
+  /// 첫 실행 언어 창의 '시작하기'.
+  void confirmLang() {
+    if (_langChosen) return;
+    _langChosen = true;
+    notifyListeners();
+    _prefs?.setString(_kLang, _lang.name);
+  }
+
   // ── 테마 ────────────────────────────────────────────────
   void setThemeMode(ThemeMode mode) {
     if (_themeMode == mode) return;
@@ -118,6 +189,13 @@ class AppState extends ChangeNotifier {
     _showOriginalUnits = value;
     notifyListeners();
     _prefs?.setBool(_kOriginalUnits, value);
+  }
+
+  void setIllustrationPhase(IllustrationPhase value) {
+    if (_illustrationPhase == value) return;
+    _illustrationPhase = value;
+    notifyListeners();
+    _prefs?.setString(_kIllustrationPhase, value.name);
   }
 
   // ── 필터 조작 ────────────────────────────────────────────
@@ -186,11 +264,9 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<Locomotive> get compareLocos => _repo == null
-      ? const []
-      : [for (final id in _compare) if (_repo!.byId(id) case final l?) l];
+  List<Locomotive> get compareLocos => _locos(_compare);
 
-  // ── 즐겨찾기 ─────────────────────────────────────────────
+  // ── 저장한 항목 ──────────────────────────────────────────
   bool isFavorite(String id) => _favorites.contains(id);
 
   void toggleFavorite(String id) {
@@ -208,9 +284,36 @@ class AppState extends ChangeNotifier {
 
   void _saveFavorites() => _prefs?.setStringList(_kFavorites, _favorites.toList());
 
-  List<Locomotive> get favoriteLocos => _repo == null
+  /// 나중에 저장한 것이 앞.
+  List<Locomotive> get favoriteLocos => _locos(_favorites.toList().reversed);
+
+  // ── 최근 본 항목 ─────────────────────────────────────────
+  /// 항목을 열었을 때 부른다. 이미 있으면 맨 앞으로 옮긴다.
+  void addRecent(String id) {
+    if (_recent.isNotEmpty && _recent.first == id) return;
+    _recent
+      ..remove(id)
+      ..insert(0, id);
+    if (_recent.length > recentLimit) _recent.removeRange(recentLimit, _recent.length);
+    notifyListeners();
+    _saveRecent();
+  }
+
+  void clearRecent() {
+    if (_recent.isEmpty) return;
+    _recent.clear();
+    notifyListeners();
+    _saveRecent();
+  }
+
+  void _saveRecent() => _prefs?.setStringList(_kRecent, _recent.toList());
+
+  List<Locomotive> get recentLocos => _locos(_recent);
+
+  /// id 를 기관차로. 데이터에서 빠진 id 는 건너뛴다.
+  List<Locomotive> _locos(Iterable<String> ids) => _repo == null
       ? const []
-      : _repo!.all.where((l) => _favorites.contains(l.id)).toList();
+      : [for (final id in ids) if (_repo!.byId(id) case final l?) l];
 
   // ── 조회 헬퍼 ────────────────────────────────────────────
   List<Locomotive> get results => _repo?.query(_query) ?? const [];

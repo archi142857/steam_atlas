@@ -1,151 +1,224 @@
 import 'package:flutter/material.dart';
 
-import '../models/locomotive.dart';
+import 'type.dart';
 
-/// 'Coal & Brass' — 석탄(짙은 회색)과 놋쇠(황동)를 축으로 한 팔레트.
-/// 증기기관차의 재질감에서 가져왔다.
+/// 확정안(S 화면)의 색. 화면 코드는 색을 직접 쓰지 않고 `context.colors` 로 여기서 가져온다.
 ///
-/// 다크는 사진·도식이 잘 보이도록, 라이트는 종이 질감(따뜻한 회백색)에
-/// 잉크 같은 본문색을 얹어 대비를 확보했다. 강조색은 라이트에서 한 단계
-/// 어두운 놋쇠를 써야 흰 배경에서 읽힌다.
+/// - 놋쇠([brass])는 입력 커서, 색인의 현재 위치, 목록의 자모 머리, 출처 번호에만 쓴다.
+/// - 표와 절의 시작은 [rule] 1px, 줄 사이는 [hairline] 1px. 그림자·그라디언트·카드는 쓰지 않는다.
+/// - 고른 줄·칸·버튼은 [ink] 바탕에 [onInk] 글자로 뒤집는다.
+@immutable
+class AtlasColors extends ThemeExtension<AtlasColors> {
+  const AtlasColors({
+    required this.bg,
+    required this.ink,
+    required this.sub,
+    required this.faint,
+    required this.rule,
+    required this.hairline,
+    required this.field,
+    required this.brass,
+    required this.chipEdge,
+    required this.edge,
+    required this.ghost,
+    required this.track,
+    required this.onInk,
+    required this.onInkSub,
+    required this.clear,
+    required this.sea,
+    required this.land,
+    required this.coast,
+  });
+
+  /// 바탕 / 글자 / 보조 글자 / 흐린 글자.
+  final Color bg;
+  final Color ink;
+  final Color sub;
+  final Color faint;
+
+  /// 표·절의 시작 선(밝게에서는 글자색) / 줄 사이 가는 선.
+  final Color rule;
+  final Color hairline;
+
+  /// 입력칸 바탕.
+  final Color field;
+  final Color brass;
+
+  /// 고르는 칸(필터·언어)의 테두리 / 작은 버튼의 테두리와 고르지 않은 라디오.
+  final Color chipEdge;
+  final Color edge;
+
+  /// 항목이 없는 색인 글자, 시트 손잡이.
+  final Color ghost;
+
+  /// 꺼진 스위치.
+  final Color track;
+
+  /// 뒤집힌 줄·칸·버튼 위의 글자와 보조 글자.
+  final Color onInk;
+  final Color onInkSub;
+
+  /// 검색창 '지우기' 단추의 원.
+  final Color clear;
+
+  /// 지도의 바다 / 육지 / 해안선과 국경.
+  final Color sea;
+  final Color land;
+  final Color coast;
+
+  static const light = AtlasColors(
+    bg: Color(0xFFFFFFFF),
+    ink: Color(0xFF1A1C1B),
+    sub: Color(0xFF4A4F4C),
+    faint: Color(0xFF6B716D),
+    rule: Color(0xFF1A1C1B),
+    hairline: Color(0xFFE4E6E3),
+    field: Color(0xFFF1F2F0),
+    brass: Color(0xFF8A6416),
+    chipEdge: Color(0xFFC3C9C5),
+    edge: Color(0xFF9AA09C),
+    ghost: Color(0xFFC4C9C5),
+    track: Color(0xFFD3D7D4),
+    onInk: Color(0xFFFFFFFF),
+    onInkSub: Color(0xFFBFC4C0),
+    clear: Color(0xFF9AA09C),
+    sea: Color(0xFFEDF0EE),
+    land: Color(0xFFFFFFFF),
+    coast: Color(0xFFC3C9C5),
+  );
+
+  static const dark = AtlasColors(
+    bg: Color(0xFF151817),
+    ink: Color(0xFFE7EAE7),
+    sub: Color(0xFFB7BDB9),
+    faint: Color(0xFF8F9692),
+    rule: Color(0xFF9AA19C),
+    hairline: Color(0xFF2D322F),
+    field: Color(0xFF232725),
+    brass: Color(0xFFC9A35B),
+    chipEdge: Color(0xFF474D4A),
+    edge: Color(0xFF5C625E),
+    ghost: Color(0xFF474D4A),
+    track: Color(0xFF474D4A),
+    onInk: Color(0xFF151817),
+    onInkSub: Color(0xFF4A4F4C),
+    clear: Color(0xFF5C625E),
+    sea: Color(0xFF1C201E),
+    land: Color(0xFF2D322F),
+    coast: Color(0xFF474D4A),
+  );
+
+  @override
+  AtlasColors copyWith() => this;
+
+  @override
+  AtlasColors lerp(covariant AtlasColors? other, double t) {
+    if (other == null) return this;
+    Color m(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AtlasColors(
+      bg: m(bg, other.bg),
+      ink: m(ink, other.ink),
+      sub: m(sub, other.sub),
+      faint: m(faint, other.faint),
+      rule: m(rule, other.rule),
+      hairline: m(hairline, other.hairline),
+      field: m(field, other.field),
+      brass: m(brass, other.brass),
+      chipEdge: m(chipEdge, other.chipEdge),
+      edge: m(edge, other.edge),
+      ghost: m(ghost, other.ghost),
+      track: m(track, other.track),
+      onInk: m(onInk, other.onInk),
+      onInkSub: m(onInkSub, other.onInkSub),
+      clear: m(clear, other.clear),
+      sea: m(sea, other.sea),
+      land: m(land, other.land),
+      coast: m(coast, other.coast),
+    );
+  }
+}
+
+extension AtlasColorsContext on BuildContext {
+  AtlasColors get colors => Theme.of(this).extension<AtlasColors>()!;
+}
+
 class AppTheme {
-  static const brass = Color(0xFFC8963E);
-  static const brassLight = Color(0xFFE3B863);
-  static const brassDeep = Color(0xFF8A6416); // 라이트 테마 강조용
-  static const ember = Color(0xFFD9663A); // 화실 불빛
-  static const emberDeep = Color(0xFFA8431C);
-  static const steam = Color(0xFFE8E6E1);
-  static const coal = Color(0xFF15171A);
-  static const coalRaised = Color(0xFF1E2126);
-  static const iron = Color(0xFF2A2E34);
-  static const paper = Color(0xFFFAF8F4);
-  static const paperRaised = Color(0xFFFFFFFF);
-  static const paperSunk = Color(0xFFEFEBE3);
-  static const ink = Color(0xFF1E2024);
+  const AppTheme._();
 
-  /// 도식 판(plate). 기관차 그림은 테마와 상관없이 **항상 흰 판 위에** 그린다 —
-  /// 다크 배경에서는 검정·진녹·진청 도색이 전부 묻혀 형식이 구분되지 않았다.
-  /// 도색은 실제 색(라이트 팔레트)을 그대로 쓴다.
+  /// 음영 삽화와 차륜 도식을 얹는 판. 어둡게에서도 흰색이다 — 검정·진녹 도색이 어두운 바탕에 묻히지 않게.
   static const plate = Color(0xFFFFFFFF);
-  static const plateEdge = Color(0x1F000000);
 
-  static ThemeData dark() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: brass,
-      brightness: Brightness.dark,
-    ).copyWith(
-      surface: coal,
-      surfaceContainer: coalRaised,
-      surfaceContainerHighest: iron,
-      primary: brassLight,
-      secondary: ember,
-      onSurface: steam,
-      outlineVariant: const Color(0xFF31363D),
+  /// 판 위에 긋는 도식의 기본 선 색(도색이 없을 때). 판이 늘 흰색이라 테마와 무관하다.
+  static const plateInk = Color(0xFF1A1C1B);
+
+  /// 뒤 화면을 덮는 막 — 필터 시트 / 첫 실행 언어 창.
+  static const sheetScrim = Color(0x731A1C1B);
+  static const dialogScrim = Color(0x661A1C1B);
+
+  static ThemeData light() => _base(AtlasColors.light, Brightness.light);
+  static ThemeData dark() => _base(AtlasColors.dark, Brightness.dark);
+
+  static ThemeData _base(AtlasColors c, Brightness brightness) {
+    final scheme = ColorScheme(
+      brightness: brightness,
+      primary: c.ink,
+      onPrimary: c.onInk,
+      secondary: c.sub,
+      onSecondary: c.bg,
+      error: c.ink,
+      onError: c.onInk,
+      surface: c.bg,
+      onSurface: c.ink,
+      onSurfaceVariant: c.faint,
+      surfaceContainerLowest: c.bg,
+      surfaceContainerLow: c.bg,
+      surfaceContainer: c.bg,
+      surfaceContainerHigh: c.bg,
+      surfaceContainerHighest: c.field,
+      surfaceTint: Colors.transparent,
+      outline: c.edge,
+      outlineVariant: c.hairline,
+      inverseSurface: c.ink,
+      onInverseSurface: c.onInk,
+      inversePrimary: c.onInk,
+      shadow: Colors.transparent,
+      scrim: sheetScrim,
     );
-    return _base(scheme);
-  }
-
-  static ThemeData light() {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: brass,
-      brightness: Brightness.light,
-    ).copyWith(
-      surface: paper,
-      surfaceContainer: paperRaised,
-      surfaceContainerHighest: paperSunk,
-      primary: brassDeep,
-      secondary: emberDeep,
-      onSurface: ink,
-      onSurfaceVariant: const Color(0xFF5F6268),
-      outlineVariant: const Color(0xFFDFD9CE),
-    );
-    return _base(scheme);
-  }
-
-  static ThemeData _base(ColorScheme scheme) {
-    final isDark = scheme.brightness == Brightness.dark;
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      scaffoldBackgroundColor: scheme.surface,
+      extensions: [c],
+      fontFamily: AtlasType.sans,
+      scaffoldBackgroundColor: c.bg,
+      canvasColor: c.bg,
+      // 누른 자리는 물결 없이 옅게만 표시한다
+      splashFactory: NoSplash.splashFactory,
+      highlightColor: c.ink.withValues(alpha: 0.06),
+      hoverColor: c.ink.withValues(alpha: 0.03),
+      dividerTheme: DividerThemeData(color: c.hairline, space: 1, thickness: 1),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: c.brass,
+        selectionHandleColor: c.brass,
+        selectionColor: c.brass.withValues(alpha: 0.28),
+      ),
+      // 라이선스 화면(showLicensePage)이 쓴다
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
+        backgroundColor: c.bg,
+        foregroundColor: c.ink,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(
-          color: scheme.onSurface,
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.3,
-        ),
+        titleTextStyle: AtlasType.name(22, 30, weight: FontWeight.w700, color: c.ink),
       ),
-      cardTheme: CardThemeData(
-        color: scheme.surfaceContainer,
-        surfaceTintColor: Colors.transparent,
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: c.ink,
+        contentTextStyle: AtlasType.text(14, 20, color: c.onInk),
+        actionTextColor: c.onInk,
         elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          // 라이트에서는 카드가 흰색이라 배경과 구분되도록 테두리를 준다
-          side: isDark
-              ? BorderSide.none
-              : BorderSide(color: scheme.outlineVariant),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
-      chipTheme: ChipThemeData(
-        side: BorderSide(color: scheme.outlineVariant),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
-        labelStyle: TextStyle(fontSize: 12.5, color: scheme.onSurface),
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: scheme.surfaceContainerHighest,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surfaceContainer,
-        indicatorColor: scheme.primary.withValues(alpha: isDark ? 0.18 : 0.14),
-        elevation: 0,
-        labelTextStyle: WidgetStatePropertyAll(
-          TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: scheme.onSurface),
-        ),
-      ),
-      segmentedButtonTheme: SegmentedButtonThemeData(
-        style: ButtonStyle(
-          textStyle: const WidgetStatePropertyAll(
-              TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
-          side: WidgetStatePropertyAll(
-              BorderSide(color: scheme.outlineVariant)),
-        ),
-      ),
-      dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
     );
-  }
-
-  /// 보존 상태별 색 — 목록/지도/상세에서 동일하게 쓴다.
-  /// 라이트 테마에서는 같은 색조를 어둡게 잡아야 흰 배경에서 읽힌다.
-  static Color statusColor(LocoStatus s, ColorScheme scheme) {
-    final isDark = scheme.brightness == Brightness.dark;
-    return switch (s) {
-      LocoStatus.operational =>
-        isDark ? const Color(0xFF4CAF7D) : const Color(0xFF1E7A50),
-      LocoStatus.operable =>
-        isDark ? const Color(0xFF7FB77E) : const Color(0xFF4A7C46),
-      LocoStatus.static_ => isDark ? brassLight : brassDeep,
-      LocoStatus.restoration =>
-        isDark ? const Color(0xFF6FA8DC) : const Color(0xFF2C6AA0),
-      LocoStatus.scrapped => scheme.outline,
-      LocoStatus.replica =>
-        isDark ? const Color(0xFFB08CC9) : const Color(0xFF6E4A87),
-    };
   }
 }

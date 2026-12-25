@@ -1,0 +1,87 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:steam_atlas/core/dictionary.dart';
+import 'package:steam_atlas/l10n/strings.dart';
+import 'package:steam_atlas/models/locomotive.dart';
+import 'package:steam_atlas/screens/compare_screen.dart';
+import 'package:steam_atlas/screens/settings_screen.dart';
+import 'package:steam_atlas/widgets/filter_sheet.dart';
+
+import 'support/app_tester.dart';
+import 'support/data.dart';
+
+/// 모든 화면을 폭, 글자 크기, 언어, 밝기를 바꿔 가며 연다. 넘치는 곳이 있거나 영어 화면에 한글이 보이면 실패한다.
+/// 항목 화면은 entries_test.dart 가 76량을 모두 연다.
+void main() {
+  setUpAll(loadAppFonts);
+
+  for (final (name, lang, size, scale, theme) in const [
+    ('보통 전화기, 한국어', Lang.ko, Size(390, 844), 1.0, 'light'),
+    ('보통 전화기, 영어, 어둡게', Lang.en, Size(390, 844), 1.0, 'dark'),
+    ('좁은 전화기에 글자 두 배, 한국어', Lang.ko, Size(320, 640), 2.0, 'light'),
+    ('좁은 전화기에 글자 두 배, 영어', Lang.en, Size(320, 640), 2.0, 'light'),
+    ('가로로 눕힌 전화기, 영어', Lang.en, Size(844, 390), 1.3, 'light'),
+  ]) {
+    testWidgets(name, (t) async {
+      final app = await AppTester.start(
+        t,
+        size: size,
+        textScale: scale,
+        prefs: {
+          'lang': lang.name,
+          'themeMode': theme,
+          'favorites': ['kr-moga', 'us-up-bigboy-4014'],
+          'recent': ['za-classgl'],
+        },
+      );
+      void check(String step) {
+        expect(t.takeException(), isNull, reason: '$name: $step');
+        if (lang == Lang.ko) return;
+        final korean = app.texts.where((s) => hangul.hasMatch(s) && s != '한국어');
+        expect(korean, isEmpty, reason: '$name: $step');
+      }
+
+      check('사전');
+      for (final order in DictionaryOrder.values) {
+        await app.tapText(order.label.of(lang));
+        check('사전 ${order.label.ko}');
+      }
+      await t.enterText(find.byType(TextField), 'zzz');
+      await app.settle();
+      check('찾는 기관차 없음');
+
+      unawaited(showFilterSheet(t.element(find.byType(TextField))));
+      await app.settle();
+      check('필터');
+      for (final m in [Msg.shape, Msg.liveryColor]) {
+        await app.tapText(m.of(lang));
+        check('필터 ${m.ko}');
+      }
+      await app.back();
+
+      for (final m in [Msg.tabTimeline, Msg.tabMap, Msg.tabSaved]) {
+        await app.tapText(m.of(lang));
+        check(m.ko);
+      }
+      await app.tapText(Msg.edit.of(lang));
+      check('저장 편집');
+
+      app.state
+        ..toggleCompare('de-drg-05')
+        ..toggleCompare('za-classgl');
+      await app.show(CompareScreen.push);
+      check('비교');
+      await app.back();
+
+      await app.show(SettingsScreen.push);
+      check('설정');
+      for (final list in t.stateList<ScrollableState>(find.byType(Scrollable))) {
+        list.position.jumpTo(list.position.maxScrollExtent);
+      }
+      await app.settle(1);
+      check('설정 아래쪽');
+    });
+  }
+}

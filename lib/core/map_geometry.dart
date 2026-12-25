@@ -12,8 +12,9 @@ import 'dart:math' as math;
 class MapGeometry {
   const MapGeometry._();
 
-  /// 웹 메르카토르가 다루는 위도 한계. 이 위도에서 세계가 정확히 정사각형이 된다.
-  static const double maxLatitude = 85.0511;
+  /// 웹 메르카토르가 다루는 위도 한계(atan(sinh π)). 이 위도에서 세계가 정확히 정사각형이 된다.
+  /// 반올림한 85.0511 을 쓰면 위아래 끝이 줌 0 에서 0.000237px 어긋난다.
+  static const double maxLatitude = 85.0511287798066;
 
   /// 첫 화면의 중심 경도 — 한국이 가운데 오는 태평양 중심 배치. (프리뷰 HTML 의 MAP_HOME_LON 과 같은 값)
   static const double homeLongitude = 127.5;
