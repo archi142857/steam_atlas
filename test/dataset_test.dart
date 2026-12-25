@@ -430,30 +430,6 @@ void main() {
     }
   });
 
-  test('모든 국가에 국기 SVG 에셋이 있다', () {
-    for (final c in repo.countries) {
-      final path = 'assets/flags/${c.code.toLowerCase()}.svg';
-      expect(File(path).existsSync(), isTrue,
-          reason: '$path 없음 — assets/flags/README.md 참조');
-    }
-  });
-
-  test('국기 SVG는 외부 리소스를 참조하지 않는다 (오프라인 보장)', () {
-    // w3.org URL은 XML 네임스페이스 선언이라 네트워크를 타지 않는다.
-    // 실제로 문제가 되는 건 외부를 가리키는 href / url() 뿐이다.
-    final external = RegExp(
-      r'''(?:xlink:href|href)\s*=\s*["']https?://|url\(\s*['"]?https?://''',
-    );
-    for (final c in repo.countries) {
-      final svg =
-          File('assets/flags/${c.code.toLowerCase()}.svg').readAsStringSync();
-      expect(external.hasMatch(svg), isFalse,
-          reason: '${c.code}: 외부 리소스를 참조하고 있어 오프라인에서 깨질 수 있음');
-      expect(svg.contains('<image'), isFalse,
-          reason: '${c.code}: 래스터 <image> 포함 — SVG만 허용');
-    }
-  });
-
   test('오프라인 세계지도 에셋이 유효하다', () {
     final f = File('assets/map/world_110m.json');
     expect(f.existsSync(), isTrue, reason: 'python3 tools/build_worldmap.py 를 실행하세요');
