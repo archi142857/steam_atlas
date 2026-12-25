@@ -47,19 +47,23 @@ PERFORMANCE OF THIS SOFTWARE.
 
 | 삽화 | 참고한 사진과 도면 | 저작자와 라이선스 |
 | --- | --- | --- |
-| 모가형 | [Railway Master Mechanic, 1898년 3월호](https://archive.org/details/railwaymastermec21newy) 34~35쪽의 제원표와 제작 사진 | 퍼블릭 도메인 |
+| 모가형 | [Railway Master Mechanic, 1898년 3월호](https://archive.org/details/railwaymastermec21newy) 34~35쪽의 제원표와 완성 사진 | 퍼블릭 도메인 |
 | 모가형 | [Mogai class locomotive blueprint.jpg](https://commons.wikimedia.org/wiki/File:Mogai_class_locomotive_blueprint.jpg) | 저작자 미상, CC BY-SA 4.0 |
 | 모가형 | [(Locomotive on bridge over streetcar) (4096127652).jpg](https://commons.wikimedia.org/wiki/File:%28Locomotive_on_bridge_over_streetcar%29_%284096127652%29.jpg) | Cornell University Library, 알려진 저작권 제한 없음 |
-| 터우1형 | [Sentetsu Tehoi.png](https://commons.wikimedia.org/wiki/File:Sentetsu_Tehoi.png) | 경부철도, 퍼블릭 도메인 |
+| 터우1형 | [Railway Master Mechanic, 1906년 4월호](https://archive.org/details/railwaymastermec30newy) 112~113쪽의 제원표와 완성 사진 | 퍼블릭 도메인 |
 | 파시5형 | [Spoorwegmuseum Zuid Korea 02.JPG](https://commons.wikimedia.org/wiki/File:Spoorwegmuseum_Zuid_Korea_02.JPG) | Smiley.toerist, CC BY-SA 4.0 |
 | 파시5형 | [URM Steam locomotive No 23.JPG](https://commons.wikimedia.org/wiki/File:URM_Steam_locomotive_No_23.JPG) | Nils Öberg, CC BY-SA 3.0 |
 | 파시5형 | [Pashiko.JPG](https://commons.wikimedia.org/wiki/File:Pashiko.JPG) | 저작자 미상, 퍼블릭 도메인 |
 | 혀기8형 | [KNR-Hyeogi-8-28-20191021-130614.jpg](https://commons.wikimedia.org/wiki/File:KNR-Hyeogi-8-28-20191021-130614.jpg) | LERK, CC BY-SA 4.0 |
-| 미카3형 | [250207 연천역 미카 3 161 1.jpg](https://commons.wikimedia.org/wiki/File:250207_%EC%97%B0%EC%B2%9C%EC%97%AD_%EB%AF%B8%EC%B9%B4_3_161_1.jpg) (실물이 아닌 모형) | Aspere, CC0 |
+| 미카3형 | [Daejeon National Cemetery, Hoguk Railway Memorial Hall 02.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_02.jpg), [04.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_04.jpg), [05.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_05.jpg) | Exj, CC BY-SA 4.0 |
+| 미카3형 | [20250816 국립대전현충원 호국열차기념관.jpg](https://commons.wikimedia.org/wiki/File:20250816_%EA%B5%AD%EB%A6%BD%EB%8C%80%EC%A0%84%ED%98%84%EC%B6%A9%EC%9B%90_%ED%98%B8%EA%B5%AD%EC%97%B4%EC%B0%A8%EA%B8%B0%EB%85%90%EA%B4%80.jpg) | NZ 토끼들, CC BY-SA 4.0 |
+| 미카3형 | [URM Steam locomotive No 161.JPG](https://commons.wikimedia.org/wiki/File:URM_Steam_locomotive_No_161.JPG) | Nils Öberg, CC BY-SA 3.0 |
+| 미카3형 | [Korean steam locomotive no. 161.JPG](https://commons.wikimedia.org/wiki/File:Korean_steam_locomotive_no._161.JPG) | Pluskwa, CC BY-SA 3.0 |
+| 미카3형 | [SEOUL RAILWAY MUSEUM SOUTH KOREA OCT 2012 (8214203812).jpg](https://commons.wikimedia.org/wiki/File:SEOUL_RAILWAY_MUSEUM_SOUTH_KOREA_OCT_2012_%288214203812%29.jpg) | calflier001, CC BY-SA 2.0 |
+| 미카3형 | [Spoorwegmuseum Zuid Korea 11.JPG](https://commons.wikimedia.org/wiki/File:Spoorwegmuseum_Zuid_Korea_11.JPG) | Smiley.toerist, CC BY-SA 4.0 |
+| 미카3형 | [Korean Railroad SL Mika 3 161.jpg](https://commons.wikimedia.org/wiki/File:Korean_Railroad_SL_Mika_3_161.jpg) | 조사부장, CC BY-SA 3.0 |
+| 미카3형 | [Mika-style Steam Locomotive No. 304 side.jpg](https://commons.wikimedia.org/wiki/File:Mika-style_Steam_Locomotive_No._304_side.jpg) | Trainholic, CC BY-SA 4.0 |
 | 미카3형 | [Sentetsu mikasa97 (1939).png](https://commons.wikimedia.org/wiki/File:Sentetsu_mikasa97_%281939%29.png) | Kisha Seizo Kaisha, 퍼블릭 도메인 |
-| 미카3형 | [Daejeon National Cemetery, Hoguk Railway Memorial Hall 01.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_01.jpg), [02.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_02.jpg), [05.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_05.jpg) | Exj, CC BY-SA 4.0 |
-
-미카3형 129호의 보존 모습을 그릴 때 본 사진은 파일 이름을 기록해 두지 않았다. 표의 세 장은 그림과 대조해 위키미디어 공용에서 찾은 것이다.
 
 ## 온라인 지도 타일 (선택 기능)
 
