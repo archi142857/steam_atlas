@@ -906,7 +906,7 @@
           "noteEn": null,
           "src": [
             1,
-            4,
+            6,
             3
           ]
         },
@@ -915,7 +915,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            4,
+            6,
             3
           ]
         },
@@ -933,7 +933,7 @@
           "noteEn": null,
           "src": [
             1,
-            4,
+            6,
             3
           ]
         }
@@ -965,8 +965,8 @@
       },
       "body": [
         {
-          "ko": "리처드 트레비식이 설계하고 머서티드빌의 페니다렌 제철소에서 1803~1804년에 만들었다.",
-          "en": "Richard Trevithick designed it, and it was built at the Penydarren Ironworks in Merthyr Tydfil in 1803-1804.",
+          "ko": "리처드 트레비식이 설계해 1804년 2월 머서티드빌의 페니다렌 제철소에서 완성했다.",
+          "en": "Richard Trevithick designed it, and it was built at the Penydarren Ironworks in Merthyr Tydfil and completed in February 1804.",
           "src": [
             4,
             5,
@@ -978,7 +978,7 @@
           "en": "It had a single cylinder, and the exhaust steam was turned up the chimney to draw the fire.",
           "src": [
             1,
-            4,
+            6,
             3
           ]
         },
@@ -1002,7 +1002,7 @@
           "ko": "제철소 주인 새뮤얼 홈프리와 이웃 제철업자 리처드 크로셰이가 이 운행을 두고 500기니 내기를 했다.",
           "en": "The ironworks owner Samuel Homfray and the neighboring ironmaster Richard Crawshay had a 500-guinea wager on the run.",
           "src": [
-            4,
+            6,
             3
           ]
         },
@@ -1010,7 +1010,7 @@
           "ko": "1804년 7월 초 이후로는 레일 위를 달린 기록이 없다.",
           "en": "There is no record of it on rails after early July 1804.",
           "src": [
-            4,
+            6,
             3
           ]
         },
@@ -1018,7 +1018,7 @@
           "ko": "그 뒤에는 고정식 동력기로 쓰였다.",
           "en": "It was later used as a stationary engine.",
           "src": [
-            4
+            6
           ]
         },
         {
@@ -1044,7 +1044,7 @@
           "ko": "페니다렌 제철소에서 제작 중",
           "en": "Under construction at the Penydarren Ironworks",
           "src": [
-            4
+            6
           ]
         },
         {
@@ -1130,12 +1130,12 @@
         },
         {
           "n": 4,
-          "kind": "book",
+          "kind": "encyclopedia",
           "tier": "secondary",
           "lang": "en",
-          "ko": "프랜시스 트레비식, 『Life of Richard Trevithick』 1권, 런던: E. & F. N. Spon, 1872, 159~179쪽",
-          "en": "Francis Trevithick, Life of Richard Trevithick, vol. 1, London: E. & F. N. Spon, 1872, pp. 159-179",
-          "url": "https://archive.org/details/liferichardtrev00trevgoog"
+          "ko": "웨일스 인명사전(Dictionary of Welsh Biography), 「TREVITHICK, RICHARD (1771-1833)」, W. W. 프라이스 집필",
+          "en": "Dictionary of Welsh Biography, \"TREVITHICK, RICHARD (1771-1833), engineer,\" by W. W. Price",
+          "url": "https://biography.wales/article/s-TREV-RIC-1771"
         },
         {
           "n": 5,
@@ -1148,12 +1148,12 @@
         },
         {
           "n": 6,
-          "kind": "journal",
+          "kind": "book",
           "tier": "secondary",
           "lang": "en",
-          "ko": "영국 기계학회(IMechE), 「Backpage: the National Waterfront Museum」, 2015년 6월 4일",
-          "en": "Institution of Mechanical Engineers, \"Backpage: the National Waterfront Museum,\" June 4, 2015",
-          "url": "https://imeche.org/news/backpage-the-national-waterfront-museum"
+          "ko": "프랜시스 트레비식, 『Life of Richard Trevithick』 1권, 런던: E. & F. N. Spon, 1872, 159~179쪽",
+          "en": "Francis Trevithick, Life of Richard Trevithick, vol. 1, London: E. & F. N. Spon, 1872, pp. 159-179",
+          "url": "https://archive.org/details/liferichardtrev00trevgoog"
         },
         {
           "n": 7,
@@ -5340,10 +5340,10 @@
       ],
       "designer": "Otto Jabelmann",
       "builtFrom": 1941,
-      "builtTo": 1944,
+      "builtTo": 1941,
       "quantityBuilt": 25,
       "quantityNote": null,
-      "withdrawnYear": 1962,
+      "withdrawnYear": 1961,
       "wheel": {
         "whyte": "4-8-8-4",
         "uic": "(2'D)D2'",
@@ -5603,6 +5603,15 @@
           ]
         },
         {
+          "date": "1962-07",
+          "approx": false,
+          "ko": "4005호와 4018호 등 9량 퇴역",
+          "en": "Nine engines, Nos. 4005 and 4018 among them, retired",
+          "src": [
+            15
+          ]
+        },
+        {
           "date": "2013-07-23",
           "approx": false,
           "ko": "유니언 퍼시픽에 돌려주는 합의 발표",
@@ -5644,7 +5653,7 @@
           "ko": "뉴욕주 버펄로 전시",
           "en": "Displayed at Buffalo, New York",
           "src": [
-            15,
+            16,
             3
           ]
         },
@@ -5656,6 +5665,16 @@
           "src": [
             11,
             10
+          ]
+        },
+        {
+          "date": "2026-11-21",
+          "approx": false,
+          "ko": "844호와 함께 그릴리~덴버 관광열차 견인",
+          "en": "Hauled a Greeley-Denver excursion with No. 844",
+          "src": [
+            17,
+            18
           ]
         }
       ],
@@ -5796,12 +5815,39 @@
         },
         {
           "n": 15,
+          "kind": "database",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "UtahRails.net, 「Union Pacific Steam Locomotives, 1915-1962」 16부",
+          "en": "UtahRails.net, \"Union Pacific Steam Locomotives, 1915-1962,\" part 16",
+          "url": "https://utahrails.net/up-steam-roster/up05-1915-1962-16.php"
+        },
+        {
+          "n": 16,
           "kind": "newspaper",
           "tier": "primary",
           "lang": "en",
           "ko": "스펙트럼 뉴스(버펄로), 「World's largest steam locomotive roars into Buffalo」, 2026년 6월 10일",
           "en": "Spectrum News (Buffalo), \"World's largest steam locomotive roars into Buffalo\", June 10, 2026",
           "url": "https://spectrumlocalnews.com/nys/buffalo/good-news/2026/06/10/worlds-largest-steam-locomotive-roars-into-buffalo--will-be-on-display-wednesday"
+        },
+        {
+          "n": 17,
+          "kind": "web",
+          "tier": "secondary",
+          "lang": "en",
+          "ko": "Railway Supply, 「Union Pacific’s Big Boy and No. 844 double-head Make-A-Wish run to Denver」, 2026년 11월 28일",
+          "en": "Railway Supply, \"Union Pacific’s Big Boy and No. 844 double-head Make-A-Wish run to Denver\", November 28, 2026",
+          "url": "https://www.railway.supply/union-pacifics-big-boy-and-no-844-double-head-make-a-wish-run-to-denver/"
+        },
+        {
+          "n": 18,
+          "kind": "official",
+          "tier": "primary",
+          "lang": "en",
+          "ko": "유니언 퍼시픽, 「Union Pacific’s Legendary Steam Locomotives Draw Thousands of Fans and Raise $150,000 for the Make-A-Wish Foundation」, 2026년 11월 24일",
+          "en": "Union Pacific, \"Union Pacific’s Legendary Steam Locomotives Draw Thousands of Fans and Raise $150,000 for the Make-A-Wish Foundation\", November 24, 2026",
+          "url": "https://www.up.com/news/heritage/steam-raises-make-a-wish-261124"
         }
       ],
       "furtherReading": [
@@ -6002,7 +6048,7 @@
         "src": [
           2,
           3,
-          6
+          8
         ]
       },
       "iconic": true,
@@ -6064,18 +6110,19 @@
           ]
         },
         {
-          "ko": "2019년 4014호와 함께 운행한 뒤로는 관광열차를 끌지 않았다.",
-          "en": "After running with No. 4014 in 2019 it made no more excursion runs.",
+          "ko": "2019년 4014호와 함께 운행한 뒤로 한동안 관광열차를 끌지 않았다.",
+          "en": "After running with No. 4014 in 2019 it made no excursion runs until 2026.",
           "src": [
-            1,
-            3
+            3,
+            6
           ]
         },
         {
-          "ko": "유니언 퍼시픽은 2026년 10월 운행 재개를 발표했다.",
-          "en": "In October 2026 Union Pacific announced its return to service.",
+          "ko": "2026년 11월 21일 다시 4014호와 함께 콜로라도주 그릴리에서 덴버까지 관광열차를 끌었다.",
+          "en": "On November 21, 2026, it ran with No. 4014 again, hauling an excursion from Greeley to Denver, Colorado.",
           "src": [
-            1
+            6,
+            7
           ]
         },
         {
@@ -6190,6 +6237,16 @@
           "src": [
             3
           ]
+        },
+        {
+          "date": "2026-11-21",
+          "approx": false,
+          "ko": "4014호와 함께 그릴리~덴버 관광열차 견인",
+          "en": "Hauled a Greeley-Denver excursion with No. 4014",
+          "src": [
+            7,
+            6
+          ]
         }
       ],
       "tags": [
@@ -6249,6 +6306,24 @@
           "kind": "official",
           "tier": "primary",
           "lang": "en",
+          "ko": "유니언 퍼시픽, 「Union Pacific’s Legendary Steam Locomotives Draw Thousands of Fans and Raise $150,000 for the Make-A-Wish Foundation」, 2026년 11월 24일",
+          "en": "Union Pacific, \"Union Pacific’s Legendary Steam Locomotives Draw Thousands of Fans and Raise $150,000 for the Make-A-Wish Foundation\", November 24, 2026",
+          "url": "https://www.up.com/news/heritage/steam-raises-make-a-wish-261124"
+        },
+        {
+          "n": 7,
+          "kind": "web",
+          "tier": "secondary",
+          "lang": "en",
+          "ko": "Railway Supply, 「Union Pacific’s Big Boy and No. 844 double-head Make-A-Wish run to Denver」, 2026년 11월 28일",
+          "en": "Railway Supply, \"Union Pacific’s Big Boy and No. 844 double-head Make-A-Wish run to Denver\", November 28, 2026",
+          "url": "https://www.railway.supply/union-pacifics-big-boy-and-no-844-double-head-make-a-wish-run-to-denver/"
+        },
+        {
+          "n": 8,
+          "kind": "official",
+          "tier": "primary",
+          "lang": "en",
           "ko": "유니언 퍼시픽, 「Steam Schedule」(2026년 10월 열람)",
           "en": "Union Pacific, \"Steam Schedule\" (viewed October 2026)",
           "url": "https://www.up.com/steamschedule"
@@ -6294,7 +6369,7 @@
       "classDesignationEn": "N&W Class J",
       "roadNumber": "611",
       "countryCode": "US",
-      "era": "golden",
+      "era": "twilight",
       "operators": [
         "Norfolk and Western Railway"
       ],
@@ -6302,7 +6377,7 @@
         "Roanoke Shops"
       ],
       "designer": null,
-      "builtFrom": 1941,
+      "builtFrom": 1950,
       "builtTo": 1950,
       "quantityBuilt": 14,
       "quantityNote": null,
@@ -6717,7 +6792,7 @@
       ],
       "designer": null,
       "builtFrom": 1941,
-      "builtTo": 1942,
+      "builtTo": 1941,
       "quantityBuilt": 28,
       "quantityNote": null,
       "withdrawnYear": 1957,
@@ -7799,8 +7874,16 @@
           ]
         },
         {
-          "ko": "1957년까지 모두 퇴역해 해체되었고 보존된 차량은 없다.",
-          "en": "All had been retired and scrapped by 1957, and none was preserved.",
+          "ko": "5434호와 5446호 등 몇 량은 1956년까지 남아 있었다.",
+          "en": "A handful, Nos. 5434 and 5446 among them, lasted into 1956.",
+          "src": [
+            6,
+            7
+          ]
+        },
+        {
+          "ko": "J-3a는 모두 해체되어 보존된 차량이 없다.",
+          "en": "All the J-3as were scrapped, and none was preserved.",
           "src": [
             1
           ]
@@ -7855,12 +7938,13 @@
           ]
         },
         {
-          "date": "1957",
-          "approx": true,
-          "ko": "전량 퇴역, 해체",
-          "en": "All retired and scrapped",
+          "date": "1956",
+          "approx": false,
+          "ko": "5446호 등 마지막까지 남은 차량 퇴역",
+          "en": "The last survivors, No. 5446 among them, retired",
           "src": [
-            1
+            7,
+            6
           ]
         }
       ],
@@ -7915,6 +7999,24 @@
           "ko": "위키백과(영어), 「Henry Dreyfuss」",
           "en": "Wikipedia, \"Henry Dreyfuss\"",
           "url": "https://en.wikipedia.org/wiki/Henry_Dreyfuss"
+        },
+        {
+          "n": 6,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "리처드 레너드, 「J-3a 4-6-4 5434」, railarchive.net",
+          "en": "Richard Leonard, \"J-3a 4-6-4 5434,\" railarchive.net",
+          "url": "https://www.railarchive.net/nyccollection/nyc5434_tdr.htm"
+        },
+        {
+          "n": 7,
+          "kind": "web",
+          "tier": "enthusiast",
+          "lang": "en",
+          "ko": "리처드 레너드, 「J-3a 4-6-4 5446」, railarchive.net",
+          "en": "Richard Leonard, \"J-3a 4-6-4 5446,\" railarchive.net",
+          "url": "https://railarchive.net/nyccollection/nyc5446_rdl.htm"
         }
       ],
       "furtherReading": [
@@ -8126,18 +8228,18 @@
       },
       "body": [
         {
+          "ko": "웨스트버지니아주 힌턴 동쪽, 앨러게이니산맥의 급구배 구간을 넘는 열차용으로 설계되었다.",
+          "en": "The class was designed for the heavy grades of the Allegheny Mountains east of Hinton, West Virginia.",
+          "src": [
+            3,
+            1
+          ]
+        },
+        {
           "ko": "라이마 기관차 공장이 1941년 12월 체서피크 앤드 오하이오 철도(C&O)용 1600~1609호 10량을 완성했다.",
           "en": "Lima Locomotive Works completed the initial ten for the Chesapeake and Ohio Railway (C&O), Nos. 1600-1609, in December 1941.",
           "src": [
             3
-          ]
-        },
-        {
-          "ko": "웨스트버지니아주 힌턴 동쪽, 앨러게이니산맥의 급구배 구간을 넘는 열차용으로 설계되었다.",
-          "en": "They were designed for the heavy grades of the Allegheny Mountains east of Hinton, West Virginia.",
-          "src": [
-            3,
-            1
           ]
         },
         {
@@ -8546,16 +8648,8 @@
       },
       "body": [
         {
-          "ko": "아메리칸 기관차 회사(ALCO)가 1935년 5월 시카고, 밀워키, 세인트폴 앤드 퍼시픽 철도에 2량을 넘기고 1936년과 1937년에 1량씩 더 만들었다.",
-          "en": "The American Locomotive Company (ALCO) delivered two to the Chicago, Milwaukee, St. Paul and Pacific Railroad in May 1935 and built one more in each of 1936 and 1937.",
-          "src": [
-            1,
-            2
-          ]
-        },
-        {
           "ko": "시카고와 트윈시티 사이 660 km(410 mi)를 6시간 30분에 달리는 주간 열차 '하이어워사'용이었다.",
-          "en": "They were built for the Hiawatha, a daytime train scheduled to cover the 660 km (410 mi) between Chicago and the Twin Cities in six and a half hours.",
+          "en": "The class was built for the Hiawatha, a daytime train scheduled to cover the 660 km (410 mi) between Chicago and the Twin Cities in six and a half hours.",
           "src": [
             1
           ]
@@ -8565,6 +8659,14 @@
           "en": "That schedule meant an average of 101.5 km/h (63.1 mph) start to stop.",
           "src": [
             1
+          ]
+        },
+        {
+          "ko": "아메리칸 기관차 회사(ALCO)가 1935년 5월 시카고, 밀워키, 세인트폴 앤드 퍼시픽 철도에 2량을 넘기고 1936년과 1937년에 1량씩 더 만들었다.",
+          "en": "The American Locomotive Company (ALCO) delivered two to the Chicago, Milwaukee, St. Paul and Pacific Railroad in May 1935 and built one more in each of 1936 and 1937.",
+          "src": [
+            1,
+            2
           ]
         },
         {
@@ -8790,7 +8892,7 @@
       "builtTo": 1927,
       "quantityBuilt": 14,
       "quantityNote": null,
-      "withdrawnYear": 1957,
+      "withdrawnYear": 1953,
       "wheel": {
         "whyte": "4-8-4",
         "uic": null,
@@ -11262,19 +11364,19 @@
       },
       "body": [
         {
-          "ko": "첫 차 52 001은 1942년 9월 12일에 공개되었다.",
-          "en": "The first engine, 52 001, was presented on September 12, 1942.",
-          "src": [
-            3,
-            4
-          ]
-        },
-        {
           "ko": "구리 부품을 강철로 바꾸고 봉 프레임 대신 판 프레임을 썼다.",
           "en": "Copper parts gave way to steel, and a plate frame replaced the bar frame.",
           "src": [
             1,
             3
+          ]
+        },
+        {
+          "ko": "첫 차 52 001은 1942년 9월 12일에 공개되었다.",
+          "en": "The first engine, 52 001, was presented on September 12, 1942.",
+          "src": [
+            3,
+            4
           ]
         },
         {
@@ -12046,9 +12148,9 @@
           "noteKo": "보존 차량 03 1015 기준. 서독과 동독에서 새로 단 보일러도 16 bar",
           "noteEn": "For preserved 03 1015; the new boilers fitted in West and East Germany also worked at 16 bar",
           "src": [
-            8,
+            9,
             1,
-            9
+            10
           ]
         },
         "waterL": {
@@ -12066,7 +12168,7 @@
           "src": [
             2,
             3,
-            8,
+            9,
             1
           ]
         },
@@ -12098,10 +12200,10 @@
         "lon": 11.986,
         "query": "Volkmannstraße 39, Halle (Saale)",
         "src": [
-          4,
+          5,
           1,
-          7,
-          11
+          8,
+          12
         ]
       },
       "iconic": false,
@@ -12148,10 +12250,11 @@
           ]
         },
         {
-          "ko": "서독 독일연방철도(DB)는 1965년 11월~1966년 9월에 모두 퇴역시켰지만 동독 독일국영철도(DR)는 1970년대 말까지 급행열차에 썼다.",
-          "en": "The Deutsche Bundesbahn (DB) withdrew all of its engines between November 1965 and September 1966, but the East German Deutsche Reichsbahn (DR) used its own on express trains until the late 1970s.",
+          "ko": "서독 독일연방철도(DB)는 1965년 11월~1966년 9월에 모두 퇴역시켰지만 동독 독일국영철도(DR)는 1980년 5월까지 급행열차에 썼다.",
+          "en": "The West German Deutsche Bundesbahn (DB) withdrew all of its 03.10s between November 1965 and September 1966, but the East German Deutsche Reichsbahn (DR) used its own on express trains until May 1980.",
           "src": [
-            1
+            1,
+            4
           ]
         },
         {
@@ -12160,16 +12263,16 @@
           "src": [
             1,
             3,
-            4,
             5,
-            6
+            6,
+            7
           ]
         },
         {
           "ko": "03 1010은 2019년 7월 1일 검사 기한이 끝나 운행을 멈췄다.",
           "en": "03 1010 stopped running when its certificates expired on July 1, 2019.",
           "src": [
-            4,
+            5,
             1
           ]
         },
@@ -12177,8 +12280,8 @@
           "ko": "2026년 4월 다시 문을 연 할레 DB 박물관에 전시되어 있다.",
           "en": "It is shown at the DB Museum in Halle, which reopened in April 2026.",
           "src": [
-            4,
-            7
+            5,
+            8
           ]
         }
       ],
@@ -12198,7 +12301,7 @@
           "ko": "03 1010, 헤니히스도르프의 보르지히 공장에서 인도",
           "en": "03 1010 delivered by Borsig of Hennigsdorf",
           "src": [
-            4
+            5
           ]
         },
         {
@@ -12207,7 +12310,7 @@
           "ko": "03 1090, 크라우스마파이에서 인도되어 린츠 기관구 배치",
           "en": "03 1090 delivered by Krauss-Maffei and allocated to Linz depot",
           "src": [
-            5
+            6
           ]
         },
         {
@@ -12235,6 +12338,16 @@
           "ko": "03 1090, 운행 중단",
           "en": "03 1090 taken out of use",
           "src": [
+            6
+          ]
+        },
+        {
+          "date": "1980-05-31",
+          "approx": false,
+          "ko": "03 1010(당시 번호 03 0010), 베를린에서 슈트랄준트까지 03.10형의 마지막 정기 급행열차 견인",
+          "en": "03 1010, then numbered 03 0010, hauled the last scheduled Class 03.10 express, from Berlin to Stralsund",
+          "src": [
+            4,
             5
           ]
         },
@@ -12244,7 +12357,7 @@
           "ko": "03 1090, 메클렌부르크포어포메른주 문화재로 지정",
           "en": "03 1090 placed under monument protection by Mecklenburg-Vorpommern",
           "src": [
-            5
+            6
           ]
         },
         {
@@ -12253,7 +12366,7 @@
           "ko": "03 1090, 슈트랄준트에서 슈베린으로 이동",
           "en": "03 1090 moved from Stralsund to Schwerin",
           "src": [
-            5
+            6
           ]
         },
         {
@@ -12262,7 +12375,7 @@
           "ko": "03 1010, 전면 정비를 마치고 할레로 복귀",
           "en": "03 1010 returned to Halle after its general overhaul",
           "src": [
-            4
+            5
           ]
         },
         {
@@ -12271,7 +12384,7 @@
           "ko": "03 1010, 검사 기한 만료로 운행 종료",
           "en": "03 1010 out of service as its certificates expired",
           "src": [
-            4,
+            5,
             1
           ]
         },
@@ -12281,8 +12394,8 @@
           "ko": "DB 박물관 할레 분관 폐쇄, 차량 보관소로 전환",
           "en": "DB Museum branch in Halle closed and turned into a depot",
           "src": [
-            4,
-            10
+            5,
+            11
           ]
         },
         {
@@ -12291,8 +12404,8 @@
           "ko": "할레 DB 박물관 재개관",
           "en": "DB Museum Halle reopened",
           "src": [
-            7,
-            4
+            8,
+            5
           ]
         }
       ],
@@ -12332,6 +12445,15 @@
         },
         {
           "n": 4,
+          "kind": "web",
+          "tier": "secondary",
+          "lang": "de",
+          "ko": "귀촐트(Gützold), 03 0010-3 모형 설명서 「Modell der 03 0010-3 Öl」, 1쪽 「Das Vorbild」",
+          "en": "Gützold, leaflet for the model of 03 0010-3 (\"Modell der 03 0010-3 Öl\"), p. 1, \"Das Vorbild\"",
+          "url": "https://guetzold.de/dl/3105909x_BED_-_03_0010-3.pdf"
+        },
+        {
+          "n": 5,
           "kind": "database",
           "tier": "enthusiast",
           "lang": "de",
@@ -12340,7 +12462,7 @@
           "url": "https://www.eisenbahn-museumsfahrzeuge.de/index.php/deutschland/staatsbahnfahrzeuge/dampflokomotiven/baureihe-0310/03-1010"
         },
         {
-          "n": 5,
+          "n": 6,
           "kind": "database",
           "tier": "enthusiast",
           "lang": "de",
@@ -12349,7 +12471,7 @@
           "url": "https://www.eisenbahn-museumsfahrzeuge.de/index.php/deutschland/staatsbahnfahrzeuge/dampflokomotiven/baureihe-0310/03-1090"
         },
         {
-          "n": 6,
+          "n": 7,
           "kind": "museum",
           "tier": "primary",
           "lang": "pl",
@@ -12358,7 +12480,7 @@
           "url": "https://stacjamuzeum.pl/wp-content/uploads/2023/11/3.4_Peron-3_1.1.pdf"
         },
         {
-          "n": 7,
+          "n": 8,
           "kind": "official",
           "tier": "primary",
           "lang": "de",
@@ -12367,7 +12489,7 @@
           "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-leipzig-de/aktuell/presseinformationen/DB-Museum-Halle-Saale-Wiedereroeffnung-am-18-April-2026-13799016"
         },
         {
-          "n": 8,
+          "n": 9,
           "kind": "museum",
           "tier": "primary",
           "lang": "pl",
@@ -12376,7 +12498,7 @@
           "url": "https://stacjamuzeum.pl/tabor/lokomotywa-parowa-pm3-5-2/"
         },
         {
-          "n": 9,
+          "n": 10,
           "kind": "web",
           "tier": "enthusiast",
           "lang": "de",
@@ -12385,7 +12507,7 @@
           "url": "https://www.bw-nms.de/2005/04/24/2005-leihweise-im-bw-neumnster-03-1010/"
         },
         {
-          "n": 10,
+          "n": 11,
           "kind": "official",
           "tier": "primary",
           "lang": "de",
@@ -12394,7 +12516,7 @@
           "url": "https://www.deutschebahn.com/de/presse/presse-regional/pr-leipzig-de/aktuell/presseinformationen/DB-Museum-Standort-Halle-Saale-wird-ab-2026-zum-Depot-13567672"
         },
         {
-          "n": 11,
+          "n": 12,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -12615,22 +12737,6 @@
       },
       "body": [
         {
-          "ko": "1926년에 첫 10량을 2기통인 43형과 함께 도입했다.",
-          "en": "The first ten were acquired in 1926 alongside the two-cylinder Class 43.",
-          "src": [
-            2,
-            3
-          ]
-        },
-        {
-          "ko": "1932~1933년 헨셸의 시험 기관차 2량을 빼면 1937년에야 다시 도입했다.",
-          "en": "Apart from two Henschel trial engines of 1932-1933, no more were procured until 1937.",
-          "src": [
-            2,
-            3
-          ]
-        },
-        {
           "ko": "실린더 3개가 동륜 5축을 움직였다.",
           "en": "Three cylinders drove five coupled axles.",
           "src": [
@@ -12642,6 +12748,22 @@
           "en": "Railwaymen called the class \"Jumbo\" for its pulling power.",
           "src": [
             1,
+            2,
+            3
+          ]
+        },
+        {
+          "ko": "1926년에 첫 10량을 2기통인 43형과 함께 도입했다.",
+          "en": "The first ten were acquired in 1926 alongside the two-cylinder Class 43.",
+          "src": [
+            2,
+            3
+          ]
+        },
+        {
+          "ko": "1932~1933년 헨셸의 시험 기관차 2량을 빼면 1937년에야 다시 도입했다.",
+          "en": "Apart from two Henschel trial engines of 1932-1933, no more were procured until 1937.",
+          "src": [
             2,
             3
           ]
@@ -15387,7 +15509,7 @@
       "livery": "sncf-black",
       "shape": "classic",
       "serviceType": "freight",
-      "status": "operable",
+      "status": "operational",
       "survivors": 8,
       "specs": {
         "lengthMm": 11750,
@@ -15416,7 +15538,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            7
+            9
           ]
         },
         "driverDiameterMm": {
@@ -15495,7 +15617,7 @@
         "src": [
           3,
           4,
-          9
+          11
         ]
       },
       "iconic": false,
@@ -15585,6 +15707,14 @@
             5,
             6
           ]
+        },
+        {
+          "ko": "140 C 27은 2026년 9월과 10월에도 클레르몽페랑에서 출발하는 관광열차를 끌었다.",
+          "en": "In September and October 2026 No. 140 C 27 hauled excursions out of Clermont-Ferrand.",
+          "src": [
+            7,
+            8
+          ]
         }
       ],
       "history": [
@@ -15669,7 +15799,7 @@
           "ko": "140 C 27, 역사기념물 지정",
           "en": "No. 140 C 27 classified as a historic monument",
           "src": [
-            8
+            10
           ]
         },
         {
@@ -15678,7 +15808,7 @@
           "ko": "140 C 231, 역사기념물 지정",
           "en": "No. 140 C 231 classified as a historic monument",
           "src": [
-            7
+            9
           ]
         },
         {
@@ -15697,6 +15827,15 @@
           "en": "No. 140 C 27 back on the SNCF network",
           "src": [
             6
+          ]
+        },
+        {
+          "date": "2026-09-20",
+          "approx": false,
+          "ko": "140 C 27, 클레르몽페랑~뮈라 관광열차 견인",
+          "en": "No. 140 C 27 hauled an excursion from Clermont-Ferrand to Murat",
+          "src": [
+            7
           ]
         }
       ],
@@ -15763,6 +15902,24 @@
         },
         {
           "n": 7,
+          "kind": "web",
+          "tier": "secondary",
+          "lang": "fr",
+          "ko": "La boutique du Cabri, 「Le « Train des Cornets de Murat » avec la 140 C 27」, 2026년 11월 3일",
+          "en": "La boutique du Cabri, \"Le « Train des Cornets de Murat » avec la 140 C 27\", November 3, 2026",
+          "url": "https://laboutiqueducabri.fr/le-train-des-cornets-de-murat-avec-la-140-c-27/"
+        },
+        {
+          "n": 8,
+          "kind": "web",
+          "tier": "secondary",
+          "lang": "fr",
+          "ko": "La boutique du Cabri, 「La 140 C 27 sur la ligne des Causses」, 2026년 10월 12일",
+          "en": "La boutique du Cabri, \"La 140 C 27 sur la ligne des Causses\", October 12, 2026",
+          "url": "https://laboutiqueducabri.fr/la-140-c-27-sur-la-ligne-des-causses/"
+        },
+        {
+          "n": 9,
           "kind": "official",
           "tier": "primary",
           "lang": "fr",
@@ -15771,7 +15928,7 @@
           "url": "https://pop.culture.gouv.fr/notice/palissy/PM77002220"
         },
         {
-          "n": 8,
+          "n": 10,
           "kind": "official",
           "tier": "primary",
           "lang": "fr",
@@ -15780,7 +15937,7 @@
           "url": "https://pop.culture.gouv.fr/notice/palissy/PM30000546"
         },
         {
-          "n": 9,
+          "n": 11,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -16310,7 +16467,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            5
+            7
           ]
         },
         "driverDiameterMm": {
@@ -16318,7 +16475,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            5,
+            7,
             12
           ]
         },
@@ -16327,7 +16484,7 @@
           "noteKo": "원형. 경축중형은 500 × 660 mm",
           "noteEn": "Original type; light-axle-load rebuilds 500 × 660 mm",
           "src": [
-            5,
+            7,
             12
           ]
         },
@@ -16336,7 +16493,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            5
+            7
           ]
         },
         "boilerPressureBar": {
@@ -16344,7 +16501,7 @@
           "noteKo": null,
           "noteEn": null,
           "src": [
-            5,
+            7,
             12
           ]
         },
@@ -16354,7 +16511,7 @@
           "noteEn": "Type 10-22 tender",
           "src": [
             12,
-            5
+            7
           ]
         },
         "recordSpeedKmh": {
@@ -16362,8 +16519,8 @@
           "noteKo": "1954년 12월 15일 C62 17, 기소강 철교 시험",
           "noteEn": "C62 17, Kisogawa Bridge test, December 15, 1954",
           "src": [
-            7,
-            6
+            6,
+            5
           ]
         },
         "tractiveEffortKn": {
@@ -16371,7 +16528,7 @@
           "noteKo": "실린더 견인력",
           "noteEn": "Cylinder tractive effort",
           "src": [
-            5,
+            7,
             13
           ]
         },
@@ -16380,7 +16537,7 @@
           "noteKo": "동륜주 출력(연소율 600 kg/m²h)",
           "noteEn": "At the driving wheel rims, firing rate 600 kg/m² per hour",
           "src": [
-            5
+            7
           ]
         },
         "weightT": {
@@ -16388,7 +16545,7 @@
           "noteKo": "운전 정비 중량. 기관차 88.83 t, 탄수차 56.34 t",
           "noteEn": "Working order: engine 88.83 t, tender 56.34 t",
           "src": [
-            5,
+            7,
             12
           ]
         },
@@ -16430,25 +16587,25 @@
       },
       "body": [
         {
-          "ko": "1948~1949년에 히타치 제작소가 21량, 가와사키 차량이 15량, 기샤세이조가 13량, 모두 49량을 만들었다.",
-          "en": "Hitachi built 21, Kawasaki Sharyo 15 and Kisha Seizo 13 in 1948-1949, a total of 49.",
+          "ko": "도카이도 본선과 산요 본선에서 특급 '쓰바메'와 '하토' 등을 끌었다.",
+          "en": "C62s hauled limited expresses such as the Tsubame and Hato on the Tokaido and Sanyo main lines.",
           "src": [
-            1,
-            5
+            5,
+            6
           ]
         },
         {
           "ko": "전후 화물 수요가 줄어 남아돌던 D52형을 개조하는 명목으로 만들었다.",
           "en": "They were nominally rebuilt from Class D52 freight engines, which had become surplus when postwar freight traffic fell.",
           "src": [
-            5
+            7
           ]
         },
         {
-          "ko": "도카이도 본선과 산요 본선에서 특급 '쓰바메'와 '하토' 등을 끌었다.",
-          "en": "They hauled limited expresses such as the Tsubame and Hato on the Tokaido and Sanyo main lines.",
+          "ko": "1948~1949년에 히타치 제작소가 21량, 가와사키 차량이 15량, 기샤세이조가 13량, 모두 49량을 만들었다.",
+          "en": "Hitachi built 21, Kawasaki Sharyo 15 and Kisha Seizo 13 in 1948-1949, a total of 49.",
           "src": [
-            6,
+            1,
             7
           ]
         },
@@ -16456,7 +16613,7 @@
           "ko": "1954년 12월 15일 고속 주행이 철교에 주는 영향을 조사하던 시험에서 C62 17이 도카이도 본선 기소강 철교 위를 시속 129 km로 달렸다.",
           "en": "On December 15, 1954, in a test of the effect of high-speed running on bridges, C62 17 reached 129 km/h on the Kisogawa Bridge of the Tokaido Main Line.",
           "src": [
-            7,
+            6,
             8
           ]
         },
@@ -16464,7 +16621,7 @@
           "ko": "리니어 철도관은 이를 협궤 증기기관차의 세계 최고 속도 기록으로 소개한다.",
           "en": "The SCMaglev and Railway Park presents this as the world speed record for a narrow-gauge steam locomotive.",
           "src": [
-            6,
+            5,
             9
           ]
         },
@@ -16474,7 +16631,7 @@
           "src": [
             1,
             10,
-            5
+            7
           ]
         },
         {
@@ -16484,7 +16641,7 @@
             2,
             3,
             11,
-            6
+            5
           ]
         }
       ],
@@ -16495,7 +16652,7 @@
           "ko": "C62 1, 히타치 제작소 가사도 공장에서 준공",
           "en": "C62 1 completed at Hitachi's Kasado Works",
           "src": [
-            5,
+            7,
             2
           ]
         },
@@ -16505,7 +16662,7 @@
           "ko": "C62 2 제연판에 스테인리스 제비 표지 부착",
           "en": "Stainless swallow emblems fitted to the smoke deflectors of C62 2",
           "src": [
-            5
+            7
           ]
         },
         {
@@ -16514,9 +16671,9 @@
           "ko": "C62 17, 기소강 철교에서 시속 129 km 기록",
           "en": "C62 17 reached 129 km/h on the Kisogawa Bridge",
           "src": [
-            7,
+            6,
             8,
-            5
+            7
           ]
         },
         {
@@ -16525,8 +16682,8 @@
           "ko": "C62 26 퇴역, 오사카 교통과학관에 보존",
           "en": "C62 26 retired and preserved at the Transport Science Hall in Osaka",
           "src": [
-            7,
-            5
+            6,
+            7
           ]
         },
         {
@@ -16535,7 +16692,7 @@
           "ko": "급행 '니세코'의 마지막 3중련 운행(C62 2, 3, 16)",
           "en": "Last triple-headed run of the Niseko express, hauled by C62 2, 3 and 16",
           "src": [
-            5
+            7
           ]
         },
         {
@@ -16544,7 +16701,16 @@
           "ko": "C62 2, 교토의 우메코지 기관구로 이동",
           "en": "C62 2 transferred to Umekoji depot in Kyoto",
           "src": [
-            5
+            7
+          ]
+        },
+        {
+          "date": "1973-10-01",
+          "approx": false,
+          "ko": "C62 3, 오샤만베~오타루 구간의 증기 견인이 끝나 운행 중단",
+          "en": "C62 3 laid up as steam working ended between Oshamambe and Otaru",
+          "src": [
+            7
           ]
         },
         {
@@ -16553,7 +16719,7 @@
           "ko": "C62 3 제적",
           "en": "C62 3 struck off the register",
           "src": [
-            5
+            7
           ]
         },
         {
@@ -16562,7 +16728,7 @@
           "ko": "C62 26, 교토 철도박물관 개관에 맞춰 이전",
           "en": "C62 26 moved to the new Kyoto Railway Museum",
           "src": [
-            7
+            6
           ]
         },
         {
@@ -16573,7 +16739,7 @@
           "src": [
             14,
             15,
-            5
+            7
           ]
         }
       ],
@@ -16622,15 +16788,6 @@
         },
         {
           "n": 5,
-          "kind": "encyclopedia",
-          "tier": "encyclopedia",
-          "lang": "ja",
-          "ko": "위키백과(일본어), 「国鉄C62形蒸気機関車」",
-          "en": "Wikipedia (Japanese), \"JNR Class C62 steam locomotive\"",
-          "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84C62%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
-        },
-        {
-          "n": 6,
           "kind": "museum",
           "tier": "primary",
           "lang": "ja",
@@ -16639,13 +16796,22 @@
           "url": "https://museum.jr-central.co.jp/rolling-stock/"
         },
         {
-          "n": 7,
+          "n": 6,
           "kind": "official",
           "tier": "primary",
           "lang": "ja",
           "ko": "JR 서일본, 등록 철도문화재 「C62形蒸気機関車26号」",
           "en": "JR West, registered railway cultural property \"C62 steam locomotive No. 26\"",
           "url": "https://www.westjr.co.jp/railway-cultural-property/pages/00017.html"
+        },
+        {
+          "n": 7,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ja",
+          "ko": "위키백과(일본어), 「国鉄C62形蒸気機関車」",
+          "en": "Wikipedia (Japanese), \"JNR Class C62 steam locomotive\"",
+          "url": "https://ja.wikipedia.org/wiki/%E5%9B%BD%E9%89%84C62%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A"
         },
         {
           "n": 8,
@@ -16945,18 +17111,18 @@
       },
       "body": [
         {
-          "ko": "국유철도 공장 8곳과 가와사키 차량, 기샤세이조, 히타치 제작소, 닛폰샤료, 미쓰비시 중공업이 만들었다.",
-          "en": "They were built by eight government railway works and by Kawasaki Sharyo, Kisha Seizo, Hitachi, Nippon Sharyo and Mitsubishi Heavy Industries.",
-          "src": [
-            4,
-            5
-          ]
-        },
-        {
-          "ko": "디젤기관차와 전기기관차를 포함해도 일본에서 한 형식으로 이보다 많이 만든 기관차는 없다.",
+          "ko": "디젤기관차와 전기기관차를 포함해도 일본에서 D51형보다 많이 만든 기관차 형식은 없다.",
           "en": "No other single Japanese locomotive class, diesel and electric included, was built in greater numbers.",
           "src": [
             4
+          ]
+        },
+        {
+          "ko": "국유철도 공장 8곳과 가와사키 차량, 기샤세이조, 히타치 제작소, 닛폰샤료, 미쓰비시 중공업이 만들었다.",
+          "en": "The class was built by eight government railway works and by Kawasaki Sharyo, Kisha Seizo, Hitachi, Nippon Sharyo and Mitsubishi Heavy Industries.",
+          "src": [
+            4,
+            5
           ]
         },
         {
@@ -17426,18 +17592,18 @@
       },
       "body": [
         {
-          "ko": "미쓰비시 중공업이 106량, 가와사키 차량이 60량, 히타치 제작소가 30량, 기샤세이조가 5량을 만들었다.",
-          "en": "Mitsubishi Heavy Industries built 106, Kawasaki Sharyo 60, Hitachi 30 and Kisha Seizo 5.",
-          "src": [
-            2
-          ]
-        },
-        {
           "ko": "길이에 비해 보일러가 가늘어 보이는 모습에서 '귀부인'이라는 애칭이 붙었다.",
           "en": "Its boiler looks slim for its length, which earned it the nickname Kifujin, \"the lady.\"",
           "src": [
             2,
             3
+          ]
+        },
+        {
+          "ko": "미쓰비시 중공업이 106량, 가와사키 차량이 60량, 히타치 제작소가 30량, 기샤세이조가 5량을 만들었다.",
+          "en": "Mitsubishi Heavy Industries built 106, Kawasaki Sharyo 60, Hitachi 30 and Kisha Seizo 5.",
+          "src": [
+            2
           ]
         },
         {
@@ -17875,18 +18041,18 @@
       },
       "body": [
         {
-          "ko": "닛폰샤료가 180량, 가와사키 차량이 88량, 기샤세이조가 60량, 히타치 제작소가 53량을 만들었다.",
-          "en": "Nippon Sharyo built 180, Kawasaki Sharyo 88, Kisha Seizo 60 and Hitachi 53.",
-          "src": [
-            2
-          ]
-        },
-        {
           "ko": "C10형을 고쳐 키운 형식으로, 낡고 종류가 제각각인 지선과 구간 열차용 기관차를 대신하려고 만들었다.",
           "en": "An improved and enlarged C10, it was built to replace a mixed fleet of aging branch-line and local-service engines.",
           "src": [
             2,
             3
+          ]
+        },
+        {
+          "ko": "닛폰샤료가 180량, 가와사키 차량이 88량, 기샤세이조가 60량, 히타치 제작소가 53량을 만들었다.",
+          "en": "Nippon Sharyo built 180, Kawasaki Sharyo 88, Kisha Seizo 60 and Hitachi 53.",
+          "src": [
+            2
           ]
         },
         {
@@ -18356,6 +18522,13 @@
       },
       "body": [
         {
+          "ko": "증기기관차 국산화 기술을 확립하려고 도입해 여객과 화물에 두루 썼다.",
+          "en": "It was introduced to establish the technology for building steam locomotives in Japan and was used on both passenger and freight trains.",
+          "src": [
+            4
+          ]
+        },
+        {
           "ko": "철도원과 철도성이 도입한 672량 가운데 절반이 넘는 384량은 기샤세이조가 만들었다.",
           "en": "The government railways took 672, of which Kisha Seizo built 384, more than half.",
           "src": [
@@ -18369,13 +18542,6 @@
           "src": [
             4,
             5
-          ]
-        },
-        {
-          "ko": "증기기관차 국산화 기술을 확립하려고 도입해 여객과 화물에 두루 썼다.",
-          "en": "It was introduced to establish the technology for building steam locomotives in Japan and was used on both passenger and freight trains.",
-          "src": [
-            4
           ]
         },
         {
@@ -18813,19 +18979,19 @@
       },
       "body": [
         {
+          "ko": "'큐로쿠', '쿤로쿠', '야마오야지'라는 애칭으로 불리며 시코쿠를 뺀 일본 전역에서 오래 쓰였다.",
+          "en": "Known as Kyuroku, Kunroku or Yama-oyaji, it served for many years across Japan except Shikoku.",
+          "src": [
+            4
+          ]
+        },
+        {
           "ko": "가와사키 조선소가 686량, 기샤세이조가 69량, 철도원 고쿠라 공장이 15량을 만들었다.",
           "en": "Kawasaki Dockyard built 686, Kisha Seizo 69 and the Railway Agency's Kokura Works 15.",
           "src": [
             4,
             5,
             6
-          ]
-        },
-        {
-          "ko": "'큐로쿠', '쿤로쿠', '야마오야지'라는 애칭으로 불리며 시코쿠를 뺀 일본 전역에서 오래 쓰였다.",
-          "en": "Known as Kyuroku, Kunroku or Yama-oyaji, it served for many years across Japan except Shikoku.",
-          "src": [
-            4
           ]
         },
         {
@@ -19193,6 +19359,13 @@
       },
       "body": [
         {
+          "ko": "8620형의 속도와 9600형의 견인력을 함께 갖춘, 두 형식의 후계기로 설계했다.",
+          "en": "It was designed to succeed both Class 8620 and Class 9600, combining the speed of the former with the pulling power of the latter.",
+          "src": [
+            2
+          ]
+        },
+        {
           "ko": "기샤세이조가 219량, 가와사키 차량이 194량을 만들었다.",
           "en": "Kisha Seizo built 219 and Kawasaki Sharyo 194.",
           "src": [
@@ -19205,13 +19378,6 @@
           "src": [
             2,
             3
-          ]
-        },
-        {
-          "ko": "8620형의 속도와 9600형의 견인력을 함께 갖춘, 두 형식의 후계기로 설계했다.",
-          "en": "It was designed to succeed both Class 8620 and Class 9600, combining the speed of the former with the pulling power of the latter.",
-          "src": [
-            2
           ]
         },
         {
@@ -21557,17 +21723,17 @@
       },
       "body": [
         {
-          "ko": "일제강점기에 나키하형이던 형식명은 해방 뒤 혀기8형으로 바뀌었다.",
-          "en": "Its colonial-era designation was Nakiha; after liberation it was renamed Hyeogi8.",
+          "ko": "한반도 북부의 백무선에 쓰려고 1934~1945년 히타치 제작소 가사도 공장, 닛폰샤료, 조선총독부 철도국 경성공장에서 28량 안팎을 만들었다.",
+          "en": "Built for the Baengmu Line in northern Korea, about 28 were produced from 1934 to 1945 by Hitachi's Kasado Works, Nippon Sharyo and the Chosen Government Railway's Gyeongseong Works.",
           "src": [
-            3,
             1
           ]
         },
         {
-          "ko": "북부의 백무선에 쓰려고 1934~1945년 히타치 제작소 가사도 공장, 닛폰샤료, 조선총독부 철도국 경성공장에서 28량 안팎을 만들었다.",
-          "en": "Built for the Baengmu Line in the north, about 28 were produced from 1934 to 1945 by Hitachi's Kasado Works, Nippon Sharyo and the Chosen Government Railway's Gyeongseong Works.",
+          "ko": "일제강점기에 나키하형이던 형식명은 해방 뒤 혀기8형으로 바뀌었다.",
+          "en": "Called Nakiha in the colonial era, the class was renamed Hyeogi8 after liberation.",
           "src": [
+            3,
             1
           ]
         },
@@ -22446,7 +22612,7 @@
       "livery": "cr-black",
       "shape": "headlamp",
       "serviceType": "freight",
-      "status": "operable",
+      "status": "operational",
       "survivors": 31,
       "specs": {
         "lengthMm": 23370,
@@ -22646,10 +22812,11 @@
           ]
         },
         {
-          "ko": "2023년 10월 운행을 재개했다.",
-          "en": "It returned to service in October 2023.",
+          "ko": "2023년 10월 운행을 재개한 뒤 2025년 가을에도 토요일 관광열차에 편성되었다.",
+          "en": "It returned to service in October 2023 and was still scheduled for Saturday excursions in the fall of 2025.",
           "src": [
-            7
+            7,
+            8
           ]
         },
         {
@@ -23998,6 +24165,20 @@
       },
       "body": [
         {
+          "ko": "광저우-한커우 철도와 난징-상하이 철도용으로 설계했다.",
+          "en": "It was designed for the Canton-Hankow and Nanking-Shanghai railways.",
+          "src": [
+            2
+          ]
+        },
+        {
+          "ko": "기계식 급탄기와 12륜 탄수차를 갖췄다.",
+          "en": "It had a mechanical stoker and a 12-wheeled tender.",
+          "src": [
+            1
+          ]
+        },
+        {
           "ko": "영국 뉴턴르윌로스의 벌컨 파운드리가 1935~1936년에 24량을 만들었다.",
           "en": "Vulcan Foundry of Newton-le-Willows, England, built 24 in 1935-1936.",
           "src": [
@@ -24015,23 +24196,9 @@
         },
         {
           "ko": "제작비는 캔틀리가 영국 측 이사로 있던 의화단 배상금 기금에서 나왔다.",
-          "en": "They were paid for by the Boxer Indemnity Fund, of which Cantlie was a trustee in Britain.",
+          "en": "The engines were paid for by the Boxer Indemnity Fund, of which Cantlie was a trustee in Britain.",
           "src": [
             2
-          ]
-        },
-        {
-          "ko": "광저우-한커우 철도와 난징-상하이 철도용으로 설계했다.",
-          "en": "It was designed for the Canton-Hankow and Nanking-Shanghai railways.",
-          "src": [
-            2
-          ]
-        },
-        {
-          "ko": "기계식 급탄기와 12륜 탄수차를 갖췄다.",
-          "en": "It had a mechanical stoker and a 12-wheeled tender.",
-          "src": [
-            1
           ]
         },
         {
@@ -25993,7 +26160,7 @@
         "ko": "137량(신조 50량, 25형 개조 87량)",
         "en": "137 (50 new, 87 rebuilt from Class 25)",
         "src": [
-          3,
+          6,
           2,
           4
         ]
@@ -26145,7 +26312,7 @@
         "query": "Kimberley railway station",
         "src": [
           2,
-          6
+          7
         ]
       },
       "iconic": false,
@@ -26166,11 +26333,10 @@
           ]
         },
         {
-          "ko": "일반식 50량 가운데 39량은 헨셸이, 11량은 노스브리티시가 1953~1955년에 만들었다.",
-          "en": "Of the 50 conventional engines, Henschel built 39 and North British 11, between 1953 and 1955.",
+          "ko": "일반식 50량은 헨셸이 39량, 노스브리티시가 11량을 만들어 1954년 2월까지 모두 인도했다.",
+          "en": "Of the 50 conventional engines, Henschel built 39 and North British 11, and all had been delivered by February 1954.",
           "src": [
             2,
-            1,
             3
           ]
         },
@@ -26201,7 +26367,7 @@
           "ko": "3405호는 1991년 영국 버킹엄셔 철도센터로, 3432호와 3508호는 1996년 뉴질랜드로 건너갔다.",
           "en": "No. 3405 went to the Buckinghamshire Railway Centre in England in 1991, and Nos. 3432 and 3508 to New Zealand in 1996.",
           "src": [
-            3,
+            6,
             2
           ]
         },
@@ -26210,7 +26376,7 @@
           "en": "Among the survivors, Nos. 3482 and 3437 at the Kimberley locomotive depot passed boiler tests in 2023 and 2024 and were listed as operational.",
           "src": [
             2,
-            6
+            7
           ]
         }
       ],
@@ -26231,7 +26397,7 @@
           "en": "Deliveries began",
           "src": [
             2,
-            3
+            6
           ]
         },
         {
@@ -26269,7 +26435,7 @@
           "ko": "3405호, 영국 사우샘프턴항 도착",
           "en": "No. 3405 landed at Southampton Docks, England",
           "src": [
-            3
+            6
           ]
         },
         {
@@ -26296,7 +26462,7 @@
           "ko": "3437호, 킴벌리~블룸폰테인 구간에서 시멘트 화물열차 견인",
           "en": "No. 3437 hauled a cement train from Kimberley to Bloemfontein",
           "src": [
-            6
+            7
           ]
         },
         {
@@ -26336,12 +26502,12 @@
         },
         {
           "n": 3,
-          "kind": "museum",
+          "kind": "journal",
           "tier": "primary",
           "lang": "en",
-          "ko": "버킹엄셔 철도센터 소장 차량 목록, 「25NC No. 3405」",
-          "en": "Buckinghamshire Railway Centre stock book, \"25NC No. 3405\"",
-          "url": "https://www.brc-stockbook.co.uk/25nc.htm"
+          "ko": "The Railway Gazette, 1954년 2월 26일 자(제100권 9호), 「Condensing Locomotives for South Africa」, 237쪽 이하",
+          "en": "The Railway Gazette, February 26, 1954 (vol. 100, no. 9), \"Condensing Locomotives for South Africa\", p. 237 ff.",
+          "url": "https://archive.org/details/sim_railway-gazette-international_1954-02-26_100_9"
         },
         {
           "n": 4,
@@ -26363,6 +26529,15 @@
         },
         {
           "n": 6,
+          "kind": "museum",
+          "tier": "primary",
+          "lang": "en",
+          "ko": "버킹엄셔 철도센터 소장 차량 목록, 「25NC No. 3405」",
+          "en": "Buckinghamshire Railway Centre stock book, \"25NC No. 3405\"",
+          "url": "https://www.brc-stockbook.co.uk/mainlinesteam/25nc.htm"
+        },
+        {
+          "n": 7,
           "kind": "newspaper",
           "tier": "secondary",
           "lang": "en",
@@ -26891,8 +27066,16 @@
       },
       "body": [
         {
-          "ko": "남아프리카 철도가 나탈 간선의 더반~케이토리지 구간용으로 베이어 피콕에 주문했다.",
-          "en": "South African Railways ordered it from Beyer, Peacock for the Durban-Cato Ridge section of the Natal main line.",
+          "ko": "4기통 가라트식으로, 견인력은 남아프리카 철도 14형의 두 배였다.",
+          "en": "A four-cylinder Garratt, it had twice the tractive effort of South African Railways' Class 14.",
+          "src": [
+            2,
+            1
+          ]
+        },
+        {
+          "ko": "이 철도가 나탈 간선의 더반~케이토리지 구간용으로 베이어 피콕에 주문했다.",
+          "en": "The railway ordered it from Beyer, Peacock for the Durban-Cato Ridge section of the Natal main line.",
           "src": [
             1,
             2
@@ -26909,14 +27092,6 @@
         {
           "ko": "시험 뒤 6량(2352~2357호)을 더 주문해 1930년에 투입했다.",
           "en": "Six more, Nos. 2352-2357, were ordered after trials and entered service in 1930.",
-          "src": [
-            2,
-            1
-          ]
-        },
-        {
-          "ko": "4기통 가라트식으로, 견인력은 14형 기관차의 두 배였다.",
-          "en": "A four-cylinder Garratt, it had twice the tractive effort of a Class 14.",
           "src": [
             2,
             1
@@ -27544,7 +27719,7 @@
       "builtTo": 1956,
       "quantityBuilt": 251,
       "quantityNote": null,
-      "withdrawnYear": 1987,
+      "withdrawnYear": 1974,
       "wheel": {
         "whyte": "4-8-4",
         "uic": null,
@@ -27585,7 +27760,7 @@
           "noteEn": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970",
           "src": [
             2,
-            10
+            11
           ]
         },
         "driverDiameterMm": {
@@ -27674,7 +27849,7 @@
         "query": "Музей железных дорог России",
         "src": [
           1,
-          13
+          14
         ]
       },
       "iconic": true,
@@ -27747,6 +27922,7 @@
           "ko": "1976년 1월 1일 기준 247량이 소련 철도 명부에 남아 있었지만 정기 운행은 1974년에 끝난 뒤였다.",
           "en": "On January 1, 1976, 247 remained on the books of Soviet Railways, although regular service had ended in 1974.",
           "src": [
+            8,
             6,
             2
           ]
@@ -27762,8 +27938,8 @@
           "ko": "복원된 몇 량은 2020년대에 관광열차를 끌었다.",
           "en": "Several restored engines hauled tourist trains in the 2020s.",
           "src": [
-            8,
             9,
+            10,
             2
           ]
         }
@@ -27805,6 +27981,7 @@
           "ko": "시베리아 횡단 철도에서 정기 운행 종료",
           "en": "Regular service on the Trans-Siberian Railway ended",
           "src": [
+            8,
             6,
             2
           ]
@@ -27824,7 +28001,7 @@
           "ko": "P36-0123, 독일 뤼겐섬으로 이전",
           "en": "P36-0123 moved to the island of Rügen, Germany",
           "src": [
-            11,
+            12,
             6
           ]
         },
@@ -27844,7 +28021,7 @@
           "en": "P36-0107 restored at the Troitsk depot",
           "src": [
             2,
-            8
+            9
           ]
         },
         {
@@ -27853,7 +28030,7 @@
           "ko": "P36-0044, '러시아의 증기기관차' 박물관으로 이전",
           "en": "P36-0044 moved to the Steam Locomotives of Russia museum",
           "src": [
-            12
+            13
           ]
         }
       ],
@@ -27931,6 +28108,15 @@
         },
         {
           "n": 8,
+          "kind": "encyclopedia",
+          "tier": "encyclopedia",
+          "lang": "ru",
+          "ko": "위키백과(러시아어), 「П36」",
+          "en": "Russian Wikipedia, \"П36\"",
+          "url": "https://ru.wikipedia.org/wiki/%D0%9F36"
+        },
+        {
+          "n": 9,
           "kind": "newspaper",
           "tier": "secondary",
           "lang": "ru",
@@ -27939,7 +28125,7 @@
           "url": "https://irk.today/2020/10/27/raritetnyj-paravoz-kotoryj-bolee-30-let-prostojal-v-kachestve-pamjatnika-budet-vozit-turistov-po-kbzhd"
         },
         {
-          "n": 9,
+          "n": 10,
           "kind": "official",
           "tier": "secondary",
           "lang": "ru",
@@ -27948,7 +28134,7 @@
           "url": "https://m.vk.ru/@tmh_official-recept-dolgoletiya"
         },
         {
-          "n": 10,
+          "n": 11,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -27957,7 +28143,7 @@
           "url": "https://en.wikipedia.org/wiki/Russian_gauge"
         },
         {
-          "n": 11,
+          "n": 12,
           "kind": "database",
           "tier": "enthusiast",
           "lang": "ru",
@@ -27966,7 +28152,7 @@
           "url": "https://railgallery.ru/railcar/37589/?lang=en"
         },
         {
-          "n": 12,
+          "n": 13,
           "kind": "database",
           "tier": "enthusiast",
           "lang": "ru",
@@ -27975,7 +28161,7 @@
           "url": "https://railgallery.ru/railcar/87088?lang=en"
         },
         {
-          "n": 13,
+          "n": 14,
           "kind": "museum",
           "tier": "primary",
           "lang": "ru",
@@ -28051,7 +28237,7 @@
       "builtTo": 1955,
       "quantityBuilt": 4199,
       "quantityNote": null,
-      "withdrawnYear": 1995,
+      "withdrawnYear": null,
       "wheel": {
         "whyte": "2-10-0",
         "uic": null,
@@ -28062,7 +28248,7 @@
       "livery": "soviet-black",
       "shape": "headlamp",
       "serviceType": "freight",
-      "status": "operable",
+      "status": "operational",
       "survivors": null,
       "specs": {
         "lengthMm": 23750,
@@ -28828,7 +29014,7 @@
       "livery": "soviet-black",
       "shape": "headlamp",
       "serviceType": "freight",
-      "status": "operable",
+      "status": "operational",
       "survivors": null,
       "specs": {
         "lengthMm": 11460,
@@ -28858,7 +29044,7 @@
           "noteEn": "Gauge as built; Soviet Railways redefined the gauge as 1,520 mm in 1970",
           "src": [
             3,
-            5
+            6
           ]
         },
         "driverDiameterMm": {
@@ -29022,7 +29208,8 @@
           "ko": "2026년에도 Er형이 관광열차에 쓰였다.",
           "en": "Er engines were still hauling tourist trains in 2026.",
           "src": [
-            4
+            4,
+            5
           ]
         }
       ],
@@ -29130,6 +29317,15 @@
         },
         {
           "n": 5,
+          "kind": "newspaper",
+          "tier": "secondary",
+          "lang": "ru",
+          "ko": "칼리닌그라드.Ru, 「Ретропоезд из Калининграда в Багратионовск будет курсировать до 29 сентября」, 2026년 9월 19일",
+          "en": "Kaliningrad.Ru, \"Ретропоезд из Калининграда в Багратионовск будет курсировать до 29 сентября\", September 19, 2026",
+          "url": "https://kgd.ru/news/society/item/119003-retropoezd-iz-kaliningrada-v-bagrationovsk-budet-kursirovat-do-29-sentyabrya"
+        },
+        {
+          "n": 6,
           "kind": "encyclopedia",
           "tier": "encyclopedia",
           "lang": "en",
@@ -30179,6 +30375,20 @@
       },
       "body": [
         {
+          "ko": "폴란드에서 만든 증기기관차 가운데 가장 무거웠다.",
+          "en": "It was the heaviest steam locomotive built in Poland.",
+          "src": [
+            2
+          ]
+        },
+        {
+          "ko": "0.8% 이하의 오르막에서 2,500 t까지 끌도록 설계되었다.",
+          "en": "It was designed to haul trains of up to 2,500 t on gradients of up to 0.8 percent.",
+          "src": [
+            3
+          ]
+        },
+        {
           "ko": "제작사는 포즈난의 체기엘스키 공장으로, 당시 이름은 'J. 스탈린 금속공업 공장'이었다.",
           "en": "The builder was the Cegielski works in Poznań, then named the J. Stalin Metal Industry Works.",
           "src": [
@@ -30192,20 +30402,6 @@
           "src": [
             3,
             1
-          ]
-        },
-        {
-          "ko": "폴란드에서 만든 증기기관차 가운데 가장 무거웠다.",
-          "en": "It was the heaviest steam locomotive built in Poland.",
-          "src": [
-            2
-          ]
-        },
-        {
-          "ko": "0.8% 이하의 오르막에서 2,500 t까지 끌도록 설계되었다.",
-          "en": "It was designed to haul trains of up to 2,500 t on gradients of up to 0.8 percent.",
-          "src": [
-            3
           ]
         },
         {
@@ -30431,10 +30627,10 @@
       ],
       "designer": "Harold Young",
       "builtFrom": 1943,
-      "builtTo": 1949,
+      "builtTo": 1943,
       "quantityBuilt": 30,
       "quantityNote": null,
-      "withdrawnYear": 1970,
+      "withdrawnYear": null,
       "wheel": {
         "whyte": "4-6-2",
         "uic": null,
@@ -31865,7 +32061,7 @@
         "Montreal Locomotive Works"
       ],
       "designer": null,
-      "builtFrom": 1937,
+      "builtFrom": 1940,
       "builtTo": 1940,
       "quantityBuilt": 45,
       "quantityNote": null,
@@ -32300,7 +32496,7 @@
       ],
       "designer": null,
       "builtFrom": 1944,
-      "builtTo": 1945,
+      "builtTo": 1944,
       "quantityBuilt": 20,
       "quantityNote": null,
       "withdrawnYear": 1959,
@@ -32886,19 +33082,19 @@
       },
       "body": [
         {
-          "ko": "브리크-푸르카-디센티스 철도(BFD)가 빈터투어의 스위스 기관차 및 기계 공장(SLM)에 10량을 주문해 1913년 1~4호가 철도 건설용으로 먼저 들어왔다.",
-          "en": "The Brig-Furka-Disentis Railway (BFD) ordered ten from the Swiss Locomotive and Machine Works (SLM) in Winterthur, and Nos. 1-4 arrived in 1913 for use in building the line.",
-          "src": [
-            1
-          ]
-        },
-        {
           "ko": "아프트식 치차 구간과 점착 구간을 모두 달리는 4기통 복식으로, 가장 가파른 구간에서 60 t을 끌도록 만들었다.",
           "en": "A four-cylinder compound, it worked both the Abt rack sections and the adhesion sections and was designed to haul 60 t on the steepest grades.",
           "src": [
             1,
             2,
             3
+          ]
+        },
+        {
+          "ko": "브리크-푸르카-디센티스 철도(BFD)가 빈터투어의 스위스 기관차 및 기계 공장(SLM)에 10량을 주문해 1913년 1~4호가 철도 건설용으로 먼저 들어왔다.",
+          "en": "The Brig-Furka-Disentis Railway (BFD) ordered ten from the Swiss Locomotive and Machine Works (SLM) in Winterthur, and Nos. 1-4 arrived in 1913 for use in building the line.",
+          "src": [
+            1
           ]
         },
         {
