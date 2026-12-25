@@ -39,8 +39,9 @@ def illustrations():
         for v in variants:
             for name in (f"{loco}.shaded{v['variant']}.svg", f"{loco}.silhouette{v['variant']}.s.svg"):
                 svg[name] = read("assets", "illustrations", name)
+    provisional = [l["id"] for l in index["locomotives"] if l.get("status") == "provisional"]
     return {"phases": index["phases"], "fallback": index["fallback"], "defaultPhase": index["defaultPhase"],
-            "sets": sets, "svg": svg}
+            "provisional": provisional, "sets": sets, "svg": svg}
 
 
 def main():

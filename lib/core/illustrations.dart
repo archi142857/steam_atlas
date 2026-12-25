@@ -60,7 +60,7 @@ class IllustrationSet {
   final String id;
   final List<IllustrationVariant> variants;
 
-  /// 근거가 틀렸거나 모자라 다시 그릴 그림(`status: provisional`). 써도 되지만 파일과 설명이 바뀐다.
+  /// 근거가 틀렸거나 모자라 다시 그릴 그림(`status: provisional`). 항목 화면의 그림 설명 아래에 임시 그림이라고 적는다.
   final bool provisional;
 }
 
@@ -141,6 +141,8 @@ class IllustrationIndex {
   }
 
   bool has(String id) => sets.containsKey(id);
+
+  bool isProvisional(String id) => sets[id]?.provisional ?? false;
 
   /// 설정 칸 이름(조립 당시 · 운행 당시 · 보존 모습). 목록에 없으면 기본 이름.
   String phaseLabel(IllustrationPhase p, Lang lang) {

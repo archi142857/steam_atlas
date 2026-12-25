@@ -31,6 +31,7 @@ void main() {
       );
       await t.pump();
       expect(t.takeException(), isNull, reason: l.id);
+      expect(app.splitWords(long: textScale == 1), isEmpty, reason: l.id);
       check(app, l);
     }
   }
@@ -41,11 +42,12 @@ void main() {
       expect(texts, containsAll(['제원', '지금 있는 곳', '더 읽을거리']), reason: l.id);
       expect(texts.contains('연혁'), l.history.isNotEmpty, reason: l.id);
       expect(texts.contains('출처'), l.sources.isNotEmpty, reason: l.id);
+      expect(texts.contains('실물과 다른 곳이 있는 임시 그림'), app.state.illustrations.isProvisional(l.id), reason: l.id);
     });
   });
 
   testWidgets('영어: 넘치는 곳이 없고, 원어로 두는 책과 자료 제목 말고는 한글이 없다', (t) async {
-    await openAll(t, Lang.en, width: 390, textScale: 1, check: (app, l) {
+    await openAll(t, Lang.en, width: 360, textScale: 1, check: (app, l) {
       final original = {
         for (final r in l.furtherReading) '${r.citation}.',
         for (final s in l.sources) s.of(Lang.en),

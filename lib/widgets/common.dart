@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../core/format.dart';
@@ -28,6 +30,35 @@ class KeepText extends StatelessWidget {
         softWrap: maxLines != 1,
         overflow: maxLines == null ? null : TextOverflow.ellipsis,
       );
+}
+
+/// 칸보다 긴 낱말이 가운데에서 갈리지 않게, 그 낱말이 들어갈 만큼만 글자를 줄이는 글. 줄 높이는 그대로 둔다.
+///
+/// 좁은 전화기나 큰 글자에서 'Operational' 과 '1937~1948' 이 갈리는 것을 막는다. [width] 는 칸의 안쪽 폭이다.
+/// 높이를 맞추려고 칸을 먼저 재는 표([IntrinsicHeight])에서는 LayoutBuilder 를 쓸 수 없어서 폭을 받는다.
+class FitText extends StatelessWidget {
+  const FitText(this.data, {super.key, required this.width, required this.style});
+  final String data;
+  final double width;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Fmt.keepAll(data);
+    final size = MediaQuery.textScalerOf(context).scale(style.fontSize!);
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style.copyWith(fontSize: size)),
+      textDirection: Directionality.of(context),
+    )..layout();
+    final k = math.min(1.0, (width - 1) / painter.minIntrinsicWidth); // 가장 긴 낱말의 폭
+    painter.dispose();
+    return Text(
+      text,
+      semanticsLabel: data,
+      style: style.copyWith(fontSize: size * k, height: style.height! / k),
+      textScaler: TextScaler.noScaling,
+    );
+  }
 }
 
 /// 목록 자리. 누른 표시가 여기에 그려지고, 위의 머리나 아래 막대로 번지지 않는다.
@@ -163,7 +194,7 @@ class TextTap extends StatelessWidget {
             child: Center(
               widthFactor: 1,
               heightFactor: 1,
-              child: Text(
+              child: KeepText(
                 text,
                 style: AtlasType.text(
                   size,
@@ -210,7 +241,7 @@ class OutlineTap extends StatelessWidget {
               child: Center(
                 widthFactor: 1,
                 heightFactor: 1,
-                child: Text(text, style: AtlasType.text(13, 18, color: c.ink)),
+                child: KeepText(text, style: AtlasType.text(13, 18, color: c.ink)),
               ),
             ),
           ),
@@ -246,7 +277,7 @@ class SolidTap extends StatelessWidget {
               child: Center(
                 widthFactor: 1,
                 heightFactor: 1,
-                child: Text(
+                child: KeepText(
                   text,
                   textAlign: TextAlign.center,
                   style: AtlasType.text(size, size * 1.45,
@@ -442,7 +473,7 @@ class Segments<T> extends StatelessWidget {
                       ),
                       child: Center(
                         widthFactor: 1,
-                        child: Text(
+                        child: KeepText(
                           items[i].$2,
                           textAlign: TextAlign.center,
                           style: AtlasType.text(
@@ -510,7 +541,7 @@ void notify(BuildContext context, String text, {String? action, VoidCallback? on
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
-        content: Text(text),
+        content: KeepText(text),
         duration: const Duration(seconds: 3),
         action:
             action == null || onAction == null ? null : SnackBarAction(label: action, onPressed: onAction),

@@ -40,7 +40,7 @@ class MapScreen extends StatelessWidget {
     final query = context.select<AppState, FilterQuery>((a) => a.query);
     final items = context.read<AppState>().repo!.withLocation(query);
     final p = context.phrases;
-    final places = Text(
+    final places = KeepText(
       p.places(items.length),
       style: AtlasType.text(13, 18, tabular: true, color: context.colors.faint),
     );
@@ -514,7 +514,7 @@ class _Legend extends StatelessWidget {
                         _PinMark(k, size: 10),
                         const SizedBox(width: 8),
                         Flexible(
-                          child: Text(context.t(k.label),
+                          child: KeepText(context.t(k.label),
                               style: AtlasType.text(12, 16, color: context.colors.sub)),
                         ),
                       ],
