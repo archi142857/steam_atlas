@@ -44,7 +44,7 @@ enum Msg {
 
   // 사전
   searchHint('이름, 형식, 차륜 배치', 'Name, class or 4-6-2'),
-  searchLabel('기관차 이름 검색', 'Search locomotives'),
+  searchLabel('기관차 검색', 'Search locomotives'),
   indexName('가나다', 'A–Z'),
   indexCountry('나라', 'Country'),
   indexEra('시대', 'Era'),
@@ -78,14 +78,14 @@ enum Msg {
   wheelbase('축거', 'Wheelbase'),
   waterCapacity('물탱크', 'Water capacity'),
   topSpeed('최고속도', 'Top speed'),
-  recordSpeed('기록 속도', 'Record speed'),
+  recordSpeed('속도 기록', 'Record speed'),
   tractiveEffort('견인력', 'Tractive effort'),
   powerOutput('출력', 'Power output'),
   weight('중량', 'Weight'),
   length('전장', 'Length'),
   noData('자료 없음', 'No data'),
-  noSpecs('출처로 확인한 제원이 아직 없어요.', 'No specifications confirmed yet.'),
-  inReview('출처끼리 엇갈리는 값이 있어 확인하고 있어요.', 'Some sources disagree, so this entry is still being checked.'),
+  noSpecs('제원을 아직 확인하지 못했어요.', 'No specifications confirmed yet.'),
+  inReview('아직 확인하지 못한 내용이 있어요.', 'Some details in this entry are not confirmed yet.'),
 
   // 항목의 절
   history('연혁', 'History'),
@@ -93,12 +93,12 @@ enum Msg {
   sources('출처', 'Sources'),
   furtherReading('더 읽을거리', 'Further reading'),
   noneSurvive('남아 있는 차량이 없어요.', 'None survive.'),
-  noLocation('지금 있는 곳을 출처로 확인하지 못했어요.', 'Its location has not been confirmed.'),
+  noLocation('지금 있는 곳을 확인하지 못했어요.', 'Its location has not been confirmed.'),
   noFurtherReading('이 형식만 다룬 책은 아직 찾지 못했어요.', 'No books on this class alone have been found yet.'),
   generalReferences('여러 나라를 함께 다룬 책', 'Books covering several countries'),
   entryNotFound('항목을 찾지 못했어요.', 'Entry not found.'),
-  diagramCaption('차륜 배치와 생김새를 줄여 그린 도식', 'Simplified diagram of the wheel arrangement and outline'),
-  tenderEstimated('탄수차 크기는 어림', 'tender size estimated'),
+  diagramCaption('차륜 배치와 생김새만 간단히 나타낸 그림', 'Simplified diagram of the wheel arrangement and shape'),
+  tenderEstimated('탄수차 크기는 추정', 'tender size estimated'),
 
   // 지도
   working('운행 가능', 'Working'),
@@ -112,24 +112,18 @@ enum Msg {
   recentlyViewed('최근 본 항목', 'Recently viewed'),
   noSaved('저장한 항목이 없어요.', 'No saved entries.'),
   noRecent('최근 본 항목이 없어요.', 'Nothing viewed yet.'),
-  noCompare('항목 화면에서 비교를 누르면 여기에 모여요.', 'Tap Compare on an entry to add it here.'),
-  oneMore('한 량을 더 고르면 나란히 볼 수 있어요.', 'Choose one more to see them side by side.'),
+  noCompare('항목 화면에서 비교를 누르면 여기에 추가돼요.', 'Tap Compare on an entry to add it here.'),
+  oneMore('한 량 더 고르면 나란히 볼 수 있어요.', 'Choose one more to see them side by side.'),
   boldIsLarger('굵은 숫자가 더 큰 값이에요.', 'Bold marks the larger value.'),
-  weightSameBasis(
-    '중량은 둘 다 기관차만 잰 값이라 견줬어요.',
-    'Weights are compared because both are for the locomotive only.',
-  ),
-  weightSameBasisTender(
-    '중량은 둘 다 탄수차까지 잰 값이라 견줬어요.',
-    'Weights are compared because both include the tender.',
-  ),
+  weightSameBasis('중량은 둘 다 기관차만 잰 값이에요.', 'Both weights are for the locomotive only.'),
+  weightSameBasisTender('중량은 둘 다 탄수차를 포함한 값이에요.', 'Both weights include the tender.'),
   weightDifferentBasis(
-    '중량은 잰 기준이 달라 견주지 않았어요.',
-    'Weights are not compared because they were measured differently.',
+    '중량은 한쪽만 탄수차를 포함한 값이라 비교하지 않았어요.',
+    'Only one weight includes the tender, so the weights can’t be compared.',
   ),
   weightUnknownBasis(
-    '중량은 잰 기준을 확인하지 못해 견주지 않았어요.',
-    'Weights are not compared because how they were measured is not confirmed.',
+    '중량은 탄수차를 포함한 값인지 확인하지 못해 비교하지 않았어요.',
+    'The weights can’t be compared because it’s unclear whether they include the tender.',
   ),
 
   // 필터
@@ -150,7 +144,7 @@ enum Msg {
   illustrations('삽화', 'Illustrations'),
   defaultView('기본 모습', 'Default view'),
   defaultViewHelp(
-    '고른 모습의 삽화가 없으면 다른 모습을 보여 줘요.',
+    '고른 모습의 삽화가 없으면 다른 모습이 나와요.',
     'If that view is not available, another one is shown.',
   ),
   units('단위', 'Units'),
@@ -163,16 +157,16 @@ enum Msg {
   entries('수록', 'Entries'),
   factChecked('출처 대조', 'Fact-checked'),
   references('참고문헌', 'References'),
-  mapData('지도 자료', 'Map data'),
+  mapData('지도 데이터', 'Map data'),
   version('버전', 'Version'),
   licenses('오픈소스 라이선스', 'Open-source licenses'),
   ownLicenses('코드 MIT, 데이터 CC BY-SA 4.0', 'Code MIT, data CC BY-SA 4.0'),
   clearSavedTitle('저장한 항목을 모두 지울까요?', 'Clear all saved entries?'),
-  clearRecentTitle('최근 본 항목을 지울까요?', 'Clear recently viewed?'),
+  clearRecentTitle('최근 본 항목을 모두 지울까요?', 'Clear all recently viewed entries?'),
 
   // 알림
-  loadFailed('데이터를 불러올 수 없어요.', 'Could not load the data.'),
-  linkFailed('링크를 열 앱이 없어요.', 'No app can open this link.'),
+  loadFailed('데이터를 불러오지 못했어요.', 'Could not load the data.'),
+  linkFailed('링크를 열지 못했어요.', 'Could not open the link.'),
   mapsFailed('지도 앱을 열지 못해 좌표를 복사했어요.', 'Could not open a map app, so the coordinates were copied.'),
   coordinatesCopied('좌표를 복사했어요.', 'Coordinates copied.'),
   compareAdded('비교에 넣었어요.', 'Added to Compare.'),
@@ -228,10 +222,10 @@ class Phrases {
   /// 상세의 비교 버튼.
   String comparing(int n) => _en ? 'Comparing $n/2' : '비교 중 $n/2';
 
-  /// 설정 '수록' — '76량, 16개 나라'.
+  /// 설정 '수록' — '76량, 16개국'.
   String collection(int locos, int countries) => _en
       ? '${_n(locos)} ${_plural(locos, 'locomotive', 'locomotives')}, ${_n(countries)} ${_plural(countries, 'country', 'countries')}'
-      : '${_n(locos)}량, ${_n(countries)}개 나라';
+      : '${_n(locos)}량, ${_n(countries)}개국';
 
   /// 설정 '출처 대조' — '71량 확정, 5량 확인 중'.
   String verified(int done, int left) {

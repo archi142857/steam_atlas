@@ -16,10 +16,13 @@ class LanguageWindow extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = context.watch<AppState>();
     final c = context.colors;
+    // 상태 줄만큼 아래도 비우고 10을 더 비워, 창이 화면 한가운데보다 5 위에 오게 한다(390×844 에서 윗선 262)
+    final below = MediaQuery.paddingOf(context).top + 10;
     return BlockSemantics(
       child: ColoredBox(
         color: AppTheme.dialogScrim,
         child: SafeArea(
+          minimum: EdgeInsets.only(bottom: below),
           child: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),

@@ -103,7 +103,7 @@ class AtlasColors extends ThemeExtension<AtlasColors> {
     onInk: Color(0xFF151817),
     onInkSub: Color(0xFF4A4F4C),
     clear: Color(0xFF5C625E),
-    sea: Color(0xFF1C201E),
+    sea: Color(0xFF151817),
     land: Color(0xFF2D322F),
     coast: Color(0xFF474D4A),
   );

@@ -25,15 +25,26 @@ void main() {
     final app = await AppTester.start(t, prefs: const {});
     expect(find.byType(LanguageWindow), findsOneWidget);
 
+    final window = find.descendant(of: find.byType(LanguageWindow), matching: find.byType(Material)).first;
+
     await app.tapText('한국어');
     expect(app.text('사전'), findsOneWidget);
+    expect(t.getRect(window).top, 262); // 확정안의 자리
     await app.tapText('English');
     expect(app.text('Index'), findsOneWidget);
     expect(find.byType(LanguageWindow), findsOneWidget);
+    expect(t.getRect(window).top, 262);
 
     await app.tapText('Start');
     expect(find.byType(LanguageWindow), findsNothing);
     expect((await SharedPreferences.getInstance()).getString('lang'), 'en');
+  });
+
+  testWidgets('첫 실행 언어 창: 낮은 화면에 큰 글자여도 시작하기까지 내려간다', (t) async {
+    final app = await AppTester.start(t, prefs: const {}, size: const Size(360, 420), textScale: 2);
+    expect(t.getRect(app.text('Start')).top, greaterThan(420)); // 처음에는 화면 아래에 있다
+    await app.tapText('Start');
+    expect(find.byType(LanguageWindow), findsNothing);
   });
 
   testWidgets('사전 검색: 표제어로 가서 줄을 뒤집고, 없으면 추리고, 검색 단추로 연다', (t) async {
@@ -82,7 +93,7 @@ void main() {
     await app.tap(row('gb-lner-a4-mallard'));
     await app.tapText('비교');
     expect(app.text('비교 중 1/2'), findsOneWidget);
-    expect(app.text('한 량을 더 고르면 나란히 볼 수 있어요.'), findsOneWidget);
+    expect(app.text('한 량 더 고르면 나란히 볼 수 있어요.'), findsOneWidget);
     await app.back();
 
     await app.tap(row('gb-lner-a3-flyingscotsman'));
@@ -144,9 +155,10 @@ void main() {
     final app = await AppTester.start(t);
     app.state.setQuery(const FilterQuery(countries: {'KR'}, statuses: {LocoStatus.static_}));
     await app.tapText('지도');
-    // 처음 화면에서는 대전의 한 량과 의왕의 두 량이 한 묶음이다
-    await app.tapText('3');
-    expect(app.text('3'), findsNothing);
+    // 처음 화면에서는 한국에 있는 것이 모두 한 묶음이다
+    final all = '${app.state.repo!.withLocation(app.state.query).length}';
+    await app.tapText(all);
+    expect(app.text(all), findsNothing);
     await app.tap(find.bySemanticsLabel(RegExp('^미카3형 129호')));
     expect(app.text('국립대전현충원 호국철도기념관'), findsOneWidget);
     await app.tapText('미카3형 129호');
@@ -195,7 +207,7 @@ void main() {
     await app.tapText('지도 앱에서 열기');
     expect(app.text('지도 앱을 열지 못해 좌표를 복사했어요.'), findsOneWidget);
     await app.tapText('1');
-    expect(app.text('링크를 열 앱이 없어요.'), findsOneWidget);
+    expect(app.text('링크를 열지 못했어요.'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
   });
 }

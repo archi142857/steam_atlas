@@ -3,9 +3,10 @@ description: "Steam Atlas — 전 세계 증기기관차 아카이브"
 publish_to: "none"
 version: 0.2.0+2
 
-# Color.withValues / CardThemeData 를 쓰므로 Flutter 3.32 이상 권장
+# flutter_map 8.4 가 Flutter 3.41 이상을 요구한다
 environment:
   sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.41.0"
 
 dependencies:
   flutter:

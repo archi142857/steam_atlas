@@ -58,7 +58,7 @@ void main() {
 
 /// Noto Sans KR 원본에 없어 전화기에 있는 글꼴로 그리는 글자. 폴란드·체코 글자, 분수, 외국 책과 자료 제목의 간체자·일본 한자.
 final _fromPhone = {
-  for (final c in 'ąęŁłśżŽ⁄⅛⅜⅝⅞专东両严么伟你内吗啦头实庁报济満状种称纪线编胶脱载过这进铁馆髙鸣'.runes) String.fromCharCode(c),
+  for (final c in 'ąęŁłśżŽ⁄⅛⅜⅝⅞专东両严么伟你内吗啦喷头实岁庁报济満状现种称纪线编胶脱调载过这进铁雾馆髙鸣'.runes) String.fromCharCode(c),
 };
 
 /// 글꼴 파일의 글자 표(cmap)를 읽는다.

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import '../models/locomotive.dart';
 
-/// 기관차 삽화 — 디자인이 넘긴 목록(`assets/illustrations/index.json` = 공유 폴더 `삽화\삽화-목록.json`)을 읽는다.
+/// 기관차 삽화 — 목록(`assets/illustrations/index.json`)을 읽는다.
 ///
 /// 판본은 조립 당시 · 운행 당시 · 보존 모습 셋이고, 기관차마다 자료로 찾을 수 있는 것만 있다.
 /// 고른 판본이 없으면 목록의 `fallback` 순서로 있는 것을 쓴다. 목록에 없는 기관차는 차륜 도식을 그린다.

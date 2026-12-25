@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-05",
+  "asOf": "2026-12-25",
   "fileName": "<id>.<style><variant><size>.svg",
   "styles": {
     "shaded": "상세 화면 (3 음영)",
@@ -167,8 +167,8 @@
           "variant": "",
           "phase": "built",
           "caption": {
-            "ko": "터우1형 303호, 1906년 경부철도 조립 당시",
-            "en": "Teou1 No. 303, assembled for the Gyeongbu Railway in 1906"
+            "ko": "터우1형 303호, 1906년 조립 당시",
+            "en": "Teou1 No. 303 as built, 1906"
           }
         }
       ]

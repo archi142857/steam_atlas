@@ -341,28 +341,17 @@ class _TitleBlock extends StatelessWidget {
     final line = BorderSide(color: c.rule);
     final value = AtlasType.text(17, 26, weight: FontWeight.w500, tabular: true, color: c.ink);
 
-    // 'Wheel arrangement' 처럼 칸보다 조금 긴 이름은 줄여서 한 줄에 둔다. 글자를 크게 쓰면 줄을 바꾼다.
-    final shrink = MediaQuery.textScalerOf(context).scale(11) < 12.7;
-    Widget cell(Msg label, Widget child, EdgeInsets padding) {
-      final name = KeepText(
-        context.t(label),
-        style: AtlasType.text(11, 14, color: c.faint),
-        maxLines: shrink ? 1 : null,
-      );
-      return Padding(
-        padding: padding.copyWith(right: 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (shrink)
-              FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: name)
-            else
-              name,
-            Padding(padding: EdgeInsets.only(right: padding.right - 4), child: child),
-          ],
-        ),
-      );
-    }
+    // 'Wheel arrangement' 처럼 칸보다 긴 이름은 낱말 사이에서 줄을 바꾸고, 그만큼 행이 높아진다.
+    Widget cell(Msg label, Widget child, EdgeInsets padding) => Padding(
+          padding: padding.copyWith(right: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              KeepText(context.t(label), style: AtlasType.text(11, 14, color: c.faint)),
+              Padding(padding: EdgeInsets.only(right: padding.right - 4), child: child),
+            ],
+          ),
+        );
 
     Widget row(List<(int, Widget)> cells) => IntrinsicHeight(
           child: Row(
@@ -507,7 +496,7 @@ class _FactRow extends StatelessWidget {
 /// 제원표 — 원고의 순서(궤간 → 바퀴 → 실린더 → 압력 → 축거 → 물 → 속도 → 견인력 → 출력 → 중량 → 전장).
 ///
 /// 값은 미터법, 그 옆에 원래 단위(설정에서 끌 수 있다)와 출처 번호. 단서(기준·변형)는 아래 줄에.
-/// 최고속도는 설계·허용 값, 기록 속도는 시험·운행 중에 낸 값이라 따로 적는다.
+/// 최고속도는 설계·허용 값, 속도 기록은 시험·운행 중에 낸 값이라 따로 적는다.
 class _SpecTable extends StatelessWidget {
   const _SpecTable(this.l, {required this.showOriginal});
   final Locomotive l;
@@ -691,7 +680,7 @@ class _Location extends StatelessWidget {
   }
 }
 
-/// 출처 목록. 줄을 누르면 원문 링크를 연다.
+/// 출처 목록. 원문 링크가 있는 줄은 서지에 가는 밑줄을 긋고, 줄 어디를 눌러도 링크를 연다.
 class _Sources extends StatelessWidget {
   const _Sources(this.sources);
   final List<SourceRef> sources;
@@ -700,6 +689,8 @@ class _Sources extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final lang = context.lang;
+    final plain = AtlasType.text(13, 20, color: c.sub);
+    final linked = plain.copyWith(decoration: TextDecoration.underline, decorationColor: c.sub);
     return RuledBox(
       children: [
         const SizedBox(height: 7),
@@ -717,7 +708,7 @@ class _Sources extends StatelessWidget {
                       width: sources.length > 9 ? 24 : 16,
                       child: Text('${s.n}', style: AtlasType.text(13, 20, tabular: true, color: c.brass)),
                     ),
-                    Expanded(child: KeepText(s.of(lang), style: AtlasType.text(13, 20, color: c.sub))),
+                    Expanded(child: KeepText(s.of(lang), style: s.url == null ? plain : linked)),
                   ],
                 ),
               ),

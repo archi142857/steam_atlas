@@ -32,8 +32,8 @@ void main() {
         ['13량', '13 locomotives', '1 locomotive']);
     expect([ko.byYear(76), en.byYear(76)], ['76량, 제작 연도순', '76 locomotives, by year built']);
     expect([ko.places(68), en.places(68), en.places(1)], ['보존 위치 68곳', '68 locations', '1 location']);
-    expect([ko.collection(1200, 16), en.collection(1200, 1)],
-        ['1,200량, 16개 나라', '1,200 locomotives, 1 country']);
+    expect(
+        [ko.collection(1200, 16), en.collection(1200, 1)], ['1,200량, 16개국', '1,200 locomotives, 1 country']);
     expect([ko.verified(71, 5), ko.verified(76, 0)], ['71량 확정, 5량 확인 중', '76량 확정']);
     expect([en.verified(71, 5), en.verified(76, 0)], ['71 confirmed, 5 in review', '76 confirmed']);
     expect([ko.filterButton(0), ko.filterButton(2), en.filterButton(2)], ['필터', '필터 2', 'Filter 2']);

@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_atlas/core/illustrations.dart';
 
-/// 삽화 목록(`assets/illustrations/index.json`, 디자인의 `삽화-목록.json`)과 SVG 가 서로 맞는지.
+/// 삽화 목록(`assets/illustrations/index.json`)과 SVG 가 서로 맞는지.
 /// 새 삽화가 오면 SVG 와 목록만 바꾸므로, 빠진 파일·없는 id·잘못된 판본을 여기서 잡는다.
 void main() {
   final index = IllustrationIndex.fromJson(
