@@ -45,6 +45,9 @@ void main() {
 
   setUpAll(() => repo = LocomotiveRepository(_loadFromDisk()));
 
+  /// 사전 화면과 같은 검색으로 찾은 항목의 id.
+  Set<String> found(String typed) => {for (final l in Dictionary.matches(repo.all, typed)) l.id};
+
   test('전체 데이터가 파싱된다', () {
     expect(repo.all, isNotEmpty);
     expect(repo.countries, isNotEmpty);
@@ -77,10 +80,10 @@ void main() {
   });
 
   test('검색이 이름·형식·차륜배치 모두에 걸린다', () {
-    expect(repo.query(const FilterQuery(text: '맬러드')), isNotEmpty);
-    expect(repo.query(const FilterQuery(text: 'mallard')), isNotEmpty);
-    expect(repo.query(const FilterQuery(text: '4-8-8-4')), isNotEmpty);
-    expect(repo.query(const FilterQuery(text: 'baldwin')), isNotEmpty);
+    expect(found('맬러드'), contains('gb-lner-a4-mallard'));
+    expect(found('mallard'), contains('gb-lner-a4-mallard'));
+    expect(found('4-8-8-4'), contains('us-up-bigboy-4014'));
+    expect(found('baldwin'), contains('us-atsf-3751'));
   });
 
   test('한글 검색: 자모 분리(NFD)·공백·초성 입력도 같은 결과를 낸다', () {
@@ -93,19 +96,16 @@ void main() {
     expect(isChoseongQuery('맬'), isFalse);
     expect(isChoseongQuery(''), isFalse);
 
-    final byNfc = repo.query(const FilterQuery(text: '맬러드')).map((l) => l.id);
-    final byNfd = repo.query(const FilterQuery(text: nfd)).map((l) => l.id);
-    expect(byNfd, orderedEquals(byNfc));
-    expect(repo.query(const FilterQuery(text: 'ㅁㄹㄷ')).map((l) => l.id),
-        contains('gb-lner-a4-mallard'));
-    expect(repo.query(const FilterQuery(text: '미카 3형')), isNotEmpty);
+    expect(found('맬러드'), contains('gb-lner-a4-mallard'));
+    expect(found(nfd), found('맬러드'));
+    expect(found('ㅁㄹㄷ'), contains('gb-lner-a4-mallard'));
+    expect(found('미카 3형'), contains('kr-mika3-129'));
+    expect(found('미카3형'), found('미카 3형'));
     // 별명으로도 찾아진다 (이름 칸에는 없어도)
-    expect(repo.query(const FilterQuery(text: '티거리')).map((l) => l.id),
-        contains('ch-e33'));
+    expect(found('티거리'), contains('ch-e33'));
   });
 
   test('보존 상태의 이름으로 찾으면 그 상태의 항목만 모두 나온다', () {
-    Set<String> found(String typed) => {for (final l in Dictionary.matches(repo.all, typed)) l.id};
     Set<String> having(bool Function(LocoStatus) test) =>
         {for (final l in repo.all.where((l) => test(l.status))) l.id};
     for (final s in LocoStatus.values) {
@@ -251,8 +251,7 @@ void main() {
       'ar-latrochita',
     });
     // 영어 형식 이름으로도 찾아진다
-    expect(repo.query(const FilterQuery(text: 'LNER Class A4')).map((l) => l.id),
-        contains('gb-lner-a4-mallard'));
+    expect(found('LNER Class A4'), contains('gb-lner-a4-mallard'));
   });
 
   test('UIC 축 배치와 기호 사이는 한 칸 띄운다', () {

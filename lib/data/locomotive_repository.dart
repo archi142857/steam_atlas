@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
-import '../core/hangul.dart';
 import '../models/filter_query.dart';
 import '../models/locomotive.dart';
 
@@ -66,26 +65,15 @@ class LocomotiveDataset {
   });
 }
 
-/// 로드된 데이터 위에서 검색·필터·집계를 수행한다.
+/// 로드된 데이터를 필터로 거르고 집계한다. 글자로 찾는 것은 `core/dictionary.dart` 가 맡는다.
 class LocomotiveRepository {
   LocomotiveRepository(this._data)
-      : _searchIndex = {
-          // 자모 합치기·소문자·공백 제거까지 끝낸 키로 인덱싱한다 (core/hangul.dart)
-          for (final l in _data.locomotives) l.id: searchKey(l.searchIndex),
-        },
-        _choseongIndex = {
-          for (final l in _data.locomotives) l.id: initials(l.searchIndex),
-        },
-        _countryByCode = {for (final c in _data.countries) c.code: c},
+      : _countryByCode = {for (final c in _data.countries) c.code: c},
         _eraById = {for (final e in _data.eras) e.id: e},
         _liveryById = {for (final l in _data.liveries) l.id: l},
         _shapeById = {for (final s in _data.shapes) s.id: s};
 
   final LocomotiveDataset _data;
-  final Map<String, String> _searchIndex;
-
-  /// 초성 검색용("ㅁㄹㄷ" → 맬러드). 한글 음절만 초성으로 바꾼 인덱스.
-  final Map<String, String> _choseongIndex;
   final Map<String, Country> _countryByCode;
   final Map<String, Era> _eraById;
   final Map<String, Livery> _liveryById;
@@ -138,15 +126,7 @@ class LocomotiveRepository {
 
   /// 핵심 질의. [FilterQuery] 하나로 모든 화면이 같은 규칙을 공유한다.
   List<Locomotive> query(FilterQuery q) {
-    // 검색어도 인덱스와 같은 규칙으로 정규화한다. 초성만 친 경우("ㅁㄹㄷ")는 초성 인덱스로.
-    final raw = q.text;
-    final cho = isChoseongQuery(raw);
-    final needle = cho ? initials(raw) : searchKey(raw);
-    final index = cho ? _choseongIndex : _searchIndex;
     final result = _data.locomotives.where((l) {
-      if (needle.isNotEmpty && !(index[l.id] ?? '').contains(needle)) {
-        return false;
-      }
       if (q.countries.isNotEmpty && !q.countries.contains(l.countryCode)) {
         return false;
       }

@@ -19,12 +19,11 @@ enum SortBy {
       };
 }
 
-/// 검색·필터 상태를 하나의 불변 값으로 들고 다닌다.
+/// 필터 상태를 하나의 불변 값으로 들고 다닌다.
 ///
-/// 화면(탐색 / 연표 / 지도)이 모두 같은 타입을 쓰기 때문에
-/// "국가 탭에서 필터를 걸어둔 채 지도로 넘어가기" 같은 흐름이 자연스럽게 된다.
+/// 사전, 연표, 지도가 모두 이 값을 쓰기 때문에 한 화면에서 건 필터가 다른 화면에도 그대로 적용된다.
+/// 사전에 친 검색어는 여기에 없다. 사전 화면이 따로 들고 `core/dictionary.dart` 로 찾는다.
 class FilterQuery {
-  final String text;
   final Set<String> countries;
   final Set<String> eras;
   final Set<ServiceType> serviceTypes;
@@ -41,7 +40,6 @@ class FilterQuery {
   final bool descending;
 
   const FilterQuery({
-    this.text = '',
     this.countries = const {},
     this.eras = const {},
     this.serviceTypes = const {},
@@ -57,7 +55,6 @@ class FilterQuery {
   });
 
   bool get isEmpty =>
-      text.isEmpty &&
       countries.isEmpty &&
       eras.isEmpty &&
       serviceTypes.isEmpty &&
@@ -71,7 +68,6 @@ class FilterQuery {
 
   /// 활성화된 필터 개수 — 뱃지 표시용.
   int get activeCount =>
-      (text.isNotEmpty ? 1 : 0) +
       countries.length +
       eras.length +
       serviceTypes.length +
@@ -84,7 +80,6 @@ class FilterQuery {
       (builtRange != null ? 1 : 0);
 
   FilterQuery copyWith({
-    String? text,
     Set<String>? countries,
     Set<String>? eras,
     Set<ServiceType>? serviceTypes,
@@ -100,7 +95,6 @@ class FilterQuery {
     bool? descending,
   }) {
     return FilterQuery(
-      text: text ?? this.text,
       countries: countries ?? this.countries,
       eras: eras ?? this.eras,
       serviceTypes: serviceTypes ?? this.serviceTypes,

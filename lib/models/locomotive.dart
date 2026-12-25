@@ -977,7 +977,7 @@ class Locomotive {
     return 6;
   }
 
-  /// 검색 매칭용 소문자 인덱스. 리포지토리에서 한 번만 만들어 캐싱한다.
+  /// 검색어와 견줄 낱말을 한 줄로 이은 것. `core/dictionary.dart` 의 검색이 쓴다.
   String get searchIndex => [
         nameKo,
         nameEn,
