@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
+import '../core/licenses.dart';
 import '../core/map_geometry.dart';
 import '../core/marker_cluster.dart';
 import '../core/theme.dart';
@@ -54,7 +55,7 @@ class MapScreen extends StatelessWidget {
           TabHeader(
             title: context.t(Msg.tabMap),
             trailing: [
-              if (!below) ...[places, const SizedBox(width: 10)],
+              if (!below) ...[places, const SizedBox(width: 8)],
               TextTap(
                 p.filterButton(query.activeCount),
                 strong: query.activeCount > 0,
@@ -270,14 +271,13 @@ class _MapState extends State<_Map> with SingleTickerProviderStateMixin {
                   Polygon(points: _southCap, color: c.land),
                 ],
               ),
-            // 온라인 타일은 설정에서 켰을 때만 올린다(기본 꺼짐). 타일 주소와 앱 ID 는 출시 전에 정한다.
-            // RELEASE.md 의 '지도 타일'을 본다.
+            // 온라인 타일은 설정에서 켰을 때만 올린다(기본 꺼짐). 지켜야 할 것은 RELEASE.md 의 '지도 타일'에 있다.
             //
             // 타일 레이어는 배경을 칠하지 않으므로, 아직 안 온 자리에는 폴리곤 밑그림이 비쳐 보인다.
             if (online)
               TileLayer(
                 urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.example.steam_atlas',
+                userAgentPackageName: appId,
               ),
             // 마커 — 카메라가 움직일 때마다 지금 줌의 화면 거리로 다시 묶는다. 고른 량은 묶지 않고
             // 늘 낱개로 위에 그린다(아래 줄이 가리키는 마커가 숫자 속으로 사라지지 않게).

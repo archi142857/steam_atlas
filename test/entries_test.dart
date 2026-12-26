@@ -8,7 +8,7 @@ import 'package:steam_atlas/screens/detail_screen.dart';
 import 'support/app_tester.dart';
 import 'support/data.dart';
 
-/// 76량의 항목 화면을 모두 끝까지 그려 본다.
+/// 76량의 항목 화면을 모두 끝까지 그려 본다. 누르는 자리가 44 보다 작으면 실패한다.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -32,6 +32,7 @@ void main() {
       await t.pump();
       expect(t.takeException(), isNull, reason: l.id);
       expect(app.splitWords(long: textScale == 1), isEmpty, reason: l.id);
+      await expectLater(t, meetsGuideline(iOSTapTargetGuideline), reason: l.id);
       check(app, l);
     }
   }

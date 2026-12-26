@@ -71,6 +71,80 @@ class InkArea extends StatelessWidget {
       Material(type: MaterialType.transparency, clipBehavior: Clip.hardEdge, child: child);
 }
 
+/// 넓은 화면(아이패드, 가로로 눕힌 전화기)에서 내용의 폭을 [max] 로 하고 가운데에 놓는다. 글줄이 너무 길어지지 않는다.
+///
+/// 화면 폭이 [from] 보다 좁으면 폭을 다 쓴다. 창 크기나 방향이 바뀌어도 위젯의 짜임이 같아서 보던 자리를 잃지 않는다.
+/// 목록에서는 스크롤 안쪽에 둔다([WideList]). 그래야 상자 밖의 빈 곳을 밀어도 목록이 움직인다.
+class WideBox extends StatelessWidget {
+  const WideBox({super.key, this.max = reading, required this.child});
+  final double max;
+  final Widget child;
+
+  /// 이 폭부터 넓은 화면으로 친다. 펼친 폴드(750)는 좁은 화면이다.
+  static const from = 840.0;
+
+  /// 글, 표, 목록. 좌우 여백까지 넣은 폭이다.
+  static const reading = 720.0;
+
+  /// 항목 화면의 단추 줄과 삽화. 삽화가 960 이 되도록 좌우 여백 14 를 더한다.
+  static const picture = 960.0 + 14 * 2;
+
+  static bool isWide(BuildContext context) => MediaQuery.sizeOf(context).width >= from;
+
+  @override
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.topCenter,
+        heightFactor: 1,
+        child: SizedBox(width: isWide(context) ? max : double.infinity, child: child),
+      );
+}
+
+/// 세로로 넘기는 화면의 내용. 좌우 여백은 [side] 이고, 넓은 화면에서는 [WideBox] 안에 놓인다.
+class WideList extends StatelessWidget {
+  const WideList({super.key, required this.side, this.top = 0, required this.bottom, required this.children});
+  final double side;
+  final double top;
+  final double bottom;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => ListView(
+        padding: EdgeInsets.only(top: top, bottom: bottom),
+        children: [
+          WideBox(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: side),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+            ),
+          ),
+        ],
+      );
+}
+
+/// 보이는 크기는 그대로 두고 위아래로 [reach] 만큼 더 눌리는 단추. 손가락이 닿는 자리를 44 로 맞출 때 쓴다.
+///
+/// 누른 표시는 [child] 의 [InkWell] 이 보인다. 화면 읽기 도구에는 이 단추 하나로 보이게 그 InkWell 은 읽지 않게 한다.
+class _Reach extends StatelessWidget {
+  const _Reach(this.reach, {this.selected, required this.onTap, this.onLongPress, required this.child});
+  final double reach;
+  final bool? selected;
+  final VoidCallback onTap;
+  final VoidCallback? onLongPress;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        selected: selected,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: Padding(padding: EdgeInsets.symmetric(vertical: reach), child: child),
+        ),
+      );
+}
+
 /// 탭 화면의 머리 — 큰 제목과 오른쪽 단추(높이 56).
 class TabHeader extends StatelessWidget {
   const TabHeader({super.key, required this.title, this.trailing = const []});
@@ -136,11 +210,10 @@ class PageHeader extends StatelessWidget {
 
 /// 아이콘 단추(44×44).
 class IconTap extends StatelessWidget {
-  const IconTap({super.key, required this.label, required this.onTap, required this.child, this.size = 44});
+  const IconTap({super.key, required this.label, required this.onTap, required this.child});
   final String label;
   final VoidCallback? onTap;
   final Widget child;
-  final double size;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -150,8 +223,8 @@ class IconTap extends StatelessWidget {
         onTap: onTap,
         child: InkResponse(
           onTap: onTap,
-          radius: size / 2,
-          child: SizedBox.square(dimension: size, child: Center(child: child)),
+          radius: 22,
+          child: SizedBox.square(dimension: 44, child: Center(child: child)),
         ),
       );
 }
@@ -164,7 +237,7 @@ class TextTap extends StatelessWidget {
     required this.onTap,
     this.size = 15,
     this.line = 22,
-    this.padding = const EdgeInsets.symmetric(horizontal: 8),
+    this.padding = const EdgeInsets.only(left: 10, right: 8), // 두 글자('필터')도 누르는 폭이 44 를 넘는다
     this.strong = false,
     this.minHeight = 44,
   });
@@ -212,18 +285,23 @@ class TextTap extends StatelessWidget {
   }
 }
 
-/// 테두리만 있는 작은 버튼('지도 앱에서 열기', '나란히 보기').
+/// 테두리만 있는 작은 버튼('지도 앱에서 열기', '나란히 보기'). 보이는 높이는 38 이고 누르는 자리는 44 다.
 class OutlineTap extends StatelessWidget {
   const OutlineTap(this.text, {super.key, required this.onTap, this.onLongPress});
   final String text;
   final VoidCallback onTap;
   final VoidCallback? onLongPress;
 
+  /// 테두리 위아래로 더 눌리는 자리. 버튼 옆의 여백은 이만큼 빼고 준다.
+  static const reach = 3.0;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Semantics(
-      button: true,
+    return _Reach(
+      reach,
+      onTap: onTap,
+      onLongPress: onLongPress,
       child: Material(
         color: Colors.transparent,
         shape: RoundedRectangleBorder(
@@ -232,6 +310,7 @@ class OutlineTap extends StatelessWidget {
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
+          excludeFromSemantics: true,
           onTap: onTap,
           onLongPress: onLongPress,
           child: ConstrainedBox(
@@ -247,6 +326,39 @@ class OutlineTap extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 글과 그 옆의 버튼. 위아래 여백은 12 로 보이고, 버튼은 그 여백 쪽으로 조금 더 눌린다.
+/// [below] 면 버튼을 글 아래에 둔다.
+class NoteRow extends StatelessWidget {
+  const NoteRow({super.key, required this.child, this.button, this.below = false});
+  final Widget child;
+  final OutlineTap? button;
+  final bool below;
+
+  static const _gap = 12.0;
+  static const _near = _gap - OutlineTap.reach;
+
+  @override
+  Widget build(BuildContext context) {
+    final button = this.button;
+    if (button == null) return Padding(padding: const EdgeInsets.symmetric(vertical: _gap), child: child);
+    if (below) {
+      return Padding(
+        padding: const EdgeInsets.only(top: _gap, bottom: _near),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [child, const SizedBox(height: _near), button],
+        ),
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: _gap), child: child)),
+        Padding(padding: const EdgeInsets.fromLTRB(_gap, _near, 0, _near), child: button),
+      ],
     );
   }
 }
@@ -370,32 +482,31 @@ class EmptyNote extends StatelessWidget {
   final EdgeInsets padding;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: padding,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            KeepText(text, style: AtlasType.text(15, 22, color: context.colors.sub)),
-            if (action != null && onAction != null) ...[
-              const SizedBox(height: 12),
-              OutlineTap(action!, onTap: onAction!),
-            ],
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final button = action == null || onAction == null ? null : OutlineTap(action!, onTap: onAction!);
+    return Padding(
+      padding: button == null ? padding : padding - const EdgeInsets.only(bottom: OutlineTap.reach),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          KeepText(text, style: AtlasType.text(15, 22, color: context.colors.sub)),
+          if (button != null) ...[const SizedBox(height: 12 - OutlineTap.reach), button],
+        ],
+      ),
+    );
+  }
 }
 
-/// 켜고 끄는 스위치(48×28).
+/// 켜고 끄는 스위치(48×28). 누르는 높이는 44 다.
 class AtlasSwitch extends StatelessWidget {
-  const AtlasSwitch(
-      {super.key, required this.value, required this.onChanged, required this.label, this.reach = 8});
+  const AtlasSwitch({super.key, required this.value, required this.onChanged, required this.label});
   final bool value;
   final ValueChanged<bool> onChanged;
   final String label;
 
-  /// 스위치 위아래로 더 닿는 자리.
-  final double reach;
+  /// 스위치 위아래로 더 눌리는 자리. 둘레의 여백은 이만큼 빼고 준다.
+  static const reach = 8.0;
 
   @override
   Widget build(BuildContext context) {
@@ -409,7 +520,7 @@ class AtlasSwitch extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => onChanged(!value),
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: reach),
+          padding: const EdgeInsets.symmetric(vertical: reach),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 140),
             width: 48,
@@ -432,65 +543,92 @@ class AtlasSwitch extends StatelessWidget {
 }
 
 /// 나란히 붙은 칸에서 하나를 고른다(설정). 고른 칸은 뒤집고, 고르지 않은 칸끼리 맞닿은 자리에만 선을 긋는다.
+/// 보이는 높이는 34 이고 누르는 자리는 44 다.
 class Segments<T> extends StatelessWidget {
   const Segments({super.key, required this.items, required this.value, required this.onChanged});
   final List<(T, String)> items;
   final T value;
   final ValueChanged<T> onChanged;
 
+  /// 테두리 위아래로 더 눌리는 자리. 둘레의 여백은 이만큼 빼고 준다.
+  static const reach = 5.0;
+  static const _round = Radius.circular(6);
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final selected = items.indexWhere((e) => e.$1 == value);
-    return Material(
-      color: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(6),
-        side: BorderSide(color: c.ink),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: IntrinsicHeight(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (var i = 0; i < items.length; i++)
-              Flexible(
-                flex: 4 + items[i].$2.length, // 좁은 화면에서 긴 이름에 자리를 더 준다
-                child: Semantics(
-                  button: true,
-                  selected: i == selected,
-                  child: InkWell(
-                    onTap: () => onChanged(items[i].$1),
-                    child: Container(
-                      constraints: const BoxConstraints(minHeight: 34),
-                      padding: EdgeInsets.fromLTRB(i == 0 ? 11 : 10, 4, i == items.length - 1 ? 11 : 10, 4),
-                      decoration: BoxDecoration(
-                        color: i == selected ? c.ink : null,
-                        border: i > 0 && i != selected && i - 1 != selected
-                            ? Border(left: BorderSide(color: c.ink))
-                            : null,
-                      ),
-                      child: Center(
-                        widthFactor: 1,
-                        child: KeepText(
-                          items[i].$2,
-                          textAlign: TextAlign.center,
-                          style: AtlasType.text(
-                            13,
-                            18,
-                            weight: i == selected ? FontWeight.w500 : FontWeight.w400,
-                            color: i == selected ? c.onInk : c.ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+
+    Widget segment(int i) {
+      final (key, name) = items[i];
+      final first = i == 0, last = i == items.length - 1;
+      final ends = BorderRadius.horizontal(
+        left: first ? _round : Radius.zero,
+        right: last ? _round : Radius.zero,
+      );
+      return _Reach(
+        reach,
+        selected: i == selected,
+        onTap: () => onChanged(key),
+        child: InkWell(
+          excludeFromSemantics: true,
+          borderRadius: ends,
+          onTap: () => onChanged(key),
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 34),
+            padding: EdgeInsets.fromLTRB(first ? 11 : 10, 4, last ? 11 : 10, 4),
+            decoration: BoxDecoration(
+              color: i == selected ? c.ink : null,
+              borderRadius: i == selected ? ends : null,
+              border: !first && i != selected && i - 1 != selected
+                  ? Border(left: BorderSide(color: c.ink))
+                  : null,
+            ),
+            child: Center(
+              widthFactor: 1,
+              child: KeepText(
+                name,
+                textAlign: TextAlign.center,
+                style: AtlasType.text(
+                  13,
+                  18,
+                  weight: i == selected ? FontWeight.w500 : FontWeight.w400,
+                  color: i == selected ? c.onInk : c.ink,
                 ),
               ),
-          ],
+            ),
+          ),
         ),
-      ),
+      );
+    }
+
+    return Stack(
+      children: [
+        IntrinsicHeight(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, (_, name)) in items.indexed)
+                Flexible(flex: 4 + name.length, child: segment(i)), // 좁은 화면에서 긴 이름에 자리를 더 준다
+            ],
+          ),
+        ),
+        Positioned.fill(
+          top: reach,
+          bottom: reach,
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                shape: RoundedRectangleBorder(
+                  borderRadius: const BorderRadius.all(_round),
+                  side: BorderSide(color: c.ink),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -506,6 +644,7 @@ Future<bool> confirm(BuildContext context, {required String title, required Stri
       return Dialog(
         backgroundColor: c.bg,
         elevation: 0,
+        constraints: const BoxConstraints(minWidth: 280, maxWidth: 420), // 첫 실행 언어 창과 같은 폭
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         child: Padding(
@@ -535,12 +674,13 @@ Future<bool> confirm(BuildContext context, {required String title, required Stri
   return ok ?? false;
 }
 
-/// 아래에 잠깐 뜨는 알림.
+/// 아래에 잠깐 뜨는 알림. 넓은 화면에서도 글과 같은 폭에 놓는다.
 void notify(BuildContext context, String text, {String? action, VoidCallback? onAction}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
+        width: WideBox.isWide(context) ? WideBox.reading - 30 : null, // 전화기에서 좌우로 비우는 15 만큼 뺀다
         content: KeepText(text),
         duration: const Duration(seconds: 3),
         action:

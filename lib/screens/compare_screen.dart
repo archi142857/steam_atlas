@@ -35,16 +35,15 @@ class CompareScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            PageHeader(title: context.t(Msg.compare)),
+            WideBox(child: PageHeader(title: context.t(Msg.compare))),
             Expanded(
               child: locos.length < 2
-                  ? Align(
-                      alignment: Alignment.topLeft,
-                      child: EmptyNote(context.t(locos.isEmpty ? Msg.noCompare : Msg.oneMore)),
-                    )
+                  ? WideBox(child: EmptyNote(context.t(locos.isEmpty ? Msg.noCompare : Msg.oneMore)))
                   : InkArea(
-                      child: ListView(
-                        padding: EdgeInsets.fromLTRB(16, 4, 16, 32 + MediaQuery.paddingOf(context).bottom),
+                      child: WideList(
+                        side: 16,
+                        top: 4,
+                        bottom: 32 + MediaQuery.paddingOf(context).bottom,
                         children: [
                           _Heads(locos[0], locos[1]),
                           const SizedBox(height: 16),

@@ -43,11 +43,12 @@ class SettingsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            PageHeader(title: context.t(Msg.settings)),
+            WideBox(child: PageHeader(title: context.t(Msg.settings))),
             Expanded(
               child: InkArea(
-                child: ListView(
-                  padding: EdgeInsets.fromLTRB(20, 0, 20, 32 + MediaQuery.paddingOf(context).bottom),
+                child: WideList(
+                  side: 20,
+                  bottom: 32 + MediaQuery.paddingOf(context).bottom,
                   children: [
                     SectionTitle(context.t(Msg.display), top: 16),
                     RuledBox(
@@ -109,9 +110,9 @@ class SettingsScreen extends StatelessWidget {
                         _Choice(
                           context.t(Msg.onlineMap),
                           help: context.t(Msg.onlineMapHelp),
-                          onTap: () => app.setOnlineTiles(!app.onlineTiles),
+                          onTap: () => app.setOnlineTiles(!app.onlineTiles), // 줄 어디를 눌러도 바뀐다
+                          reach: AtlasSwitch.reach,
                           AtlasSwitch(
-                            reach: 0, // 줄 어디를 눌러도 바뀐다
                             value: app.onlineTiles,
                             onChanged: app.setOnlineTiles,
                             label: context.t(Msg.onlineMap),
@@ -165,18 +166,21 @@ class SettingsScreen extends StatelessWidget {
 const languageNames = [(Lang.ko, '한국어'), (Lang.en, 'English')];
 
 /// 이름과 고르는 칸 한 줄. 자리가 모자라면 고르는 칸을 아랫줄로 내린다. [help] 는 그 아래 도움말.
+///
+/// [reach] 는 [control] 이 보이는 모습 위아래로 더 차지하는 누르는 자리다. 둘레의 여백에서 그만큼 뺀다.
 class _Choice extends StatelessWidget {
-  const _Choice(this.label, this.control, {this.help, this.onTap});
+  const _Choice(this.label, this.control, {this.help, this.onTap, this.reach = Segments.reach});
   final String label;
   final Widget control;
   final String? help;
   final VoidCallback? onTap;
+  final double reach;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final row = Padding(
-      padding: EdgeInsets.symmetric(vertical: help == null ? 11 : 12),
+      padding: EdgeInsets.only(top: (help == null ? 11 : 12) - reach, bottom: help == null ? 11 - reach : 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -184,11 +188,17 @@ class _Choice extends StatelessWidget {
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 12,
-            runSpacing: 8,
-            children: [KeepText(label, style: AtlasType.text(15, 22, color: c.ink)), control],
+            runSpacing: 8 - reach * 2, // 두 줄이 되면 이름과 칸 사이가 8 로 보인다
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: reach),
+                child: KeepText(label, style: AtlasType.text(15, 22, color: c.ink)),
+              ),
+              control,
+            ],
           ),
           if (help != null) ...[
-            const SizedBox(height: 8),
+            SizedBox(height: 8 - reach),
             KeepText(help!, style: AtlasType.text(12, 18, color: c.faint)),
           ],
         ],
@@ -228,12 +238,12 @@ class _Record extends StatelessWidget {
             const SizedBox(width: 12),
             Text('$count', style: AtlasType.text(15, 22, tabular: true, color: c.sub)),
             if (count > 0) ...[
-              const SizedBox(width: 12),
+              const SizedBox(width: 4),
               TextTap(
                 action,
                 size: 13,
                 line: 20,
-                padding: const EdgeInsets.only(left: 10),
+                padding: const EdgeInsets.only(left: 18), // 'Clear' 도 누르는 폭이 44 를 넘는다
                 onTap: () async {
                   final ok = await confirm(
                     context,

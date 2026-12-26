@@ -115,10 +115,12 @@ class _AppShellState extends State<AppShell> {
     if (failed) {
       return Scaffold(
         body: SafeArea(
-          child: EmptyNote(
-            context.t(Msg.loadFailed),
-            action: context.t(Msg.retry),
-            onAction: context.read<AppState>().init,
+          child: WideBox(
+            child: EmptyNote(
+              context.t(Msg.loadFailed),
+              action: context.t(Msg.retry),
+              onAction: context.read<AppState>().init,
+            ),
           ),
         ),
       );
@@ -150,7 +152,7 @@ class _AppShellState extends State<AppShell> {
   }
 }
 
-/// 아래 탭 막대.
+/// 아래 탭 막대. 넓은 화면에서는 위의 선만 끝까지 긋고 단추는 가운데에 모은다.
 class AtlasNavBar extends StatelessWidget {
   const AtlasNavBar({super.key, required this.tab, required this.onChanged});
   final AppTab tab;
@@ -173,39 +175,41 @@ class AtlasNavBar extends StatelessWidget {
         top: false,
         child: MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.3,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 57), // 위의 선 1px 까지
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final t in AppTab.values)
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        selected: t == tab,
-                        child: InkWell(
-                          onTap: () => onChanged(t),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              AtlasIcon(_items[t]!.$1, color: t == tab ? c.ink : c.faint),
-                              const SizedBox(height: 3),
-                              Text(
-                                context.t(_items[t]!.$2),
-                                style: AtlasType.text(
-                                  12,
-                                  16,
-                                  weight: t == tab ? FontWeight.w700 : FontWeight.w400,
-                                  color: t == tab ? c.ink : c.faint,
+          child: WideBox(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 57), // 위의 선 1px 까지
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final t in AppTab.values)
+                      Expanded(
+                        child: Semantics(
+                          button: true,
+                          selected: t == tab,
+                          child: InkWell(
+                            onTap: () => onChanged(t),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                AtlasIcon(_items[t]!.$1, color: t == tab ? c.ink : c.faint),
+                                const SizedBox(height: 3),
+                                Text(
+                                  context.t(_items[t]!.$2),
+                                  style: AtlasType.text(
+                                    12,
+                                    16,
+                                    weight: t == tab ? FontWeight.w700 : FontWeight.w400,
+                                    color: t == tab ? c.ink : c.faint,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

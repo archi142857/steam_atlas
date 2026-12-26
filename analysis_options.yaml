@@ -10,3 +10,9 @@ linter:
 analyzer:
   errors:
     invalid_annotation_target: ignore
+  # Flutter 3.47 부터 pub get 이 이 목록을 스스로 더한다. 적어 두면 이 파일이 바뀌지 않는다
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**

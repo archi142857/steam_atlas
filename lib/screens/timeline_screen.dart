@@ -113,29 +113,35 @@ class _TimelineScreenState extends State<TimelineScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabHeader(
-            title: context.t(Msg.tabTimeline),
-            trailing: [
-              TextTap(
-                p.filterButton(query.activeCount),
-                strong: query.activeCount > 0,
-                onTap: () => showFilterSheet(context),
-              ),
-            ],
-          ),
-          LineBelow(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-              child: KeepText(
-                p.byYear(_inOrder.length),
-                style: AtlasType.text(13, 18, tabular: true, color: c.faint),
-              ),
+          WideBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TabHeader(
+                  title: context.t(Msg.tabTimeline),
+                  trailing: [
+                    TextTap(
+                      p.filterButton(query.activeCount),
+                      strong: query.activeCount > 0,
+                      onTap: () => showFilterSheet(context),
+                    ),
+                  ],
+                ),
+                LineBelow(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                    child: KeepText(
+                      p.byYear(_inOrder.length),
+                      style: AtlasType.text(13, 18, tabular: true, color: c.faint),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
           Expanded(
             child: _inOrder.isEmpty
-                ? Align(
-                    alignment: Alignment.topLeft,
+                ? WideBox(
                     child: EmptyNote(
                       context.t(Msg.noFilterMatch),
                       action: context.t(Msg.resetFilter),
@@ -144,55 +150,66 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   )
                 : Stack(
                     children: [
-                      Positioned(
-                        left: 71,
-                        top: 0,
-                        bottom: 0,
-                        width: 1,
-                        child: ColoredBox(color: c.hairline),
+                      // 연도와 그림 사이의 세로선
+                      Positioned.fill(
+                        child: WideBox(
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: Container(
+                              margin: const EdgeInsets.only(left: 71),
+                              width: 1,
+                              height: double.infinity,
+                              color: c.hairline,
+                            ),
+                          ),
+                        ),
                       ),
                       Positioned.fill(
                         child: InkArea(
                           child: SingleChildScrollView(
                             controller: _scroll,
                             padding: const EdgeInsets.only(bottom: 24),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                for (final (i, MapEntry(key: era, value: locos)) in _groups.entries.indexed)
-                                  RepaintBoundary(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                                      children: [
-                                        _EraHead(
-                                          era,
-                                          locos.length,
-                                          key: _eraKeys.putIfAbsent(era.id, GlobalKey.new),
-                                          first: i == 0,
-                                        ),
-                                        for (final l in locos)
-                                          _TimelineRow(l, key: _rowKeys.putIfAbsent(l.id, GlobalKey.new)),
-                                      ],
+                            child: WideBox(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  for (final (i, MapEntry(key: era, value: locos)) in _groups.entries.indexed)
+                                    RepaintBoundary(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                                        children: [
+                                          _EraHead(
+                                            era,
+                                            locos.length,
+                                            key: _eraKeys.putIfAbsent(era.id, GlobalKey.new),
+                                            first: i == 0,
+                                          ),
+                                          for (final l in locos)
+                                            _TimelineRow(l, key: _rowKeys.putIfAbsent(l.id, GlobalKey.new)),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                      Positioned(
-                        top: 0,
-                        bottom: 0,
-                        right: 0,
-                        child: SideIndex(
-                          labels: _marks,
-                          present: _marks.toSet(),
-                          current: _mark,
-                          onPick: _jump,
-                          letterSize: 10,
-                          letterLine: 12,
-                          width: 28,
-                          right: 4,
+                      Positioned.fill(
+                        child: WideBox(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: SideIndex(
+                              labels: _marks,
+                              present: _marks.toSet(),
+                              current: _mark,
+                              onPick: _jump,
+                              letterSize: 10,
+                              letterLine: 12,
+                              width: 28,
+                              right: 4,
+                            ),
+                          ),
                         ),
                       ),
                     ],

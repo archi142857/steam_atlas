@@ -149,41 +149,50 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _SearchRow(controller: _text, onSubmitted: _submit, active: query.activeCount),
-          _IndexTabs(
-            value: _order,
-            onChanged: (o) {
-              if (o == _order) return;
-              setState(() => _order = o);
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (_hit == null) _jump(0);
-              });
-            },
+          WideBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _SearchRow(controller: _text, onSubmitted: _submit, active: query.activeCount),
+                _IndexTabs(
+                  value: _order,
+                  onChanged: (o) {
+                    if (o == _order) return;
+                    setState(() => _order = o);
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (_hit == null) _jump(0);
+                    });
+                  },
+                ),
+              ],
+            ),
           ),
           Expanded(
             child: _shown.isEmpty
-                ? Align(alignment: Alignment.topLeft, child: _empty(context, query, typed))
+                ? WideBox(child: _empty(context, query, typed))
                 : Stack(
                     children: [
                       Positioned.fill(child: InkArea(child: _list(indexed))),
                       if (indexed)
-                        Positioned(
-                          top: 0,
-                          bottom: 0,
-                          right: 0,
-                          child: SideIndex(
-                            labels: Dictionary.marks(lang),
-                            present: {for (final s in _shown) s.label},
-                            current: _mark,
-                            onPick: (label) {
-                              final at = _offsetOf(_heads[label]);
-                              if (at == null) return;
-                              _jump(at);
-                              _mark.value = label; // 목록 끝이라 맨 위까지 못 올라와도 고른 글자를 보인다
-                            },
-                            letterSize: lang == Lang.ko ? 11 : 10,
-                            letterLine: lang == Lang.ko ? 13 : 12,
-                            margin: lang == Lang.ko ? 10 : 8,
+                        Positioned.fill(
+                          child: WideBox(
+                            child: Align(
+                              alignment: Alignment.centerRight,
+                              child: SideIndex(
+                                labels: Dictionary.marks(lang),
+                                present: {for (final s in _shown) s.label},
+                                current: _mark,
+                                onPick: (label) {
+                                  final at = _offsetOf(_heads[label]);
+                                  if (at == null) return;
+                                  _jump(at);
+                                  _mark.value = label; // 목록 끝이라 맨 위까지 못 올라와도 고른 글자를 보인다
+                                },
+                                letterSize: lang == Lang.ko ? 11 : 10,
+                                letterLine: lang == Lang.ko ? 13 : 12,
+                                margin: lang == Lang.ko ? 10 : 8,
+                              ),
+                            ),
                           ),
                         ),
                     ],
@@ -200,33 +209,35 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       controller: _scroll,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.only(bottom: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (i, s) in _shown.indexed)
-            RepaintBoundary(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _SectionHead(
-                    s.label,
-                    key: _heads.putIfAbsent(s.label, GlobalKey.new),
-                    first: i == 0,
-                    mark: indexed,
-                    right: right,
-                  ),
-                  for (final l in s.items)
-                    if (l == _hit)
-                      LocoRow(key: _hitKey, loco: l, selected: true, right: right, onTap: () => _open(l))
-                    else
-                      _rows.putIfAbsent(
-                        l.id,
-                        () => LocoRow(key: ValueKey(l.id), loco: l, right: right, onTap: () => _open(l)),
-                      ),
-                ],
+      child: WideBox(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, s) in _shown.indexed)
+              RepaintBoundary(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _SectionHead(
+                      s.label,
+                      key: _heads.putIfAbsent(s.label, GlobalKey.new),
+                      first: i == 0,
+                      mark: indexed,
+                      right: right,
+                    ),
+                    for (final l in s.items)
+                      if (l == _hit)
+                        LocoRow(key: _hitKey, loco: l, selected: true, right: right, onTap: () => _open(l))
+                      else
+                        _rows.putIfAbsent(
+                          l.id,
+                          () => LocoRow(key: ValueKey(l.id), loco: l, right: right, onTap: () => _open(l)),
+                        ),
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -301,10 +312,9 @@ class _SearchRow extends StatelessWidget {
                       builder: (context, _) => controller.text.isEmpty
                           ? const SizedBox(width: 14)
                           : Padding(
-                              padding: const EdgeInsets.only(right: 6),
+                              padding: const EdgeInsets.only(right: 2),
                               child: IconTap(
                                 label: context.t(Msg.clear),
-                                size: 36,
                                 onTap: controller.clear,
                                 child: const ClearIcon(),
                               ),
@@ -315,14 +325,14 @@ class _SearchRow extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 4),
           TextTap(
             context.phrases.filterButton(active),
             strong: active > 0,
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
             onTap: () => showFilterSheet(context),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 4),
           IconTap(
             label: context.t(Msg.settings),
             onTap: () => SettingsScreen.push(context),

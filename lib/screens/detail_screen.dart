@@ -76,9 +76,11 @@ class _DetailScreenState extends State<DetailScreen> {
     if (l == null) {
       return Scaffold(
         body: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [const PageHeader(), EmptyNote(context.t(Msg.entryNotFound))],
+          child: WideBox(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [const PageHeader(), EmptyNote(context.t(Msg.entryNotFound))],
+            ),
           ),
         ),
       );
@@ -94,69 +96,75 @@ class _DetailScreenState extends State<DetailScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            PageHeader(
-              trailing: [
-                TextTap(
-                  compared ? context.phrases.comparing(app.compareIds.length) : context.t(Msg.compare),
-                  strong: compared,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  onTap: () => _toggleCompare(app),
-                ),
-                IconTap(
-                  label: context.t(saved ? Msg.unsave : Msg.save),
-                  onTap: () => app.toggleFavorite(l.id),
-                  child: AtlasIcon(AtlasIcons.bookmark, filled: saved),
-                ),
-              ],
+            WideBox(
+              max: WideBox.picture,
+              child: PageHeader(
+                trailing: [
+                  TextTap(
+                    compared ? context.phrases.comparing(app.compareIds.length) : context.t(Msg.compare),
+                    strong: compared,
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    onTap: () => _toggleCompare(app),
+                  ),
+                  IconTap(
+                    label: context.t(saved ? Msg.unsave : Msg.save),
+                    onTap: () => app.toggleFavorite(l.id),
+                    child: AtlasIcon(AtlasIcons.bookmark, filled: saved),
+                  ),
+                ],
+              ),
             ),
             Expanded(
               child: InkArea(
                 child: ListView(
                   padding: EdgeInsets.only(bottom: 32 + MediaQuery.paddingOf(context).bottom),
                   children: [
-                    _Figure(l),
-                    _TitleBlock(l),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _Cited.sentences([(l.gloss.of(lang), l.gloss.src)],
-                              style: AtlasType.name(18, 29, weight: FontWeight.w400, color: c.ink)),
-                          if (l.body.isNotEmpty) ...[
-                            const SizedBox(height: 6),
-                            _Cited.sentences([for (final s in l.body) (s.of(lang), s.src)],
-                                style: AtlasType.text(15, 26, color: c.sub)),
+                    WideBox(max: WideBox.picture, child: _Figure(l)),
+                    WideBox(child: _TitleBlock(l)),
+                    WideBox(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Cited.sentences([(l.gloss.of(lang), l.gloss.src)],
+                                style: AtlasType.name(18, 29, weight: FontWeight.w400, color: c.ink)),
+                            if (l.body.isNotEmpty) ...[
+                              const SizedBox(height: 6),
+                              _Cited.sentences([for (final s in l.body) (s.of(lang), s.src)],
+                                  style: AtlasType.text(15, 26, color: c.sub)),
+                            ],
+                            if (!l.verified) ...[
+                              const SizedBox(height: 10),
+                              KeepText(context.t(Msg.inReview),
+                                  style: AtlasType.text(13, 20, color: c.faint)),
+                            ],
+                            SectionTitle(context.t(Msg.specifications)),
+                            _SpecTable(l, showOriginal: app.showOriginalUnits),
+                            if (l.history.isNotEmpty) ...[
+                              SectionTitle(context.t(Msg.history)),
+                              RuledBox(
+                                children: [
+                                  for (final h in l.history)
+                                    _FactRow(
+                                      h.dateLabel(lang),
+                                      vertical: 10,
+                                      child: _Cited.sentences([(h.of(lang), h.src)],
+                                          style: AtlasType.text(15, 22, color: c.ink)),
+                                    ),
+                                ],
+                              ),
+                            ],
+                            SectionTitle(context.t(Msg.location)),
+                            _Location(l),
+                            if (l.sources.isNotEmpty) ...[
+                              SectionTitle(context.t(Msg.sources)),
+                              _Sources(l.sources),
+                            ],
+                            SectionTitle(context.t(Msg.furtherReading)),
+                            _FurtherReading(l, repo),
                           ],
-                          if (!l.verified) ...[
-                            const SizedBox(height: 10),
-                            KeepText(context.t(Msg.inReview), style: AtlasType.text(13, 20, color: c.faint)),
-                          ],
-                          SectionTitle(context.t(Msg.specifications)),
-                          _SpecTable(l, showOriginal: app.showOriginalUnits),
-                          if (l.history.isNotEmpty) ...[
-                            SectionTitle(context.t(Msg.history)),
-                            RuledBox(
-                              children: [
-                                for (final h in l.history)
-                                  _FactRow(
-                                    h.dateLabel(lang),
-                                    vertical: 10,
-                                    child: _Cited.sentences([(h.of(lang), h.src)],
-                                        style: AtlasType.text(15, 22, color: c.ink)),
-                                  ),
-                              ],
-                            ),
-                          ],
-                          SectionTitle(context.t(Msg.location)),
-                          _Location(l),
-                          if (l.sources.isNotEmpty) ...[
-                            SectionTitle(context.t(Msg.sources)),
-                            _Sources(l.sources),
-                          ],
-                          SectionTitle(context.t(Msg.furtherReading)),
-                          _FurtherReading(l, repo),
-                        ],
+                        ),
                       ),
                     ),
                   ],
@@ -342,14 +350,16 @@ class _TitleBlock extends StatelessWidget {
   const _TitleBlock(this.l);
   final Locomotive l;
 
+  // 칸 하나의 폭. 양쪽 여백 16 과 선 1 을 빼고 셋으로 나눈다. 칸 안의 여백은 양쪽 10 이고 이름표만 오른쪽이 4 다
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _table(context, (box.maxWidth - 34) / 3));
+
+  Widget _table(BuildContext context, double third) {
     final c = context.colors;
     final lang = context.lang;
     final line = BorderSide(color: c.rule);
     final value = AtlasType.text(17, 26, weight: FontWeight.w500, tabular: true, color: c.ink);
-    // 칸 하나의 폭. 양쪽 여백 16 과 선 1 을 빼고 셋으로 나눈다. 칸 안의 여백은 양쪽 10 이고 이름표만 오른쪽이 4 다
-    final third = (MediaQuery.sizeOf(context).width - 34) / 3;
 
     // 'Wheel arrangement' 처럼 칸보다 긴 이름은 낱말 사이에서 줄을 바꾸고, 그만큼 행이 높아진다.
     Widget cell(Msg label, Widget child, EdgeInsets padding) => Padding(
@@ -669,23 +679,9 @@ class _Location extends StatelessWidget {
             onLongPress: () => PlaceMaps.copyCoordinates(context, l),
           );
     // 글자를 크게 쓰면 버튼을 아래로 내린다
-    final stacked = MediaQuery.textScalerOf(context).scale(13) > 17;
+    final large = MediaQuery.textScalerOf(context).scale(13) > 17;
     return RuledBox(
-      children: [
-        LineBelow(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: button == null
-                ? text
-                : stacked
-                    ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [text, const SizedBox(height: 12), button],
-                      )
-                    : Row(children: [Expanded(child: text), const SizedBox(width: 12), button]),
-          ),
-        ),
-      ],
+      children: [LineBelow(child: NoteRow(button: button, below: large, child: text))],
     );
   }
 }

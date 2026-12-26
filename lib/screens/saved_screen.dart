@@ -48,21 +48,24 @@ class _SavedScreenState extends State<SavedScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabHeader(
-            title: context.t(Msg.tabSaved),
-            trailing: [
-              if (canEdit)
-                TextTap(
-                  context.t(editing ? Msg.done : Msg.edit),
-                  strong: editing,
-                  onTap: () => setState(() => _editing = !editing),
-                ),
-            ],
+          WideBox(
+            child: TabHeader(
+              title: context.t(Msg.tabSaved),
+              trailing: [
+                if (canEdit)
+                  TextTap(
+                    context.t(editing ? Msg.done : Msg.edit),
+                    strong: editing,
+                    onTap: () => setState(() => _editing = !editing),
+                  ),
+              ],
+            ),
           ),
           Expanded(
             child: InkArea(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+              child: WideList(
+                side: 20,
+                bottom: 32,
                 children: [
                   SectionTitle(context.t(Msg.compare), top: 8, side: '${compared.length} / 2'),
                   RuledBox(
@@ -72,31 +75,23 @@ class _SavedScreenState extends State<SavedScreen> {
                         for (final l in compared) row(l, onRemove: () => app.toggleCompare(l.id))
                       else if (compared.isNotEmpty)
                         LineBelow(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            child: Row(
+                          child: NoteRow(
+                            button: compared.length < 2
+                                ? null
+                                : OutlineTap(context.t(Msg.sideBySide),
+                                    onTap: () => CompareScreen.push(context)),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      KeepText(
-                                        compared.map((l) => l.nameOf(lang)).join(', '),
-                                        style: AtlasType.name(16, 22, color: c.ink),
-                                      ),
-                                      if (compared.length == 1)
-                                        KeepText(
-                                          context.t(Msg.oneMore),
-                                          style: AtlasType.text(13, 20, color: c.faint),
-                                        ),
-                                    ],
-                                  ),
+                                KeepText(
+                                  compared.map((l) => l.nameOf(lang)).join(', '),
+                                  style: AtlasType.name(16, 22, color: c.ink),
                                 ),
-                                if (compared.length == 2) ...[
-                                  const SizedBox(width: 12),
-                                  OutlineTap(context.t(Msg.sideBySide),
-                                      onTap: () => CompareScreen.push(context)),
-                                ],
+                                if (compared.length == 1)
+                                  KeepText(
+                                    context.t(Msg.oneMore),
+                                    style: AtlasType.text(13, 20, color: c.faint),
+                                  ),
                               ],
                             ),
                           ),
