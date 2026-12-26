@@ -1,0 +1,75 @@
+# 이 앱은 맥이 없는 PC 에서 만든다. iOS 빌드가 되는지는 GitHub 의 맥에서 확인한다.
+# iOS 폴더나 패키지, 이 파일을 바꿔서 올리면 어느 브랜치에서든 저절로 돈다. 그래서 main 에 합치기 전에 확인할 수 있다.
+# Actions 화면의 'iOS build' 에서 손으로 돌려도 된다.
+# 서명하지 않으므로 아이폰에 설치할 파일은 나오지 않는다. 비밀값도 쓰지 않는다. 결과는 실행 화면의 요약에 적는다.
+
+name: iOS build
+
+on:
+  push:
+    branches: ['**'] # 이 줄이 없으면 태그를 올릴 때도 돈다. 태그에는 paths 가 듣지 않는다
+    paths:
+      - ios/**
+      - pubspec.yaml
+      - pubspec.lock
+      - .github/workflows/ios-build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.47.9
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      # ios 폴더가 저장소에 없는 동안은 README 의 빌드 방법대로 만든다
+      - name: Create the ios folder
+        if: hashFiles('ios/Runner.xcodeproj/project.pbxproj') == ''
+        run: flutter create . --empty --platforms ios --project-name steam_atlas
+
+      - name: Build
+        run: |
+          set -o pipefail
+          flutter build ios --release --no-codesign 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Summary
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          value() { /usr/libexec/PlistBuddy -c "Print :$1" "$app/Info.plist"; }
+          {
+            echo "## iOS 빌드 성공"
+            echo
+            echo "| 항목 | 값 |"
+            echo "| --- | --- |"
+            echo "| 앱 ID | $(value CFBundleIdentifier) |"
+            echo "| 이름 | $(value CFBundleDisplayName) |"
+            echo "| 버전 | $(value CFBundleShortVersionString)+$(value CFBundleVersion) |"
+            echo "| 지원하는 iOS | $(value MinimumOSVersion) 이상 |"
+            echo "| 빌드한 SDK | $(value DTSDKName) |"
+            echo "| 앱 크기 | $(du -sh "$app" | cut -f1) |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Error summary
+        if: failure()
+        run: |
+          {
+            echo "## iOS 빌드 실패"
+            echo
+            echo '```'
+            if [ -f "$RUNNER_TEMP/build.log" ]; then tail -n 60 "$RUNNER_TEMP/build.log"; else echo "빌드를 시작하기 전에 멈췄다."; fi
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
