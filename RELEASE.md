@@ -1,6 +1,6 @@
 # 출시 준비
 
-Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일에 공식 문서에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
+Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일과 27일에 공식 문서에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
 
 아직 어느 스토어에도 출시하지 않았다. 웹과 안드로이드 빌드는 확인했지만 iOS 빌드는 확인하지 못했다. 안드로이드는 에뮬레이터(Android 17)에서만 실행해 봤다.
 
@@ -37,15 +37,30 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 - 항목의 글은 자료에서 확인한 사실을 바탕으로 새로 썼다. 위키백과(CC BY-SA 4.0)나 나무위키(CC BY-NC-SA 2.0 KR)의 문장을 옮기면 그 라이선스를 따라야 하므로 옮기지 않는다.
 - 세계 지도와 글꼴의 라이선스는 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 적었다.
 
-### 개인정보처리방침
+### 개인정보 처리방침
 
-앱이 수집하는 정보가 없어도 두 스토어 모두 개인정보처리방침을 요구한다. 스토어에 방침의 주소를 적고, 앱 안에서도 방침을 볼 수 있게 해야 한다([Google 사용자 데이터 정책](https://support.google.com/googleplay/android-developer/answer/10144311), [Apple 심사 지침 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)). 지금 앱에는 없으므로 설정 화면에 링크를 넣는다.
+두 스토어 모두 개인정보 처리방침을 요구한다. 스토어에 방침의 주소를 적고, 앱 안에서도 방침을 볼 수 있게 해야 한다([Google 사용자 데이터 정책](https://support.google.com/googleplay/android-developer/answer/10144311), [Apple 심사 지침 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)). 한국어와 영어로 써서 GitHub Pages에 올리고 설정 화면에 링크를 넣는다.
 
 방침에는 다음을 적는다.
 
-- 앱은 사용자 정보를 수집하지 않는다. 저장한 기관차와 설정은 기기에만 남는다.
+- 저장한 기관차와 설정은 기기에만 남는다. 개발자가 운영하는 서버는 없다.
+- 광고를 표시할 때 Google의 광고 SDK가 IP 주소, 앱을 실행하거나 광고를 누른 기록, 진단 정보, 앱이나 기기를 구분하는 식별자를 수집한다. Google이 이 정보를 어떻게 쓰는지는 [Google의 안내](https://policies.google.com/technologies/partner-sites)로 링크한다.
 - 온라인 지도를 켜면 타일 서버에 접속하고, 이때 서버가 기기의 IP 주소를 알 수 있다.
 - 지도 앱이나 출처 링크를 열면 다른 앱이나 사이트로 이동한다.
+
+## 광고
+
+AdMob 배너 광고를 넣는다. 한 화면에 하나만 두고, 화면을 덮는 광고와 맞춤 광고는 쓰지 않는다.
+
+- 테스트할 때는 Google의 [테스트 광고](https://developers.google.com/admob/flutter/banner)만 쓴다. 실제 광고로 테스트하면 계정이 정지될 수 있다. 실제 광고 단위 ID는 저장소에 올리지 않고 빌드할 때 넣는다.
+- 모든 광고 요청에서 맞춤 광고를 끄고 광고 등급을 G로 제한한다.
+- 광고 SDK를 넣으면 안드로이드 앱에 광고 ID 권한(`AD_ID`)이 자동으로 들어간다. 광고 ID를 쓰지 않으므로 매니페스트에서 이 권한을 뺀다([광고 ID](https://support.google.com/googleplay/android-developer/answer/6048248)).
+- iOS에서는 광고 식별자를 읽지 않으므로 추적 허용 창을 띄우지 않는다([사용자 추적 규칙](https://developer.apple.com/support/user-privacy-and-data-use/)).
+- 부적절한 광고를 앱에서 신고할 수 있어야 한다([Apple 심사 지침 2.5.18](https://developer.apple.com/app-store/review/guidelines/#software-requirements)). 설정 화면에 문의 페이지 링크를 넣는다.
+- 개발자 웹사이트 도메인의 루트 디렉터리에 [`app-ads.txt`](https://support.google.com/admob/answer/9363762)를 둔다. 스토어 등록정보에도 그 웹사이트를 적어야 AdMob이 파일을 찾는다.
+- 유럽 경제 지역의 일부 나라와 영국, 스위스에서는 맞춤 광고가 아니어도 이용자의 동의를 받아야 한다([맞춤이 아닌 광고](https://support.google.com/admob/answer/7676680)). 처음에는 유럽 경제 지역과 영국, 스위스를 빼고 출시한다.
+
+광고를 넣거나 앱을 유료로 팔면 사업자등록과 세금 신고가 필요할 수 있으니 세무서나 세무사에게 확인한다.
 
 ## 빌드
 
@@ -77,18 +92,21 @@ flutter create . --empty --platforms android,ios --project-name steam_atlas --or
 - [ ] 릴리스 빌드에서 온라인 지도 켜기
 - [ ] 앱 아이콘과 시작 화면
 - [ ] 기기의 글자 크기를 가장 크게 했을 때의 화면
-- [ ] 설정 화면의 개인정보처리방침 링크
+- [ ] 설정 화면의 개인정보 처리방침 링크와 문의 링크
+- [ ] 인터넷을 끊었을 때 광고 자리가 남지 않는지
+- [ ] 스토어에 올릴 안드로이드 파일의 권한 목록에 광고 ID 권한이 없는지
 - [ ] 지도 앱에서 열기
 
 ## Google Play
 
 1. 개발자 계정을 만든다. 등록비는 25달러이고 한 번만 낸다. 본인 이름의 신분증과 카드를 요구할 수 있고, 개인 계정은 안드로이드 기기를 가지고 있는지도 확인한다([계정 만들기](https://support.google.com/googleplay/android-developer/answer/6112435)).
-2. 판매자인지 신고한다. 모든 계정이 2027년 2월 1일까지 신고해야 한다. 유럽 경제 지역과 영국에 배포하지 않으면 판매자가 아니라고 신고할 수 있다. 취미로 만든 앱이라면 판매자가 아닐 가능성이 크지만 판단은 개발자가 직접 해야 한다([판매자 상태 선언](https://support.google.com/googleplay/android-developer/answer/17594752)).
+2. 판매자인지 신고한다. 모든 계정이 2027년 2월 1일까지 신고해야 한다. 유럽 경제 지역과 영국에 배포하지 않으면 판매자가 아니라고 신고할 수 있다. 배포한다면 광고 수익도 판매자로 볼 근거가 된다. 판단은 개발자가 직접 해야 한다([판매자 상태 선언](https://support.google.com/googleplay/android-developer/answer/17594752)).
 3. 개인 계정은 비공개 테스트를 먼저 해야 한다. 테스터 12명 이상이 14일 동안 계속 참여해야 정식 출시를 신청할 수 있다. 중간에 나갔다가 다시 들어온 사람은 14일을 처음부터 다시 계산한다. 시간이 가장 오래 걸리므로 계정을 만들면 바로 테스터를 모은다([테스트 요건](https://support.google.com/googleplay/android-developer/answer/14151465)).
 4. 스토어 등록정보를 입력한다. 간단한 설명과 자세한 설명, 아이콘(512×512), 그래픽 이미지(1024×500), 휴대전화 스크린샷 2~8장이 필요하다([이미지 규격](https://support.google.com/googleplay/android-developer/answer/9866151)).
-5. 데이터 보안 양식과 콘텐츠 등급 설문을 작성하고 광고가 있는지 표시한다. 데이터 보안 양식은 수집하는 정보가 없어도 제출해야 한다([데이터 보안](https://support.google.com/googleplay/android-developer/answer/10787469)).
+5. 데이터 보안 양식과 콘텐츠 등급 설문을 작성하고 광고가 있다고 표시한다. 데이터 보안 양식에는 광고 SDK가 수집하는 정보를 적는다([데이터 보안](https://support.google.com/googleplay/android-developer/answer/10787469), [광고 SDK가 수집하는 정보](https://developers.google.com/admob/android/privacy/play-data-disclosure)).
+6. 대상 연령은 13세 이상으로 한다. 13세 미만을 넣으면 가족 정책을 따라야 하고 쓸 수 있는 광고 SDK도 제한된다([대상 연령](https://support.google.com/googleplay/android-developer/answer/9867159)).
 
-개인 계정은 법적 이름, 국가, 개발자 이메일이 Play에 공개된다. Play에서 돈을 받으면 주소도 공개된다([공개되는 정보](https://support.google.com/googleplay/android-developer/answer/13628312)).
+개인 계정은 법적 이름, 국가, 개발자 이메일이 Play에 공개된다. Play에서 수익을 내면 주소도 공개된다. 광고만 있는 앱도 여기에 해당하는지는 문서에 나오지 않으므로 등록할 때 확인한다([공개되는 정보](https://support.google.com/googleplay/android-developer/answer/13628312)).
 
 ## App Store
 
@@ -96,12 +114,9 @@ flutter create . --empty --platforms android,ios --project-name steam_atlas --or
 2. 거래자인지 신고한다. EU에 출시하지 않아도 신고해야 한다. 거래자로 신고하면 주소, 전화번호, 이메일이 앱 페이지에 공개된다([거래자 신고](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)).
 3. 스크린샷을 준비한다. 다이내믹 아일랜드가 있는 아이폰에서 찍은 것이 한 장 이상 필요하다. 아이패드를 지원하면 13형 아이패드에서 찍은 것도 한 장 이상 있어야 한다([스크린샷 규격](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)).
 4. 투명한 부분이 없는 1024×1024 PNG 아이콘을 만든다.
-5. 앱 개인정보 항목과 연령 등급 질문에 답한다.
-6. 심사 메모에 로그인 없이 모든 기능을 쓸 수 있다고 적는다.
-
-## 앱으로 수익을 낼 때
-
-앱을 유료로 팔거나 광고를 넣으면 사업자등록과 세금 신고가 필요할 수 있으니 세무서나 세무사에게 확인한다. 판매자(거래자) 신고와 스토어에 공개되는 정보도 달라진다.
+5. 앱 개인정보 항목에 광고 SDK가 수집하는 정보를 적고([광고 SDK가 수집하는 정보](https://developers.google.com/admob/ios/privacy/data-disclosure)), 연령 등급 질문에는 광고가 있다고 답한다.
+6. 심사 메모에 로그인 없이 모든 기능을 쓸 수 있다는 것과 광고의 위치, 신고 방법을 적는다.
+7. 출시할 나라를 고른다. 중국 본토에 출시하려면 ICP 신고 번호가 필요하고, 책 내용이 든 앱은 출판 허가도 받아야 한다([앱 정보](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)). 처음에는 중국 본토도 빼고 출시한다.
 
 ## 스토어 밖에서 배포할 때
 
