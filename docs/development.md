@@ -26,6 +26,8 @@ flutter test
 
 윈도우에서 폴더 경로에 한글이 있으면 `flutter analyze`가 오류를 내고 끝날 수 있다(Flutter 3.47.9에서 확인). 이때는 `dart analyze`를 쓰거나 한글이 없는 경로에서 실행한다.
 
+iOS 빌드는 GitHub Actions의 맥에서 확인한다. 워크플로 파일(`.github/workflows/ios-build.yml`)이나 `pubspec.yaml`을 바꿔서 푸시하면 빌드가 실행되고, GitHub의 Actions 화면에서 직접 실행할 수도 있다. 서명하지 않으므로 아이폰에 설치할 파일은 나오지 않는다.
+
 ## 폴더 구조
 
 ```

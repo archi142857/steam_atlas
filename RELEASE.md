@@ -2,7 +2,7 @@
 
 Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일과 27일에 공식 문서에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
 
-아직 어느 스토어에도 출시하지 않았다. 웹과 안드로이드 빌드는 확인했지만 iOS 빌드는 확인하지 못했다. 안드로이드는 에뮬레이터(Android 17)에서만 실행해 봤다.
+아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 17)에서만 실행해 봤다. iOS는 서명 없이 빌드만 했고, 아이폰에서는 아직 실행해 보지 않았다.
 
 ## 먼저 정할 것
 
@@ -81,9 +81,10 @@ flutter create . --empty --platforms android,ios --project-name steam_atlas --or
 
 ### iOS
 
-- 맥이 필요하다. [Xcode 26 이상과 iOS 26 SDK](https://developer.apple.com/news/upcoming-requirements/)로 빌드하고, 지원 버전은 iOS 13 이상으로 한다.
+- 맥이 필요하다. [Xcode 26 이상과 iOS 26 SDK](https://developer.apple.com/news/upcoming-requirements/)로 빌드한다. Flutter 3.47.9가 iOS 15부터 지원하므로 앱의 지원 버전도 iOS 15 이상으로 한다.
 - `flutter build ipa --release`로 만든 파일을 Xcode나 Transporter로 올린다.
 - 맥이 없으면 Codemagic이나 GitHub Actions의 맥에서 빌드할 수 있다. 그래도 실제 기기에서 확인하기는 어려우므로 안드로이드부터 출시하는 편이 낫다.
+- 저장소의 워크플로(`.github/workflows/ios-build.yml`)는 서명 없이 빌드가 되는지만 확인한다. 스토어에 올리려면 서명해서 `.ipa` 파일을 만드는 단계를 추가해야 한다.
 
 ### 확인할 것
 
