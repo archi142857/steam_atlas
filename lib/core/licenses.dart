@@ -15,7 +15,7 @@ const appCopyright = '© 2026 이영표 (LEE YOUNGPYO)';
 
 var _registered = false;
 
-/// 번들한 글꼴, 세계 지도와 안드로이드 라이브러리의 라이선스 전문을 '오픈소스 라이선스' 화면에 싣는다.
+/// 번들한 글꼴, 세계 지도와 네이티브 라이브러리의 라이선스 전문을 '오픈소스 라이선스' 화면에 싣는다.
 /// Dart 패키지와 Flutter 의 것은 Flutter 가 싣는다.
 void registerLicenses() {
   if (_registered) return;
@@ -29,10 +29,16 @@ void registerLicenses() {
       yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/$file'));
     }
 
-    // Gradle 이 받아 오는 라이브러리는 안드로이드 앱에만 들어간다. 이 파일은 tools/build_android_licenses.py 가 만든다
-    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
-    final android = jsonDecode(await rootBundle.loadString('assets/licenses/android.json')) as Map;
-    for (final notice in (android['notices'] as List).cast<Map>()) {
+    // 패키지가 받아 오는 네이티브 라이브러리의 것은 그 플랫폼의 앱에만 넣는다(pubspec.yaml).
+    // 파일은 tools/build_android_licenses.py 와 tools/build_ios_licenses.py 가 만든다
+    final platform = switch (defaultTargetPlatform) {
+      TargetPlatform.android when !kIsWeb => 'android',
+      TargetPlatform.iOS when !kIsWeb => 'ios',
+      _ => null,
+    };
+    if (platform == null) return;
+    final native = jsonDecode(await rootBundle.loadString('assets/licenses/$platform.json')) as Map;
+    for (final notice in (native['notices'] as List).cast<Map>()) {
       yield LicenseEntryWithLineBreaks((notice['names'] as List).cast(), notice['text'] as String);
     }
   });
