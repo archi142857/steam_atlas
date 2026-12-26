@@ -19,9 +19,10 @@ import 'detail_screen.dart';
 class CompareScreen extends StatelessWidget {
   const CompareScreen({super.key});
 
-  static Future<void> push(BuildContext context) => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const CompareScreen()),
-      );
+  static Future<void> push(BuildContext context) {
+    ScaffoldMessenger.of(context).hideCurrentSnackBar(); // 나란히 보기를 권하는 알림
+    return Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CompareScreen()));
+  }
 
   static const _labelWidth = 88.0;
   static const _gap = 12.0;
