@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:steam_atlas/app.dart';
+import 'package:steam_atlas/core/ads.dart';
 import 'package:steam_atlas/data/locomotive_repository.dart';
 import 'package:steam_atlas/state/app_state.dart';
 import 'package:steam_atlas/widgets/common.dart';
@@ -26,6 +27,7 @@ class AppTester {
     Map<String, Object> prefs = const {'lang': 'ko'},
     Size size = const Size(390, 844),
     double textScale = 1,
+    AdSource? ads,
   }) async {
     SharedPreferences.setMockInitialValues(prefs);
     t.view
@@ -40,7 +42,7 @@ class AppTester {
     });
     final app = AppTester._(t, AppState(source: const _SharedData()));
     await t.runAsync(app.state.init);
-    await t.pumpWidget(SteamAtlasApp(state: app.state));
+    await t.pumpWidget(SteamAtlasApp(state: app.state, ads: ads));
     await app.settle();
     return app;
   }

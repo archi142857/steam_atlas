@@ -8,6 +8,7 @@ import '../core/type.dart';
 import '../l10n/strings.dart';
 import '../models/locomotive.dart';
 import '../state/app_state.dart';
+import '../widgets/ad_slots.dart';
 import '../widgets/common.dart';
 import '../widgets/loco_illustration.dart';
 import '../widgets/loco_row.dart';
@@ -29,30 +30,34 @@ class CompareScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locos = context.select<AppState, List<Locomotive>>((a) => a.compareLocos);
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            WideBox(child: PageHeader(title: context.t(Msg.compare))),
-            Expanded(
-              child: locos.length < 2
-                  ? WideBox(child: EmptyNote(context.t(locos.isEmpty ? Msg.noCompare : Msg.oneMore)))
-                  : InkArea(
-                      child: WideList(
-                        side: 16,
-                        top: 4,
-                        bottom: 32 + MediaQuery.paddingOf(context).bottom,
-                        children: [
-                          _Heads(locos[0], locos[1]),
-                          const SizedBox(height: 16),
-                          _CompareTable(locos[0], locos[1]),
-                        ],
+    return BottomAd(
+      show: locos.length == 2,
+      builder: (context, ad) => Scaffold(
+        bottomNavigationBar: ad,
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              WideBox(child: PageHeader(title: context.t(Msg.compare))),
+              Expanded(
+                child: locos.length < 2
+                    ? WideBox(child: EmptyNote(context.t(locos.isEmpty ? Msg.noCompare : Msg.oneMore)))
+                    : InkArea(
+                        child: WideList(
+                          side: 16,
+                          top: 4,
+                          bottom: 32 + (ad == null ? MediaQuery.paddingOf(context).bottom : 0),
+                          children: [
+                            _Heads(locos[0], locos[1]),
+                            const SizedBox(height: 16),
+                            _CompareTable(locos[0], locos[1]),
+                          ],
+                        ),
                       ),
-                    ),
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );

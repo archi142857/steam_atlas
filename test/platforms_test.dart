@@ -33,6 +33,57 @@ void main() {
     expect(manifest, contains('<uses-permission android:name="android.permission.INTERNET"/>'));
   });
 
+  test('광고 ID 를 쓰지 않는다: 안드로이드는 권한을 빼고, iOS 는 추적 허락을 묻지 않는다', () {
+    for (final permission in [
+      'com.google.android.gms.permission.AD_ID',
+      'android.permission.ACCESS_ADSERVICES_AD_ID',
+      'android.permission.ACCESS_ADSERVICES_TOPICS',
+      'android.permission.ACCESS_ADSERVICES_ATTRIBUTION',
+    ]) {
+      expect(manifest, contains('<uses-permission android:name="$permission" tools:node="remove"/>'));
+    }
+    expect(plist, isNot(contains('NSUserTrackingUsageDescription')));
+  });
+
+  test('저장소에는 구글의 시험용 광고 ID 만 있다', () {
+    const google = 'ca-app-pub-3940256099942544';
+    final found = <String, Set<String?>>{};
+    for (final path in [
+      'android',
+      'ios',
+      'lib',
+      'test',
+      'tools',
+      '.github',
+      'docs',
+      'README.md',
+      'RELEASE.md'
+    ]) {
+      final files = FileSystemEntity.isDirectorySync(path)
+          ? Directory(path).listSync(recursive: true).whereType<File>()
+          : [File(path)];
+      for (final f in files) {
+        final ids =
+            RegExp(r'ca-app-pub-\d+').allMatches(String.fromCharCodes(f.readAsBytesSync())).map((m) => m[0]);
+        if (ids.isNotEmpty) found[f.path.replaceAll(r'\', '/')] = ids.toSet();
+      }
+    }
+    expect(found.keys,
+        containsAll(['android/app/build.gradle.kts', 'ios/Flutter/AdMob.xcconfig', 'lib/core/ads.dart']));
+    expect(found.values, everyElement({google}), reason: '$found');
+  });
+
+  test('광고 앱 ID 가 안드로이드와 iOS 설정에 이어져 있다', () {
+    // 없으면 앱이 켜지다가 멈춘다
+    expect(manifest, contains(r'android:value="${adMobAppId}"'));
+    expect(read('android/app/build.gradle.kts'), contains('manifestPlaceholders["adMobAppId"] = adMobAppId'));
+    expect(
+        plist, matches(RegExp(r'<key>GADApplicationIdentifier</key>\s*<string>\$\(ADMOB_APP_ID\)</string>')));
+    for (final build in ['Debug', 'Release']) {
+      expect(read('ios/Flutter/$build.xcconfig'), contains('#include "AdMob.xcconfig"'), reason: build);
+    }
+  });
+
   test('App Store 에 한국어와 영어를 쓰는 앱으로 나온다', () {
     final languages = RegExp(r'<key>CFBundleLocalizations</key>\s*<array>(.*?)</array>', dotAll: true);
     final listed = RegExp('<string>(.+?)</string>').allMatches(languages.firstMatch(plist)![1]!);

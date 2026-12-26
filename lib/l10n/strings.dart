@@ -100,6 +100,8 @@ enum Msg {
   diagramCaption('차륜 배치와 생김새만 간단히 나타낸 그림', 'Simplified diagram of the wheel arrangement and shape'),
   tenderEstimated('탄수차 크기는 추정', 'tender size estimated'),
   provisionalDrawing('실물과 다른 곳이 있는 임시 그림', 'Provisional drawing, inaccurate in places'),
+  // 광고 위에 적을 수 있는 말을 구글이 정해 두었다. 'Ad' 로 줄이지 않는다(support.google.com/adsense/answer/1346295)
+  ad('광고', 'Advertisement'),
 
   // 지도
   working('운행 가능', 'Working'),
@@ -160,6 +162,8 @@ enum Msg {
   references('참고문헌', 'References'),
   mapData('지도 데이터', 'Map data'),
   version('버전', 'Version'),
+  privacyPolicy('개인정보 처리방침', 'Privacy policy'),
+  contact('문의와 광고 신고', 'Contact us or report an ad'),
   licenses('오픈소스 라이선스', 'Open-source licenses'),
   ownLicenses('코드는 MIT, 데이터는 CC BY-SA 4.0', 'Code: MIT, data: CC BY-SA 4.0'),
   illustrationRights('삽화는 허락 없이 쓸 수 없음', 'Illustrations: all rights reserved'),

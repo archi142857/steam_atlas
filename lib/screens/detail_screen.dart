@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../core/entry_kind.dart';
 import '../core/format.dart';
 import '../core/illustrations.dart';
+import '../core/links.dart';
 import '../core/place_maps.dart';
 import '../core/theme.dart';
 import '../core/type.dart';
@@ -14,6 +14,7 @@ import '../data/locomotive_repository.dart';
 import '../l10n/strings.dart';
 import '../models/locomotive.dart';
 import '../state/app_state.dart';
+import '../widgets/ad_slots.dart';
 import '../widgets/atlas_icon.dart';
 import '../widgets/common.dart';
 import '../widgets/loco_illustration.dart';
@@ -22,7 +23,7 @@ import 'compare_screen.dart';
 
 /// 항목 화면 — 사전 한 장.
 ///
-/// 순서: 그림 → 표제란(이름, 차륜 배치 / 제작, 수량, 보존 상태) → 뜻풀이 → 본문 → 제원 → 연혁
+/// 순서: 그림 → 표제란(이름, 차륜 배치 / 제작, 수량, 보존 상태) → 뜻풀이 → 본문 → 제원 → (광고) → 연혁
 /// → 지금 있는 곳 → 출처 → 더 읽을거리.
 ///
 /// 글은 자료조사 원고에서 온다. 문장·제원·연혁 끝의 작은 숫자는 아래 '출처' 목록의 번호다.
@@ -141,6 +142,7 @@ class _DetailScreenState extends State<DetailScreen> {
                             ],
                             SectionTitle(context.t(Msg.specifications)),
                             _SpecTable(l, showOriginal: app.showOriginalUnits),
+                            const EntryAd(),
                             if (l.history.isNotEmpty) ...[
                               SectionTitle(context.t(Msg.history)),
                               RuledBox(
@@ -704,7 +706,7 @@ class _Sources extends StatelessWidget {
           Semantics(
             link: s.url != null,
             child: InkWell(
-              onTap: s.url == null ? null : () => _openLink(context, s.url!),
+              onTap: s.url == null ? null : () => openLink(context, s.url!),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3), // 줄 사이 6
                 child: Row(
@@ -723,18 +725,6 @@ class _Sources extends StatelessWidget {
       ],
     );
   }
-}
-
-/// 링크를 바깥 앱(브라우저)으로 연다. 주소가 잘못됐거나 열 앱이 없으면 알림으로 알린다.
-Future<void> _openLink(BuildContext context, String url) async {
-  var ok = false;
-  try {
-    final uri = Uri.tryParse(url);
-    if (uri != null) ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  } catch (_) {
-    ok = false;
-  }
-  if (!ok && context.mounted) notify(context, Msg.linkFailed.of(context.phrasesRead.lang));
 }
 
 /// 더 읽을거리 — 이 형식을 다룬 문헌. 그 아래 나라 전반과 여러 나라를 다룬 책은 접어 둔다.

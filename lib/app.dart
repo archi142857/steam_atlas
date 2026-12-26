@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
+import 'core/ads.dart';
 import 'core/licenses.dart';
 import 'core/tabs.dart';
 import 'core/theme.dart';
@@ -19,10 +20,13 @@ import 'widgets/atlas_icon.dart';
 import 'widgets/common.dart';
 
 class SteamAtlasApp extends StatefulWidget {
-  const SteamAtlasApp({super.key, this.state});
+  const SteamAtlasApp({super.key, this.state, this.ads});
 
   /// 시험에서 미리 준비한 상태를 넣을 때.
   final AppState? state;
+
+  /// 광고를 받아 오는 곳. 없으면 광고 자리도 없다.
+  final AdSource? ads;
 
   @override
   State<SteamAtlasApp> createState() => _SteamAtlasAppState();
@@ -46,8 +50,11 @@ class _SteamAtlasAppState extends State<SteamAtlasApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: _state,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: _state),
+        Provider.value(value: widget.ads),
+      ],
       child: Builder(
         builder: (context) => MaterialApp(
           title: 'Steam Atlas',

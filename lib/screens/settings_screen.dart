@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/format.dart';
 import '../core/illustrations.dart';
 import '../core/licenses.dart';
+import '../core/links.dart';
 import '../core/theme.dart';
 import '../core/type.dart';
 import '../l10n/strings.dart';
@@ -148,7 +149,12 @@ class SettingsScreen extends StatelessWidget {
                         _About(context.t(Msg.references), p.works(_works(app))),
                         _About(context.t(Msg.mapData), 'Natural Earth'),
                         _About(context.t(Msg.version), appVersion),
-                        const _Licenses(),
+                        for (final (label, page) in const [
+                          (Msg.privacyPolicy, SitePage.privacy),
+                          (Msg.contact, SitePage.support),
+                        ])
+                          _Open(context.t(label), link: true, onTap: () => openLink(context, page.url(lang))),
+                        _Open(context.t(Msg.licenses), onTap: () => _showLicenses(context)),
                       ],
                     ),
                   ],
@@ -286,29 +292,38 @@ class _About extends StatelessWidget {
 }
 
 /// 글꼴, 패키지의 라이선스 전문.
-class _Licenses extends StatelessWidget {
-  const _Licenses();
+void _showLicenses(BuildContext context) {
+  final lang = context.phrasesRead.lang;
+  final rights = [appCopyright, Msg.ownLicenses.of(lang), Msg.illustrationRights.of(lang)];
+  showLicensePage(
+    context: context,
+    applicationName: 'Steam Atlas',
+    applicationVersion: appVersion,
+    applicationLegalese: rights.map(Fmt.keepAll).join('\n'),
+  );
+}
+
+/// 누르면 다른 화면이나 바깥 페이지([link])를 여는 줄.
+class _Open extends StatelessWidget {
+  const _Open(this.label, {this.link = false, required this.onTap});
+  final String label;
+  final bool link;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final rights = [appCopyright, context.t(Msg.ownLicenses), context.t(Msg.illustrationRights)];
     return LineBelow(
       child: Semantics(
-        button: true,
+        button: !link,
+        link: link,
         child: InkWell(
-          onTap: () => showLicensePage(
-            context: context,
-            applicationName: 'Steam Atlas',
-            applicationVersion: appVersion,
-            applicationLegalese: rights.map(Fmt.keepAll).join('\n'),
-          ),
+          onTap: onTap,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Row(
               children: [
-                Expanded(
-                    child: KeepText(context.t(Msg.licenses), style: AtlasType.text(15, 22, color: c.ink))),
+                Expanded(child: KeepText(label, style: AtlasType.text(15, 22, color: c.ink))),
                 AtlasIcon(AtlasIcons.chevron, size: 16, color: c.faint),
               ],
             ),

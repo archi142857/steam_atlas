@@ -30,6 +30,8 @@ dependencies:
   android_intent_plus: ^6.1.0
   # iOS Apple 지도 / 브라우저 지도 폴백
   url_launcher: ^6.3.1
+  # 배너 광고(AdMob). 안드로이드와 iOS 에서만 쓴다. 광고 설정은 lib/core/ads.dart 에 있다.
+  google_mobile_ads: ^9.3.0
 
 dev_dependencies:
   flutter_test:

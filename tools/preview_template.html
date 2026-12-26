@@ -8,7 +8,7 @@
   앱 화면을 브라우저에서 보는 미리보기. tools/build_preview.py 가 데이터, 화면 문구(lib/l10n/strings.dart), 삽화를 넣어
   preview/steam-atlas-preview.html 을 만든다. 만들어진 파일은 고치지 않는다.
   색과 크기는 lib/core/theme.dart 와 화면 코드의 값을 그대로 쓴다. 앱 화면을 바꾸면 여기도 맞춘다.
-  앱에만 있는 것: 온라인 지도, 라이선스 전문, 지도 앱 선택창(여기서는 새 창에 웹 지도를 연다).
+  앱에만 있는 것: 온라인 지도, 광고, 라이선스 전문, 지도 앱 선택창(여기서는 새 창에 웹 지도를 연다).
 
   코드는 MIT, 데이터는 CC BY-SA 4.0이다. 기관차 삽화는 저작권자의 허락 없이 쓸 수 없다.
   Code: MIT, data: CC BY-SA 4.0. Illustrations: all rights reserved.
@@ -274,6 +274,8 @@ sup{margin-left:3px;vertical-align:5.2px;font:400 11px/0 var(--text);color:var(-
 .record .tap{padding:0 0 0 10px;font-size:13px;line-height:20px}
 .about{display:flex;align-items:baseline;padding:11px 0;font-variant-numeric:tabular-nums}
 .about>:first-child{flex:none;width:96px;font-size:13px;line-height:18px;color:var(--faint)}
+.visit{display:flex;align-items:center;min-height:48px}
+.visit svg{color:var(--faint)}
 
 /* 시트와 창 */
 .scrim{position:absolute;inset:0;z-index:2;background:rgba(26,28,27,.45)}
@@ -1059,6 +1061,8 @@ const PAGES={
       const record=(label,count,action,act)=>h`<div class="record below"><span class="grow">${label}</span><span class="num">${count}</span>${
         count>0&&h`<button class="tap press" data-act="${act}">${action}</button>`}</div>`;
       const about=(label,value)=>h`<div class="about below"><span>${label}</span><span class="grow">${value}</span></div>`;
+      const visit=(label,page)=>h`<a class="visit below press" href="https://archi142857.github.io/steam_atlas/${en()?'en/':''}${page}/" target="_blank"
+        rel="noopener noreferrer"><span class="grow">${label}</span>${icon('chevron',16)}</a>`;
       const done=ALL.filter(l=>l.verified).length,left=ALL.length-done,nations=new Set(ALL.map(l=>l.countryCode)).size;
       const books=new Set([...ALL.flatMap(l=>l.furtherReading??[]),...COUNTRIES.flatMap(c=>c.references??[]),...(DATA.references??[])].map(bookKey)).size;
       return h`<div class="pad set">
@@ -1072,7 +1076,8 @@ const PAGES={
           record(t('recentlyViewed'),S.recent.length,t('clear'),'clearRecent')}</div>
         ${section(t('about'))}<div class="ruled">${about(t('entries'),en()?`${locomotives(ALL.length)}, ${many(nations,'country','countries')}`:`${locomotives(ALL.length)}, ${nations}개국`)}${
           about(t('factChecked'),en()?`${done} confirmed${left?`, ${left} in review`:''}`:`${done}량 확정${left?`, ${left}량 확인 중`:''}`)}${
-          about(t('references'),en()?n0(books):`${n0(books)}건`)}${about(t('mapData'),'Natural Earth')}${about(t('version'),VERSION)}</div>
+          about(t('references'),en()?n0(books):`${n0(books)}건`)}${about(t('mapData'),'Natural Earth')}${about(t('version'),VERSION)}${
+          visit(t('privacyPolicy'),'privacy')}${visit(t('contact'),'support')}</div>
       </div>`;
     },
   },
