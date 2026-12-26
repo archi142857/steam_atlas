@@ -84,6 +84,14 @@ void main() {
     }
   });
 
+  test('릴리스 안드로이드 앱이 켜지는 데 필요한 R8 규칙이 있다', () {
+    // 없으면 광고 SDK 가 쓰는 데이터베이스를 만들지 못해서 켜자마자 죽는다. 디버그 앱에서는 보이지 않는다
+    final rules = read('android/app/proguard-rules.pro');
+    for (final type in ['androidx.room.RoomDatabase', 'androidx.work.InputMerger']) {
+      expect(rules, contains('-keep class * extends $type { <init>(); }'));
+    }
+  });
+
   test('App Store 에 한국어와 영어를 쓰는 앱으로 나온다', () {
     final languages = RegExp(r'<key>CFBundleLocalizations</key>\s*<array>(.*?)</array>', dotAll: true);
     final listed = RegExp('<string>(.+?)</string>').allMatches(languages.firstMatch(plist)![1]!);
