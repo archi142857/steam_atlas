@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -13,7 +15,8 @@ const appCopyright = '© 2026 이영표 (LEE YOUNGPYO)';
 
 var _registered = false;
 
-/// 번들한 글꼴과 세계 지도의 라이선스 전문을 '오픈소스 라이선스' 화면에 싣는다.
+/// 번들한 글꼴, 세계 지도와 안드로이드 라이브러리의 라이선스 전문을 '오픈소스 라이선스' 화면에 싣는다.
+/// Dart 패키지와 Flutter 의 것은 Flutter 가 싣는다.
 void registerLicenses() {
   if (_registered) return;
   _registered = true;
@@ -24,6 +27,13 @@ void registerLicenses() {
       ('world-atlas', 'map/world-atlas-ISC.txt'),
     ]) {
       yield LicenseEntryWithLineBreaks([name], await rootBundle.loadString('assets/$file'));
+    }
+
+    // Gradle 이 받아 오는 라이브러리는 안드로이드 앱에만 들어간다. 이 파일은 tools/build_android_licenses.py 가 만든다
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    final android = jsonDecode(await rootBundle.loadString('assets/licenses/android.json')) as Map;
+    for (final notice in (android['notices'] as List).cast<Map>()) {
+      yield LicenseEntryWithLineBreaks((notice['names'] as List).cast(), notice['text'] as String);
     }
   });
 }
