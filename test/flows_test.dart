@@ -88,6 +88,36 @@ void main() {
     expect(app.text('남아공'), findsOneWidget);
   });
 
+  testWidgets('묶음을 나누는 선은 색인 글자에도, 위쪽 머리의 선에도 닿지 않는다', (t) async {
+    final app = await AppTester.start(t);
+    final list = find.byType(InkArea), heads = find.byType(LineAbove);
+    Rect line(Finder head) => t.getRect(find.descendant(of: head, matching: find.byType(ColoredBox)).last);
+    Set<double> ends() => {for (var i = 0; i < heads.evaluate().length; i++) line(heads.at(i)).right};
+    Future<double> pick(String mark) async {
+      await t.tapAt(t.getCenter(find.descendant(of: find.byType(SideIndex), matching: app.text(mark))));
+      await app.settle();
+      return t
+          .state<ScrollableState>(find.descendant(of: list, matching: find.byType(Scrollable)))
+          .position
+          .pixels;
+    }
+
+    expect(ends(), {390 - SideIndex.touchWidth});
+    await pick('ㅇ');
+    final head = find.ancestor(of: find.descendant(of: list, matching: app.text('ㅇ')), matching: heads);
+    expect(line(head).bottom, t.getRect(list).top); // 탭 줄의 선 바로 밑으로 들어간다
+    expect(await pick('ㄱ'), 0);
+
+    await app.tapText('나라');
+    expect(ends(), {390}); // 색인이 없으면 끝까지 긋는다
+
+    await app.tapText('연표');
+    expect(ends(), {390 - SideIndex.touchWidth});
+    await pick('1850');
+    expect(line(heads.first).bottom, t.getRect(list).top);
+    expect(await pick('1800'), 0);
+  });
+
   testWidgets('비교: 항목에서 두 량을 넣고 나란히 본다', (t) async {
     final app = await AppTester.start(t);
     await app.tap(row('gb-lner-a4-mallard'));

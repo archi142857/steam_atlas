@@ -185,7 +185,8 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                                 onPick: (label) {
                                   final at = _offsetOf(_heads[label]);
                                   if (at == null) return;
-                                  _jump(at);
+                                  // 묶음 선은 탭 줄의 선 밑으로 넣는다. 맨 처음 묶음에는 선이 없다
+                                  _jump(label == _shown.first.label ? at : at + 1);
                                   _mark.value = label; // 목록 끝이라 맨 위까지 못 올라와도 고른 글자를 보인다
                                 },
                                 letterSize: lang == Lang.ko ? 11 : 10,
@@ -407,15 +408,17 @@ class _SectionHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Container(
-      constraints: const BoxConstraints(minHeight: 32),
+    final head = Container(
       padding: EdgeInsets.fromLTRB(20, 4, right, 4),
       alignment: Alignment.centerLeft,
-      decoration: first ? null : BoxDecoration(border: Border(top: BorderSide(color: c.hairline))),
       child: Semantics(
         header: true,
         child: Text(label, style: AtlasType.name(15, 22, color: mark ? c.brass : c.ink)),
       ),
+    );
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 32),
+      child: first ? head : LineAbove(right: mark ? SideIndex.touchWidth : 0, child: head),
     );
   }
 }

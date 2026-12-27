@@ -84,8 +84,10 @@ class _TimelineScreenState extends State<TimelineScreen> {
     final year = int.parse(mark);
     final target = _inOrder.firstWhere((l) => Dictionary.yearOf(l) >= year, orElse: () => _inOrder.last);
     final firstOfEra = _groups.entries.where((e) => e.value.first == target).firstOrNull;
-    final at = _offsetOf(firstOfEra == null ? _rowKeys[target.id] : _eraKeys[firstOfEra.key.id]);
+    var at = _offsetOf(firstOfEra == null ? _rowKeys[target.id] : _eraKeys[firstOfEra.key.id]);
     if (at == null) return;
+    // 시대 머리 위의 여백과 선은 위쪽 머리의 선 밑으로 넣는다. 맨 처음 시대에는 없다
+    if (firstOfEra != null && target != _inOrder.first) at += _EraHead.gap + 1;
     _scroll.jumpTo(at.clamp(0.0, _scroll.position.maxScrollExtent));
     _mark.value = mark;
   }
@@ -228,19 +230,17 @@ class _EraHead extends StatelessWidget {
   final int count;
   final bool first;
 
+  /// 위 여백. 그 아래에 1px 선이 있다.
+  static const gap = 6.0;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final p = context.phrases;
     final note = p.eraNote(era);
-    return Container(
-      // 세로선은 시대 머리에서 끊긴다
-      margin: EdgeInsets.only(top: first ? 0 : 6),
+    final head = Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 36, 12),
-      decoration: BoxDecoration(
-        color: c.bg,
-        border: first ? null : Border(top: BorderSide(color: c.rule)),
-      ),
+      color: c.bg, // 세로선은 시대 머리에서 끊긴다
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -264,6 +264,11 @@ class _EraHead extends StatelessWidget {
           ],
         ],
       ),
+    );
+    if (first) return head;
+    return Padding(
+      padding: const EdgeInsets.only(top: gap),
+      child: LineAbove(right: SideIndex.touchWidth, strong: true, child: head),
     );
   }
 }
