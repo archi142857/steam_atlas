@@ -20,10 +20,10 @@ on:
   workflow_dispatch:
     inputs:
       mac:
-        description: 맥 (빈 맥이 없어서 15분 만에 취소되면 다른 것으로 새로 돌린다)
+        description: 맥 (빈 맥이 없어서 취소되거나 도중에 얼어붙으면 다른 것으로 새로 돌린다)
         type: choice
-        options: [macos-26-intel, macos-26]
-        default: macos-26-intel
+        options: [macos-15-intel, macos-26-intel, macos-26]
+        default: macos-15-intel
 
 permissions:
   contents: read
@@ -38,14 +38,19 @@ env:
 
 jobs:
   # GitHub 은 빈 맥을 15분쯤 찾다가 없으면 그 일을 취소한다. 맥을 한 번만 구하면 되게 빌드와 확인을 한 일로 이어서 한다.
-  # 애플 칩 맥(macos-26)은 모자랄 때가 많아서 인텔 맥을 먼저 쓴다. 깔린 Xcode 와 시뮬레이터는 같다
+  # 애플 칩 맥(macos-26)은 모자랄 때가 많아서 인텔 맥을 먼저 쓴다. 인텔 맥도 macos-26-intel 은 일하다가 통째로 얼어붙을 때가 있다
+  # (https://github.com/actions/runner-images/issues/15596). macos-15 는 2027년 8월부터 차차 없어진다
   build:
-    runs-on: ${{ inputs.mac || 'macos-26-intel' }}
+    runs-on: ${{ inputs.mac || 'macos-15-intel' }}
     timeout-minutes: 200
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+
+      # macos-15 는 Xcode 16 을 쓰게 되어 있다. 앱스토어와 광고 SDK 가 Xcode 26 을 요구해서, 깔려 있는 26 가운데 가장 새것을 고른다
+      - name: Choose Xcode
+        run: sudo xcode-select -s "$(find /Applications -maxdepth 1 -type d -name 'Xcode_26*.app' | sort -V | tail -n 1)"
 
       - name: Install Flutter
         run: |
@@ -93,17 +98,18 @@ jobs:
       - name: Walk summary
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: |
-          notice=""
+          notice="" level=notice
           for log in build/screens/*.log; do
             [ -f "$log" ] || continue
             name=$(basename "$log" .log)
             # 앱이 적은 줄을 낸다. 끝까지 넘기지 못했으면 마지막으로 찍은 화면과 마지막 줄들도 붙인다
             lines=$(grep -oE 'WALK .*' "$log" || true)
             grep -q 'WALK done' "$log" || lines="$lines"$'\n'"$(grep 'SHOT ' "$log" | tail -n 1)"$'\n'"$(tail -n 12 "$log")"
+            if grep -q 'WALK lost' "$log"; then level=warning; fi # 한 번 더 해서 통과했어도 알린다
             { echo "## $name"; echo; echo '```'; echo "$lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             notice="$notice[$name] $(echo "$lines" | cut -c1-600 | sed 's/%/%25/g' | awk '{ s = s $0 "%0A" } END { print s }')"
           done
-          echo "::notice title=시뮬레이터에서 앱을 연 결과::$notice"
+          echo "::$level title=시뮬레이터에서 앱을 연 결과::$notice"
 
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && steps.app.outcome == 'success' }}

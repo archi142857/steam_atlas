@@ -12,7 +12,9 @@ GitHub 의 맥에서는 .github/workflows/ios-build.yml 이 돌린다.
 
 - 그림은 build/screens/ 에 ipad-<화면 이름>.png 로 남는다. 앱과 도구가 적은 말은 ipad.log 에 있고, 줄 앞의 숫자는 지난 초다.
 - 앱이 끝까지 넘어가고 오류가 없었으면 0 으로 끝난다.
+- 도중에 앱이 끊기면 까닭을 찾을 것을 남기고, 새 시뮬레이터에서 처음부터 한 번 더 한다.
 """
+import json
 import os
 import platform
 import re
@@ -31,6 +33,7 @@ TAKEN = ROOT / "build" / "taken"  # 찍은 화면의 이름으로 빈 파일을 
 WALK = "tools/walk_through.dart"
 APP = "build/ios/iphonesimulator/Runner.app"
 APP_ID = "com.steamatlas.app"
+REPORTS = Path.home() / "Library/Logs/DiagnosticReports"  # 앱이 죽으면 맥이 여기에 보고서를 둔다
 
 
 def build():
@@ -53,10 +56,23 @@ def status_bar(png):
     return zlib.decompressobj().decompress(data, rows * (width * 4 + 1))
 
 
+def cause(report):
+    """맥이 쓴 보고서에서 앱이 죽은 까닭과 그때 돌던 함수를 뽑는다. 첫 줄은 머리글이고 그 아래가 내용이다."""
+    text = report.read_text(encoding="utf-8", errors="replace").partition("\n")[2]
+    try:
+        body = json.loads(text)
+        frames = body["threads"][body["faultingThread"]]["frames"][:8]
+        names = [f.get("symbol") or body["usedImages"][f["imageIndex"]].get("name", "?") for f in frames]
+        return f"{body.get('exception')} {body.get('termination')} {' < '.join(names)}"
+    except (ValueError, LookupError, TypeError):
+        return " ".join(text.split())
+
+
 class Simulator:
     def __init__(self, name, log):
-        self.name, self.log, self.start = name, log, time.monotonic()
+        self.name, self.log, self.start, self.born = name, log, time.monotonic(), time.time()
         self.id = None
+        self.over = False  # 앱이 끝까지 넘겼거나 스스로 멈췄다
         self.seen = set()  # 받은 그림
         self.bars = {}     # 바탕색마다 처음 받은 그림의 상태 표시줄
 
@@ -137,12 +153,20 @@ class Simulator:
                 self.shoot(shot[1])
                 (TAKEN / shot[1]).touch()
             done = done or line.endswith("WALK done, problems: 0")
+            self.over = self.over or "WALK done" in line or "WALK failed" in line
         app.wait()
         self.say(f"WALK time: 켜는 데 {booted}초, 넘기는 데 {self.seconds() - booted}초")
+        if self.over:
+            self.go_home()
+        else:
+            self.look_into()
+        self.simctl("shutdown", self.id)
+        self.simctl("delete", self.id)  # 하나가 몇 GB 를 쓴다
+        return done
 
-        # 앱이 스스로 닫혔다. 홈 화면의 앱 아이콘과, 기기를 어둡게 해 두고 다시 열 때의 시작 화면을 찍는다.
-        # 느린 맥에서는 앱이 아직 닫히는 중일 때가 있어서 먼저 끈다
-        self.simctl("terminate", self.id, APP_ID)
+    def go_home(self):
+        """앱이 스스로 닫혔다. 홈 화면의 앱 아이콘과, 기기를 어둡게 해 두고 다시 열 때의 시작 화면을 찍는다."""
+        self.simctl("terminate", self.id, APP_ID)  # 느린 맥에서는 아직 닫히는 중일 때가 있다
         self.shoot("home-light", in_app=False)
         self.simctl("ui", self.id, "appearance", "dark")
         home = self.shoot("home-dark", in_app=False)
@@ -150,8 +174,21 @@ class Simulator:
         for _ in range(10):
             if self.picture("launch") not in (None, home):
                 break
-        self.simctl("shutdown", self.id)
-        return done
+
+    def look_into(self):
+        """앱이 도중에 끊긴 까닭을 찾을 것을 남긴다. 앱이 죽었을 수도, flutter 와 연결만 끊겼을 수도 있다."""
+        jobs = self.simctl("spawn", self.id, "launchctl", "list") or ""
+        alive = re.search(rf"^\d+\s.*{re.escape(APP_ID)}", jobs, re.M)  # 꺼졌으면 번호 자리에 - 가 온다
+        self.say(f"WALK lost: 앱은 {'살아 있다' if alive else '꺼졌다'}. 남은 디스크 {shutil.disk_usage(ROOT).free / 1e9:.1f} GB")
+        ended = self.simctl("spawn", self.id, "log", "show", "--last", "3m", "--style", "compact", "--predicate",
+                            f'eventMessage CONTAINS "{APP_ID}" AND eventMessage CONTAINS "exited"')
+        for line in (ended or "").splitlines()[-3:]:
+            self.say(f"WALK ended: {line[:400]}")
+        time.sleep(20)  # 보고서는 조금 뒤에 나온다
+        for report in REPORTS.glob("Runner-*.ips"):
+            if report.stat().st_mtime >= self.born:
+                shutil.copy(report, SCREENS / f"{self.name}-{report.name}")
+                self.say(f"WALK crash: {cause(report)[:900]}")
 
 
 def main():
@@ -161,13 +198,17 @@ def main():
         sys.exit(__doc__)
     name, device = sys.argv[1:]
     SCREENS.mkdir(parents=True, exist_ok=True)
+    done = False
     with open(SCREENS / f"{name}.log", "w", encoding="utf-8", buffering=1) as log:
-        simulator = Simulator(name, log)
-        try:
-            done = simulator.walk(device)
-        except Exception:
-            simulator.say(f"WALK stopped: {traceback.format_exc()}")
-            done = False
+        for _ in range(2):
+            simulator = Simulator(name, log)
+            try:
+                done = simulator.walk(device)
+            except Exception:
+                simulator.say(f"WALK stopped: {traceback.format_exc()}")
+                break
+            if simulator.over:
+                break
     sys.exit(0 if done else 1)
 
 
