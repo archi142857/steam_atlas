@@ -1,0 +1,54 @@
+# 안드로이드 앱이 GitHub 에서 출시할 때(android-release)와 같은 방법으로 만들어지고 서명되는지 본다.
+# 안드로이드 폴더나 패키지, 출시 스크립트를 바꿔서 올리면 어느 브랜치에서든 저절로 돈다. Actions 화면에서 손으로 돌려도 된다.
+# 비밀값은 쓰지 않는다. 키와 광고 ID 는 여기서 만들어 쓰고 버리고, 만든 앱도 남기지 않는다.
+# 결과는 실행 화면의 요약에 적는다. 요약은 GitHub 에 로그인해야 보여서, 누구나 보는 Annotations 에도 짧게 적는다.
+
+name: Android build
+
+on:
+  push:
+    branches: ['**'] # 이 줄이 없으면 태그를 올릴 때도 돈다. 태그에는 paths 가 듣지 않는다
+    paths:
+      - android/**
+      - pubspec.yaml
+      - pubspec.lock
+      - tools/release.sh
+      - .github/workflows/android-*.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.47.9
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Build and sign with a throwaway key
+        run: |
+          key="$RUNNER_TEMP/throwaway.jks"
+          export STEAM_ATLAS_KEYSTORE_PASSWORD="$(openssl rand -hex 16)" STEAM_ATLAS_KEY_ALIAS=throwaway
+          export STEAM_ATLAS_KEY_PASSWORD="$STEAM_ATLAS_KEYSTORE_PASSWORD"
+          keytool -genkeypair -keystore "$key" -storetype PKCS12 -storepass:env STEAM_ATLAS_KEYSTORE_PASSWORD \
+            -alias "$STEAM_ATLAS_KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 1 -dname CN=Throwaway
+          export STEAM_ATLAS_KEYSTORE_BASE64="$(base64 "$key")"
+          nobody="ca-app-pub-$(printf '%016d' 0)" # 아무 데도 없는 광고 ID
+          export ADMOB_ANDROID_APP_ID="$nobody~0000000001"
+          export ADMOB_ANDROID_UNIT_ENTRY="$nobody/0000000002" ADMOB_ANDROID_UNIT_COMPARE="$nobody/0000000003"
+          bash tools/release.sh android "$RUNNER_TEMP/out"

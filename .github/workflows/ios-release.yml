@@ -1,0 +1,109 @@
+# 앱스토어에 낼 앱을 서명해서 App Store Connect 에 올린다. 올리면 TestFlight 에 나온다. 심사에 내는 것은 사람이 한다.
+# 저절로 돌지 않는다. Actions 화면의 'iOS release' 에서 Run workflow 를 눌러야 돈다. 이 파일이 main 에 있어야 그 단추가 나온다.
+# 맥도 인증서 파일도 필요 없다. 배포 인증서는 애플의 서버에 있는 것을 쓴다(클라우드 서명).
+#
+# App Store Connect API 키는 환경 app-store 의 비밀값(Settings > Environments)으로 받는다. 환경은 main 에서 돌린 것만 쓰게 해 둔다.
+#   ASC_KEY_ID     키 ID
+#   ASC_ISSUER_ID  Issuer ID
+#   ASC_KEY_P8     키 파일(.p8)의 글 전부. 권한이 Admin 인 키라야 애플의 서버에서 서명할 수 있다
+# 광고 ID 는 저장소의 비밀값(Settings > Secrets and variables > Actions)으로 받는다. 빈 것이 있으면 그 이름을 적고 멈춘다.
+#   ADMOB_IOS_APP_ID, ADMOB_IOS_UNIT_ENTRY, ADMOB_IOS_UNIT_COMPARE
+#
+# 앱을 묶는 작업(build)은 여러 곳에서 받은 패키지를 돌리므로 API 키를 주지 않는다. 키가 있는 작업(upload)은 다 묶은 앱을 애플의
+# 도구로 서명해서 올리기만 한다. 공개 저장소의 산출물은 GitHub 에 로그인하면 누구나 받을 수 있어서, 둘 사이에는 앱을 잠가서 넘긴다.
+# 여는 열쇠는 API 키다. 서명하고 확인하는 일은 tools/release.sh 가 한다. 빌드 번호는 이 워크플로의 실행 번호 + 100 이다.
+
+name: iOS release
+run-name: iOS release (${{ inputs.test_ads && '시험 광고' || '진짜 광고' }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_ads:
+        description: 구글의 시험 광고로 만들기 (테스터에게 줄 앱. 심사에 낼 때는 끈다)
+        type: boolean
+        default: false
+      mac:
+        description: 맥 (빈 맥이 없어서 15분 만에 취소되면 다른 것으로 새로 돌린다)
+        type: choice
+        options: [macos-26-intel, macos-26]
+        default: macos-26-intel
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.47.9
+  TEST_ADS: ${{ inputs.test_ads }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    environment: app-store
+    timeout-minutes: 10
+    outputs:
+      lock: ${{ steps.check.outputs.lock }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check the secrets
+        id: check
+        env: &secrets
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
+          ADMOB_IOS_UNIT_ENTRY: ${{ secrets.ADMOB_IOS_UNIT_ENTRY }}
+          ADMOB_IOS_UNIT_COMPARE: ${{ secrets.ADMOB_IOS_UNIT_COMPARE }}
+        run: bash tools/release.sh ios-check
+
+  build:
+    needs: check
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Archive and lock
+        env:
+          LOCK: ${{ needs.check.outputs.lock }}
+          ADMOB_IOS_APP_ID: ${{ secrets.ADMOB_IOS_APP_ID }}
+          ADMOB_IOS_UNIT_ENTRY: ${{ secrets.ADMOB_IOS_UNIT_ENTRY }}
+          ADMOB_IOS_UNIT_COMPARE: ${{ secrets.ADMOB_IOS_UNIT_COMPARE }}
+        run: bash tools/release.sh ios-archive "$RUNNER_TEMP/app.locked"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-app-locked
+          path: ${{ runner.temp }}/app.locked
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+
+  upload:
+    needs: build
+    runs-on: ${{ inputs.mac }}
+    environment: app-store
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ios-app-locked
+          path: ${{ runner.temp }}
+
+      - name: Sign and upload
+        env: *secrets
+        run: bash tools/release.sh ios-upload "$RUNNER_TEMP/app.locked"

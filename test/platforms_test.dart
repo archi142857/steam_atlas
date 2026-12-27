@@ -94,6 +94,40 @@ void main() {
     }
   });
 
+  test('출시 워크플로는 손으로만 돌고, tools/release.sh 가 찾는 비밀값을 모두 넘긴다', () {
+    const ads = ['APP_ID', 'UNIT_ENTRY', 'UNIT_COMPARE'];
+    final script = read('tools/release.sh');
+    for (final (flow, keys, store) in [
+      (
+        'android-release',
+        ['KEYSTORE_BASE64', 'KEYSTORE_PASSWORD', 'KEY_ALIAS', 'KEY_PASSWORD'].map((k) => 'STEAM_ATLAS_$k'),
+        'ANDROID',
+      ),
+      ('ios-release', ['KEY_ID', 'ISSUER_ID', 'KEY_P8'].map((k) => 'ASC_$k'), 'IOS'),
+    ]) {
+      final text = read('.github/workflows/$flow.yml').replaceAll('\r', '');
+      expect(text, contains('\non:\n  workflow_dispatch:\n'), reason: flow);
+      expect(text, isNot(matches(RegExp('^  (push|schedule|pull_request|workflow_run)', multiLine: true))));
+      final given = RegExp(r'(\w+): \$\{\{ secrets\.(\w+) \}\}').allMatches(text).toList();
+      expect(given.map((m) => m[1]).toSet(), {...keys, for (final id in ads) 'ADMOB_${store}_$id'},
+          reason: flow);
+      for (final m in given) {
+        expect(m[1], m[2], reason: '다른 비밀값을 넘긴다');
+      }
+      expect(script, matches('need ${keys.join(' ')}[\\\\\\s]+\\\$\\(ad_names $store\\)'), reason: flow);
+    }
+  });
+
+  test('확인만 하는 워크플로는 비밀값을 쓰지 않고, 모두 같은 Flutter 로 빌드한다', () {
+    final versions = <String?>{};
+    for (final flow in ['android-build', 'android-release', 'ios-build', 'ios-release']) {
+      final text = read('.github/workflows/$flow.yml');
+      if (flow.endsWith('build')) expect(text, isNot(contains('secrets.')), reason: flow);
+      versions.add(RegExp(r'FLUTTER_VERSION: (\S+)').firstMatch(text)![1]);
+    }
+    expect(versions, hasLength(1));
+  });
+
   test('App Store 에 한국어와 영어를 쓰는 앱으로 나온다', () {
     final languages = RegExp(r'<key>CFBundleLocalizations</key>\s*<array>(.*?)</array>', dotAll: true);
     final listed = RegExp('<string>(.+?)</string>').allMatches(languages.firstMatch(plist)![1]!);
