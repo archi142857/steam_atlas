@@ -36,15 +36,14 @@ jobs:
           git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
 
-      # ios 폴더가 저장소에 없는 동안은 README 의 빌드 방법대로 만든다
-      - name: Create the ios folder
-        if: hashFiles('ios/Runner.xcodeproj/project.pbxproj') == ''
-        run: flutter create . --empty --platforms ios --project-name steam_atlas
-
+      # 패키지는 pubspec.lock 에 적힌 버전만 받는다. pubspec.yaml 과 어긋나면 빌드하지 않고 멈춘다
       - name: Build
         run: |
           set -o pipefail
-          flutter build ios --release --no-codesign 2>&1 | tee "$RUNNER_TEMP/build.log"
+          {
+            flutter pub get --enforce-lockfile
+            flutter build ios --release --no-codesign
+          } 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Summary
         run: |
