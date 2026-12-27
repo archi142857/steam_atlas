@@ -1,13 +1,19 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_map/flutter_map.dart' show FlutterMap;
 import 'package:flutter_test/flutter_test.dart' show LiveWidgetController, WidgetController, find;
 import 'package:google_mobile_ads/google_mobile_ads.dart' show AdWidget;
+import 'package:latlong2/latlong.dart' show LatLng;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:steam_atlas/app.dart';
 import 'package:steam_atlas/core/ads.dart';
+import 'package:steam_atlas/core/illustrations.dart' show IllustrationPhase;
+import 'package:steam_atlas/core/map_geometry.dart';
 import 'package:steam_atlas/core/tabs.dart';
 import 'package:steam_atlas/models/locomotive.dart' show Lang;
 import 'package:steam_atlas/screens/compare_screen.dart';
@@ -15,6 +21,7 @@ import 'package:steam_atlas/screens/detail_screen.dart';
 import 'package:steam_atlas/screens/settings_screen.dart';
 import 'package:steam_atlas/state/app_state.dart';
 import 'package:steam_atlas/widgets/common.dart';
+import 'package:steam_atlas/widgets/side_index.dart';
 
 /// 기기나 시뮬레이터에서 앱을 열고 화면을 스스로 넘긴다.
 ///
@@ -79,34 +86,45 @@ Future<void> _walk() async {
   await t.tap(find.byType(SolidTap)); // 시작하기
   await _seconds(1);
 
-  // 스토어에 낼 여섯 화면. 광고에 남의 상표가 나올 수 있어서 광고 없이 찍는다
+  // 스토어에 낼 여섯 화면. 검색 결과에 나오는 앞의 셋에 그림이 큰 것을 둔다. 광고에 남의 상표가 나올 수 있어서 광고 없이 찍는다
   for (final lang in [Lang.en, Lang.ko]) {
     final name = lang.name;
     state
       ..setLang(lang)
       ..setThemeMode(ThemeMode.light)
+      ..setIllustrationPhase(IllustrationPhase.built)
       ..clearCompare();
-    await tab(AppTab.dictionary);
-    await _shot('$name-1-index');
     open((c) => DetailScreen.push(c, 'kr-moga'));
-    await _shot('$name-2-entry');
+    await _shot('$name-1-entry');
     await back();
+    await tab(AppTab.dictionary);
+    await _seconds(1);
+    // 삽화가 있는 한국 기관차가 나오게 한다. 한국어는 맨 위에 있고 영어는 K 에 있다
+    final index = t.widget<SideIndex>(find.byType(SideIndex));
+    index.onPick(lang == Lang.en ? 'K' : index.labels.firstWhere(index.present.contains));
+    await _shot('$name-2-index');
     await tab(AppTab.map);
+    await _seconds(1);
+    _aim(t.widget<FlutterMap>(find.byType(FlutterMap)));
     await _shot('$name-3-map', after: 4);
-    await tab(AppTab.timeline);
-    await _shot('$name-4-timeline');
     state
-      ..toggleCompare('kr-pashi5')
-      ..toggleCompare('gb-lner-a4-mallard');
+      ..toggleCompare('kr-mika3-129')
+      ..toggleCompare('kr-pashi5');
     open(CompareScreen.push);
-    await _shot('$name-5-compare');
+    await _shot('$name-4-compare');
     await back();
-    state.setThemeMode(ThemeMode.dark);
-    open((c) => DetailScreen.push(c, 'kr-mika3-129'));
+    await tab(AppTab.timeline);
+    await _shot('$name-5-timeline');
+    state
+      ..setThemeMode(ThemeMode.dark)
+      ..setIllustrationPhase(IllustrationPhase.service); // 관광열차를 끌던 때의 파란 칠
+    open((c) => DetailScreen.push(c, 'kr-mika3-161'));
     await _shot('$name-6-entry-dark');
     await back();
   }
-  state.setThemeMode(ThemeMode.light);
+  state
+    ..setThemeMode(ThemeMode.light)
+    ..setIllustrationPhase(IllustrationPhase.built);
 
   // 광고. 아이패드에서는 첫 항목에 온 광고를 다음 항목에서 쓴다
   ads.on = true;
@@ -138,6 +156,19 @@ Future<void> _walk() async {
   debugPrint('WALK licenses: ${await LicenseRegistry.licenses.length}');
 }
 
+/// 스토어 그림에 핀이 많이 나오게 지도를 옮긴다. 처음 여는 자리는 한국이 가운데라 전화기에서는 핀이 여섯 개뿐이다.
+void _aim(FlutterMap map) {
+  final camera = map.mapController!.camera;
+  final width = camera.nonRotatedSize.width;
+  if (width > MapGeometry.worldSizePx(camera.minZoom!) * .8) {
+    map.mapController!.move(LatLng(camera.center.latitude, 15), camera.zoom); // 아이패드에는 핀이 모두 들어온다
+  } else {
+    // 영국부터 호주까지. 화면에 경도 178도가 들어오게 하고, 위쪽 끝에 붙여 남극을 덜 보인다
+    final zoom = math.max(camera.minZoom!, MapGeometry.worldFitZoom(width * 360 / 178));
+    map.mapController!.move(const LatLng(MapGeometry.maxLatitude, 74), zoom);
+  }
+}
+
 /// 찍은 그림이 놓이는 곳. 여기에 `이름.png` 를 붙인 파일이 생기면 다음 화면으로 넘긴다. 앱이 그 파일을 볼 수 있는
 /// 시뮬레이터에서만 준다. 없으면 3초 기다린다.
 const _shots = String.fromEnvironment('SHOTS');
@@ -145,16 +176,34 @@ const _shots = String.fromEnvironment('SHOTS');
 /// 화면이 다 넘어가고 그림을 읽을 때까지 [after] 초 기다린 뒤에 찍을 때가 됐다고 알린다.
 Future<void> _shot(String name, {int after = 2}) async {
   await _seconds(after);
+  await _drawn();
   debugPrint('SHOT $name');
   if (_shots.isEmpty) return _seconds(3);
-  if (!await _until(File('$_shots$name.png').existsSync)) debugPrint('WALK shot $name: 찍지 못했다');
+  if (!await _until(File('$_shots$name.png').existsSync, seconds: 90)) {
+    debugPrint('WALK shot $name: 찍지 못했다');
+  }
+}
+
+/// 지금 화면을 GPU 가 다 그릴 때까지 기다린다. 막 켜진 시뮬레이터처럼 기기가 바쁘면 그리는 일이 몇 초 밀린다.
+Future<void> _drawn() async {
+  final binding = SchedulerBinding.instance;
+  var last = -1, asked = -1;
+  void seen(List<FrameTiming> frames) => last = frames.last.frameNumber;
+  binding
+    ..addTimingsCallback(seen)
+    ..addPostFrameCallback((_) => asked = PlatformDispatcher.instance.frameData.frameNumber)
+    ..scheduleFrame();
+  if (!await _until(() => asked >= 0 && last >= asked, seconds: 10)) {
+    debugPrint('WALK drawn: $asked 번째 화면이 그려지지 않았다');
+  }
+  binding.removeTimingsCallback(seen);
 }
 
 Future<void> _seconds(int n) => Future<void>.delayed(Duration(seconds: n));
 
-/// [done] 이 될 때까지 30초까지 기다린다.
-Future<bool> _until(bool Function() done) async {
-  for (var i = 0; i < 300 && !done(); i++) {
+/// [done] 이 될 때까지 [seconds] 초까지 기다린다.
+Future<bool> _until(bool Function() done, {int seconds = 30}) async {
+  for (var i = 0; i < seconds * 10 && !done(); i++) {
     await Future<void>.delayed(const Duration(milliseconds: 100));
   }
   return done();
