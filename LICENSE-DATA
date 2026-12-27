@@ -13,13 +13,14 @@ Copyright (c) 2026 이영표 (LEE YOUNGPYO, github.com/Archi142857)
 
 적용되지 않는 것
   - 제원, 제작 연도, 보존 위치 같은 사실 자체는 저작권의 대상이 아니다.
-  - 기관차 삽화(assets/illustrations/)에는 이 라이선스도 LICENSE(MIT)도 적용되지 않는다. 삽화는 저작권자의
-    허락 없이 쓸 수 없다. 미리보기 HTML 과 docs/images/ 의 화면 그림에 들어 있는 삽화도 마찬가지다.
-    The locomotive illustrations are not covered by this license. All rights are reserved,
-    and you need permission to use them.
+  - 기관차 삽화(assets/illustrations/)와 그 삽화로 만든 앱 아이콘, 시작 화면 그림에는 이 라이선스도
+    LICENSE(MIT)도 적용되지 않는다. 이 그림들은 저작권자의 허락 없이 쓸 수 없다. 미리보기 HTML 과
+    docs/images/ 의 스크린샷에 들어 있는 삽화도 마찬가지다.
+    The locomotive illustrations are not covered by this license, and neither are the app icon and launch
+    screen images made from them. All rights are reserved, and you need permission to use them.
   - 지도 폴리곤(Natural Earth, 퍼블릭 도메인 / world-atlas, ISC)과 글꼴(SIL OFL 1.1)은
     THIRD_PARTY_NOTICES.md 를 따른다.
-  - 소프트웨어(Dart, Python, HTML 뼈대)는 LICENSE(MIT)를 따른다.
+  - 소프트웨어(앱과 도구의 코드, 빌드 설정, HTML 뼈대)는 LICENSE(MIT)를 따른다.
 
 표기 예
   "Steam Atlas 데이터" © 2026 이영표, CC BY-SA 4.0, https://github.com/Archi142857
