@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 /// 앱 버전. 설정과 라이선스 화면에 보인다. pubspec.yaml 과 같은지는 test/strings_test.dart 가 확인한다.
-const appVersion = '0.2.2';
+const appVersion = '0.3.0';
 
 /// 앱 ID. `android/` 와 `ios/` 에도 같은 값이 있다(같은지는 test/platforms_test.dart 가 확인한다).
 /// 온라인 지도의 타일을 받을 때 어느 앱인지 이 이름으로 밝힌다.
