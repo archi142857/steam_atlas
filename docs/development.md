@@ -34,20 +34,31 @@ flutter test
 | 워크플로 | 하는 일 | 자동으로 실행되는 때 |
 | --- | --- | --- |
 | `Android build` | 출시할 때와 같은 방법으로 앱을 빌드하고 서명한다. | `android/`나 `.github/workflows/android-*.yml`을 바꿔서 푸시할 때 |
-| `iOS build` | 출시할 때와 같은 방법으로 앱을 빌드한다. 이어서 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 차례로 넘기면서 스크린샷을 찍는다. 앱이 멈추거나 오류가 나면 실패한다. | `ios/`, `tools/walk_through.dart`, `.github/workflows/ios-*.yml` 가운데 하나라도 바꿔서 푸시할 때 |
+| `iOS build` | 출시할 때와 같은 방법으로 앱을 빌드한다. 이어서 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 차례로 넘기면서 스크린샷을 찍는다. 앱이 멈추거나 오류가 나면 실패한다. | `ios/`, `tools/walk_ios.py`, `tools/walk_through.dart`, `.github/workflows/ios-*.yml` 가운데 하나라도 바꿔서 푸시할 때 |
 | `Android release`, `iOS release` | 스토어에 올릴 앱을 만든다. 쓰는 방법은 [RELEASE.md](../RELEASE.md#출시-워크플로)에 있다. | 없음 |
 
 `Android build`와 `iOS build`는 `pubspec.yaml`, `pubspec.lock`, `tools/release.sh` 가운데 하나를 바꿔서 푸시해도 실행된다. GitHub의 Actions 화면에서 직접 실행할 수도 있다. 같은 브랜치에서 같은 워크플로가 새로 실행되면 앞서 실행 중이던 것은 취소된다. 키와 광고 ID는 임시로 만들어 쓰고 버리며 빌드한 앱도 남기지 않는다.
 
 iOS 앱은 GitHub의 인텔 맥에서 빌드한다. Apple 칩 맥은 빈 것이 없어서 빌드를 시작하지 못하고 취소될 때가 많았기 때문이다. 인텔 맥에서도 취소되면 Actions 화면에서 '맥'을 다른 것으로 바꿔 직접 실행한다. Apple 서버에서 서명하는 단계는 실제 키가 있어야 하므로 `iOS build`로는 확인할 수 없다.
 
-`iOS build`의 실행 결과 화면에서 Annotations에는 광고 크기와 오류 수가 나오고, Artifacts에는 스크린샷이 `ios-screens`라는 이름으로 남는다. 스크린샷은 GitHub에 로그인해야 내려받을 수 있고 90일이 지나면 지워진다. `iphone-ko-1-entry.png`처럼 파일 이름에 `ko`나 `en`이 들어간 것은 스토어에 올리려고 광고 없이 찍은 것이다.
+`iOS build`는 기기마다 제한 시간을 40분으로 둔다. 한 기기에서 실패해도 나머지 기기는 계속 확인한다. 실행 결과 화면의 Annotations에는 기기별로 광고 크기, 오류 수, 걸린 시간이 나온다. 화면을 끝까지 넘기지 못했으면 마지막으로 찍은 화면의 이름도 나온다. Artifacts에는 스크린샷과 실행 기록이 `ios-screens`라는 이름으로 남는다. GitHub에 로그인해야 내려받을 수 있고 90일이 지나면 지워진다. `iphone-ko-1-entry.png`처럼 파일 이름에 `ko`나 `en`이 들어간 것은 스토어에 올리려고 광고 없이 찍은 것이다.
 
 화면을 넘기는 코드는 `tools/walk_through.dart`에 있다. 연결한 기기에서 실행할 때는 아래 명령을 쓴다. 실행하면 설정과 저장한 기관차가 모두 지워지므로 주의한다.
 
 ```bash
 flutter run -d <기기> -t tools/walk_through.dart
 ```
+
+시뮬레이터를 켜고 스크린샷을 찍는 코드는 `tools/walk_ios.py`에 있다. Xcode가 설치된 맥에서는 직접 실행할 수도 있다. 아래 첫 번째 명령은 시뮬레이터용 앱을 빌드한다. 두 번째 명령은 아이패드 시뮬레이터에서 그 앱을 열고 스크린샷을 찍는다. 다른 기기에서도 찍으려면 `ipad`와 기기 이름을 바꿔 두 번째 명령만 다시 실행한다.
+
+```bash
+python3 tools/walk_ios.py
+python3 tools/walk_ios.py ipad 'iPad Pro 13-inch (M5)'
+```
+
+- 스크린샷과 실행 기록은 `build/screens/`에 남는다. 두 번째 명령에 적은 `ipad`가 파일 이름 앞에 붙는다.
+- 기기는 `xcrun simctl list devicetypes`에 나오는 이름으로 적는다.
+- 두 번째 명령을 실행하면 켜 둔 시뮬레이터가 모두 꺼진다. 실행할 때마다 새 시뮬레이터가 하나씩 생기고 스크립트가 끝나도 지워지지 않는다.
 
 ## 폴더 구조
 
@@ -72,7 +83,10 @@ android/, ios/   앱 ID, 앱 아이콘, 권한, 서명 설정이 있는 플랫�
 docs/            개발 문서, README의 스크린샷, 웹에 올리는 개인정보 처리방침과 문의 페이지
 preview/         설치하지 않고 보는 HTML
 test/            테스트
-tools/           데이터, 글꼴, 미리보기를 만들고 라이선스를 모으는 Python 스크립트, 화면을 차례로 넘기는 walk_through.dart, 스토어에 올릴 앱을 만드는 release.sh
+tools/           데이터, 글꼴, 미리보기를 만들고 라이선스를 모으는 Python 스크립트
+├── release.sh         스토어에 올릴 앱을 만드는 스크립트
+├── walk_ios.py        iOS 시뮬레이터에서 스크린샷을 찍는 스크립트
+└── walk_through.dart  앱의 화면을 차례로 넘기는 코드
 ```
 
 ## 상태와 데이터
