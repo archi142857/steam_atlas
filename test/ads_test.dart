@@ -151,23 +151,26 @@ void main() {
 
   testWidgets('아이패드의 항목 화면: 자리가 처음부터 보여서, 못 끼운 광고를 다음 항목에서 처음부터 보인다', (t) async {
     const size = Size(468, 60);
+    const height = 3000.0; // 원고가 길어져도 자리가 처음부터 보이게 아이패드(1376)보다 길게 잡는다
     final ads = FakeAds();
-    final app = await AppTester.start(t, size: const Size(1032, 1376), ads: ads);
+    final app = await AppTester.start(t, size: const Size(1032, height), ads: ads);
     await openEntry(app, 'kr-mika3-161');
-    final before = visible(t, DetailScreen, 1376);
+    final before = visible(t, DetailScreen, height);
     ads.send(size);
     await app.settle();
     expect(view, findsNothing);
-    expect(visible(t, DetailScreen, 1376), before);
+    expect(visible(t, DetailScreen, height), before);
     await app.back();
 
+    late double top;
     for (final (i, id) in ['us-nw-611', 'gb-rocket'].indexed) {
       unawaited(DetailScreen.push(t.element(find.byType(AppShell)), id));
       await t.pump();
       await t.pump(const Duration(milliseconds: 16)); // 화면이 막 들어오기 시작했다
       expect(view, findsOneWidget);
       await app.settle(8);
-      expect(t.getRect(view).bottom, lessThan(1376));
+      top = t.getRect(view).top;
+      expect(t.getRect(view).bottom, lessThan(height));
       expect(t.getRect(view).left, t.getRect(app.text('연혁')).left, reason: '글의 왼쪽 끝에 맞춘다');
       expect(ads.disposed, i);
       expect(ads.asked, hasLength(2 + i), reason: '하나씩만 앞서 받는다');
@@ -177,11 +180,10 @@ void main() {
     }
 
     // '광고'까지만 보이고 광고는 아직 화면 아래에 있다. 떠날 때 버리지 않는다
-    await openEntry(app, 'kr-moga');
-    list(t, DetailScreen).jumpTo(t.getRect(view).top - 1376 - 4);
-    await app.settle();
-    expect(t.getRect(app.text('광고')).bottom, lessThan(1376));
-    expect(t.getRect(view).top, 1376 + 4);
+    t.view.physicalSize = Size(1032, top - 4);
+    await openEntry(app, 'gb-rocket');
+    expect(t.getRect(app.text('광고')).bottom, lessThan(top - 4));
+    expect(t.getRect(view).top, top);
     await app.back();
     expect((ads.asked.length, ads.disposed), (3, 2));
   });

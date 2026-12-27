@@ -120,7 +120,7 @@ Future<void> _walk() async {
   if (entryAd.evaluate().isEmpty) {
     debugPrint('WALK ad entry: 자리에 없다');
   } else {
-    await t.ensureVisible(entryAd);
+    await Scrollable.ensureVisible(t.element(entryAd), alignment: .4); // 위아래가 같이 보이게
     await _shot('7-ad-entry');
   }
   await back();
