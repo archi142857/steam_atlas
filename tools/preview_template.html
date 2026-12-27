@@ -123,9 +123,12 @@ svg{display:block;flex:none}
 .tabs5 span{display:block;padding:14px 0 12px}
 .tabs5 .on{color:var(--ink);font-weight:700}
 .tabs5 .on span{padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.group{min-height:32px;padding:4px var(--r) 4px 20px;border-top:1px solid var(--hairline);font:600 15px/22px var(--name)}
-.group:first-child{border-top:0}
+.group{position:relative;min-height:32px;padding:5px var(--r) 4px 20px;font:600 15px/22px var(--name)}
+.group:first-child{padding-top:4px}
 .group.mark{color:var(--brass)}
+/* 묶음을 나누는 선. 오른쪽에 색인이 있으면 그 앞에서 끝난다 */
+.group:not(:first-child)::before,.era:not(:first-child)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--hairline)}
+.group.mark:not(:first-child)::before{right:36px}
 .row{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:11px var(--r) 11px 20px}
 .row .nm{display:block;font-size:17px;line-height:23px}
 .row small,.row .yr small{display:block;font-size:13px;line-height:18px;color:var(--faint)}
@@ -142,8 +145,9 @@ svg{display:block;flex:none}
 /* 연표 */
 .count{padding:0 20px 10px;font-size:13px;line-height:18px;color:var(--faint);font-variant-numeric:tabular-nums}
 #timeline .area::before{content:"";position:absolute;left:71px;top:0;bottom:0;width:1px;background:var(--hairline)}
-.era{position:relative;margin-top:6px;padding:12px 36px 12px 20px;background:var(--bg);border-top:1px solid var(--rule)}
-.era:first-child{margin-top:0;border-top:0}
+.era{position:relative;margin-top:6px;padding:13px 36px 12px 20px;background:var(--bg)}
+.era:first-child{margin-top:0;padding-top:12px}
+.era:not(:first-child)::before{right:36px;background:var(--rule)}
 .era h2{font:600 19px/26px var(--name)}
 .era h2 span{margin-left:10px;font:400 13px/18px var(--text);color:var(--faint);font-variant-numeric:tabular-nums}
 .era p{margin-top:4px;font-size:13px;line-height:20px;color:var(--sub)}
@@ -806,11 +810,13 @@ class SideIndex{
 const words=$('#words'),query=$('#q');
 let dict={shown:[],hit:null,cut:false};
 const letters=new SideIndex($('#letters'),{width:18,right:6,onPick(label){
-  jumpTo(words,headOf(label)?.offsetTop??0);
+  jumpTo(words,underLine(headOf(label)));
   letters.mark(label);   // 목록 끝이라 맨 위까지 못 올라와도 고른 글자를 보인다
 }});
 const headOf=label=>words.querySelectorAll('.group')[dict.shown.findIndex(s=>s.label===label)];
 const jumpTo=(el,top)=>{el.scrollTop=Math.max(0,top)};
+/** 묶음 머리로 갈 때는 그 위의 선을 위쪽 머리의 선 밑으로 넣는다. 맨 처음 묶음에는 선이 없다 */
+const underLine=head=>head?.previousElementSibling?head.offsetTop+1:0;
 function drawDictionary(){
   query.placeholder=t('searchHint');
   query.setAttribute('aria-label',t('searchLabel'));
@@ -825,7 +831,7 @@ function drawDictionary(){
   const indexed=S.order==='name'&&dict.shown.length>0;
   words.style.setProperty('--r',indexed?'36px':'20px');
   words.style.paddingBottom='24px';
-  show(words,dict.shown.length?dict.shown.map((s,i)=>h`<h2 class="group ${indexed&&'mark'}" style="${i===0&&'border-top:0'}">${s.label}</h2>${
+  show(words,dict.shown.length?dict.shown.map(s=>h`<h2 class="group ${indexed&&'mark'}">${s.label}</h2>${
     s.items.map(l=>wordRow(l,l===hit))}`):empty(t(typed?'noMatch':'noFilterMatch'),{action:resetFilter()}));
   $('#letters').hidden=!indexed;
   if(indexed) letters.set(MARKS[S.lang],new Set(dict.shown.map(s=>s.label)),en()?{size:10,line:12,margin:8}:{size:11,line:13,margin:10});
@@ -862,7 +868,7 @@ let line=[];
 const ruler=new SideIndex($('#ruler'),{width:28,right:4,onPick(mark){
   // 그 해나 그 뒤에 만든 첫 기관차로 간다. 시대의 첫 줄이면 시대 머리부터 보인다
   const i=line.findIndex(l=>yearOf(l)>=+mark),row=years.querySelectorAll('.line')[i<0?line.length-1:i],head=row?.previousElementSibling;
-  if(row) jumpTo(years,(head?.classList.contains('era')?head:row).offsetTop);
+  if(row) jumpTo(years,head?.classList.contains('era')?underLine(head):row.offsetTop);
   ruler.mark(mark);
 }});
 function drawTimeline(){

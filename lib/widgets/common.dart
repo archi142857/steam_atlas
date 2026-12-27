@@ -472,6 +472,32 @@ class LineBelow extends StatelessWidget {
   }
 }
 
+/// 묶음 머리 위의 선. 목록 오른쪽에 색인이 있으면 [right] 앞에서 끝내서 색인 글자에 닿지 않게 한다.
+class LineAbove extends StatelessWidget {
+  const LineAbove({super.key, required this.child, this.right = 0, this.strong = false});
+  final Widget child;
+  final double right;
+  final bool strong;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        Padding(padding: const EdgeInsets.only(top: 1), child: child),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: right,
+          height: 1,
+          child: ColoredBox(color: strong ? c.rule : c.hairline),
+        ),
+      ],
+    );
+  }
+}
+
 /// 목록이 비었거나 읽지 못했을 때의 한 줄. 필요하면 할 수 있는 일을 단추로 붙인다.
 class EmptyNote extends StatelessWidget {
   const EmptyNote(this.text,
