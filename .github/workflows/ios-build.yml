@@ -14,6 +14,7 @@ on:
       - pubspec.yaml
       - pubspec.lock
       - tools/release.sh
+      - tools/walk_ios.py
       - tools/walk_through.dart
       - .github/workflows/ios-*.yml
   workflow_dispatch:
@@ -40,7 +41,7 @@ jobs:
   # 애플 칩 맥(macos-26)은 모자랄 때가 많아서 인텔 맥을 먼저 쓴다. 깔린 Xcode 와 시뮬레이터는 같다
   build:
     runs-on: ${{ inputs.mac || 'macos-26-intel' }}
-    timeout-minutes: 90
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v7
         with:
@@ -54,6 +55,7 @@ jobs:
       # 앱스토어에 올릴 때(ios-release.yml)와 같은 방법으로 묶고, 잠그고, 연다. 키와 광고 ID 는 여기서 만들어 쓰고 버린다.
       # 애플의 서버에서 서명하는 것은 진짜 키가 있어야 해서 여기서는 하지 않는다
       - name: Archive, lock and open with a throwaway key
+        timeout-minutes: 40
         run: |
           openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -pkeyopt ec_param_enc:named_curve -out "$RUNNER_TEMP/throwaway.p8"
           export ASC_KEY_P8="$(cat "$RUNNER_TEMP/throwaway.p8")" ASC_KEY_ID=THROWAWAY0 ASC_ISSUER_ID="$(uuidgen)"
@@ -65,79 +67,45 @@ jobs:
           bash tools/release.sh ios-open "$RUNNER_TEMP/app.locked"
 
       # 빌드가 돼도 앱이 켜지는지는 알 수 없다. 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 넘겨 본다.
-      # 찍은 그림은 실행 화면의 Artifacts 에 ios-screens 로 남는다. en-1~6 과 ko-1~6 은 광고 없이 찍어서 스토어에 낼 수 있다.
-      - name: Walk through the app
-        id: walk
-        timeout-minutes: 65
-        run: |
-          out="$RUNNER_TEMP/screens"
-          mkdir -p "$out"
-          walk() { # 그림 이름, 기기
-            local name="$1" log="$out/$1.log" seen="$RUNNER_TEMP/$1.seen" id png
-            id=$(xcrun simctl create "$name" "$2")
-            xcrun simctl bootstatus "$id" -b > "$log" 2>&1
-            xcrun simctl status_bar "$id" override --time 9:41 --dataNetwork wifi --wifiBars 3 --cellularBars 4 \
-              --batteryState discharging --batteryLevel 100
-            # 막 켜진 시뮬레이터는 바빠서 화면이 몇 초 밀리기도 한다. 1초 간격으로 찍은 두 장이 같고, 앞서 찍은 어느 그림과도
-            # 다를 때 받는다. 못 찍었으면 다시 찍고, 광고처럼 움직이는 화면은 열 번까지 찍어 마지막 것을 받는다
-            shoot() { # 그림을 놓을 곳
-              local shot="$RUNNER_TEMP/$name.png" before="" now="" n
-              for n in 1 2 3 4 5 6 7 8 9 10; do
-                xcrun simctl io "$id" screenshot --mask=ignored "$shot" < /dev/null
-                now=$(cksum < "$shot")
-                if [ -n "$now" ] && [ "$now" = "$before" ] && ! grep -qxF "$now" "$seen"; then break; fi
-                before="$now"
-                sleep 1
-              done
-              echo "$now" >> "$seen"
-              mv "$shot" "$1"
-            }
-            : > "$seen"
-            flutter run -d "$id" -t tools/walk_through.dart --dart-define="SHOTS=$out/$name-" 2>&1 < /dev/null |
-              tee -a "$log" | while IFS= read -r line; do
-                case "$line" in *"SHOT "*)
-                  png="$out/$name-${line##*SHOT }.png"
-                  # 같은 줄이 두 번 나와도 한 번만 찍는다. 앱은 그림이 생기면 다음 화면으로 넘어간다
-                  [ -f "$png" ] || shoot "$png" ;;
-                esac
-              done
-            # 앱이 스스로 닫혔다. 다시 열어 시작 화면을, 닫고 홈 화면의 앱 아이콘을 찍는다
-            picture() { xcrun simctl io "$id" screenshot "$out/$name-$1.png" < /dev/null || true; }
-            xcrun simctl launch "$id" com.steamatlas.app < /dev/null || true
-            picture launch
-            xcrun simctl terminate "$id" com.steamatlas.app < /dev/null || true
-            for look in light dark; do
-              xcrun simctl ui "$id" appearance "$look"
-              sleep 3
-              picture "home-$look"
-            done
-            xcrun simctl shutdown "$id"
-            grep -q 'WALK done, problems: 0' "$log"
-          }
-          bad=0
-          # 애플이 스크린샷 규격에 필수로 적은 두 크기(17 Pro, iPad 13형)와 아이폰의 가장 큰 크기
-          walk iphone 'iPhone 17 Pro Max' || bad=1
-          walk iphone-pro 'iPhone 17 Pro' || bad=1
-          walk ipad 'iPad Pro 13-inch (M5)' || bad=1
-          exit "$bad"
+      # 맥에 따라 두 배 넘게 느리다. 그래서 앱은 한 번만 빌드하고, 기기마다 시간을 따로 둔다
+      - name: Build for the simulators
+        id: app
+        timeout-minutes: 40
+        run: python3 tools/walk_ios.py
+
+      # 애플이 스크린샷 규격에 필수로 적은 두 크기(17 Pro, iPad 13형)와 아이폰의 가장 큰 크기.
+      # 찍은 그림은 실행 화면의 Artifacts 에 ios-screens 로 남는다. en-1~6 과 ko-1~6 은 광고 없이 찍어서 스토어에 낼 수 있다
+      - name: Walk on iPhone 17 Pro Max
+        timeout-minutes: 40
+        run: python3 tools/walk_ios.py iphone 'iPhone 17 Pro Max'
+
+      - name: Walk on iPhone 17 Pro
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        timeout-minutes: 40
+        run: python3 tools/walk_ios.py iphone-pro 'iPhone 17 Pro'
+
+      - name: Walk on iPad Pro 13-inch
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        timeout-minutes: 40
+        run: python3 tools/walk_ios.py ipad 'iPad Pro 13-inch (M5)'
 
       - name: Walk summary
-        if: always() && steps.walk.outcome != 'skipped'
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         run: |
           notice=""
-          for log in "$RUNNER_TEMP"/screens/*.log; do
+          for log in build/screens/*.log; do
             [ -f "$log" ] || continue
             name=$(basename "$log" .log)
-            # 앱이 적은 줄을 낸다. 끝까지 넘기지 못했으면 마지막 줄들도 붙인다
+            # 앱이 적은 줄을 낸다. 끝까지 넘기지 못했으면 마지막으로 찍은 화면과 마지막 줄들도 붙인다
             lines=$(grep -oE 'WALK .*' "$log" || true)
-            grep -q 'WALK done' "$log" || lines="$lines"$'\n'"$(tail -n 12 "$log")"
+            grep -q 'WALK done' "$log" || lines="$lines"$'\n'"$(grep 'SHOT ' "$log" | tail -n 1)"$'\n'"$(tail -n 12 "$log")"
             { echo "## $name"; echo; echo '```'; echo "$lines"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
             notice="$notice[$name] $(echo "$lines" | cut -c1-600 | sed 's/%/%25/g' | awk '{ s = s $0 "%0A" } END { print s }')"
           done
           echo "::notice title=시뮬레이터에서 앱을 연 결과::$notice"
 
       - uses: actions/upload-artifact@v7
-        if: always() && steps.walk.outcome != 'skipped'
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
         with:
           name: ios-screens
-          path: ${{ runner.temp }}/screens
+          path: build/screens

@@ -31,7 +31,7 @@ import 'package:steam_atlas/widgets/side_index.dart';
 /// 스크린샷(en-1~6, ko-1~6)도 이것으로 찍는다. 앱에 저장된 것은 지우고 시작한다.
 ///
 /// 화면마다 `SHOT 이름` 을 적고 밖에서 찍기를 기다린다. 다 넘기면 `WALK done` 을 적고 앱을 닫는다.
-/// GitHub 의 맥에서는 .github/workflows/ios-build.yml 이 아이폰과 아이패드 시뮬레이터로 돌린다.
+/// GitHub 의 맥에서는 .github/workflows/ios-build.yml 이 아이폰과 아이패드 시뮬레이터로 돌린다(tools/walk_ios.py).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   var problems = 0;
@@ -168,8 +168,8 @@ void _aim(FlutterMap map) {
   }
 }
 
-/// 찍은 그림이 놓이는 곳. 여기에 `이름.png` 를 붙인 파일이 생기면 다음 화면으로 넘긴다. 앱이 그 파일을 볼 수 있는
-/// 시뮬레이터에서만 준다. 없으면 3초 기다린다.
+/// 밖에서 다 찍었다고 알리는 곳. 여기에 화면 이름을 붙인 파일이 생기면 다음 화면으로 넘긴다. 앱이 그 파일을 볼 수 있는
+/// 시뮬레이터에서만 준다(tools/walk_ios.py). 없으면 3초 기다린다.
 const _shots = String.fromEnvironment('SHOTS');
 
 /// 화면이 다 넘어가고 그림을 읽을 때까지 [after] 초 기다린 뒤에 찍을 때가 됐다고 알린다.
@@ -178,7 +178,7 @@ Future<void> _shot(String name, {int after = 2}) async {
   await _drawn();
   debugPrint('SHOT $name');
   if (_shots.isEmpty) return _seconds(3);
-  if (!await _until(File('$_shots$name.png').existsSync, seconds: 90)) {
+  if (!await _until(File('$_shots$name').existsSync, seconds: 180)) {
     debugPrint('WALK shot $name: 찍지 못했다');
   }
 }

@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+아이폰이나 아이패드 시뮬레이터에서 앱을 열고 화면마다 찍는다. 맥에서만 돈다.
+
+화면은 앱이 스스로 넘긴다(tools/walk_through.dart). 이 도구는 시뮬레이터를 켜고, 앱이 `SHOT 이름` 을 적을 때마다 찍는다.
+GitHub 의 맥에서는 .github/workflows/ios-build.yml 이 돌린다.
+
+쓰는 법:
+  python3 tools/walk_ios.py                                 시뮬레이터에서 열 앱을 빌드한다. 한 번만 하면 된다
+  python3 tools/walk_ios.py ipad 'iPad Pro 13-inch (M5)'    새 시뮬레이터에서 화면을 넘기며 찍는다
+
+- 그림은 build/screens/ 에 ipad-<화면 이름>.png 로 남는다. 앱과 도구가 적은 말은 ipad.log 에 있고, 줄 앞의 숫자는 지난 초다.
+- 앱이 끝까지 넘어가고 오류가 없었으면 0 으로 끝난다.
+"""
+import os
+import platform
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import traceback
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCREENS = ROOT / "build" / "screens"
+TAKEN = ROOT / "build" / "taken"  # 찍은 화면의 이름으로 빈 파일을 둔다. 앱은 그것을 보고 다음 화면으로 넘긴다
+WALK = "tools/walk_through.dart"
+APP = "build/ios/iphonesimulator/Runner.app"
+APP_ID = "com.steamatlas.app"
+
+
+def build():
+    # 그냥 빌드하면 인텔 맥에서 쓸 것과 애플 칩 맥에서 쓸 것을 모두 만든다. 이 맥에서 쓸 것만 만든다
+    env = dict(os.environ, FLUTTER_XCODE_ARCHS=platform.machine())
+    return subprocess.run(["flutter", "build", "ios", "--simulator", "--debug", "-t", WALK,
+                           f"--dart-define=SHOTS={TAKEN}/"], cwd=ROOT, env=env).returncode
+
+
+def status_bar(png):
+    """그림에서 상태 표시줄이 든 맨 윗부분. PNG 는 위에서부터 한 줄씩 눌러 담아서 앞쪽만 풀면 된다."""
+    width = struct.unpack(">I", png[16:20])[0]
+    rows = 46 if width > 1500 else 186  # 아이패드와 아이폰
+    data, at = b"", 8
+    while at < len(png):
+        size, kind = struct.unpack(">I4s", png[at:at + 8])
+        if kind == b"IDAT":
+            data += png[at + 8:at + 8 + size]
+        at += size + 12
+    return zlib.decompressobj().decompress(data, rows * (width * 4 + 1))
+
+
+class Simulator:
+    def __init__(self, name, log):
+        self.name, self.log, self.start = name, log, time.monotonic()
+        self.id = None
+        self.seen = set()  # 받은 그림
+        self.bars = {}     # 바탕색마다 처음 받은 그림의 상태 표시줄
+
+    def seconds(self):
+        return round(time.monotonic() - self.start)
+
+    def say(self, text):
+        line = f"{self.seconds():5} {text}"
+        print(line, flush=True)
+        self.log.write(line + "\n")
+
+    def simctl(self, *args):
+        """나온 글을 준다. 실패하면 까닭을 적고 None 을 준다."""
+        done = subprocess.run(["xcrun", "simctl", *args], stdin=subprocess.DEVNULL, capture_output=True,
+                              encoding="utf-8", errors="replace")
+        if done.returncode:
+            self.say(f"simctl {args[0]}: {' '.join(done.stderr.split())}")
+            return None
+        return done.stdout.strip()
+
+    def set_clock(self):
+        self.simctl("status_bar", self.id, "override", "--time", "9:41", "--dataNetwork", "wifi", "--wifiBars", "3",
+                    "--cellularBars", "4", "--batteryState", "discharging", "--batteryLevel", "100")
+
+    def picture(self, scene):
+        path = SCREENS / f"{self.name}-{scene}.png"
+        if self.simctl("io", self.id, "screenshot", "--mask=ignored", str(path)) is None:
+            return None
+        return path.read_bytes()
+
+    def shoot(self, scene, in_app=True):
+        """화면이 다 바뀌고 멈췄을 때 찍는다.
+
+        막 켜진 시뮬레이터는 바빠서 화면이 몇 초 밀리기도 한다. 1초 간격으로 찍은 두 장이 같고, 앞서 받은 어느 그림과도 다를 때
+        받는다. 광고처럼 움직이는 화면은 열 번까지 찍어 마지막 것을 받는다.
+        """
+        before, odd = None, False
+        for _ in range(10):
+            now = self.picture(scene)
+            still = now is not None and now == before and now not in self.seen
+            before = now
+            if still:
+                bar = status_bar(now)
+                odd = in_app and bar != self.bars.setdefault(bar[1:5], bar)
+                if not odd:
+                    break
+                # 시계의 글자가 바뀌다 만 채로 멈춰 있을 때가 있다. 지웠다가 다시 맞춘다
+                self.simctl("status_bar", self.id, "clear")
+                time.sleep(1)
+                self.set_clock()
+                before = None
+            time.sleep(1)
+        if now is None or now in self.seen:
+            self.say(f"WALK shot {scene}: 새 화면을 찍지 못했다")
+        elif odd:
+            self.say(f"WALK clock {scene}: 상태 표시줄이 앞의 그림과 다르다")
+        self.seen.add(now)
+        return now
+
+    def walk(self, device):
+        self.simctl("shutdown", "all")  # 앞의 기기가 시간을 넘겨 멈췄으면 켜진 채로 있다
+        self.id = self.simctl("create", self.name, device)
+        self.simctl("bootstatus", self.id, "-b")
+        booted = self.seconds()
+        self.set_clock()
+
+        shutil.rmtree(TAKEN, ignore_errors=True)
+        TAKEN.mkdir(parents=True)
+        done = False
+        app = subprocess.Popen(["flutter", "run", "-d", self.id, "-t", WALK, "--no-hot", f"--use-application-binary={APP}"],
+                               cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                               encoding="utf-8", errors="replace")
+        for line in app.stdout:
+            line = line.rstrip()
+            self.say(line)
+            shot = re.search(r"SHOT (\S+)$", line)
+            if shot and not (TAKEN / shot[1]).exists():  # 같은 줄이 두 번 나올 때가 있다
+                self.shoot(shot[1])
+                (TAKEN / shot[1]).touch()
+            done = done or line.endswith("WALK done, problems: 0")
+        app.wait()
+        self.say(f"WALK time: 켜는 데 {booted}초, 넘기는 데 {self.seconds() - booted}초")
+
+        # 앱이 스스로 닫혔다. 홈 화면의 앱 아이콘과, 기기를 어둡게 해 두고 다시 열 때의 시작 화면을 찍는다.
+        # 느린 맥에서는 앱이 아직 닫히는 중일 때가 있어서 먼저 끈다
+        self.simctl("terminate", self.id, APP_ID)
+        self.shoot("home-light", in_app=False)
+        self.simctl("ui", self.id, "appearance", "dark")
+        home = self.shoot("home-dark", in_app=False)
+        self.simctl("launch", self.id, APP_ID)
+        for _ in range(10):
+            if self.picture("launch") not in (None, home):
+                break
+        self.simctl("shutdown", self.id)
+        return done
+
+
+def main():
+    if len(sys.argv) == 1:
+        sys.exit(build())
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    name, device = sys.argv[1:]
+    SCREENS.mkdir(parents=True, exist_ok=True)
+    with open(SCREENS / f"{name}.log", "w", encoding="utf-8", buffering=1) as log:
+        simulator = Simulator(name, log)
+        try:
+            done = simulator.walk(device)
+        except Exception:
+            simulator.say(f"WALK stopped: {traceback.format_exc()}")
+            done = False
+    sys.exit(0 if done else 1)
+
+
+if __name__ == "__main__":
+    main()
