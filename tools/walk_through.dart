@@ -73,13 +73,24 @@ Future<void> _walk() async {
   final t = LiveWidgetController(WidgetsBinding.instance);
   BuildContext app() => t.element(find.byType(AppShell, skipOffstage: false));
   void open(Future<void> Function(BuildContext context) push) => unawaited(push(app()));
-  Future<void> back() {
-    Navigator.of(app()).pop();
-    return _seconds(1); // 화면이 다 돌아와야 다음을 누를 수 있다
+
+  /// 맨 위의 화면을 닫고 다 사라질 때까지 기다린다. 그 전에는 다음 단추가 눌리지 않는다. 느린 맥에서는 몇 초 걸린다.
+  Future<void> back() async {
+    late final TransitionRoute<dynamic> top;
+    Navigator.of(app())
+      ..popUntil((route) {
+        top = route as TransitionRoute; // 맨 위의 것만 보고 닫지 않는다
+        return true;
+      })
+      ..pop();
+    await top.completed.timeout(const Duration(seconds: 30));
+    await _drawn();
   }
 
-  Future<void> tab(AppTab tab) =>
-      t.tap(find.descendant(of: find.byType(AtlasNavBar), matching: find.byType(InkWell)).at(tab.index));
+  Future<void> tab(AppTab tab) async {
+    await t.tap(find.descendant(of: find.byType(AtlasNavBar), matching: find.byType(InkWell)).at(tab.index));
+    await _drawn(); // 새 탭이 그려진 뒤에 돌아온다
+  }
 
   if (!await _until(() => state.isReady)) throw StateError('데이터를 읽지 못했다: ${state.error}');
   await _shot('0-language');
@@ -128,23 +139,22 @@ Future<void> _walk() async {
   // 광고. 아이패드에서는 첫 항목에 온 광고를 다음 항목에서 쓴다
   ads.on = true;
   open((c) => DetailScreen.push(c, 'jp-d51'));
-  await _until(() => ads.answers > 0);
+  await _until(() => ads.answered.contains(AdPlace.entry), seconds: 120);
   await _seconds(1);
   await back();
   open((c) => DetailScreen.push(c, 'kr-teou'));
   await _seconds(2);
   final entryAd = find.byType(AdWidget, skipOffstage: false);
-  if (entryAd.evaluate().isEmpty) {
+  if (!await _until(() => entryAd.evaluate().isNotEmpty, seconds: 10)) {
     debugPrint('WALK ad entry: 자리에 없다');
   } else {
     await Scrollable.ensureVisible(t.element(entryAd), alignment: .4); // 위아래가 같이 보이게
-    await _shot('7-ad-entry');
+    await _shot('7-ad-entry', after: 5);
   }
   await back();
-  final before = ads.answers;
   open(CompareScreen.push);
-  await _until(() => ads.answers > before);
-  await _shot('8-ad-compare');
+  await _until(() => ads.answered.contains(AdPlace.compare), seconds: 120);
+  await _shot('8-ad-compare', after: 5);
   await back();
 
   state.setOnlineTiles(true);
@@ -212,14 +222,21 @@ Future<bool> _until(bool Function() done, {int seconds = 30}) async {
 class _LateAds extends AdSource {
   final _google = GoogleAds();
   bool on = false;
-  int answers = 0;
 
+  /// 답을 들은 자리.
+  final answered = <AdPlace>{};
+
+  /// 막 켜진 시뮬레이터는 받을 수 있는 광고도 못 받을 때가 있어서 세 번까지 묻는다.
   @override
   Future<LoadedAd?> load(AdPlace place, int width) async {
     if (!on) return null;
-    final ad = await _google.load(place, width);
-    answers++;
-    debugPrint('WALK ad ${place.name}: ${ad == null ? '오지 않았다' : '${ad.size.width}x${ad.size.height}'}');
+    LoadedAd? ad;
+    for (var tries = 0; ad == null && tries < 3; tries++) {
+      if (tries > 0) await _seconds(5);
+      ad = await _google.load(place, width);
+      debugPrint('WALK ad ${place.name}: ${ad == null ? '오지 않았다' : '${ad.size.width}x${ad.size.height}'}');
+    }
+    answered.add(place);
     return ad;
   }
 }
