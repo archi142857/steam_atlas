@@ -22,14 +22,18 @@ SOFTWARE.
 
 ---
 
-이 라이선스는 이 저장소의 소프트웨어(lib/, test/, tools/*.py, tools/preview_template.html,
-preview/ 의 HTML 뼈대)에 적용된다. 기관차 데이터와 그 설명문, 참고문헌 정리는 LICENSE-DATA
-(CC BY-SA 4.0)를, 지도 폴리곤과 글꼴 등 제3자 자료는 THIRD_PARTY_NOTICES.md 를 따른다.
+이 라이선스는 이 저장소의 소프트웨어(lib/, test/, android/, ios/, .github/, tools/*.py,
+tools/preview_template.html, preview/ 의 HTML 뼈대)에 적용된다. 기관차 데이터와 그 설명문, 참고문헌 정리는
+LICENSE-DATA(CC BY-SA 4.0)를, 지도 폴리곤과 글꼴 등 제3자 자료는 THIRD_PARTY_NOTICES.md 를 따른다.
 
-기관차 삽화(assets/illustrations/)에는 이 라이선스도 LICENSE-DATA 도 적용되지 않는다. 삽화는 저작권자의
-허락 없이 쓸 수 없다. 미리보기 HTML 과 docs/images/ 의 화면 그림에 들어 있는 삽화도 마찬가지다.
+기관차 삽화(assets/illustrations/)와 그 삽화로 만든 앱 아이콘, 시작 화면 그림에는 이 라이선스도
+LICENSE-DATA 도 적용되지 않는다. 이 그림들은 저작권자의 허락 없이 쓸 수 없다. 미리보기 HTML 과
+docs/images/ 의 스크린샷에 들어 있는 삽화도 마찬가지다. 앱 아이콘과 시작 화면 그림은
+android/app/src/main/res/ 와 ios/Runner/Assets.xcassets/AppIcon.appiconset/ 에 있는 PNG 파일이다.
 쓰고 싶으면 이 저장소의 이슈로 문의한다: https://github.com/Archi142857/steam_atlas/issues
 
 The locomotive illustrations (assets/illustrations/) are not covered by this license or by LICENSE-DATA
-(CC BY-SA 4.0). All rights are reserved, and you need permission to use them. The same applies to the
-illustrations that appear in the preview HTML and in docs/images/. To ask, open an issue in this repository.
+(CC BY-SA 4.0). Neither are the app icon and launch screen images made from them (the PNG files in
+android/app/src/main/res/ and ios/Runner/Assets.xcassets/AppIcon.appiconset/). All rights are reserved,
+and you need permission to use them. The same applies to the illustrations that appear in the preview HTML
+and in docs/images/. To ask, open an issue in this repository.

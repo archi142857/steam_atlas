@@ -26,16 +26,20 @@
 
 ## 실행하기
 
-아직 앱 스토어에 올리지 않아 직접 빌드해야 합니다. [Flutter](https://flutter.dev) 3.41 이상을 설치하고 아래 명령을 차례로 실행합니다.
+아직 앱 스토어에 올리지 않아 직접 빌드해야 합니다. [Flutter](https://flutter.dev) 3.47 이상을 설치하고 아래 명령을 차례로 실행합니다.
 
 ```bash
 git clone https://github.com/Archi142857/steam_atlas.git
 cd steam_atlas
-flutter create . --empty --platforms android,ios,web --project-name steam_atlas
 flutter run
 ```
 
-저장소에는 안드로이드, iOS, 웹 폴더가 없어서 세 번째 명령으로 만듭니다. 처음 한 번만 실행하면 됩니다. 크롬에서 보려면 마지막 명령을 `flutter run -d chrome`으로 바꿉니다.
+크롬에서 보려면 마지막 명령 대신 아래 두 명령을 실행합니다. 웹 폴더는 저장소에 없어서 첫 번째 명령으로 만듭니다. 이 명령은 처음 한 번만 실행하면 됩니다.
+
+```bash
+flutter create . --empty --platforms web --project-name steam_atlas
+flutter run -d chrome
+```
 
 Flutter 3.47.9에서 웹, 안드로이드, iOS 빌드를 확인했습니다. 안드로이드는 에뮬레이터에서만 실행해 봤고, 아이폰에서는 아직 실행해 보지 못했습니다. 안드로이드로 처음 빌드할 때는 NDK와 CMake를 1GB 가까이 내려받으므로 시간이 걸립니다.
 
@@ -69,13 +73,13 @@ Flutter 3.47.9에서 웹, 안드로이드, iOS 빌드를 확인했습니다. 안
 
 ## 라이선스
 
-- 코드(`lib/`, `test/`, `tools/*.py`, HTML 뼈대): [MIT](LICENSE)
+- 코드와 빌드 설정(`lib/`, `test/`, `android/`, `ios/`, `.github/`, `tools/*.py`, HTML 뼈대): [MIT](LICENSE)
 - 기관차 데이터, 설명 글, 참고문헌 정리(`assets/data/*.json`, `tools/manuscript/entries.json`, `tools/`의 `build_seed.py`, `verified.py`, `references.py`에 적힌 글): [CC BY-SA 4.0](LICENSE-DATA)
-- 기관차 삽화(`assets/illustrations/`): 저작권자의 허락 없이 쓸 수 없습니다. 미리보기와 화면 그림에 들어 있는 삽화도 마찬가지입니다. 쓰고 싶으면 [이슈](https://github.com/Archi142857/steam_atlas/issues)로 문의해 주세요.
+- 기관차 삽화(`assets/illustrations/`)와 그 삽화로 만든 앱 아이콘, 시작 화면 그림: 저작권자의 허락 없이 쓸 수 없습니다. 미리보기와 스크린샷에 들어 있는 삽화도 마찬가지입니다. 쓰고 싶으면 [이슈](https://github.com/Archi142857/steam_atlas/issues)로 문의해 주세요.
 - 지도와 글꼴처럼 다른 곳에서 가져온 자료: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 © 2026 이영표 (LEE YOUNGPYO, [@Archi142857](https://github.com/Archi142857))
 
 ## English
 
-Steam Atlas is an offline pocket encyclopedia of steam locomotives, built with Flutter. It covers 76 locomotives from 16 countries, from the 1804 Penydarren locomotive to Tornado, completed in 2008. Each entry gives the locomotive's history, specifications and current location, with numbered sources. The app and its entries are available in both Korean and English. The code is under the MIT License and the data is under CC BY-SA 4.0. Neither license covers the locomotive illustrations: all rights are reserved, and you need permission to use them. To ask, please open an [issue](https://github.com/Archi142857/steam_atlas/issues).
+Steam Atlas is an offline pocket encyclopedia of steam locomotives, built with Flutter. It covers 76 locomotives from 16 countries, from the 1804 Penydarren locomotive to Tornado, completed in 2008. Each entry gives the locomotive's history, specifications and current location, with numbered sources. The app and its entries are available in both Korean and English. The code is under the MIT License and the data is under CC BY-SA 4.0. Neither license covers the locomotive illustrations or the app icon and launch screen images made from them. All rights are reserved, and you need permission to use them. To ask, please open an [issue](https://github.com/Archi142857/steam_atlas/issues).
