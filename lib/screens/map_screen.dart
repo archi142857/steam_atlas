@@ -97,6 +97,10 @@ class _MapState extends State<_Map> with SingleTickerProviderStateMixin {
 
   /// 이 화면 거리(px) 안의 마커끼리 묶는다.
   static const double _clusterRadiusPx = 28;
+
+  /// 묶은 표시 둘이 이보다 가까우면 위의 것이 밑의 숫자나 핀을 가려서 하나로 합친다. 테두리까지 숫자 표시는
+  /// 지름이 28, 핀은 16 이다.
+  static const double _clusterMergePx = 22;
   static const double _maxZoom = 12;
 
   /// 마커를 누를 수 있는 칸. 그림(12~24px)보다 넓다.
@@ -288,6 +292,7 @@ class _MapState extends State<_Map> with SingleTickerProviderStateMixin {
                   widget.items.where((l) => l.id != selected?.id),
                   (l) => MapProjection.project(l.location!.lat!, l.location!.lon!, zoom),
                   radiusPx: _clusterRadiusPx,
+                  mergePx: _clusterMergePx,
                   worldWidthPx: MapGeometry.worldSizePx(zoom),
                 );
                 return MarkerLayer(

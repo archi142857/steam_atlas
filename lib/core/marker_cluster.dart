@@ -9,8 +9,8 @@ import 'map_geometry.dart';
 /// 확대하면 거리가 벌어져 저절로 풀린다. 규칙은 프리뷰 HTML 의 `clusterMarks()` 와 같다:
 /// 탐욕적(greedy)·결정적 — 위에서 아래(y), 왼쪽에서 오른쪽(x) 순으로 씨앗을 잡고, 아직 안 묶인
 /// 마커 중 반지름 안의 것을 전부 붙인다. 격자 방식과 달리 격자 경계에서 갈라지지 않는다.
-/// 그리는 자리는 구성원의 평균이라 씨앗에서 옮겨 간다. 그래서 묶은 다음에도 두 표시가 반지름 안에 들면
-/// 가까운 쌍부터 합쳐, 숫자가 다른 표시에 가려지지 않게 한다.
+/// 그리는 자리는 구성원의 평균이라 씨앗에서 옮겨 간다. 그래서 묶은 다음에 두 표시가 `mergePx` 안에 들면
+/// 가까운 쌍부터 합쳐, 숫자나 핀이 다른 표시에 가려지지 않게 한다.
 ///
 /// 좌우 순환 지도라 x 거리는 세계 한 벌 폭을 법(mod)으로 잰다 — 경도 180° 근처의 두 마커는
 /// 화면상 이웃이므로 함께 묶인다.
@@ -54,14 +54,15 @@ class MarkerCluster<T> {
 
 /// [items] 를 화면 거리 [radiusPx] 로 묶는다. [at] 은 각 항목의 픽셀 좌표(같은 줌에서 [MapProjection.project]).
 /// [worldWidthPx] 를 주면 x 거리를 그 폭을 법으로 잰다(좌우 순환 지도). 결과 순서는 결정적이다.
-/// 나온 묶음의 가운데끼리는 모두 [radiusPx] 보다 멀다.
+/// 나온 묶음의 가운데끼리는 모두 [mergePx] 보다 멀다.
 List<MarkerCluster<T>> clusterMarkers<T>(
   Iterable<T> items,
   ({double x, double y}) Function(T item) at, {
   required double radiusPx,
+  double mergePx = 0,
   double? worldWidthPx,
 }) {
-  assert(radiusPx >= 0);
+  assert(radiusPx >= 0 && mergePx >= 0);
   final pts = [for (final it in items) (item: it, p: at(it))]..sort((a, b) {
       final dy = a.p.y.compareTo(b.p.y);
       return dy != 0 ? dy : a.p.x.compareTo(b.p.x);
@@ -111,7 +112,7 @@ List<MarkerCluster<T>> clusterMarkers<T>(
         if (d2 < nearest) (a, b, nearest) = (i, j, d2);
       }
     }
-    if (nearest > r2) return out;
+    if (nearest > mergePx * mergePx) return out;
     final p = out[a], q = out.removeAt(b);
     final share = q.count / (p.count + q.count);
     out[a] = MarkerCluster<T>(

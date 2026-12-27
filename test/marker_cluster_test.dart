@@ -58,22 +58,30 @@ void main() {
       expect(clusterMarkers(pts, id, radiusPx: 10).length, 2);
     });
 
-    test('묶은 뒤에 가운데가 가까워진 것은 하나로 합친다', () {
-      // 씨앗 (0,0) 이 오른쪽 둘을 끌어와 가운데가 (18, 1/3) 로 옮겨 간다. 씨앗에서 멀던 (40,6) 이 23px 로 가까워진다
+    test('묶은 뒤에 숫자를 가릴 만큼 가까워진 것만 합친다', () {
       const w = 256.0;
-      for (final shift in [0.0, 250.0]) {
-        final pts = [
-          for (final (x, y) in [(0.0, 0.0), (27.0, 0.0), (27.0, 1.0), (40.0, 6.0)])
-            (x: (x + shift) % w, y: y),
-        ];
-        final c = clusterMarkers(pts, id, radiusPx: 28, worldWidthPx: w).single;
-        expect(c.members, unorderedEquals(pts));
-        expect(c.x, closeTo((23.5 + shift) % w, 1e-9));
-        expect(c.y, closeTo(1.75, 1e-9));
+      // 두 번째는 합칠 두 묶음이 지도의 양끝에 갈라져 있다
+      for (final shift in [0.0, 236.0]) {
+        // 맨 위의 씨앗이 오른쪽 둘을 끌어와 가운데가 (18,1) 로 옮겨 간다. 넷째는 씨앗에서 멀어 따로 남는다
+        List<MarkerCluster<({double x, double y})>> withFourthAt(double fourth) => clusterMarkers(
+          [
+            for (final (x, y) in [(0.0, 0.0), (27.0, 1.0), (27.0, 2.0), (fourth, 7.0)])
+              (x: (x + shift) % w, y: y),
+          ],
+          id,
+          radiusPx: 28,
+          mergePx: 22,
+          worldWidthPx: w,
+        );
+        final one = withFourthAt(39).single; // 가운데에서 21.8px
+        expect(one.count, 4);
+        expect(one.x, closeTo((23.25 + shift) % w, 1e-9));
+        expect(one.y, closeTo(2.5, 1e-9));
+        expect([for (final c in withFourthAt(41)) c.count], [3, 1]); // 23.8px
       }
     });
 
-    test('실제 위치를 어떤 배율로 그려도 표시가 서로 겹치지 않는다', () {
+    test('실제 위치를 어떤 배율로 그려도 숫자나 핀이 다른 표시에 가려지지 않는다', () {
       final places = [
         for (final l in loadDataset().locomotives)
           if (l.location case final at? when at.hasPoint) (lat: at.lat!, lon: at.lon!),
@@ -84,14 +92,15 @@ void main() {
         final marks = clusterMarkers(
           places,
           (p) => MapProjection.project(p.lat, p.lon, zoom),
-          radiusPx: 28, // 숫자 표시의 지름
+          radiusPx: 28,
+          mergePx: 22,
           worldWidthPx: w,
         );
         expect([for (final m in marks) ...m.members], hasLength(places.length), reason: '배율 $zoom');
         for (final (i, a) in marks.indexed) {
           for (final b in marks.skip(i + 1)) {
             final dx = (a.x - b.x).abs(), across = math.min(dx, w - dx);
-            expect(math.sqrt(across * across + math.pow(a.y - b.y, 2)), greaterThan(28), reason: '배율 $zoom');
+            expect(math.sqrt(across * across + math.pow(a.y - b.y, 2)), greaterThan(22), reason: '배율 $zoom');
           }
         }
       }
