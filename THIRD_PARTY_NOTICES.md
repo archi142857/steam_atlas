@@ -60,7 +60,8 @@ PERFORMANCE OF THIS SOFTWARE.
 | 파시5형 | [Korean railway crane.JPG](https://commons.wikimedia.org/wiki/File:Korean_railway_crane.JPG) | Pluskwa, CC BY-SA 3.0 |
 | 파시5형 | [Korea Railroad SL Pasi 5 23.jpg](https://commons.wikimedia.org/wiki/File:Korea_Railroad_SL_Pasi_5_23.jpg) | 조사부장, CC BY-SA 3.0 |
 | 파시5형 | [Name boards of steam locomotives in Korean train museum.jpg](https://commons.wikimedia.org/wiki/File:Name_boards_of_steam_locomotives_in_Korean_train_museum.jpg) | Jjw, CC BY-SA 4.0 |
-| 파시5형 | [1953년 5월 5일 수원의 2호](https://donsdepot.irm.org/kpc52.jpg), [1954년 3월 30일 용산의 23호](https://donsdepot.irm.org/kpc523.jpg) | Don Ross (Don's Depot), 공개 라이선스 없음 |
+| 파시5형 | 『機械工学年鑑 昭和16年』(일본기계학회, 1941)의 [파시5형 사진](https://dl.ndl.go.jp/pid/1139246/1/182) | 퍼블릭 도메인 |
+| 파시5형 | [1953년 5월 5일 수원의 2호](https://donsdepot.irm.org/kpc52.jpg), [1953년 9월 5일 용산의 12호](https://donsdepot.irm.org/kpc512.jpg), [1954년 3월 30일 용산의 23호](https://donsdepot.irm.org/kpc523.jpg) | Don Ross (Don's Depot), 공개 라이선스 없음 |
 | 파시5형 | [1967년 12월 17일 수색의 23호](https://donsdepot.irm.org/dr1401/rg0115.jpg) | Robert Gaddie (Don's Depot), 공개 라이선스 없음 |
 | 혀기8형 | [KNR-Hyeogi-8-28-20191021-130614.jpg](https://commons.wikimedia.org/wiki/File:KNR-Hyeogi-8-28-20191021-130614.jpg) | LERK, CC BY-SA 4.0 |
 | 혀기8형 | [1953년 11월 15일 수원의 28호](https://donsdepot.irm.org/khk8-28.jpg) | Don Ross (Don's Depot), 공개 라이선스 없음 |
