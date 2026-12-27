@@ -43,18 +43,31 @@ PERFORMANCE OF THIS SOFTWARE.
 
 ## 삽화의 참고 자료
 
-한국 기관차 삽화는 문헌에 적힌 제원을 바탕으로, 아래 사진과 도면에서 치수를 재고 모양과 칠을 살펴 옆모습을 새로 그린 것이다. 사진과 도면은 저장소와 앱에 넣지 않았다. 표의 라이선스는 삽화가 아니라 사진과 도면의 것이다.
+한국 기관차 삽화는 문헌에 적힌 제원을 바탕으로, 아래 사진과 도면에서 치수를 재고 모양과 칠을 살펴 옆모습을 새로 그린 것이다. 사진과 도면은 저장소와 앱에 넣지 않았다. 표의 라이선스는 삽화가 아니라 사진과 도면의 것이다. '공개 라이선스 없음'이라고 적은 사진의 권리는 사이트 운영자나 사진을 제공한 사람에게 있다.
 
 | 삽화 | 참고한 사진과 도면 | 저작자와 라이선스 |
 | --- | --- | --- |
 | 모가형 | [Railway Master Mechanic, 1898년 3월호](https://archive.org/details/railwaymastermec21newy) 34~35쪽의 제원표와 완성 사진 | 퍼블릭 도메인 |
 | 모가형 | [Mogai class locomotive blueprint.jpg](https://commons.wikimedia.org/wiki/File:Mogai_class_locomotive_blueprint.jpg) | 저작자 미상, CC BY-SA 4.0 |
 | 모가형 | [(Locomotive on bridge over streetcar) (4096127652).jpg](https://commons.wikimedia.org/wiki/File:%28Locomotive_on_bridge_over_streetcar%29_%284096127652%29.jpg) | Cornell University Library, 알려진 저작권 제한 없음 |
+| 모가형 | 『朝鮮鉄道史 第1巻』(조선총독부 철도국, 1929)의 [조선에서 처음 조립한 기관차 사진](https://dl.ndl.go.jp/pid/1234921/1/128)과 [104호 사진](https://dl.ndl.go.jp/pid/1234921/1/866) | 퍼블릭 도메인 |
 | 터우1형 | [Railway Master Mechanic, 1906년 4월호](https://archive.org/details/railwaymastermec30newy) 112~113쪽의 제원표와 완성 사진 | 퍼블릭 도메인 |
+| 터우1형 | 『朝鮮鉄道史 第1巻』(조선총독부 철도국, 1929)의 [603호 사진](https://dl.ndl.go.jp/pid/1234921/1/868) | 퍼블릭 도메인 |
+| 터우1형 | [1953년 7월 23일 대전의 3호](https://donsdepot.irm.org/ktw13.jpg) | Don Ross (Don's Depot), 공개 라이선스 없음 |
 | 파시5형 | [Spoorwegmuseum Zuid Korea 02.JPG](https://commons.wikimedia.org/wiki/File:Spoorwegmuseum_Zuid_Korea_02.JPG) | Smiley.toerist, CC BY-SA 4.0 |
 | 파시5형 | [URM Steam locomotive No 23.JPG](https://commons.wikimedia.org/wiki/File:URM_Steam_locomotive_No_23.JPG) | Nils Öberg, CC BY-SA 3.0 |
 | 파시5형 | [Pashiko.JPG](https://commons.wikimedia.org/wiki/File:Pashiko.JPG) | 저작자 미상, 퍼블릭 도메인 |
+| 파시5형 | [Korean railway crane.JPG](https://commons.wikimedia.org/wiki/File:Korean_railway_crane.JPG) | Pluskwa, CC BY-SA 3.0 |
+| 파시5형 | [Korea Railroad SL Pasi 5 23.jpg](https://commons.wikimedia.org/wiki/File:Korea_Railroad_SL_Pasi_5_23.jpg) | 조사부장, CC BY-SA 3.0 |
+| 파시5형 | [Name boards of steam locomotives in Korean train museum.jpg](https://commons.wikimedia.org/wiki/File:Name_boards_of_steam_locomotives_in_Korean_train_museum.jpg) | Jjw, CC BY-SA 4.0 |
+| 파시5형 | [1953년 5월 5일 수원의 2호](https://donsdepot.irm.org/kpc52.jpg), [1954년 3월 30일 용산의 23호](https://donsdepot.irm.org/kpc523.jpg) | Don Ross (Don's Depot), 공개 라이선스 없음 |
+| 파시5형 | [1967년 12월 17일 수색의 23호](https://donsdepot.irm.org/dr1401/rg0115.jpg) | Robert Gaddie (Don's Depot), 공개 라이선스 없음 |
 | 혀기8형 | [KNR-Hyeogi-8-28-20191021-130614.jpg](https://commons.wikimedia.org/wiki/File:KNR-Hyeogi-8-28-20191021-130614.jpg) | LERK, CC BY-SA 4.0 |
+| 혀기8형 | [1953년 11월 15일 수원의 28호](https://donsdepot.irm.org/khk8-28.jpg) | Don Ross (Don's Depot), 공개 라이선스 없음 |
+| 혀기8형 | [수원의 28호, 날짜 없음](https://donsdepot.irm.org/dr0601/jc3.jpg) | John Cummings Collection (Don's Depot), 공개 라이선스 없음 |
+| 혀기8형 | [1968년 1월 21일 수원의 28호](https://donsdepot.irm.org/dr1401/rg0003.jpg), [1968년 9월 2일 수원의 28호](https://donsdepot.irm.org/dr1401/rg0013.jpg) | Robert Gaddie (Don's Depot), 공개 라이선스 없음 |
+| 혀기8형 | [2012년 1월 19일 서울의 28호](https://donsdepot.irm.org/dr0500/jnm001.jpg) | John Nichols Middleton (Don's Depot), 공개 라이선스 없음 |
+| 혀기8형 | [국립어린이과학관의 28호, 날짜 없음](https://www.kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html) | Noz. S. Shiozaki (Kurogane no Michi), 공개 라이선스 없음 |
 | 미카3형 | [Daejeon National Cemetery, Hoguk Railway Memorial Hall 02.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_02.jpg), [04.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_04.jpg), [05.jpg](https://commons.wikimedia.org/wiki/File:Daejeon_National_Cemetery,_Hoguk_Railway_Memorial_Hall_05.jpg) | Exj, CC BY-SA 4.0 |
 | 미카3형 | [20250816 국립대전현충원 호국열차기념관.jpg](https://commons.wikimedia.org/wiki/File:20250816_%EA%B5%AD%EB%A6%BD%EB%8C%80%EC%A0%84%ED%98%84%EC%B6%A9%EC%9B%90_%ED%98%B8%EA%B5%AD%EC%97%B4%EC%B0%A8%EA%B8%B0%EB%85%90%EA%B4%80.jpg) | NZ 토끼들, CC BY-SA 4.0 |
 | 미카3형 | [URM Steam locomotive No 161.JPG](https://commons.wikimedia.org/wiki/File:URM_Steam_locomotive_No_161.JPG) | Nils Öberg, CC BY-SA 3.0 |
@@ -64,6 +77,9 @@ PERFORMANCE OF THIS SOFTWARE.
 | 미카3형 | [Korean Railroad SL Mika 3 161.jpg](https://commons.wikimedia.org/wiki/File:Korean_Railroad_SL_Mika_3_161.jpg) | 조사부장, CC BY-SA 3.0 |
 | 미카3형 | [Mika-style Steam Locomotive No. 304 side.jpg](https://commons.wikimedia.org/wiki/File:Mika-style_Steam_Locomotive_No._304_side.jpg) | Trainholic, CC BY-SA 4.0 |
 | 미카3형 | [Sentetsu mikasa97 (1939).png](https://commons.wikimedia.org/wiki/File:Sentetsu_mikasa97_%281939%29.png) | Kisha Seizo Kaisha, 퍼블릭 도메인 |
+| 미카3형 | [1982년 4월 부산과 경주의 161호](https://www.kurogane-rail.jp/kurogane-doc/korea-mikasa/ekorea-mikasa.html) | Noz. S. Shiozaki (Kurogane no Michi), 공개 라이선스 없음 |
+| 미카3형 | [1987년 4월 대전의 129호](https://donsdepot.irm.org/dr0100/jg104.jpg), [1987년 5월 5일 의정부 부근의 129호](https://donsdepot.irm.org/dr0300/jg105.jpg) | James Gunning (Don's Depot), 공개 라이선스 없음 |
+| 미카3형 | [129호, 날짜 없음](https://donsdepot.irm.org/dr1105/ty002.jpg) | Toshihide Yamada (Don's Depot), 공개 라이선스 없음 |
 
 ## 온라인 지도 타일 (선택 기능)
 
