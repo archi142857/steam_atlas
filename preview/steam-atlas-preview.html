@@ -786,9 +786,9 @@ const wordRow=(l,hit=false,bare=false)=>h`<button class="row press ${hit&&'hit'}
 
 /** 오른쪽 세로 색인. 누르거나 끌면 그 자리로 가고, 빈 칸이면 바로 다음 칸으로 간다 (lib/widgets/side_index.dart) */
 class SideIndex{
-  constructor(el,{width,right,onPick}){
-    Object.assign(this,{el,width,right,onPick,labels:[],present:new Set(),now:null});
-    let picked=null;
+  constructor(el,{width,right,list,track,onPick}){
+    Object.assign(this,{el,width,right,labels:[],present:new Set(),now:null});
+    let picked=null,there=NaN;
     const pick=e=>{
       const r=el.getBoundingClientRect(),end=this.labels.length-1,span=r.height-this.margin*2-this.line;
       if(end<1||span<=0) return;
@@ -797,9 +797,13 @@ class SideIndex{
       if(label==null||label===picked) return;
       picked=label;
       onPick(label);
+      this.mark(label);   // 목록 끝이라 맨 위까지 못 올라와도 고른 칸을 보인다
+      there=list.scrollTop;
     };
     el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);picked=null;pick(e)});
     el.addEventListener('pointermove',e=>{if(el.hasPointerCapture(e.pointerId)) pick(e)});
+    // scroll 은 목록을 옮긴 뒤에 늦게 온다. 눌러서 온 자리에 그대로 있으면 고른 칸을 두고, 움직였으면 다시 센다
+    list.addEventListener('scroll',()=>{if(Math.abs(list.scrollTop-there)<1) return;there=NaN;track()},{passive:true});
     new ResizeObserver(()=>this.draw()).observe(el);
   }
   set(labels,present,{size,line,margin}){Object.assign(this,{labels,present,size,line,margin});this.draw()}
@@ -821,10 +825,8 @@ class SideIndex{
 // 친 글자로 시작하는 표제어가 있으면 목록은 그대로 두고 그 줄로 가서 뒤집는다. 없으면 맞는 항목만 추린다.
 const words=$('#words'),query=$('#q');
 let dict={shown:[],hit:null,cut:false};
-const letters=new SideIndex($('#letters'),{width:18,right:6,onPick(label){
-  jumpTo(words,underLine(headOf(label)));
-  letters.mark(label);   // 목록 끝이라 맨 위까지 못 올라와도 고른 글자를 보인다
-}});
+const letters=new SideIndex($('#letters'),{width:18,right:6,list:words,track:trackDictionary,
+  onPick:label=>jumpTo(words,underLine(headOf(label)))});
 const headOf=label=>words.querySelectorAll('.group')[dict.shown.findIndex(s=>s.label===label)];
 const jumpTo=(el,top)=>{el.scrollTop=Math.max(0,top)};
 /** 묶음 머리로 갈 때는 그 위의 선을 위쪽 머리의 선 밑으로 넣는다. 맨 처음 묶음에는 선이 없다 */
@@ -865,7 +867,6 @@ function trackDictionary(){
   words.querySelectorAll('.group').forEach((g,i)=>{if(g.offsetTop<=top+1) label=dict.shown[i].label});
   letters.mark(label);
 }
-words.addEventListener('scroll',trackDictionary,{passive:true});
 query.addEventListener('input',()=>{S.typed=query.value;drawDictionary();showHit()});
 query.addEventListener('keydown',e=>{
   if(e.key!=='Enter'||e.isComposing) return;
@@ -877,11 +878,10 @@ query.addEventListener('keydown',e=>{
 // ── 연표 (lib/screens/timeline_screen.dart) ─────────────────
 const years=$('#years'),YEAR_MARKS=Array.from({length:9},(_,i)=>String(1800+i*25));
 let line=[];
-const ruler=new SideIndex($('#ruler'),{width:28,right:4,onPick(mark){
+const ruler=new SideIndex($('#ruler'),{width:28,right:4,list:years,track:trackTimeline,onPick(mark){
   // 그 해나 그 뒤에 만든 첫 기관차로 간다. 시대의 첫 줄이면 시대 머리부터 보인다
   const i=line.findIndex(l=>yearOf(l)>=+mark),row=years.querySelectorAll('.line')[i<0?line.length-1:i],head=row?.previousElementSibling;
   if(row) jumpTo(years,head?.classList.contains('era')?underLine(head):row.offsetTop);
-  ruler.mark(mark);
 }});
 function drawTimeline(){
   const items=results(),eras=DATA.eras.map(e=>[e,items.filter(l=>l.era===e.id)]).filter(([,list])=>list.length);
@@ -906,7 +906,6 @@ function trackTimeline(){
   years.querySelectorAll('.line').forEach((r,k)=>{if(r.offsetTop<=at) i=k});
   ruler.mark(String(Math.max(1800,Math.min(2000,Math.round(yearOf(line[i])/25)*25))));
 }
-years.addEventListener('scroll',trackTimeline,{passive:true});
 
 // ── 저장 (lib/screens/saved_screen.dart) ────────────────────
 function drawSaved(){
