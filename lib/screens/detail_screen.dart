@@ -59,11 +59,12 @@ class _DetailScreenState extends State<DetailScreen> {
       notify(context, Msg.oneMore.of(app.lang));
       return;
     }
+    final navigator = Navigator.of(context); // 이 화면을 닫은 뒤에 눌러도 열리게 한다
     notify(
       context,
       (wasFull ? Msg.compareReplaced : Msg.compareAdded).of(app.lang),
       action: Msg.sideBySide.of(app.lang),
-      onAction: () => CompareScreen.push(context),
+      onAction: () => CompareScreen.push(navigator.context),
     );
   }
 

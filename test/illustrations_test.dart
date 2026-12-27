@@ -7,8 +7,9 @@ import 'package:steam_atlas/core/illustrations.dart';
 /// 삽화 목록(`assets/illustrations/index.json`)과 SVG 가 서로 맞는지.
 /// 새 삽화가 오면 SVG 와 목록만 바꾸므로, 빠진 파일·없는 id·잘못된 판본을 여기서 잡는다.
 void main() {
-  final index = IllustrationIndex.fromJson(
-      jsonDecode(File(IllustrationIndex.indexAsset).readAsStringSync()) as Map<String, dynamic>);
+  Map<String, dynamic> read() =>
+      jsonDecode(File(IllustrationIndex.indexAsset).readAsStringSync()) as Map<String, dynamic>;
+  final index = IllustrationIndex.fromJson(read());
   final data = jsonDecode(File('assets/data/locomotives.json').readAsStringSync()) as Map<String, dynamic>;
   final ids = {for (final l in data['locomotives'] as List) (l as Map)['id'] as String};
 
@@ -70,13 +71,23 @@ void main() {
   test('고른 판본이 없으면 fallback 순서로 — 모가형 보존 모습 → 운행 당시', () {
     expect(index.defaultPhase, IllustrationPhase.built);
     expect(index.pick('kr-moga', IllustrationPhase.preserved)?.phase, IllustrationPhase.service);
-    expect(index.pick('kr-teou', IllustrationPhase.preserved)?.phase, IllustrationPhase.built);
+    expect(index.pick('kr-teou', IllustrationPhase.preserved)?.phase, IllustrationPhase.service);
     expect(index.pick('kr-pashi5', IllustrationPhase.preserved)?.phase, IllustrationPhase.preserved);
     expect(index.pick('xx-none', IllustrationPhase.built), isNull);
     for (final set in index.sets.values) {
       for (final p in IllustrationPhase.values) {
         expect(index.pick(set.id, p), isNotNull, reason: '${set.id} $p');
       }
+    }
+
+    // 조립 당시만 있으면 그것을 쓴다. 지금은 그런 기관차가 없어서 하나만 남겨 놓고 본다
+    final list = read();
+    final moga =
+        (list['locomotives'] as List).cast<Map<String, dynamic>>().firstWhere((l) => l['id'] == 'kr-moga');
+    (moga['variants'] as List).removeWhere((v) => (v as Map)['phase'] != 'built');
+    final alone = IllustrationIndex.fromJson(list);
+    for (final p in IllustrationPhase.values) {
+      expect(alone.pick('kr-moga', p)?.phase, IllustrationPhase.built, reason: '$p');
     }
   });
 

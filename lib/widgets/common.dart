@@ -683,6 +683,8 @@ void notify(BuildContext context, String text, {String? action, VoidCallback? on
         width: WideBox.isWide(context) ? WideBox.reading - 30 : null, // 전화기에서 좌우로 비우는 15 만큼 뺀다
         content: KeepText(text),
         duration: const Duration(seconds: 3),
+        // 단추가 있으면 Flutter 는 누를 때까지 남겨 둔다. 화면을 읽어 주는 기능을 켰을 때만 그렇게 한다
+        persist: action != null && MediaQuery.accessibleNavigationOf(context),
         action:
             action == null || onAction == null ? null : SnackBarAction(label: action, onPressed: onAction),
       ),

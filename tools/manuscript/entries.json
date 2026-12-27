@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "note": "Steam Atlas 76량 한영 항목 원고. 앱 locomotives.json 과 id 로 이어진다. 출처 번호는 항목마다 읽는 순서(뜻풀이→본문→제원→연혁→지금 있는 곳)로 다시 매겼다. head 는 표제란 값(앱 값에 정정안을 반영한 것), 근거 인용은 evidence.json, 앱 필드 정정안은 corrections.json. classDesignation 은 표제란 '형식' 칸 값({ko, en}, 형식 기호가 없는 기관차는 null). references 는 앱의 종합(general)과 나라별(countries) 참고문헌을 한영 메모와 함께 옮긴 것.",
  "classDesignationRule": {
   "ko": "형식 칸(표제란 '형식')의 값. 한 형식에 속한 개체는 그 형식을 적는다. 영어는 '철도 약칭 + Class + 코드'(영국의 번호와 이름 형식은 'GWR 6000 Class', 'LMS Princess Coronation Class'처럼 영국식 순서), 한국어는 '철도 약칭 + 코드 + 형'(이름 형식은 '급'). 로마자 약칭은 한국어에도 그대로 쓰고, 약칭이 없는 철도 이름은 우리말로 옮긴다(밀워키 로드, 빅토리아 철도, 중국철도). 한국 형식은 철도 이름 없이 '미카3형'. 형식 기호가 없는 기관차(초기 기관차, 한 량만 만든 개조차, 라 트로치타 등)는 null.",
@@ -15760,10 +15760,17 @@
     },
     {
      "ko": "앞바퀴 1축과 동축 2축을 갖춘 탱크 기관차로, 1872년 개업 뒤 여객열차와 화물열차를 모두 끌었다.",
-     "en": "A tank engine with one leading and two coupled axles, it worked both passenger and goods trains after the line opened in 1872.",
+     "en": "A tank engine with one leading and two coupled axles, it worked both passenger and freight trains after the line opened in 1872.",
      "src": [
       2,
       4
+     ]
+    },
+    {
+     "ko": "그 무렵 기관차 1량이 끄는 무게는 여객열차 90 t, 화물열차 120 t으로 추정된다.",
+     "en": "Locomotives of the time are estimated to have hauled passenger trains of 90 t and freight trains of 120 t.",
+     "src": [
+      5
      ]
     },
     {
@@ -15778,8 +15785,8 @@
      "en": "In 1909 it became No. 150 of Class 150, and on April 1, 1911, it passed to the Shimabara Railway in Nagasaki Prefecture.",
      "src": [
       4,
-      5,
-      6
+      6,
+      7
      ]
     },
     {
@@ -15787,14 +15794,14 @@
      "en": "In 1930 it returned to the Ministry of Railways in exchange for Class 600 No. 656.",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
      "ko": "시마바라 철도의 우에키 겐타로 사장은 '석별감무량'이라고 쓴 판을 탱크에 달아 보냈다.",
      "en": "The Shimabara Railway's president, Ueki Gentaro, sent it off with a plate reading \"Sekibetsu kanmuryo\" fixed to its tank.",
      "src": [
-      6
+      7
      ]
     },
     {
@@ -15802,7 +15809,7 @@
      "en": "In 1936 it was moved to the railway museum at Manseibashi, Tokyo, and kept on static display.",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -15830,7 +15837,7 @@
      "value": 1067,
      "orig": "3 ft 6 in",
      "src": [
-      5
+      6
      ]
     },
     "driverDiameterMm": {
@@ -15842,6 +15849,7 @@
      },
      "src": [
       4,
+      6,
       5
      ]
     },
@@ -15849,7 +15857,7 @@
      "value": 838,
      "orig": "33 in",
      "src": [
-      5
+      6
      ]
     },
     "cylinderSize": {
@@ -15858,13 +15866,14 @@
      "strokeMm": 457,
      "orig": "12 × 18 in",
      "src": [
+      6,
       5
      ]
     },
     "cylinders": {
      "value": 2,
      "src": [
-      5,
+      6,
       4
      ]
     },
@@ -15872,12 +15881,24 @@
      "value": 9.7,
      "orig": "9.84 kgf/cm² (140 psi)",
      "src": [
+      6,
       5
      ]
     },
     "waterL": {
      "value": 2050,
      "orig": "2.05 m³ (450 imp gal)",
+     "src": [
+      6
+     ]
+    },
+    "tractiveEffortKn": {
+     "value": 26.4,
+     "orig": "2,690 kg",
+     "note": {
+      "ko": "실린더 견인력",
+      "en": "Cylinder tractive effort"
+     },
      "src": [
       5
      ]
@@ -15892,14 +15913,14 @@
      },
      "src": [
       4,
-      5
+      6
      ]
     },
     "lengthMm": {
      "value": 7417,
      "orig": "7.417 m (24 ft 4 in)",
      "src": [
-      5
+      6
      ]
     }
    },
@@ -15920,7 +15941,7 @@
      "ko": "신바시-요코하마 철도 정식 개업",
      "en": "Shimbashi-Yokohama railway formally opened",
      "src": [
-      5,
+      6,
       4,
       1
      ]
@@ -15932,7 +15953,7 @@
      "en": "Classified A1",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -15942,7 +15963,7 @@
      "en": "Renumbered 150, Class 150",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -15951,9 +15972,9 @@
      "ko": "시마바라 철도로 양도",
      "en": "Transferred to the Shimabara Railway",
      "src": [
-      5,
+      6,
       4,
-      6
+      7
      ]
     },
     {
@@ -15963,7 +15984,7 @@
      "en": "Farewell ceremony at Isahaya station on its return to the Ministry of Railways",
      "src": [
       4,
-      6
+      7
      ]
     },
     {
@@ -15973,7 +15994,7 @@
      "en": "Moved to the railway museum at Manseibashi, Tokyo",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -15983,7 +16004,7 @@
      "en": "Designated a Railway Memorial in the inaugural round",
      "src": [
       4,
-      6,
+      7,
       2
      ]
     },
@@ -16004,7 +16025,7 @@
      "en": "Displayed from the opening of the Railway Museum, Saitama",
      "src": [
       4,
-      5,
+      6,
       2
      ]
     }
@@ -16064,6 +16085,16 @@
      "n": 4
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "일본국유철도, 『鉄道技術発達史 第5篇』, 1958, 109, 112쪽",
+     "en": "Japanese National Railways, Tetsudo Gijutsu Hattatsushi (History of Railway Technology), part 5, 1958, pp. 109, 112",
+     "url": "https://dl.ndl.go.jp/pid/2423741/1/146",
+     "accessed": "2026-12-27",
+     "n": 5
+    },
+    {
      "kind": "encyclopedia",
      "tier": "encyclopedia",
      "lang": "en",
@@ -16071,7 +16102,7 @@
      "en": "Wikipedia, \"JGR Class 150\"",
      "url": "https://en.wikipedia.org/wiki/JGR_Class_150",
      "accessed": "2026-12-25",
-     "n": 5
+     "n": 6
     },
     {
      "kind": "official",
@@ -16081,7 +16112,7 @@
      "en": "Shimabara Railway, \"Nihon no ichigo kikansha ga hashitta Shimabara Tetsudo\"",
      "url": "https://www.shimatetsu.co.jp/first-locomotive/",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
     }
    ],
    "furtherReading": [
@@ -16187,11 +16218,25 @@
      ]
     },
     {
+     "ko": "C62형은 일본국유철도 기관차로는 처음으로 석탄을 기계로 넣는 급탄기를 달았다.",
+     "en": "The C62s were the first engines on Japanese National Railways to have a mechanical stoker.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "ko": "그 덕분에 1% 오르막에서 C59형이 400 t을 끌던 속도(시속 52 km)로 500 t 특급열차를 끌었다.",
+     "en": "This let them take 500 t limited expresses up 1 percent grades at 52 km/h, a speed at which Class C59 could manage 400 t.",
+     "src": [
+      8
+     ]
+    },
+    {
      "ko": "1954년 12월 15일 고속 주행이 철교에 주는 영향을 조사하던 시험에서 C62 17이 도카이도 본선 기소강 철교 위를 시속 129 km로 달렸다.",
      "en": "On December 15, 1954, in a test of the effect of high-speed running on bridges, C62 17 reached 129 km/h on the Kisogawa Bridge of the Tokaido Main Line.",
      "src": [
       6,
-      8
+      9
      ]
     },
     {
@@ -16199,7 +16244,7 @@
      "en": "The SCMaglev and Railway Park presents this as the world speed record for a narrow-gauge steam locomotive.",
      "src": [
       5,
-      9
+      10
      ]
     },
     {
@@ -16207,7 +16252,7 @@
      "en": "Some, including C62 2, moved to Hokkaido and hauled the Niseko express on the Hakodate Main Line.",
      "src": [
       1,
-      10,
+      11,
       7
      ]
     },
@@ -16217,7 +16262,7 @@
      "src": [
       2,
       3,
-      11,
+      12,
       5
      ]
     }
@@ -16239,7 +16284,8 @@
      "orig": "1,750 mm",
      "src": [
       7,
-      12
+      13,
+      8
      ]
     },
     "cylinderSize": {
@@ -16253,7 +16299,8 @@
      },
      "src": [
       7,
-      12
+      13,
+      8
      ]
     },
     "cylinders": {
@@ -16267,7 +16314,8 @@
      "orig": "16.0 kg/cm²",
      "src": [
       7,
-      12
+      13,
+      8
      ]
     },
     "waterL": {
@@ -16278,7 +16326,7 @@
       "en": "Type 10-22 tender"
      },
      "src": [
-      12,
+      13,
       7
      ]
     },
@@ -16303,7 +16351,8 @@
      },
      "src": [
       7,
-      13
+      14,
+      8
      ]
     },
     "powerKw": {
@@ -16327,7 +16376,7 @@
      },
      "src": [
       7,
-      12
+      13
      ]
     },
     "lengthMm": {
@@ -16340,7 +16389,7 @@
      "src": [
       3,
       2,
-      12
+      13
      ]
     }
    },
@@ -16371,7 +16420,7 @@
      "en": "C62 17 reached 129 km/h on the Kisogawa Bridge",
      "src": [
       6,
-      8,
+      9,
       7
      ]
     },
@@ -16436,8 +16485,8 @@
      "ko": "C62 2, 급탄 뒤 잘못 후진해 탄수차 뒷바퀴 탈선",
      "en": "C62 2 reversed by mistake after coaling and derailed its rear tender wheels",
      "src": [
-      14,
       15,
+      16,
       7
      ]
     }
@@ -16453,7 +16502,7 @@
     "src": [
      2,
      3,
-     16
+     17
     ]
    },
    "sources": [
@@ -16528,6 +16577,16 @@
      "n": 7
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "일본국유철도, 『鉄道技術発達史 第5篇』, 1958, 109, 113~114쪽",
+     "en": "Japanese National Railways, Tetsudo Gijutsu Hattatsushi (History of Railway Technology), part 5, 1958, pp. 109, 113-114",
+     "url": "https://dl.ndl.go.jp/pid/2423741/1/152",
+     "accessed": "2026-12-27",
+     "n": 8
+    },
+    {
      "kind": "journal",
      "tier": "secondary",
      "lang": "ja",
@@ -16535,7 +16594,7 @@
      "en": "Ikaros Publications, Joki Kikansha EX vol. 59 (released December 23, 2024), contents description on Fujisan.co.jp",
      "url": "https://www.fujisan.co.jp/product/1281703497/b/2605024/",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 9
     },
     {
      "kind": "museum",
@@ -16545,7 +16604,7 @@
      "en": "SCMaglev and Railway Park, \"Quick Guide\"",
      "url": "https://museum.jr-central.co.jp/en/floormap",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 10
     },
     {
      "kind": "newspaper",
@@ -16555,7 +16614,7 @@
      "en": "Daily Sports, \"The steam locomotives are fine\", July 12, 2020",
      "url": "https://www.daily.co.jp/travel/2020/07/12/0013503296.shtml",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 11
     },
     {
      "kind": "web",
@@ -16565,7 +16624,7 @@
      "en": "Toretabi (Kotsu Shimbunsha, with JR group cooperation), \"Hokkaido Railway Technology Museum\"",
      "url": "https://www.toretabi.jp/railway_info/isan3.html",
      "accessed": "2026-10-23",
-     "n": 11
+     "n": 12
     },
     {
      "kind": "web",
@@ -16575,7 +16634,7 @@
      "en": "Kurogane no Michi, \"C62\" class page",
      "url": "https://kurogane-rail.jp/kurogane-doc/sl/elococ62.html",
      "accessed": "2026-10-23",
-     "n": 12
+     "n": 13
     },
     {
      "kind": "encyclopedia",
@@ -16585,7 +16644,7 @@
      "en": "Wikipedia, \"JNR Class C62\"",
      "url": "https://en.wikipedia.org/wiki/JNR_Class_C62",
      "accessed": "2026-10-23",
-     "n": 13
+     "n": 14
     },
     {
      "kind": "web",
@@ -16595,7 +16654,7 @@
      "en": "2nd-train, \"JR West: C62 2 derails its rear tender wheels\", January 8, 2024",
      "url": "https://2nd-train.net/topics/article/52918/",
      "accessed": "2026-10-23",
-     "n": 14
+     "n": 15
     },
     {
      "kind": "journal",
@@ -16605,7 +16664,7 @@
      "en": "Rail Magazine RM News, \"Kyoto Railway Museum: SL Steam resumes\", January 24, 2024",
      "url": "https://rail.hobidas.com/rmnews/492148/",
      "accessed": "2026-10-23",
-     "n": 15
+     "n": 16
     },
     {
      "kind": "museum",
@@ -16615,7 +16674,7 @@
      "en": "Kyoto Railway Museum, SL Steam locomotive assignment schedule, October 2026",
      "url": "https://www.kyotorailwaymuseum.jp/news/sysimg/01914/link_9N9lr.pdf",
      "accessed": "2026-10-23",
-     "n": 16
+     "n": 17
     }
    ],
    "furtherReading": [
@@ -16705,11 +16764,18 @@
      ]
     },
     {
+     "ko": "앞서 만든 D50형보다 바퀴가 헛돌기 쉬워 급경사 노선의 기관구들이 처음에는 꺼렸지만 다루는 데 익숙해지면서 오히려 D51형을 원하게 되었다.",
+     "en": "Depots on steep lines were at first reluctant to take it because it slipped more easily than the earlier Class D50, but they came to ask for D51s as crews got used to them.",
+     "src": [
+      6
+     ]
+    },
+    {
      "ko": "1975년 12월 24일 오이와케 기관구의 D51 241이 유바리선에서 일본국유철도(국철)의 마지막 증기 견인 화물열차를 끌었다.",
      "en": "On December 24, 1975, D51 241 of Oiwake depot hauled the last steam-hauled freight train of Japanese National Railways (JNR), on the Yubari Line.",
      "src": [
       4,
-      6
+      7
      ]
     },
     {
@@ -16718,7 +16784,7 @@
      "src": [
       2,
       4,
-      6
+      7
      ]
     },
     {
@@ -16726,7 +16792,7 @@
      "en": "JR East's D51 498 was also kept in working order, but derailed on a test run on September 4, 2025.",
      "src": [
       4,
-      7
+      8
      ]
     },
     {
@@ -16754,7 +16820,27 @@
      "orig": "1,400 mm",
      "src": [
       4,
-      5
+      5,
+      9,
+      10
+     ]
+    },
+    "leadingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      9,
+      10
+     ]
+    },
+    "trailingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      9,
+      10
      ]
     },
     "cylinderSize": {
@@ -16764,7 +16850,9 @@
      "orig": "550 mm × 660 mm",
      "src": [
       4,
-      5
+      5,
+      9,
+      10
      ]
     },
     "cylinders": {
@@ -16783,15 +16871,34 @@
      "src": [
       4,
       5,
-      6
+      7,
+      9,
+      10
+     ]
+    },
+    "wheelbaseMm": {
+     "value": 9450,
+     "orig": "9,450 mm",
+     "note": {
+      "ko": "기관차 전체. 동륜 축거 4,650 mm",
+      "en": "Total engine wheelbase; driving wheelbase 4,650 mm"
+     },
+     "src": [
+      9
      ]
     },
     "waterL": {
      "value": 20000,
      "orig": "20.0 m³",
+     "note": {
+      "ko": "석탄 8.0 t",
+      "en": "Coal 8.0 t"
+     },
      "src": [
       4,
-      5
+      5,
+      9,
+      10
      ]
     },
     "topSpeedKmh": {
@@ -16799,15 +16906,18 @@
      "orig": "85 km/h",
      "src": [
       4,
-      6
+      7
      ]
     },
     "tractiveEffortKn": {
-     "value": 184.3,
-     "orig": "184.3 kN (41,400 lbf)",
-     "note": null,
+     "value": 166.4,
+     "orig": "16,970 kg",
+     "note": {
+      "ko": "실린더 견인력. 압력을 높이기 전 13.7 bar(14.0 kgf/cm²) 기준",
+      "en": "Cylinder tractive effort at the original 13.7 bar (14.0 kgf/cm²)"
+     },
      "src": [
-      6
+      10
      ]
     },
     "powerKw": {
@@ -16844,7 +16954,8 @@
      "src": [
       2,
       4,
-      5
+      5,
+      9
      ]
     }
    },
@@ -16875,7 +16986,7 @@
      "en": "Production for Japan ended at 1,115",
      "src": [
       1,
-      6
+      7
      ]
     },
     {
@@ -16885,7 +16996,7 @@
      "en": "D51 241 hauled JNR's last steam-hauled freight train on the Yubari Line",
      "src": [
       4,
-      6
+      7
      ]
     },
     {
@@ -16895,7 +17006,7 @@
      "en": "D51 498 restored to working order by JR East",
      "src": [
       4,
-      6
+      7
      ]
     },
     {
@@ -16904,7 +17015,7 @@
      "ko": "D51 200, 'SL 야마구치호'로 본선 운행 복귀",
      "en": "D51 200 returned to main-line running with the SL Yamaguchi",
      "src": [
-      6,
+      7,
       4
      ]
     },
@@ -16914,7 +17025,7 @@
      "ko": "D51 200, 대차 균열이 발견되어 운행 중단",
      "en": "D51 200 withdrawn from service after a bogie crack was found",
      "src": [
-      6
+      7
      ]
     },
     {
@@ -16923,7 +17034,7 @@
      "ko": "야마구치선 관광열차, 디젤기관차가 끄는 'DL 야마구치호'로 운행 시작",
      "en": "The Yamaguchi Line excursion train began running as the diesel-hauled DL Yamaguchi",
      "src": [
-      8
+      11
      ]
     },
     {
@@ -16932,7 +17043,7 @@
      "ko": "D51 200, 수리 뒤 운행 복귀",
      "en": "D51 200 returned to service after repairs",
      "src": [
-      6
+      7
      ]
     },
     {
@@ -16941,7 +17052,7 @@
      "ko": "D51 200, 교토 철도박물관 구내 시운전",
      "en": "D51 200 made test runs in the Kyoto Railway Museum yard",
      "src": [
-      9
+      12
      ]
     },
     {
@@ -16950,7 +17061,7 @@
      "ko": "니호와 시노메 사이에서 D51 고장으로 'SL 야마구치호' 운행 중단",
      "en": "SL Yamaguchi canceled after a D51 fault between Niho and Shinome",
      "src": [
-      10
+      13
      ]
     },
     {
@@ -16959,7 +17070,7 @@
      "ko": "수리를 마친 D51로 'SL 야마구치호' 운행 재개",
      "en": "SL Yamaguchi resumed with the repaired D51",
      "src": [
-      10
+      13
      ]
     }
    ],
@@ -16973,7 +17084,7 @@
     "query": "京都鉄道博物館",
     "src": [
      2,
-     11
+     14
     ]
    },
    "sources": [
@@ -17028,6 +17139,16 @@
      "n": 5
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "일본국유철도, 『鉄道技術発達史 第5篇』, 1958, 109, 113쪽",
+     "en": "Japanese National Railways, Tetsudo Gijutsu Hattatsushi (History of Railway Technology), part 5, 1958, pp. 109, 113",
+     "url": "https://dl.ndl.go.jp/pid/2423741/1/151",
+     "accessed": "2026-12-27",
+     "n": 6
+    },
+    {
      "kind": "encyclopedia",
      "tier": "encyclopedia",
      "lang": "en",
@@ -17035,7 +17156,7 @@
      "en": "Wikipedia, \"JNR Class D51\"",
      "url": "https://en.wikipedia.org/wiki/JNR_Class_D51",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
     },
     {
      "kind": "web",
@@ -17045,7 +17166,27 @@
      "en": "Norimono News, \"A big-name helper for the SL Gunma?\", October 19, 2025",
      "url": "https://trafficnews.jp/post/596698",
      "accessed": "2026-10-23",
-     "n": 7
+     "n": 8
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "기관차공학회, 『機関車の構造及理論 下巻』, 1940, 551쪽",
+     "en": "Kikansha Kogakukai, Kikansha no Kozo oyobi Riron (Locomotive Construction and Theory), last volume, 1940, p. 551",
+     "url": "https://dl.ndl.go.jp/pid/1265271/1/285",
+     "accessed": "2026-12-27",
+     "n": 9
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "철도운전회, 『機関車便覧』, 1943, 108쪽",
+     "en": "Tetsudo Untenkai, Kikansha Binran (Locomotive Handbook), 1943, p. 108",
+     "url": "https://dl.ndl.go.jp/pid/1124493/1/72",
+     "accessed": "2026-12-27",
+     "n": 10
     },
     {
      "kind": "official",
@@ -17055,7 +17196,7 @@
      "en": "Yamaguchi Line SL Operation Council, official SL Yamaguchi blog, posts on the diesel-hauled DL Yamaguchi, March to July 2023",
      "url": "https://c571.fc2.net/page-4.html",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 11
     },
     {
      "kind": "museum",
@@ -17065,7 +17206,7 @@
      "en": "Kyoto Railway Museum, \"D51 200 test runs\", March 8, 2025",
      "url": "https://www.kyotorailwaymuseum.jp/news/detail.php?id=1565",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 12
     },
     {
      "kind": "official",
@@ -17075,7 +17216,7 @@
      "en": "Yamaguchi Line SL Operation Council, official SL Yamaguchi blog, September 2025 posts on the D51 fault and resumption",
      "url": "https://c571.fc2.net/page-1.html",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 13
     },
     {
      "kind": "official",
@@ -17085,7 +17226,7 @@
      "en": "JR West press release, \"SL Yamaguchi and the Yamaguchi Destination Campaign\", September 18, 2026",
      "url": "https://www.westjr.co.jp/press/article/2026/09/18/items/260918_00_press_slyamaguchigou.pdf",
      "accessed": "2026-10-23",
-     "n": 11
+     "n": 14
     }
    ],
    "furtherReading": [
@@ -17223,6 +17364,38 @@
      "orig": "1,750 mm",
      "src": [
       2,
+      9,
+      10,
+      11
+     ]
+    },
+    "leadingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      10,
+      11
+     ]
+    },
+    "trailingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      10,
+      11
+     ]
+    },
+    "cylinderSize": {
+     "value": "500 × 660",
+     "boreMm": 500,
+     "strokeMm": 660,
+     "orig": "500 mm × 660 mm",
+     "note": null,
+     "src": [
+      10,
+      11,
       9
      ]
     },
@@ -17237,7 +17410,20 @@
      "orig": "16.0 kg/cm²",
      "src": [
       2,
-      9
+      9,
+      10,
+      11
+     ]
+    },
+    "wheelbaseMm": {
+     "value": 10000,
+     "orig": "10,000 mm",
+     "note": {
+      "ko": "기관차 전체. 동륜 축거 3,800 mm",
+      "en": "Total engine wheelbase; driving wheelbase 3,800 mm"
+     },
+     "src": [
+      10
      ]
     },
     "waterL": {
@@ -17248,7 +17434,9 @@
       "en": "Coal 12.0 t"
      },
      "src": [
-      9
+      9,
+      10,
+      11
      ]
     },
     "topSpeedKmh": {
@@ -17266,7 +17454,8 @@
       "en": "Cylinder tractive effort"
      },
      "src": [
-      2
+      2,
+      11
      ]
     },
     "powerKw": {
@@ -17290,7 +17479,9 @@
      },
      "src": [
       2,
-      9
+      9,
+      10,
+      11
      ]
     },
     "lengthMm": {
@@ -17301,8 +17492,9 @@
       "en": "With tender, C57 1"
      },
      "src": [
-      10,
-      2
+      12,
+      2,
+      10
      ]
     }
    },
@@ -17313,7 +17505,7 @@
      "ko": "C57 1, 가와사키 차량에서 제작",
      "en": "C57 1 built by Kawasaki Sharyo",
      "src": [
-      10
+      12
      ]
     },
     {
@@ -17343,7 +17535,7 @@
      "ko": "야마구치선 'SL 야마구치호' 운행 시작",
      "en": "SL Yamaguchi service began on the Yamaguchi Line",
      "src": [
-      11
+      13
      ]
     },
     {
@@ -17393,7 +17585,7 @@
     "lon": 135.7425,
     "query": "京都鉄道博物館",
     "src": [
-     10,
+     12,
      6,
      5
     ]
@@ -17490,6 +17682,26 @@
      "n": 9
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "기관차공학회, 『機関車の構造及理論 下巻』, 1940, 550쪽",
+     "en": "Kikansha Kogakukai, Kikansha no Kozo oyobi Riron (Locomotive Construction and Theory), last volume, 1940, p. 550",
+     "url": "https://dl.ndl.go.jp/pid/1265271/1/285",
+     "accessed": "2026-12-27",
+     "n": 10
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "철도운전회, 『機関車便覧』, 1943, 108쪽",
+     "en": "Tetsudo Untenkai, Kikansha Binran (Locomotive Handbook), 1943, p. 108",
+     "url": "https://dl.ndl.go.jp/pid/1124493/1/72",
+     "accessed": "2026-12-27",
+     "n": 11
+    },
+    {
      "kind": "museum",
      "tier": "primary",
      "lang": "ja",
@@ -17497,7 +17709,7 @@
      "en": "Kyoto Railway Museum, roundhouse exhibit page",
      "url": "https://www.kyotorailwaymuseum.jp/enjoying/watching/vehicle/roundhouse-platform/",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 12
     },
     {
      "kind": "official",
@@ -17507,7 +17719,7 @@
      "en": "Yamaguchi Line SL Operation Council, official SL Yamaguchi blog, events for the 45th anniversary of the SL Yamaguchi, July 31, 2024",
      "url": "https://c571.fc2.net/blog-entry-263.html",
      "accessed": "2026-10-23",
-     "n": 11
+     "n": 13
     }
    ],
    "furtherReading": [
@@ -17643,7 +17855,27 @@
      "orig": "1,520 mm",
      "src": [
       2,
-      4
+      4,
+      8,
+      9
+     ]
+    },
+    "leadingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      8,
+      9
+     ]
+    },
+    "trailingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      8,
+      9
      ]
     },
     "cylinderSize": {
@@ -17654,7 +17886,9 @@
      "src": [
       2,
       4,
-      5
+      5,
+      8,
+      9
      ]
     },
     "cylinders": {
@@ -17672,7 +17906,20 @@
      },
      "src": [
       2,
-      4
+      4,
+      8,
+      9
+     ]
+    },
+    "wheelbaseMm": {
+     "value": 10000,
+     "orig": "10,000 mm",
+     "note": {
+      "ko": "기관차 전체. 동륜 축거 4,100 mm",
+      "en": "Total engine wheelbase; driving wheelbase 4,100 mm"
+     },
+     "src": [
+      8
      ]
     },
     "waterL": {
@@ -17684,7 +17931,9 @@
      },
      "src": [
       2,
-      4
+      4,
+      8,
+      9
      ]
     },
     "topSpeedKmh": {
@@ -17693,6 +17942,17 @@
      "note": null,
      "src": [
       2
+     ]
+    },
+    "tractiveEffortKn": {
+     "value": 101.6,
+     "orig": "10,360 kg",
+     "note": {
+      "ko": "실린더 견인력",
+      "en": "Cylinder tractive effort"
+     },
+     "src": [
+      9
      ]
     },
     "powerKw": {
@@ -17717,16 +17977,19 @@
      "src": [
       2,
       7,
-      3
+      3,
+      9,
+      8
      ]
     },
     "lengthMm": {
      "value": 12650,
      "orig": "12,650 mm",
      "src": [
-      8,
+      10,
       7,
-      2
+      2,
+      8
      ]
     }
    },
@@ -17738,7 +18001,7 @@
      "en": "Production began",
      "src": [
       1,
-      8
+      10
      ]
     },
     {
@@ -17853,8 +18116,8 @@
     "query": "大井川鐵道 新金谷駅",
     "src": [
      6,
-     9,
-     10
+     11,
+     12
     ]
    },
    "sources": [
@@ -17929,6 +18192,26 @@
      "n": 7
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "기관차공학회, 『機関車の構造及理論 下巻』, 1940, 547쪽",
+     "en": "Kikansha Kogakukai, Kikansha no Kozo oyobi Riron (Locomotive Construction and Theory), last volume, 1940, p. 547",
+     "url": "https://dl.ndl.go.jp/pid/1265271/1/283",
+     "accessed": "2026-12-27",
+     "n": 8
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "철도운전회, 『機関車便覧』, 1943, 104, 221쪽",
+     "en": "Tetsudo Untenkai, Kikansha Binran (Locomotive Handbook), 1943, pp. 104, 221",
+     "url": "https://dl.ndl.go.jp/pid/1124493/1/70",
+     "accessed": "2026-12-27",
+     "n": 9
+    },
+    {
      "kind": "museum",
      "tier": "primary",
      "lang": "ja",
@@ -17936,7 +18219,7 @@
      "en": "Kyoto Railway Museum, roundhouse exhibit page",
      "url": "https://www.kyotorailwaymuseum.jp/enjoying/watching/vehicle/roundhouse-platform/",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 10
     },
     {
      "kind": "official",
@@ -17946,7 +18229,7 @@
      "en": "Oigawa Railway, home page service notice on its steam locomotives",
      "url": "https://daitetsu.jp/",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 11
     },
     {
      "kind": "web",
@@ -17956,7 +18239,7 @@
      "en": "Norimono News, \"A real Percy the Small Engine is unveiled\", March 5, 2026",
      "url": "https://trafficnews.jp/post/641659",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 12
     }
    ],
    "furtherReading": [
@@ -18031,11 +18314,18 @@
      ]
     },
     {
+     "ko": "1% 오르막에서는 350 t 여객열차를, 2.5% 오르막에서는 180 t 열차를 끌었다.",
+     "en": "It hauled 350 t passenger trains up 1 percent grades and 180 t trains up 2.5 percent grades.",
+     "src": [
+      5
+     ]
+    },
+    {
      "ko": "철도원과 철도성이 도입한 672량 가운데 절반이 넘는 384량은 기샤세이조가 만들었다.",
      "en": "The government railways took 672, of which Kisha Seizo built 384, more than half.",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -18043,7 +18333,7 @@
      "en": "Hitachi, Kawasaki Dockyard, Nippon Sharyo and Mitsubishi Dockyard built the rest.",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -18057,31 +18347,31 @@
      "ko": "58654는 1988년 JR 규슈가 운행 가능하게 복원해 2005년까지 'SL 아소 보이'를, 2009년부터 'SL 히토요시'를 끌었다.",
      "en": "JR Kyushu restored 58654 to working order in 1988; it hauled the SL Aso Boy until 2005 and the SL Hitoyoshi from 2009.",
      "src": [
-      6,
+      7,
       4,
-      7
+      8
      ]
     },
     {
      "ko": "2024년 3월 23일 구마모토~하카타 왕복 운행을 끝으로 은퇴했다.",
      "en": "It retired after a final round trip between Kumamoto and Hakata on March 23, 2024.",
      "src": [
-      6,
-      7
+      7,
+      8
      ]
     },
     {
      "ko": "2024년 11월부터 히토요시역 앞에 전시되어 있다.",
      "en": "It has been displayed in front of Hitoyoshi Station since November 2024.",
      "src": [
-      8
+      9
      ]
     },
     {
      "ko": "2025년 11월 16일부터는 동력을 증기에서 압축 공기로 바꿔 움직이는 모습을 보여 준다.",
      "en": "Converted to run on compressed air, it has given moving displays since November 16, 2025.",
      "src": [
-      8
+      9
      ]
     }
    ],
@@ -18102,7 +18392,18 @@
      "orig": "1,600 mm",
      "src": [
       4,
-      5
+      6,
+      10,
+      11
+     ]
+    },
+    "leadingWheelDiameterMm": {
+     "value": 940,
+     "orig": "940 mm",
+     "note": null,
+     "src": [
+      10,
+      11
      ]
     },
     "cylinderSize": {
@@ -18112,7 +18413,9 @@
      "orig": "470 mm × 610 mm",
      "src": [
       4,
-      5
+      6,
+      10,
+      11
      ]
     },
     "cylinders": {
@@ -18126,7 +18429,20 @@
      "orig": "13.0 kg/cm²",
      "src": [
       4,
-      5
+      6,
+      10,
+      11
+     ]
+    },
+    "wheelbaseMm": {
+     "value": 7010,
+     "orig": "7,010 mm",
+     "note": {
+      "ko": "기관차 전체. 동륜 축거 4,191 mm",
+      "en": "Total engine wheelbase; driving wheelbase 4,191 mm"
+     },
+     "src": [
+      10
      ]
     },
     "waterL": {
@@ -18138,7 +18454,9 @@
      },
      "src": [
       4,
-      5
+      6,
+      10,
+      11
      ]
     },
     "topSpeedKmh": {
@@ -18149,13 +18467,14 @@
      ]
     },
     "tractiveEffortKn": {
-     "value": 91.2,
-     "orig": "91.2 kN",
+     "value": 91.3,
+     "orig": "9,310 kg",
      "note": {
       "ko": "실린더 견인력",
       "en": "Cylinder tractive effort"
      },
      "src": [
+      11,
       4
      ]
     },
@@ -18180,7 +18499,9 @@
      },
      "src": [
       4,
-      5
+      6,
+      10,
+      11
      ]
     },
     "lengthMm": {
@@ -18193,7 +18514,8 @@
      "src": [
       2,
       4,
-      5
+      6,
+      10
      ]
     }
    },
@@ -18214,7 +18536,7 @@
      "ko": "58654 제작",
      "en": "58654 built",
      "src": [
-      6
+      7
      ]
     },
     {
@@ -18259,7 +18581,7 @@
      "ko": "58654, JR 규슈가 복원해 'SL 아소 보이' 운행 시작",
      "en": "58654 restored by JR Kyushu and began running the SL Aso Boy",
      "src": [
-      6,
+      7,
       4
      ]
     },
@@ -18279,7 +18601,7 @@
      "ko": "58654, 히사쓰선 'SL 히토요시' 운행 시작",
      "en": "58654 began running the SL Hitoyoshi on the Hisatsu Line",
      "src": [
-      7,
+      8,
       4
      ]
     },
@@ -18289,8 +18611,8 @@
      "ko": "58654, 'SL 히토요시' 마지막 운행",
      "en": "58654 made the final SL Hitoyoshi run",
      "src": [
-      6,
-      7
+      7,
+      8
      ]
     },
     {
@@ -18299,7 +18621,7 @@
      "ko": "58654, 히토요시역 앞 광장에 전시",
      "en": "58654 put on display at the Hitoyoshi Station forecourt",
      "src": [
-      8,
+      9,
       4
      ]
     },
@@ -18309,7 +18631,7 @@
      "ko": "58654, 압축 공기 동태 전시 시작",
      "en": "58654 began moving displays on compressed air",
      "src": [
-      8
+      9
      ]
     }
    ],
@@ -18322,7 +18644,7 @@
     "lon": 130.7536,
     "query": "人吉駅",
     "src": [
-     8
+     9
     ]
    },
    "sources": [
@@ -18367,6 +18689,16 @@
      "n": 4
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "일본국유철도, 『鉄道技術発達史 第5篇』, 1958, 112쪽",
+     "en": "Japanese National Railways, Tetsudo Gijutsu Hattatsushi (History of Railway Technology), part 5, 1958, p. 112",
+     "url": "https://dl.ndl.go.jp/pid/2423741/1/150",
+     "accessed": "2026-12-27",
+     "n": 5
+    },
+    {
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
@@ -18374,7 +18706,7 @@
      "en": "Kurogane no Michi, \"8620\" class page",
      "url": "https://kurogane-rail.jp/kurogane-doc/sl/eloco8620.html",
      "accessed": "2026-10-23",
-     "n": 5
+     "n": 6
     },
     {
      "kind": "newspaper",
@@ -18384,7 +18716,7 @@
      "en": "The Japan Times (Jiji Press), article on the SL Hitoyoshi's final run, March 30, 2024",
      "url": "https://www.japantimes.co.jp/life/2024/03/30/lifestyle/jiji-life-steam-train-final-journey/",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
     },
     {
      "kind": "encyclopedia",
@@ -18394,7 +18726,7 @@
      "en": "Wikipedia, \"SL Hitoyoshi\"",
      "url": "https://en.wikipedia.org/wiki/SL_Hitoyoshi",
      "accessed": "2026-10-23",
-     "n": 7
+     "n": 8
     },
     {
      "kind": "official",
@@ -18404,7 +18736,27 @@
      "en": "Hitoyoshi City, \"SL Hitoyoshi moving display\" (updated October 19, 2026)",
      "url": "https://www.city.hitoyoshi.lg.jp/kanko/kankojyoho/2450957",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 9
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "기관차공학회, 『機関車の構造及理論 下巻』, 1940, 549쪽",
+     "en": "Kikansha Kogakukai, Kikansha no Kozo oyobi Riron (Locomotive Construction and Theory), last volume, 1940, p. 549",
+     "url": "https://dl.ndl.go.jp/pid/1265271/1/284",
+     "accessed": "2026-12-27",
+     "n": 10
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "철도운전회, 『機関車便覧』, 1943, 106쪽",
+     "en": "Tetsudo Untenkai, Kikansha Binran (Locomotive Handbook), 1943, p. 106",
+     "url": "https://dl.ndl.go.jp/pid/1124493/1/71",
+     "accessed": "2026-12-27",
+     "n": 11
     }
    ],
    "furtherReading": [
@@ -18479,12 +18831,19 @@
      ]
     },
     {
+     "ko": "다이쇼 시대(1912~1926년)의 표준 화물 기관차로, 2.5% 오르막에서 240 t 화물열차를 끌었다.",
+     "en": "It was the standard freight engine of the Taisho era (1912-1926) and hauled 240 t trains up 2.5 percent grades.",
+     "src": [
+      5
+     ]
+    },
+    {
      "ko": "가와사키 조선소가 686량, 기샤세이조가 69량, 철도원 고쿠라 공장이 15량을 만들었다.",
      "en": "Kawasaki Dockyard built 686, Kisha Seizo 69 and the Railway Agency's Kokura Works 15.",
      "src": [
       4,
-      5,
-      6
+      6,
+      7
      ]
     },
     {
@@ -18492,7 +18851,7 @@
      "en": "Engines of the same design were also built for the Karafuto Agency Railway, the Taiwan Government-General Railway and private colliery railways in Hokkaido.",
      "src": [
       4,
-      6
+      7
      ]
     },
     {
@@ -18500,7 +18859,7 @@
      "en": "Steam operation on Japanese National Railways (JNR) ended on March 2, 1976, when 39679, 49648 and 79602 finished their last shunting work at Oiwake depot on the Muroran Main Line.",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -18536,8 +18895,19 @@
      "orig": "1,250 mm",
      "src": [
       4,
-      5,
-      6
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    "leadingWheelDiameterMm": {
+     "value": 840,
+     "orig": "840 mm",
+     "note": null,
+     "src": [
+      8,
+      9
      ]
     },
     "cylinderSize": {
@@ -18547,8 +18917,10 @@
      "orig": "20 × 24 in",
      "note": null,
      "src": [
-      5,
-      6
+      6,
+      7,
+      8,
+      9
      ]
     },
     "cylinders": {
@@ -18562,8 +18934,21 @@
      "orig": "13.0 kg/cm²",
      "note": null,
      "src": [
+      7,
       6,
-      5
+      8,
+      9
+     ]
+    },
+    "wheelbaseMm": {
+     "value": 7010,
+     "orig": "7,010 mm",
+     "note": {
+      "ko": "기관차 전체. 동륜 축거 4,572 mm",
+      "en": "Total engine wheelbase; driving wheelbase 4,572 mm"
+     },
+     "src": [
+      8
      ]
     },
     "waterL": {
@@ -18575,7 +18960,9 @@
      },
      "src": [
       4,
-      6
+      7,
+      8,
+      9
      ]
     },
     "topSpeedKmh": {
@@ -18584,6 +18971,17 @@
      "orig": "70 km/h",
      "src": [
       4
+     ]
+    },
+    "tractiveEffortKn": {
+     "value": 136.5,
+     "orig": "13,920 kg",
+     "note": {
+      "ko": "실린더 견인력",
+      "en": "Cylinder tractive effort"
+     },
+     "src": [
+      9
      ]
     },
     "powerKw": {
@@ -18602,8 +19000,9 @@
       "en": "Tender 34.50 t"
      },
      "src": [
+      7,
       6,
-      5
+      8
      ]
     },
     "lengthMm": {
@@ -18615,7 +19014,8 @@
      },
      "src": [
       2,
-      5
+      6,
+      8
      ]
     }
    },
@@ -18647,7 +19047,7 @@
      "src": [
       1,
       4,
-      6
+      7
      ]
     },
     {
@@ -18657,7 +19057,7 @@
      "en": "39679, 49648 and 79602 made the last shunting runs at Oiwake, ending JNR steam operation",
      "src": [
       4,
-      5
+      6
      ]
     },
     {
@@ -18734,6 +19134,16 @@
      "n": 4
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "일본국유철도, 『鉄道技術発達史 第5篇』, 1958, 112쪽",
+     "en": "Japanese National Railways, Tetsudo Gijutsu Hattatsushi (History of Railway Technology), part 5, 1958, p. 112",
+     "url": "https://dl.ndl.go.jp/pid/2423741/1/150",
+     "accessed": "2026-12-27",
+     "n": 5
+    },
+    {
      "kind": "encyclopedia",
      "tier": "encyclopedia",
      "lang": "en",
@@ -18741,7 +19151,7 @@
      "en": "Wikipedia, \"JNR Class 9600\"",
      "url": "https://en.wikipedia.org/wiki/JNR_Class_9600",
      "accessed": "2026-10-23",
-     "n": 5
+     "n": 6
     },
     {
      "kind": "web",
@@ -18751,7 +19161,27 @@
      "en": "Kurogane no Michi, \"9600\" class page",
      "url": "https://kurogane-rail.jp/kurogane-doc/sl/eloco9600.html",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "기관차공학회, 『機関車の構造及理論 下巻』, 1940, 551쪽",
+     "en": "Kikansha Kogakukai, Kikansha no Kozo oyobi Riron (Locomotive Construction and Theory), last volume, 1940, p. 551",
+     "url": "https://dl.ndl.go.jp/pid/1265271/1/285",
+     "accessed": "2026-12-27",
+     "n": 8
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "철도운전회, 『機関車便覧』, 1943, 107쪽",
+     "en": "Tetsudo Untenkai, Kikansha Binran (Locomotive Handbook), 1943, p. 107",
+     "url": "https://dl.ndl.go.jp/pid/1124493/1/71",
+     "accessed": "2026-12-27",
+     "n": 9
     }
    ],
    "furtherReading": [
@@ -18897,7 +19327,27 @@
      "orig": "1,520 mm",
      "src": [
       2,
-      3
+      3,
+      8,
+      9
+     ]
+    },
+    "leadingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      8,
+      9
+     ]
+    },
+    "trailingWheelDiameterMm": {
+     "value": 860,
+     "orig": "860 mm",
+     "note": null,
+     "src": [
+      8,
+      9
      ]
     },
     "cylinderSize": {
@@ -18907,7 +19357,9 @@
      "orig": "480 mm × 610 mm",
      "src": [
       2,
-      3
+      3,
+      8,
+      9
      ]
     },
     "cylinders": {
@@ -18921,7 +19373,20 @@
      "orig": "16 kgf/cm²",
      "src": [
       2,
-      3
+      3,
+      8,
+      9
+     ]
+    },
+    "wheelbaseMm": {
+     "value": 8440,
+     "orig": "8,440 mm",
+     "note": {
+      "ko": "기관차 전체. 동륜 축거 3,470 mm",
+      "en": "Total engine wheelbase; driving wheelbase 3,470 mm"
+     },
+     "src": [
+      8
      ]
     },
     "waterL": {
@@ -18932,7 +19397,9 @@
       "en": "Coal 6.0 t"
      },
      "src": [
-      3
+      3,
+      8,
+      9
      ]
     },
     "topSpeedKmh": {
@@ -18952,7 +19419,8 @@
      },
      "src": [
       2,
-      6
+      6,
+      9
      ]
     },
     "powerKw": {
@@ -18977,7 +19445,8 @@
      "src": [
       2,
       3,
-      6
+      6,
+      9
      ]
     },
     "lengthMm": {
@@ -18988,9 +19457,10 @@
       "en": "With tender"
      },
      "src": [
-      8,
+      10,
       2,
-      3
+      3,
+      8
      ]
     }
    },
@@ -19001,7 +19471,7 @@
      "ko": "C58 1, 기샤세이조에서 제작",
      "en": "C58 1 built by Kisha Seizo",
      "src": [
-      8,
+      10,
       1
      ]
     },
@@ -19158,6 +19628,26 @@
      "n": 7
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "기관차공학회, 『機関車の構造及理論 下巻』, 1940, 550쪽",
+     "en": "Kikansha Kogakukai, Kikansha no Kozo oyobi Riron (Locomotive Construction and Theory), last volume, 1940, p. 550",
+     "url": "https://dl.ndl.go.jp/pid/1265271/1/285",
+     "accessed": "2026-12-27",
+     "n": 8
+    },
+    {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "철도운전회, 『機関車便覧』, 1943, 108쪽",
+     "en": "Tetsudo Untenkai, Kikansha Binran (Locomotive Handbook), 1943, p. 108",
+     "url": "https://dl.ndl.go.jp/pid/1124493/1/72",
+     "accessed": "2026-12-27",
+     "n": 9
+    },
+    {
      "kind": "museum",
      "tier": "primary",
      "lang": "ja",
@@ -19165,7 +19655,7 @@
      "en": "Kyoto Railway Museum, roundhouse exhibit page",
      "url": "https://www.kyotorailwaymuseum.jp/enjoying/watching/vehicle/roundhouse-platform/",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 10
     }
    ],
    "furtherReading": [
@@ -19250,19 +19740,44 @@
      ]
     },
     {
-     "ko": "분해한 상태로 들여와 1899년 6월 인천에서 조립을 마쳤다.",
-     "en": "They were shipped knocked down, and their assembly at Incheon was completed in June 1899.",
+     "ko": "분해한 상태로 들여와 인천공장에서 조립했으며 1899년 6월 18일에는 먼저 완성된 구간에서 시운전을 했다.",
+     "en": "They were shipped in parts and assembled at the Incheon works; a trial run was made over the finished section of the line on June 18, 1899.",
      "src": [
       6,
+      2
+     ]
+    },
+    {
+     "ko": "경인철도는 1899년 9월 18일 이 기관차 4량과 객차 14량, 화차 28량 등으로 인천~노량진 간 영업을 시작했다.",
+     "en": "The Gyeongin Railway opened between Incheon and Noryangjin on September 18, 1899, with rolling stock that included these four engines, 14 coaches and 28 freight cars.",
+     "src": [
+      2,
       7,
       8
      ]
     },
     {
-     "ko": "경인철도는 1899년 9월 18일 이 기관차 4량과 객차 6량, 화차 28량으로 인천~노량진 간 영업을 시작했다.",
-     "en": "The Gyeongin Railway opened between Incheon and Noryangjin on September 18, 1899, with these four engines, six coaches and 28 wagons.",
+     "ko": "열차는 처음에 오전과 오후에 한 번씩 왕복하다가 1900년 7월 노선이 서울까지 이어지면서 하루 다섯 번 왕복하게 되었다.",
+     "en": "Trains at first made one round trip in the morning and one in the afternoon; this rose to five a day when the line reached Seoul in July 1900.",
      "src": [
-      2
+      7
+     ]
+    },
+    {
+     "ko": "1907년 3월에는 4량 모두 역에서 차량을 옮기는 입환 작업에만 쓰이고 있었다.",
+     "en": "By March 1907 all four were used only for shunting.",
+     "src": [
+      9
+     ]
+    },
+    {
+     "ko": "번호는 1907년 3월에도 1~4호였지만 뒤에 101~104호로 바뀌었다가 1938년 모가이형이 되면서 다시 1~4호가 되었다.",
+     "en": "They were still numbered 1-4 in March 1907, later became 101-104 and went back to 1-4 when reclassified Mogai in 1938.",
+     "src": [
+      9,
+      2,
+      6,
+      10
      ]
     },
     {
@@ -19270,15 +19785,15 @@
      "en": "When the railway stock was divided between South and North in 1947, three went to the South and one to the North.",
      "src": [
       6,
-      8
+      11
      ]
     },
     {
      "ko": "폐차 시기는 알려져 있지 않다.",
      "en": "When they were withdrawn is not recorded.",
      "src": [
-      7,
-      8
+      12,
+      11
      ]
     },
     {
@@ -19292,7 +19807,7 @@
      "ko": "2019년 3월에는 동인천역 북광장에도 모형이 설치되었다.",
      "en": "In March 2019 a model was also installed in the north plaza of Dong-Incheon Station.",
      "src": [
-      9
+      13
      ]
     }
    ],
@@ -19323,7 +19838,7 @@
      "note": null,
      "src": [
       1,
-      8
+      11
      ]
     },
     "cylinderSize": {
@@ -19388,7 +19903,8 @@
      },
      "src": [
       4,
-      1
+      1,
+      7
      ]
     },
     "lengthMm": {
@@ -19412,14 +19928,21 @@
      ]
     },
     {
-     "date": "1899-06",
+     "date": "1899-06-18",
      "approx": false,
-     "ko": "인천에서 조립 완료",
-     "en": "Assembly completed at Incheon",
+     "ko": "먼저 완성된 경인선 구간에서 시운전",
+     "en": "Trial run on the finished section of the Gyeongin Line",
      "src": [
-      6,
-      7,
-      8
+      2
+     ]
+    },
+    {
+     "date": "1899-07",
+     "approx": false,
+     "ko": "인천공장에서 4량 조립 완료",
+     "en": "Assembly of all four completed at the Incheon works",
+     "src": [
+      2
      ]
     },
     {
@@ -19428,8 +19951,17 @@
      "ko": "경인선 노량진~인천 개통일 열차 견인",
      "en": "Hauled the opening-day train between Noryangjin and Incheon",
      "src": [
-      2,
+      8,
       3
+     ]
+    },
+    {
+     "date": "1907-03",
+     "approx": false,
+     "ko": "4량 모두 입환에만 사용",
+     "en": "All four in use for shunting only",
+     "src": [
+      9
      ]
     },
     {
@@ -19485,13 +20017,13 @@
      "n": 1
     },
     {
-     "kind": "journal",
-     "tier": "secondary",
-     "lang": "ko",
-     "ko": "손길신, 「최초의 경인철도 집중탐구」, 『철도저널』 18권 5호(한국철도학회, 2015년 10월), 9~14쪽",
-     "en": "Son Gil-sin, \"A Close Study of the First Gyeongin Railway\", Railway Journal 18, no. 5 (Korean Society for Railway, October 2015), pp. 9-14",
-     "url": "https://koreascience.or.kr/article/JAKO201534164960026.pdf",
-     "accessed": "2026-10-23",
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "조선총독부 철도국, 『朝鮮鉄道史 第1巻』, 1929, 237, 549~554쪽",
+     "en": "Chosen Government Railway, Chosen Tetsudoshi (History of the Railways of Korea), vol. 1, 1929, pp. 237, 549-554",
+     "url": "https://dl.ndl.go.jp/pid/1234921/1/438",
+     "accessed": "2026-12-27",
      "n": 2
     },
     {
@@ -19510,8 +20042,8 @@
      "lang": "en",
      "ko": "Railway Master Mechanic, 1898년 3월호, 34~35쪽, 「Brooks' Locomotive for Korea」",
      "en": "Railway Master Mechanic, March 1898, pp. 34-35, \"Brooks' Locomotive for Korea\"",
-     "url": "https://archive.org/details/railwaymastermec21newy",
-     "accessed": "2026-10-23",
+     "url": "https://archive.org/details/railwaymastermec21newy/page/n39/mode/2up",
+     "accessed": "2026-12-27",
      "n": 4
     },
     {
@@ -19535,33 +20067,33 @@
      "n": 6
     },
     {
-     "kind": "encyclopedia",
-     "tier": "encyclopedia",
-     "lang": "ko",
-     "ko": "위키백과(한국어), 「모가형 증기 기관차」",
-     "en": "Korean Wikipedia, \"Moga-class steam locomotive\"",
-     "url": "https://ko.wikipedia.org/wiki/모가형_증기_기관차",
-     "accessed": "2026-10-23",
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "조선총독부 철도국, 『朝鮮鉄道史』, 1915, 56~57쪽",
+     "en": "Chosen Government Railway, Chosen Tetsudoshi (History of the Railways of Korea), 1915, pp. 56-57",
+     "url": "https://dl.ndl.go.jp/pid/953921/1/50",
+     "accessed": "2026-12-27",
      "n": 7
     },
     {
-     "kind": "encyclopedia",
-     "tier": "enthusiast",
+     "kind": "journal",
+     "tier": "secondary",
      "lang": "ko",
-     "ko": "리브레 위키, 「모가형 증기기관차」",
-     "en": "LibreWiki, \"Moga-class steam locomotive\"",
-     "url": "https://librewiki.net/wiki/모가형_증기기관차",
+     "ko": "손길신, 「최초의 경인철도 집중탐구」, 『철도저널』 18권 5호(한국철도학회, 2015년 10월), 9~14쪽",
+     "en": "Son Gil-sin, \"A Close Study of the First Gyeongin Railway\", Railway Journal 18, no. 5 (Korean Society for Railway, October 2015), pp. 9-14",
+     "url": "https://koreascience.or.kr/article/JAKO201534164960026.pdf",
      "accessed": "2026-10-23",
      "n": 8
     },
     {
-     "kind": "newspaper",
-     "tier": "secondary",
-     "lang": "ko",
-     "ko": "경기일보, 「동구, 동인천역 최초 역명인 '축현역' 조형물 설치」, 2019년 12월 15일",
-     "en": "Kyeonggi Ilbo, \"Dong-gu Installs a 'Chukhyeon Station' Sculpture, Dong-Incheon Station's First Name\", December 15, 2019",
-     "url": "https://www.kyeonggi.com/article/201912151104714",
-     "accessed": "2026-10-23",
+     "kind": "official",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "통감부 철도관리국, 『統監府鉄道管理局年報 明治39年度』, 1907, 기관차 운전 성적표와 제14호 표(차량)",
+     "en": "Residency-General Railway Administration Bureau, Tokanfu Tetsudo Kanrikyoku Nenpo (Annual Report), fiscal 1906, 1907, tables of locomotive performance and rolling stock",
+     "url": "https://dl.ndl.go.jp/pid/805473/1/50",
+     "accessed": "2026-12-27",
      "n": 9
     },
     {
@@ -19573,6 +20105,36 @@
      "url": "https://namu.wiki/w/모가형 증기기관차",
      "accessed": "2026-10-23",
      "n": 10
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "enthusiast",
+     "lang": "ko",
+     "ko": "리브레 위키, 「모가형 증기기관차」",
+     "en": "LibreWiki, \"Moga-class steam locomotive\"",
+     "url": "https://librewiki.net/wiki/모가형_증기기관차",
+     "accessed": "2026-10-23",
+     "n": 11
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "encyclopedia",
+     "lang": "ko",
+     "ko": "위키백과(한국어), 「모가형 증기 기관차」",
+     "en": "Korean Wikipedia, \"Moga-class steam locomotive\"",
+     "url": "https://ko.wikipedia.org/wiki/모가형_증기_기관차",
+     "accessed": "2026-10-23",
+     "n": 12
+    },
+    {
+     "kind": "newspaper",
+     "tier": "secondary",
+     "lang": "ko",
+     "ko": "경기일보, 「동구, 동인천역 최초 역명인 '축현역' 조형물 설치」, 2019년 12월 15일",
+     "en": "Kyeonggi Ilbo, \"Dong-gu Installs a 'Chukhyeon Station' Sculpture, Dong-Incheon Station's First Name\", December 15, 2019",
+     "url": "https://www.kyeonggi.com/article/201912151104714",
+     "accessed": "2026-10-23",
+     "n": 13
     }
    ],
    "furtherReading": [
@@ -19657,21 +20219,53 @@
      ]
     },
     {
-     "ko": "129호는 증기기관차의 정기 운행이 끝난 뒤에도 달릴 수 있게 보존되어, 1987년 5월 5일 어린이날에는 의정부 부근에서 여객열차를 끌었다.",
-     "en": "Kept in working order after regular steam service ended, No. 129 hauled a passenger train near Uijeongbu on Children's Day, May 5, 1987.",
+     "ko": "그때까지 만주 푸순의 석탄과 섞어 때던 조선산 갈탄을 섞지 않고도 땔 수 있도록 화실을 넓게 만들었다.",
+     "en": "It was given a wide firebox so that Korean lignite, until then mixed with coal from Fushun in Manchuria, could be burned on its own.",
      "src": [
       6,
-      7
+      7,
+      2
      ]
     },
     {
-     "ko": "6.25전쟁 때 미군 제24사단장 딘 소장을 구출하는 작전에 투입된 기관차로 알려져 2008년 10월 17일 국가등록문화유산 제415호가 되었다.",
-     "en": "Believed to be the engine used in the attempt to rescue Major General William F. Dean of the US 24th Division during the Korean War, it was registered as National Registered Heritage No. 415 on October 17, 2008.",
+     "ko": "129호는 증기기관차의 정기 운행이 끝난 뒤에도 달릴 수 있는 상태로 보존되었다.",
+     "en": "No. 129 was kept in working order after regular steam service ended.",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "ko": "1987년 4월 말 대전의 철도 공장에서 파란색이던 차체를 검은색으로 다시 칠했다.",
+     "en": "In late April 1987 the railway workshops at Daejeon repainted it from blue to black.",
+     "src": [
+      8
+     ]
+    },
+    {
+     "ko": "5월 5일 어린이날에는 아이들을 태운 열차의 맨 앞에서 서울을 떠나 의정부를 거쳐 서울로 돌아왔다.",
+     "en": "On Children's Day, May 5, it ran at the head of a train full of children on a loop from Seoul through Uijeongbu.",
+     "src": [
+      8,
+      9
+     ]
+    },
+    {
+     "ko": "이 운행을 사진으로 남긴 제임스 거닝은 객차 4량 뒤에 붙은 디젤기관차가 혼자 열차를 움직이는 것 같았다고 적었다.",
+     "en": "James Gunning, who photographed the run, wrote that a diesel at the rear of the four-car train appeared to do all the work.",
+     "src": [
+      8,
+      9
+     ]
+    },
+    {
+     "ko": "129호는 6.25전쟁 때 미군 제24사단장 딘 소장을 구출하는 작전에 투입된 기관차로 알려져 2008년 10월 17일 국가등록문화유산 제415호가 되었다.",
+     "en": "Believed to be the engine used in the attempt to rescue Major General William F. Dean of the US 24th Division during the Korean War, No. 129 was registered as National Registered Heritage No. 415 on October 17, 2008.",
      "src": [
       1,
-      8,
-      9,
       10,
+      11,
+      12,
       4
      ]
     },
@@ -19679,7 +20273,7 @@
      "ko": "2012년 7월부터 국립대전현충원에 객차 2량과 함께 전시되었다.",
      "en": "From July 2012 it was displayed at Daejeon National Cemetery together with two coaches.",
      "src": [
-      11
+      13
      ]
     },
     {
@@ -19715,17 +20309,18 @@
      "value": 1450,
      "orig": "1,450 mm",
      "src": [
-      6,
+      7,
       2,
-      12
+      14
      ]
     },
     "cylinderSize": {
      "value": "580 × 710",
      "boreMm": 580,
      "strokeMm": 710,
-     "orig": "22.835 × 27.953 in (위키백과가 mm에서 환산한 값)",
+     "orig": "580 mm × 710 mm",
      "src": [
+      7,
       2
      ]
     },
@@ -19740,7 +20335,7 @@
      "orig": "13.0 kg/cm²",
      "note": null,
      "src": [
-      6,
+      7,
       2
      ]
     },
@@ -19771,7 +20366,7 @@
       "en": "Cylinder tractive effort"
      },
      "src": [
-      6,
+      7,
       2
      ]
     },
@@ -19784,7 +20379,7 @@
       "en": "Tender 65.80 t"
      },
      "src": [
-      6,
+      7,
       2,
       3
      ]
@@ -19797,18 +20392,20 @@
       "en": "With tender"
      },
      "src": [
-      1
+      1,
+      7
      ]
     }
    },
    "history": [
     {
-     "date": "1927",
+     "date": "1927-04",
      "approx": false,
-     "ko": "미카3형 제작 시작",
-     "en": "Mika3 class production began",
+     "ko": "미카3형 첫 4량 운행 시작",
+     "en": "First four Mika3 engines entered service",
      "src": [
-      2
+      6,
+      7
      ]
     },
     {
@@ -19822,12 +20419,22 @@
      ]
     },
     {
+     "date": "1987-04",
+     "approx": false,
+     "ko": "대전의 철도 공장에서 차체를 파란색에서 검은색으로 재도장",
+     "en": "Repainted from blue to black at the Daejeon workshops",
+     "src": [
+      8
+     ]
+    },
+    {
      "date": "1987-05-05",
      "approx": false,
-     "ko": "어린이날 의정부 부근에서 여객열차 견인",
-     "en": "Hauled a passenger train near Uijeongbu on Children's Day",
+     "ko": "어린이날 열차의 맨 앞에서 서울~의정부 순환 구간 운행",
+     "en": "Ran at the head of a Children's Day train on a loop from Seoul through Uijeongbu",
      "src": [
-      7
+      8,
+      9
      ]
     },
     {
@@ -19837,7 +20444,7 @@
      "en": "Registered as National Registered Heritage No. 415",
      "src": [
       1,
-      8
+      10
      ]
     },
     {
@@ -19846,7 +20453,7 @@
      "ko": "국립대전현충원으로 옮겨 전시",
      "en": "Moved to Daejeon National Cemetery for display",
      "src": [
-      11
+      13
      ]
     },
     {
@@ -19870,7 +20477,7 @@
     "query": "국립대전현충원",
     "src": [
      1,
-     8,
+     10,
      4
     ]
    },
@@ -19926,6 +20533,16 @@
      "n": 5
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "조선총독부 철도국, 『朝鮮の鉄道』, 1927, 46, 141~142쪽",
+     "en": "Chosen Government Railway, Chosen no Tetsudo (Railways of Korea), 1927, pp. 46, 141-142",
+     "url": "https://dl.ndl.go.jp/pid/1175868/1/100",
+     "accessed": "2026-12-27",
+     "n": 6
+    },
+    {
      "kind": "encyclopedia",
      "tier": "encyclopedia",
      "lang": "ja",
@@ -19933,7 +20550,17 @@
      "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
      "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A",
      "accessed": "2026-12-26",
-     "n": 6
+     "n": 7
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "Don's Rail Photos, 「Korean Narrow Gauge」에 실린 제임스 거닝의 글(1986~1987년에 본 129호)",
+     "en": "Don's Rail Photos, \"Korean Narrow Gauge\", with James Gunning's account of No. 129 in 1986-1987",
+     "url": "https://donsdepot.irm.org/dr065.htm",
+     "accessed": "2026-12-27",
+     "n": 8
     },
     {
      "kind": "web",
@@ -19943,7 +20570,7 @@
      "en": "Don's Rail Photos, \"Korean National RR MK-3 2-8-2s\" (photographs taken by James Gunning in 1987)",
      "url": "https://donsdepot.irm.org/dr149.htm",
      "accessed": "2026-12-26",
-     "n": 7
+     "n": 9
     },
     {
      "kind": "encyclopedia",
@@ -19953,7 +20580,7 @@
      "en": "Korean Wikipedia, \"Mika-type steam locomotive No. 129\"",
      "url": "https://ko.wikipedia.org/wiki/미카형_증기기관차_129호",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 10
     },
     {
      "kind": "newspaper",
@@ -19963,7 +20590,7 @@
      "en": "Geumgang Ilbo, Seo I-seok and Lee Gi-jun, \"The Rescue of General Dean in the Korean War\", January 16, 2012",
      "url": "https://www.ggilbo.com/news/articleView.html?idxno=62915",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 11
     },
     {
      "kind": "newspaper",
@@ -19973,7 +20600,7 @@
      "en": "Kookbang Ilbo, Ahn Seung-hoe, \"They Ran to the End for Their Country\", September 27, 2017",
      "url": "https://kookbang.dema.mil.kr/newsWeb/20170928/4/ATCE_CTGR_0020050302/view.do",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 12
     },
     {
      "kind": "official",
@@ -19983,7 +20610,7 @@
      "en": "Korail, press release \"Korail Opens Hoguk Railway Memorial at Daejeon National Cemetery\", May 29, 2013",
      "url": "https://info.korail.com/info/selectBbsNttView.do?key=911&bbsNo=199&nttNo=5605",
      "accessed": "2026-10-23",
-     "n": 11
+     "n": 13
     },
     {
      "kind": "web",
@@ -19993,7 +20620,7 @@
      "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
      "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
      "accessed": "2026-12-25",
-     "n": 12
+     "n": 14
     }
    ],
    "furtherReading": [
@@ -20078,6 +20705,15 @@
      ]
     },
     {
+     "ko": "그때까지 만주 푸순의 석탄과 섞어 때던 조선산 갈탄을 섞지 않고도 땔 수 있도록 화실을 넓게 만들었다.",
+     "en": "It was given a wide firebox so that Korean lignite, until then mixed with coal from Fushun in Manchuria, could be burned on its own.",
+     "src": [
+      5,
+      6,
+      2
+     ]
+    },
+    {
      "ko": "161호는 디젤기관차에 밀려 1967년 운행을 멈췄다.",
      "en": "No. 161 was taken out of service in 1967 as diesels took over.",
      "src": [
@@ -20089,29 +20725,29 @@
      "en": "It hauled a weekend tourist train between Busan and Gyeongju on the Donghae Nambu Line from October 1981 until its retirement in April 1983.",
      "src": [
       3,
-      5
+      7
      ]
     },
     {
      "ko": "관광열차를 끌던 1982년에는 보일러와 운전실, 탄수차가 파란색이고, 바퀴는 빨간색에 테두리가 흰색이었다.",
      "en": "In 1982, when it was hauling the tourist train, its boiler, cab and tender were blue and its wheels red with white rims.",
      "src": [
-      6
+      8
      ]
     },
     {
      "ko": "경주에서는 기관차를 올려 방향을 바꾸는 전차대를 두 사람이 손으로 돌렸다.",
      "en": "At Gyeongju two people turned the engine by hand on the turntable.",
      "src": [
-      6
+      8
      ]
     },
     {
      "ko": "161호는 1988년 1월 26일 의왕 철도박물관이 문을 열 때부터 전시되어 있다.",
      "en": "No. 161 has been on display since the Railroad Museum opened at Uiwang on January 26, 1988.",
      "src": [
-      7,
-      8
+      9,
+      10
      ]
     },
     {
@@ -20126,7 +20762,7 @@
      "ko": "중국철도박물관에도 같은 형식인 JF9형 3673호가 있다.",
      "en": "The China Railway Museum in Beijing holds JF9 No. 3673 of the same class.",
      "src": [
-      9,
+      6,
       4
      ]
     },
@@ -20134,7 +20770,7 @@
      "ko": "국가등록문화유산이 된 미카3형은 304호와 129호(2025년 말소)이며, 161호는 등록되지 않았다.",
      "en": "The Mika3 engines registered as national heritage are No. 304 and No. 129 (canceled in 2025); No. 161 is not registered.",
      "src": [
-      10
+      11
      ]
     }
    ],
@@ -20147,7 +20783,7 @@
      "value": 1435,
      "orig": "1,435 mm",
      "src": [
-      8
+      10
      ]
     },
     "driverDiameterMm": {
@@ -20155,17 +20791,18 @@
      "orig": "1,450 mm",
      "src": [
       3,
-      9,
+      6,
       2,
-      11
+      12
      ]
     },
     "cylinderSize": {
      "value": "580 × 710",
      "boreMm": 580,
      "strokeMm": 710,
-     "orig": "22.835 × 27.953 in (위키백과가 mm에서 환산한 값)",
+     "orig": "580 mm × 710 mm",
      "src": [
+      6,
       2
      ]
     },
@@ -20180,7 +20817,7 @@
      "orig": "13.0 kg/cm²",
      "note": null,
      "src": [
-      9,
+      6,
       2
      ]
     },
@@ -20201,7 +20838,7 @@
      "src": [
       3,
       2,
-      8
+      10
      ]
     },
     "tractiveEffortKn": {
@@ -20212,7 +20849,7 @@
       "en": "Cylinder tractive effort"
      },
      "src": [
-      9,
+      6,
       2
      ]
     },
@@ -20225,20 +20862,33 @@
       "en": "Tender 65.80 t"
      },
      "src": [
-      9,
+      6,
       2,
-      8
+      10
+     ]
+    },
+    "lengthMm": {
+     "value": 22094,
+     "orig": "22,094 mm",
+     "note": {
+      "ko": "탄수차 포함",
+      "en": "With tender"
+     },
+     "src": [
+      6,
+      3
      ]
     }
    },
    "history": [
     {
-     "date": "1927",
+     "date": "1927-04",
      "approx": false,
-     "ko": "미카3형 제작 시작",
-     "en": "Mika3 class production began",
+     "ko": "미카3형 첫 4량 운행 시작",
+     "en": "First four Mika3 engines entered service",
      "src": [
-      2
+      5,
+      6
      ]
     },
     {
@@ -20276,7 +20926,7 @@
      "en": "Began hauling a Busan-Gyeongju tourist train on the Donghae Nambu Line",
      "src": [
       3,
-      5
+      7
      ]
     },
     {
@@ -20295,8 +20945,8 @@
      "ko": "의왕 철도박물관 신축 개관과 함께 전시",
      "en": "Put on display when the Railroad Museum opened at Uiwang",
      "src": [
-      7,
-      8
+      9,
+      10
      ]
     }
    ],
@@ -20337,10 +20987,10 @@
      "kind": "official",
      "tier": "primary",
      "lang": "ko",
-     "ko": "문화재청, 『근대문화유산 교통(철도)분야 목록화 조사보고서』(2007년 11월), 110쪽 「증기기관차 미카3 161」",
-     "en": "Cultural Heritage Administration, inventory survey of modern heritage in rail transport (November 2007), p. 110, \"Steam Locomotive Mika3 161\"",
+     "ko": "문화재청, 『근대문화유산 교통(철도)분야 목록화 조사보고서』(2007년 11월), 68쪽 「증기기관차 미카3 304」, 110쪽 「증기기관차 미카3 161」",
+     "en": "Cultural Heritage Administration, inventory survey of modern heritage in rail transport (November 2007), p. 68, \"Steam Locomotive Mika3 304\", and p. 110, \"Steam Locomotive Mika3 161\"",
      "url": "https://m.korea.kr/expertWeb/resources/files/data/document_file/2007/근대문화유산_교통%28철도%29분야_목록화조사_보고서.hwp.pdf#page=118",
-     "accessed": "2026-12-25",
+     "accessed": "2026-12-27",
      "n": 3
     },
     {
@@ -20354,44 +21004,14 @@
      "n": 4
     },
     {
-     "kind": "web",
-     "tier": "enthusiast",
-     "lang": "en",
-     "ko": "Kurogane no Michi, 「Preserved Steam Locomotives in South Korea」",
-     "en": "Kurogane no Michi, \"Preserved Steam Locomotives in South Korea\"",
-     "url": "https://kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html",
-     "accessed": "2026-12-25",
-     "n": 5
-    },
-    {
-     "kind": "web",
-     "tier": "enthusiast",
-     "lang": "en",
-     "ko": "Kurogane no Michi, 「Mikasa-class Steam Locomotive of the Korean National Railroad」(1982년 4월 사진)",
-     "en": "Kurogane no Michi, \"Mikasa-class Steam Locomotive of the Korean National Railroad\" (photographs of April 1982)",
-     "url": "https://kurogane-rail.jp/kurogane-doc/korea-mikasa/ekorea-mikasa.html",
-     "accessed": "2026-12-26",
-     "n": 6
-    },
-    {
-     "kind": "museum",
+     "kind": "book",
      "tier": "primary",
-     "lang": "ko",
-     "ko": "한국철도공사 철도박물관, 「박물관소개: 연혁」",
-     "en": "Korail Railroad Museum, \"About: History\"",
-     "url": "https://www.railroadmuseum.co.kr/page/history",
-     "accessed": "2026-10-23",
-     "n": 7
-    },
-    {
-     "kind": "encyclopedia",
-     "tier": "enthusiast",
-     "lang": "ko",
-     "ko": "나무위키, 「미카형 증기기관차」",
-     "en": "Namuwiki, \"Mika-type steam locomotive\"",
-     "url": "https://namu.wiki/w/미카형 증기기관차",
-     "accessed": "2026-10-23",
-     "n": 8
+     "lang": "ja",
+     "ko": "조선총독부 철도국, 『朝鮮の鉄道』, 1927, 46, 141~142쪽",
+     "en": "Chosen Government Railway, Chosen no Tetsudo (Railways of Korea), 1927, pp. 46, 141-142",
+     "url": "https://dl.ndl.go.jp/pid/1175868/1/100",
+     "accessed": "2026-12-27",
+     "n": 5
     },
     {
      "kind": "encyclopedia",
@@ -20401,7 +21021,47 @@
      "en": "Japanese Wikipedia, \"朝鮮総督府鉄道ミカサ形蒸気機関車\"",
      "url": "https://ja.wikipedia.org/wiki/%E6%9C%9D%E9%AE%AE%E7%B7%8F%E7%9D%A3%E5%BA%9C%E9%89%84%E9%81%93%E3%83%9F%E3%82%AB%E3%82%B5%E5%BD%A2%E8%92%B8%E6%B0%97%E6%A9%9F%E9%96%A2%E8%BB%8A",
      "accessed": "2026-12-25",
+     "n": 6
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "Kurogane no Michi, 「Preserved Steam Locomotives in South Korea」",
+     "en": "Kurogane no Michi, \"Preserved Steam Locomotives in South Korea\"",
+     "url": "https://kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html",
+     "accessed": "2026-12-25",
+     "n": 7
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "Kurogane no Michi, 「Mikasa-class Steam Locomotive of the Korean National Railroad」(1982년 4월 사진)",
+     "en": "Kurogane no Michi, \"Mikasa-class Steam Locomotive of the Korean National Railroad\" (photographs of April 1982)",
+     "url": "https://kurogane-rail.jp/kurogane-doc/korea-mikasa/ekorea-mikasa.html",
+     "accessed": "2026-12-26",
+     "n": 8
+    },
+    {
+     "kind": "museum",
+     "tier": "primary",
+     "lang": "ko",
+     "ko": "한국철도공사 철도박물관, 「박물관소개: 연혁」",
+     "en": "Korail Railroad Museum, \"About: History\"",
+     "url": "https://www.railroadmuseum.co.kr/page/history",
+     "accessed": "2026-10-23",
      "n": 9
+    },
+    {
+     "kind": "encyclopedia",
+     "tier": "enthusiast",
+     "lang": "ko",
+     "ko": "나무위키, 「미카형 증기기관차」",
+     "en": "Namuwiki, \"Mika-type steam locomotive\"",
+     "url": "https://namu.wiki/w/미카형 증기기관차",
+     "accessed": "2026-10-23",
+     "n": 10
     },
     {
      "kind": "official",
@@ -20411,7 +21071,7 @@
      "en": "Korea Heritage Service, open-data list, name search \"증기기관차\" (steam locomotive)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 11
     },
     {
      "kind": "web",
@@ -20421,7 +21081,7 @@
      "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
      "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
      "accessed": "2026-12-25",
-     "n": 11
+     "n": 12
     }
    ],
    "furtherReading": [
@@ -20501,7 +21161,15 @@
      "en": "For express passenger work it had driving wheels 1,850 mm in diameter.",
      "src": [
       1,
+      4,
       2
+     ]
+    },
+    {
+     "ko": "화물용 마테이형과 부품을 최대한 같이 쓰도록 설계해, 보일러는 연기실 길이만 달랐고 실린더는 같은 주물을 썼다.",
+     "en": "It was designed to share as many parts as possible with the Matei freight class: their boilers differed only in smokebox length, and their cylinders used the same castings.",
+     "src": [
+      4
      ]
     },
     {
@@ -20515,7 +21183,7 @@
      "ko": "객차에 난방 증기를 보낼 수 있는 디젤기관차와 난방차가 모자라, 1967~1968년 겨울에도 서울과 문산 사이의 여객열차를 끌었다.",
      "en": "With too few boiler-equipped diesels and heater cars to heat the coaches, the class was still hauling passenger trains between Seoul and Munsan in the winter of 1967-1968.",
      "src": [
-      4
+      5
      ]
     },
     {
@@ -20531,7 +21199,7 @@
      "en": "It left service in 1967, when diesel locomotives took over, and was registered as National Registered Heritage No. 417 on October 17, 2008.",
      "src": [
       1,
-      5
+      6
      ]
     },
     {
@@ -20539,14 +21207,14 @@
      "en": "No other Pasi-type locomotive survives in Korea; No. 23 is at the Korail Railroad Museum in Uiwang.",
      "src": [
       1,
-      6,
-      7
+      7,
+      8
      ]
     }
    ],
    "specsBasis": {
-    "ko": "파시5형 형식 값",
-    "en": "Pasi5 class figures"
+    "ko": "파시5형 형식 값, 제작 당시",
+    "en": "Pasi5 class figures, as built"
    },
    "specs": {
     "gaugeMm": {
@@ -20561,21 +21229,24 @@
      "orig": "1,850 mm",
      "src": [
       1,
+      4,
       2
      ]
     },
     "cylinderSize": {
-     "value": "580 × 660",
+     "value": "580 × 710",
      "boreMm": 580,
-     "strokeMm": 660,
-     "orig": "580 × 660 mm",
+     "strokeMm": 710,
+     "orig": "580 × 710 mm",
      "src": [
-      2
+      4,
+      9
      ]
     },
     "cylinders": {
      "value": 2,
      "src": [
+      4,
       2
      ]
     },
@@ -20583,6 +21254,7 @@
      "value": 14.7,
      "orig": "15.0 kgf/cm²",
      "src": [
+      4,
       2
      ]
     },
@@ -20590,7 +21262,7 @@
      "value": 110,
      "note": null,
      "src": [
-      8,
+      10,
       2
      ]
     },
@@ -20602,15 +21274,15 @@
      ]
     },
     "weightT": {
-     "value": 112.0,
+     "value": 114.5,
      "basis": "loco",
-     "orig": "112.00 t",
+     "orig": "114.5 t",
      "note": {
-      "ko": "탄수차 84.00 t",
-      "en": "Tender 84.00 t"
+      "ko": "탄수차 85.5 t",
+      "en": "Tender 85.5 t"
      },
      "src": [
-      2
+      4
      ]
     },
     "lengthMm": {
@@ -20621,6 +21293,7 @@
       "en": "With tender"
      },
      "src": [
+      4,
       2
      ]
     }
@@ -20652,7 +21325,7 @@
      "src": [
       1,
       2,
-      9
+      11
      ]
     },
     {
@@ -20679,7 +21352,7 @@
      "ko": "20호, 서울역에서 여객열차 견인",
      "en": "No. 20 hauled a passenger train out of Seoul Station",
      "src": [
-      4
+      5
      ]
     },
     {
@@ -20689,7 +21362,7 @@
      "en": "No. 23 registered as National Registered Heritage No. 417",
      "src": [
       1,
-      5
+      6
      ]
     },
     {
@@ -20698,7 +21371,7 @@
      "ko": "한국철도공사가 23호 보존 처리 완료",
      "en": "Korail completed conservation of No. 23",
      "src": [
-      7
+      8
      ]
     }
    ],
@@ -20712,8 +21385,8 @@
     "query": "철도박물관 의왕",
     "src": [
      1,
-     6,
-     7
+     7,
+     8
     ]
    },
    "sources": [
@@ -20748,6 +21421,16 @@
      "n": 3
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "일본기계학회, 『機械工学年鑑 昭和16年』, 1941, 325~326쪽",
+     "en": "Japan Society of Mechanical Engineers, Kikai Kogaku Nenkan (Mechanical Engineering Yearbook), 1941, pp. 325-326",
+     "url": "https://dl.ndl.go.jp/pid/1139246/1/181",
+     "accessed": "2026-12-27",
+     "n": 4
+    },
+    {
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
@@ -20755,7 +21438,7 @@
      "en": "Don's Rail Photos, Robert Gaddie, \"Another Railfan Chased Korean Steam Trains\" (photographs of 1967-1968)",
      "url": "https://donsdepot.irm.org/dr3909.htm",
      "accessed": "2026-12-26",
-     "n": 4
+     "n": 5
     },
     {
      "kind": "museum",
@@ -20765,7 +21448,7 @@
      "en": "Korail Railroad Museum, \"About: History\"",
      "url": "https://www.railroadmuseum.co.kr/page/history",
      "accessed": "2026-10-23",
-     "n": 5
+     "n": 6
     },
     {
      "kind": "museum",
@@ -20775,7 +21458,7 @@
      "en": "Korail Railroad Museum, \"Facilities: Outdoor Exhibition Area\"",
      "url": "https://www.railroadmuseum.co.kr/page/floor/outside",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
     },
     {
      "kind": "newspaper",
@@ -20785,7 +21468,17 @@
      "en": "Railway Economy Daily, Jang Byeong-geuk, \"Steam Locomotive Pashi No. 23 Conservation Completed, Shown at the Railroad Museum\", September 12, 2024",
      "url": "https://www.redaily.co.kr/news/articleView.html?idxno=10163",
      "accessed": "2026-10-23",
-     "n": 7
+     "n": 8
+    },
+    {
+     "kind": "web",
+     "tier": "enthusiast",
+     "lang": "en",
+     "ko": "J. D. H. 스미스, 「KNR steam locomotives」(표, 웨이백 머신 보관본)",
+     "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
+     "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
+     "accessed": "2026-12-27",
+     "n": 9
     },
     {
      "kind": "official",
@@ -20795,7 +21488,7 @@
      "en": "Cultural Heritage Administration, inventory survey of modern heritage in rail transport (November 2007), p. 114, \"Steam Locomotive Pasi5 23\"",
      "url": "https://m.korea.kr/expertWeb/resources/files/data/document_file/2007/근대문화유산_교통%28철도%29분야_목록화조사_보고서.hwp.pdf#page=122",
      "accessed": "2026-12-25",
-     "n": 8
+     "n": 10
     },
     {
      "kind": "web",
@@ -20805,7 +21498,7 @@
      "en": "Don's Rail Photos, \"Korean National RR Pacee-5 4-6-2\"",
      "url": "https://donsdepot.irm.org/dr168.htm",
      "accessed": "2026-12-26",
-     "n": 9
+     "n": 11
     }
    ],
    "furtherReading": [
@@ -20889,6 +21582,27 @@
      ]
     },
     {
+     "ko": "터우1형은 1906년 6월 부산 초량공장에서 조립되어 경부선에 쓰였다.",
+     "en": "They were assembled at the Choryang works in Busan in June 1906 for use on the Gyeongbu Line.",
+     "src": [
+      6
+     ]
+    },
+    {
+     "ko": "1906년 7월부터 1907년 3월까지 단식 4-6-0과 비슷한 수의 차량을 끌면서도 같은 거리에 석탄을 11%쯤 더 썼다.",
+     "en": "From July 1906 to March 1907 they hauled about as many cars as the simple-expansion 4-6-0s but burned about 11 percent more coal over the same distance.",
+     "src": [
+      7
+     ]
+    },
+    {
+     "ko": "복식이라 운전과 정비가 까다로워 더 들여오지 않았다.",
+     "en": "The compounds were troublesome to run and maintain, and no more were ordered.",
+     "src": [
+      5
+     ]
+    },
+    {
      "ko": "본선 여객열차에 쓰이다가 차츰 지선으로 옮겨 갔다.",
      "en": "They worked main-line passenger trains and were later moved to branch lines.",
      "src": [
@@ -20908,6 +21622,7 @@
      "ko": "도입 때 301~306호였던 번호는 1918년에 601~606호, 1938년에 1~6호로 바뀌었다.",
      "en": "Originally numbered 301-306, they became 601-606 in 1918 and 1-6 in 1938.",
      "src": [
+      7,
       1,
       5
      ]
@@ -20924,24 +21639,24 @@
      "en": "At least three appear to have worked in South Korea; a photograph shows No. 3 at Daejeon on July 23, 1953.",
      "src": [
       5,
-      6
+      8
      ]
     },
     {
      "ko": "터우1형은 남아 있지 않다.",
      "en": "No Teou1 survives.",
      "src": [
-      7,
-      8
+      9,
+      10
      ]
     },
     {
      "ko": "국내에 남은 터우형은 의왕의 터우5형 700호 1량뿐이다.",
      "en": "The one Teou-type engine left in Korea is Teou5 No. 700 at Uiwang.",
      "src": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11
      ]
     }
    ],
@@ -21075,6 +21790,15 @@
      ]
     },
     {
+     "date": "1906-06",
+     "approx": false,
+     "ko": "부산 초량공장에서 조립",
+     "en": "Assembled at the Choryang works in Busan",
+     "src": [
+      6
+     ]
+    },
+    {
      "date": "1918",
      "approx": false,
      "ko": "601~606호로 개번",
@@ -21117,7 +21841,7 @@
      "ko": "3호, 대전에서 사진에 찍힘",
      "en": "No. 3 photographed at Daejeon",
      "src": [
-      6
+      8
      ]
     },
     {
@@ -21126,9 +21850,9 @@
      "ko": "같은 계열인 터우5형 700호, 국가등록문화유산으로 등록",
      "en": "Teou5 No. 700 of the same family registered as national heritage",
      "src": [
-      7,
-      10,
-      9
+      9,
+      12,
+      11
      ]
     }
    ],
@@ -21185,6 +21909,26 @@
      "n": 5
     },
     {
+     "kind": "book",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "조선총독부 철도국, 『朝鮮鉄道史 第1巻』, 1929, 552쪽",
+     "en": "Chosen Government Railway, Chosen Tetsudoshi (History of the Railways of Korea), vol. 1, 1929, p. 552",
+     "url": "https://dl.ndl.go.jp/pid/1234921/1/863",
+     "accessed": "2026-12-27",
+     "n": 6
+    },
+    {
+     "kind": "official",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "통감부 철도관리국, 『統監府鉄道管理局年報 明治39年度』, 1907, 기관차 운전 성적표",
+     "en": "Residency-General Railway Administration Bureau, Tokanfu Tetsudo Kanrikyoku Nenpo (Annual Report), fiscal 1906, 1907, table of locomotive performance",
+     "url": "https://dl.ndl.go.jp/pid/805473/1/48",
+     "accessed": "2026-12-27",
+     "n": 7
+    },
+    {
      "kind": "web",
      "tier": "enthusiast",
      "lang": "en",
@@ -21192,7 +21936,7 @@
      "en": "Don's Rail Photos, \"Korean National RR TW-1 4-6-0\" (photograph taken by Don Ross in 1953)",
      "url": "https://donsdepot.irm.org/dr137.htm",
      "accessed": "2026-12-26",
-     "n": 6
+     "n": 8
     },
     {
      "kind": "official",
@@ -21202,7 +21946,7 @@
      "en": "Korea Heritage Service, open-data record \"Teou-5 Steam Locomotive No. 700\" (National Registered Heritage No. 827)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0008270000000&ccbaCtcd=31",
      "accessed": "2026-10-23",
-     "n": 7
+     "n": 9
     },
     {
      "kind": "encyclopedia",
@@ -21212,7 +21956,7 @@
      "en": "Wikipedia, \"Sentetsu Tehoko-class locomotive\"",
      "url": "https://en.wikipedia.org/wiki/Sentetsu_Tehoko-class_locomotive",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 10
     },
     {
      "kind": "official",
@@ -21222,7 +21966,7 @@
      "en": "Korea Heritage Service, open-data list, name search \"증기기관차\" (steam locomotive)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%EC%A6%9D%EA%B8%B0%EA%B8%B0%EA%B4%80%EC%B0%A8&pageUnit=50",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 11
     },
     {
      "kind": "museum",
@@ -21232,7 +21976,7 @@
      "en": "Korail Railroad Museum, \"About: History\"",
      "url": "https://www.railroadmuseum.co.kr/page/history",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 12
     }
    ],
    "furtherReading": [
@@ -21297,6 +22041,14 @@
      "ko": "한반도 북부의 백무선에 쓰려고 1934~1945년 히타치 제작소 가사도 공장, 닛폰샤료, 조선총독부 철도국 경성공장에서 28량 안팎을 만들었다.",
      "en": "Built for the Baengmu Line in northern Korea, about 28 were produced from 1934 to 1945 by Hitachi's Kasado Works, Nippon Sharyo and the Chosen Government Railway's Gyeongseong Works.",
      "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "ko": "히타치는 급경사가 많은 백무선에서 바퀴가 헛돌지 않도록, 레일에 뿌리는 모래를 담는 돔을 1936년 8월 제작분부터 하나에서 둘로 늘렸다.",
+     "en": "To keep the wheels from slipping on the steep Baengmu Line, Hitachi fitted engines built from August 1936 with two sand domes instead of one.",
+     "src": [
       1
      ]
     },
@@ -21304,16 +22056,16 @@
      "ko": "일제강점기에 나키하형이던 형식명은 해방 뒤 혀기8형으로 바뀌었다.",
      "en": "Called Nakiha in the colonial era, the class was renamed Hyeogi8 after liberation.",
      "src": [
-      3,
+      4,
       1
      ]
     },
     {
-     "ko": "히타치가 만든 1량은 1937년 수인선과 수려선에 들어왔다.",
-     "en": "One Hitachi-built engine went to the Suin and Suryeo lines in 1937.",
+     "ko": "1937년 히타치가 만든 1량은 한반도 중부의 수인선과 수려선에 들어왔다.",
+     "en": "One engine, built by Hitachi in 1937, went to the Suin and Suryeo lines in central Korea.",
      "src": [
       1,
-      4
+      5
      ]
     },
     {
@@ -21321,7 +22073,7 @@
      "en": "Renamed Hyeogi8-28 after liberation, it was hauling freight cars at Suwon as late as September 1968.",
      "src": [
       1,
-      5
+      6
      ]
     },
     {
@@ -21329,7 +22081,7 @@
      "en": "The Korean National Railroad donated it to the National Science Museum in August 1969.",
      "src": [
       1,
-      4
+      5
      ]
     },
     {
@@ -21343,7 +22095,7 @@
      "ko": "2021년 기준 국내에 남은 협궤 증기기관차는 6량이다.",
      "en": "As of 2021, six narrow-gauge steam locomotives survived in Korea.",
      "src": [
-      6
+      7
      ]
     },
     {
@@ -21351,10 +22103,10 @@
      "en": "Among them, Hyeogi8-28 is at the National Children's Science Center in Jongno, Seoul, Hyeogi11 No. 13 at the Korail Railroad Museum in Uiwang, and a Hyeogi7 outside the Sorae History Museum in Incheon.",
      "src": [
       2,
-      7,
       8,
-      6,
-      9
+      9,
+      7,
+      10
      ]
     }
    ],
@@ -21367,7 +22119,7 @@
      "value": 762,
      "orig": "762 mm",
      "src": [
-      10,
+      11,
       2
      ]
     },
@@ -21376,14 +22128,14 @@
      "orig": "800 mm",
      "src": [
       1,
-      11
+      12
      ]
     },
     "cylinderSize": {
      "value": "380 × 420",
      "orig": "380 × 420 mm",
      "src": [
-      11
+      12
      ]
     },
     "boilerPressureBar": {
@@ -21398,7 +22150,7 @@
      "orig": null,
      "src": [
       1,
-      4
+      5
      ]
     },
     "tractiveEffortKn": {
@@ -21422,7 +22174,7 @@
      },
      "src": [
       1,
-      4
+      5
      ]
     },
     "lengthMm": {
@@ -21459,11 +22211,11 @@
     {
      "date": "1937",
      "approx": false,
-     "ko": "히타치가 만든 1량을 수인선과 수려선에 투입",
-     "en": "One Hitachi-built engine placed on the Suin and Suryeo lines",
+     "ko": "히타치에서 훗날의 혀기8-28 제작, 수인선과 수려선에 투입",
+     "en": "Future Hyeogi8-28 built by Hitachi and placed on the Suin and Suryeo lines",
      "src": [
       1,
-      4
+      5
      ]
     },
     {
@@ -21472,8 +22224,8 @@
      "ko": "조선경동철도 수인선 수원~인천항 개통",
      "en": "Suin Line opened by the Chosen Gyeongdong Railway, Suwon-Incheonhang",
      "src": [
-      10,
-      12
+      11,
+      13
      ]
     },
     {
@@ -21491,7 +22243,7 @@
      "ko": "혀기8-28, 수원에서 화차 견인",
      "en": "Hyeogi8-28 hauled freight cars at Suwon",
      "src": [
-      5
+      6
      ]
     },
     {
@@ -21501,7 +22253,7 @@
      "en": "Korean National Railroad donated Hyeogi8-28 to the National Science Museum",
      "src": [
       1,
-      4
+      5
      ]
     },
     {
@@ -21510,8 +22262,8 @@
      "ko": "수인선 협궤 구간 운행 종료",
      "en": "Narrow-gauge service on the Suin Line ended",
      "src": [
-      10,
-      12
+      11,
+      13
      ]
     },
     {
@@ -21520,7 +22272,7 @@
      "ko": "혀기11형 13호, 국가등록문화유산 제418호로 등록",
      "en": "Hyeogi11 No. 13 registered as National Registered Heritage No. 418",
      "src": [
-      8
+      9
      ]
     },
     {
@@ -21529,8 +22281,8 @@
      "ko": "소래역사관의 혀기7형, 인천광역시 등록문화유산으로 등록",
      "en": "Hyeogi7 at the Sorae History Museum registered as Incheon heritage",
      "src": [
-      6,
-      13
+      7,
+      14
      ]
     }
    ],
@@ -21543,9 +22295,9 @@
     "lon": 126.997,
     "query": "국립어린이과학관",
     "src": [
-     7,
+     8,
      2,
-     14
+     15
     ]
    },
    "sources": [
@@ -21570,6 +22322,16 @@
      "n": 2
     },
     {
+     "kind": "official",
+     "tier": "primary",
+     "lang": "ja",
+     "ko": "조선총독부 철도국, 『朝鮮鐵道狀況 第28回』, 1937년 12월, 72쪽",
+     "en": "Chosen Government Railway, Chosen Tetsudo Jokyo (State of the Railways of Korea), no. 28, December 1937, p. 72",
+     "url": "https://dl.ndl.go.jp/pid/1076953/1/53",
+     "accessed": "2026-12-27",
+     "n": 3
+    },
+    {
      "kind": "encyclopedia",
      "tier": "enthusiast",
      "lang": "ko",
@@ -21577,7 +22339,7 @@
      "en": "Namuwiki, \"Hyeogi-type steam locomotive\"",
      "url": "https://namu.wiki/w/혀기형 증기기관차",
      "accessed": "2026-10-23",
-     "n": 3
+     "n": 4
     },
     {
      "kind": "official",
@@ -21587,7 +22349,7 @@
      "en": "Cultural Heritage Administration, inventory survey of modern heritage in rail transport (November 2007), p. 78, \"Steam Locomotive Hyeogi8 28\"",
      "url": "https://m.korea.kr/expertWeb/resources/files/data/document_file/2007/근대문화유산_교통%28철도%29분야_목록화조사_보고서.hwp.pdf#page=86",
      "accessed": "2026-12-25",
-     "n": 4
+     "n": 5
     },
     {
      "kind": "web",
@@ -21597,7 +22359,7 @@
      "en": "Don's Rail Photos, \"Korean Narrow Gauge\" (photographs of 1953 and 1968)",
      "url": "https://donsdepot.irm.org/dr021.htm",
      "accessed": "2026-12-26",
-     "n": 5
+     "n": 6
     },
     {
      "kind": "official",
@@ -21607,7 +22369,7 @@
      "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive (Hyeogi-7)\" (Incheon registered heritage)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=25&ccbaAsno=0000040000000&ccbaCtcd=23",
      "accessed": "2026-10-23",
-     "n": 6
+     "n": 7
     },
     {
      "kind": "web",
@@ -21617,7 +22379,7 @@
      "en": "Kurogane no Michi, \"Preserved Steam Locomotives in South Korea\" (updated June 15, 2026)",
      "url": "https://kurogane-rail.jp/kurogane-doc/korea-sl/ekorea-sl.html",
      "accessed": "2026-11-04",
-     "n": 7
+     "n": 8
     },
     {
      "kind": "official",
@@ -21627,7 +22389,7 @@
      "en": "Korea Heritage Service, open-data record \"Narrow-gauge Steam Locomotive No. 13\" (National Registered Heritage No. 418)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiDt.do?ccbaKdcd=79&ccbaAsno=0004180000000&ccbaCtcd=31",
      "accessed": "2026-10-23",
-     "n": 8
+     "n": 9
     },
     {
      "kind": "museum",
@@ -21637,7 +22399,7 @@
      "en": "Korail Railroad Museum, \"Facilities: Outdoor Exhibition Area\"",
      "url": "https://www.railroadmuseum.co.kr/page/floor/outside",
      "accessed": "2026-10-23",
-     "n": 9
+     "n": 10
     },
     {
      "kind": "encyclopedia",
@@ -21647,7 +22409,7 @@
      "en": "Japanese Wikipedia, \"Suin Line\"",
      "url": "https://ja.wikipedia.org/wiki/水仁線",
      "accessed": "2026-10-23",
-     "n": 10
+     "n": 11
     },
     {
      "kind": "web",
@@ -21657,7 +22419,7 @@
      "en": "J. D. H. Smith, \"KNR steam locomotives\" (table, archived copy)",
      "url": "https://web.archive.org/web/20260815183650/https://jdhsmith.math.iastate.edu/term/slkrknr.htm",
      "accessed": "2026-12-25",
-     "n": 11
+     "n": 12
     },
     {
      "kind": "encyclopedia",
@@ -21667,7 +22429,7 @@
      "en": "Korean Wikipedia, \"Suin Line\"",
      "url": "https://ko.wikipedia.org/wiki/수인선",
      "accessed": "2026-10-23",
-     "n": 12
+     "n": 13
     },
     {
      "kind": "official",
@@ -21677,7 +22439,7 @@
      "en": "Korea Heritage Service, open-data list, name search \"협궤\" (narrow gauge)",
      "url": "http://www.khs.go.kr/cha/SearchKindOpenapiList.do?ccbaMnm1=%ED%98%91%EA%B6%A4&pageUnit=50",
      "accessed": "2026-10-23",
-     "n": 13
+     "n": 14
     },
     {
      "kind": "web",
@@ -21687,7 +22449,7 @@
      "en": "YouTube, Mungahih, video on where to see steam locomotives in Korea, May 3, 2024",
      "url": "https://www.youtube.com/watch?v=xZ9ufkqI_yU",
      "accessed": "2026-12-25",
-     "n": 14
+     "n": 15
     }
    ],
    "furtherReading": [

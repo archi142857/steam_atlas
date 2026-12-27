@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "fileName": "<id>.<style><variant><size>.svg",
   "styles": {
     "shaded": "상세 화면 (3 음영)",
@@ -58,17 +58,23 @@
   "locomotives": [
     {
       "id": "kr-hyeogi",
-      "status": "provisional",
-      "issue": "2019년에 비스듬히 찍은 사진 한 장으로 그려서 1953년과 1968년 사진과 어긋난다. 실물은 뒤 끝보가 운전실 뒤판 바로 밑에 있는데 57cm 뒤로 나온 꼴로 그렸고, 운전실의 창과 문도 크기가 다르다. 이 사진들로 다시 맞춘다.",
       "variants": [
         {
           "variant": ".built",
           "phase": "built",
           "caption": {
-            "ko": "혀기8형 28호, 1934년 조립 당시",
-            "en": "Hyeogi8-28 as built, 1934"
+            "ko": "혀기8형 28호, 1937년 조립 당시",
+            "en": "Hyeogi8-28 as built, 1937"
           },
-          "note": "사진이 오른쪽 면뿐이라 좌우를 뒤집어 그렸다."
+          "note": "출고 때 사진은 찾지 못해 1953년 수원 사진에서 나중에 붙인 것을 빼고 그렸다. 번호판은 그때의 차호를 확인하지 못해 비워 두었다."
+        },
+        {
+          "variant": ".service",
+          "phase": "service",
+          "caption": {
+            "ko": "혀기8형 28호, 1953년 수원",
+            "en": "Hyeogi8-28 at Suwon, 1953"
+          }
         },
         {
           "variant": ".preserved",
@@ -76,8 +82,7 @@
           "caption": {
             "ko": "혀기8형 28호, 보존 모습",
             "en": "Hyeogi8-28 as preserved"
-          },
-          "note": "사진이 오른쪽 면뿐이라 좌우를 뒤집어 그렸다."
+          }
         }
       ]
     },
@@ -92,6 +97,15 @@
             "en": "Mika3-129 as built, 1940"
           },
           "note": "출고 당시 사진은 찾지 못해 1939년에 나온 97호의 완성 사진과 지금 남은 실물을 보고 그렸다."
+        },
+        {
+          "variant": ".service",
+          "phase": "service",
+          "caption": {
+            "ko": "미카3형 129호, 1987년 어린이날",
+            "en": "Mika3-129 on Children's Day, 1987"
+          },
+          "note": "왼쪽 면 사진에는 날짜가 없다. 1987년에 찍은 오른쪽 면 사진과 칠이 같아 그해 모습으로 그렸다."
         },
         {
           "variant": ".preserved",
@@ -113,7 +127,15 @@
             "ko": "미카3형 161호, 1940년 조립 당시",
             "en": "Mika3-161 as built, 1940"
           },
-          "note": "사진이 모두 오른쪽 면이라 좌우를 뒤집어 그렸다. 출고 당시 사진은 찾지 못해 1939년에 나온 97호의 완성 사진과 지금 남은 실물을 보고 그렸다."
+          "note": "실물의 오른쪽 면 사진으로 재어 좌우를 뒤집어 그렸다. 출고 당시 사진은 찾지 못해 1939년에 나온 97호의 완성 사진과 지금 남은 실물을 보고 그렸다."
+        },
+        {
+          "variant": ".service",
+          "phase": "service",
+          "caption": {
+            "ko": "미카3형 161호, 1982년 관광열차 운행 당시",
+            "en": "Mika3-161 hauling a tourist train, 1982"
+          }
         },
         {
           "variant": ".preserved",
@@ -122,7 +144,7 @@
             "ko": "미카3형 161호, 보존 모습",
             "en": "Mika3-161 as preserved"
           },
-          "note": "사진이 모두 오른쪽 면이라 좌우를 뒤집어 그렸다."
+          "note": "실물의 오른쪽 면 사진으로 재어 좌우를 뒤집어 그렸다."
         }
       ]
     },
@@ -156,7 +178,17 @@
           "caption": {
             "ko": "파시5형 23호, 조선총독부 철도국 시절",
             "en": "Pasi5-23 in Chosen Government Railway service"
-          }
+          },
+          "note": "제연판과 보일러 위의 긴 덮개는 해방 전에 찍힌 7호와 13호를, 덮개에서 내려오는 관은 1941년 책에 실린 사진을 따랐다. 23호를 그때 찍은 사진은 찾지 못했다."
+        },
+        {
+          "variant": ".service",
+          "phase": "service",
+          "caption": {
+            "ko": "파시5형 23호, 1954년 용산",
+            "en": "Pasi5-23 at Yongsan, 1954"
+          },
+          "note": "탄수차 뒤쪽은 사진에 잘려 있어서 1953년의 2호와 1967년의 23호를 함께 보고 그렸다."
         },
         {
           "variant": ".preserved",
@@ -164,7 +196,8 @@
           "caption": {
             "ko": "파시5형 23호, 보존 모습",
             "en": "Pasi5-23 as preserved"
-          }
+          },
+          "note": "굴뚝 위의 고깔은 보존하면서 얹은 비 가리개로 보고 그리지 않았다."
         }
       ]
     },
@@ -179,6 +212,15 @@
             "en": "Teou1 No. 301 as built by Baldwin, 1906"
           },
           "note": "완성 사진이 오른쪽 면뿐이라 좌우를 뒤집어 그렸다."
+        },
+        {
+          "variant": ".service",
+          "phase": "service",
+          "caption": {
+            "ko": "터우1형 3호, 1953년 대전",
+            "en": "Teou1-3 at Daejeon, 1953"
+          },
+          "note": "1930년대에 과열기를 달고 4기통 복식을 2기통 단식으로 고친 뒤의 모습이다."
         }
       ]
     }
