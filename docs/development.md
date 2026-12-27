@@ -4,14 +4,15 @@
 
 ## 준비
 
-Flutter 3.41 이상이 필요하다. 저장소에는 `android/`, `ios/`, `web/` 폴더가 없으므로 처음에 한 번 만든다.
+Flutter 3.47 이상이 필요하다. `pubspec.lock`에 적힌 패키지 일부가 그보다 낮은 버전을 지원하지 않기 때문이다. `android/`와 `ios/` 폴더는 저장소에 있다. `web/` 폴더는 없으므로 크롬에서 보려면 처음에 한 번 만든다.
 
 ```bash
-flutter create . --empty --platforms android,ios,web --project-name steam_atlas
+flutter create . --empty --platforms web --project-name steam_atlas
 ```
 
 - `--empty`를 빼면 예제 테스트인 `test/widget_test.dart`가 생긴다. 이 앱에 없는 클래스를 쓰는 파일이라 `flutter test`가 실패한다.
-- Flutter 3.47에서는 이 명령이 `analysis_options.yaml`에 `exclude` 항목을 추가하고 `.metadata`를 만든다. 둘 다 커밋하지 않는다.
+- 이 명령을 실행하면 `.metadata`와 `pubspec.lock`도 바뀐다. 둘 다 커밋하지 않고 되돌린다.
+- 패키지를 추가하거나 업데이트했을 때는 `pubspec.yaml`과 `pubspec.lock`을 함께 커밋한다. iOS 빌드 워크플로는 `pubspec.lock`에 적힌 버전만 내려받으므로 두 파일이 서로 맞지 않으면 빌드하기 전에 실패한다.
 - 안드로이드 빌드에는 NDK와 CMake가 필요하다. `shared_preferences`와 `flutter_map`이 쓰는 `jni` 패키지에 C 코드가 있어서다. 설치되어 있지 않으면 처음 빌드할 때 자동으로 내려받고, 디스크를 2GB쯤 쓴다.
 - 데이터를 다시 만들려면 Python 3도 필요하다. 데이터 스크립트는 표준 라이브러리만 쓴다. 글꼴을 다시 만드는 `tools/build_fonts.py`에는 fontTools가 필요하다.
 
@@ -22,11 +23,11 @@ flutter analyze
 flutter test
 ```
 
-`flutter test`는 데이터와 출처 번호, 검색과 필터, 지도 계산, 도식의 크기, 비교 목록, 화면 문구, 글꼴과 삽화 파일 등을 확인한다. 좁은 화면에서 글자를 크게 했을 때 넘치거나 단어 중간에서 줄이 바뀌는 곳이 없는지도 확인한다.
+`flutter test`는 데이터와 출처 번호, 검색과 필터, 지도 계산, 도식의 크기, 비교 목록, 화면 문구, 글꼴과 삽화 파일, 안드로이드와 iOS의 앱 ID 등을 확인한다. 좁은 화면에서 글자를 크게 했을 때 넘치거나 단어 중간에서 줄이 바뀌는 곳이 없는지, 넓은 화면에서 글과 목록이 정해진 폭 안에 놓이는지도 확인한다.
 
 윈도우에서 폴더 경로에 한글이 있으면 `flutter analyze`가 오류를 내고 끝날 수 있다(Flutter 3.47.9에서 확인). 이때는 `dart analyze`를 쓰거나 한글이 없는 경로에서 실행한다.
 
-iOS 빌드는 GitHub Actions의 맥에서 확인한다. 워크플로 파일(`.github/workflows/ios-build.yml`)이나 `pubspec.yaml`을 바꿔서 푸시하면 빌드가 실행되고, GitHub의 Actions 화면에서 직접 실행할 수도 있다. 서명하지 않으므로 아이폰에 설치할 파일은 나오지 않는다.
+iOS 빌드는 GitHub Actions의 맥에서 확인한다. 워크플로 파일(`.github/workflows/ios-build.yml`), `pubspec.yaml`, `pubspec.lock`, `ios/` 가운데 하나라도 바꿔서 푸시하면 빌드가 실행되고, GitHub의 Actions 화면에서 직접 실행할 수도 있다. 서명하지 않으므로 아이폰에 설치할 파일은 나오지 않는다.
 
 ## 폴더 구조
 
@@ -46,6 +47,7 @@ assets/
 ├── fonts/          앱에 넣은 글꼴
 ├── illustrations/  기관차 삽화
 └── map/            세계 지도 폴리곤
+android/, ios/   앱 ID, 앱 아이콘, 권한, 서명 설정이 있는 플랫폼 폴더
 preview/         설치하지 않고 보는 HTML
 test/            테스트
 tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립트
@@ -88,7 +90,7 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 
 ## 지도
 
-지도는 인터넷 없이 동작한다. 앱에 들어 있는 세계 지도 폴리곤을 그리고 그 위에 마커를 찍는다. 설정에서 온라인 지도를 켜면 폴리곤과 마커 사이에 OpenStreetMap 타일을 그린다. 타일 서버의 사용 정책, 안드로이드 릴리스 빌드에 넣을 인터넷 권한, 출시 전에 고칠 것은 [RELEASE.md](../RELEASE.md)에 있다.
+지도는 인터넷 없이 동작한다. 앱에 들어 있는 세계 지도 폴리곤을 그리고 그 위에 마커를 찍는다. 설정에서 온라인 지도를 켜면 폴리곤과 마커 사이에 OpenStreetMap 타일을 그린다. 타일 서버의 사용 정책은 [RELEASE.md](../RELEASE.md)에 있다.
 
 ### 이동 범위
 
@@ -133,7 +135,8 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 - 어느 때의 모습인지는 목록의 `phase`에 적는다. 파일 이름에도 같은 값을 `.built`, `.service`, `.preserved`로 넣는다.
 - 모습 하나에 파일이 세 개다. 음영 그림은 폭이 280픽셀 이상일 때 기본 파일을, 그보다 좁으면 `.m` 파일을 쓴다. 실루엣은 `.s` 파일이다.
 - 근거가 틀렸거나 부족해 다시 그려야 하는 삽화는 목록의 `status`에 `provisional`을, `issue`에 이유를 적는다. 앱과 미리보기는 그런 삽화의 설명 아래에 임시 그림이라고 표시한다.
-- 삽화는 저작권자의 허락 없이 쓸 수 없다. 코드나 데이터의 라이선스는 적용되지 않는다([LICENSE](../LICENSE)). 새 삽화를 넣을 때는 참고한 사진과 도면을 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)에 적는다.
+- 앱 아이콘과 안드로이드 시작 화면의 그림은 모가형의 운행 당시 삽화로 만든 PNG 파일이다. 이 삽화를 고쳐도 PNG 파일은 자동으로 바뀌지 않으므로 다시 만들어야 한다. iOS 시작 화면에는 그림 없이 흰 바탕만 둔다.
+- 삽화와 앱 아이콘, 시작 화면 그림은 저작권자의 허락 없이 쓸 수 없다. 코드나 데이터의 라이선스는 적용되지 않는다([LICENSE](../LICENSE)). 새 삽화를 넣을 때는 참고한 사진과 도면을 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)에 적는다.
 
 ## 차륜 배치 도식
 
@@ -163,6 +166,13 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 - 기간은 한국어 문구에서 `1936~1945`로, 영어 문구에서 `1936-1945`로 적는다.
 - Flutter는 한글 단어 중간에서도 줄을 바꾼다. 두 줄이 될 수 있는 글은 `Text` 대신 `KeepText`로 표시해 띄어쓰기에서만 줄이 바뀌게 한다. 상세 화면에서 이름과 제작 연도를 보여 주는 표, 비교 화면의 기관차 이름처럼 칸이 좁은 곳에는 `FitText`를 쓴다. 칸보다 긴 단어가 있으면 그 단어가 들어갈 만큼만 글자를 줄인다.
 - 버전은 `pubspec.yaml`과 `lib/core/licenses.dart`의 `appVersion`에 똑같이 적는다. 다르면 `flutter test`가 실패한다.
+
+## 넓은 화면과 터치 영역
+
+폭이 840픽셀 이상인 화면에서는 글과 목록을 720픽셀 안에 모아 가운데에 놓는다(`lib/widgets/common.dart`의 `WideBox`). 상세 화면의 삽화는 960픽셀까지 커지고 지도는 화면 전체에 그린다.
+
+- 세로로 스크롤하는 내용은 `WideList`에 넣거나, `WideBox`를 스크롤 영역 안쪽에 둔다. 목록 전체를 `WideBox`로 감싸면 양옆의 빈 곳에서는 스크롤할 수 없다.
+- 버튼을 작게 그리더라도 터치 영역은 44픽셀 이상으로 둔다. 필터 창의 칩과 지도 마커는 아직 36픽셀이다.
 
 ## 글꼴과 색
 

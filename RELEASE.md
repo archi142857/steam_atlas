@@ -2,14 +2,14 @@
 
 Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일과 27일에 공식 문서에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
 
-아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 17)에서만 실행해 봤다. iOS는 서명 없이 빌드만 했고, 아이폰에서는 아직 실행해 보지 않았다.
+아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 7.0, 10, 17)에서만 실행해 봤다. iOS는 서명 없이 빌드만 했고, 아이폰에서는 아직 실행해 보지 않았다.
 
-## 먼저 정할 것
+## 정한 것
 
-- 앱 ID: `flutter create`의 `--org`로 정한다. 출시한 뒤에는 바꿀 수 없다. 기본값인 `com.example`로는 Play에 올릴 수 없다.
-- 앱 이름: 같은 이름의 앱이나 상표가 있는지 찾아본다.
-- 계정 종류: 개인 계정으로 출시하면 두 스토어 모두 개발자의 법적 이름을 공개한다. 조직 계정에는 D-U-N-S 번호가 필요하다.
-- 온라인 지도: 그대로 둘지 뺄지 정한다. 그대로 두려면 아래 '지도 타일'의 조건을 지켜야 한다.
+- 앱 ID: `com.steamatlas.app`. 출시한 뒤에는 바꿀 수 없다.
+- 앱 이름: `Steam Atlas`. Google Play에서는 무엇을 다루는 앱인지 알 수 있게 이름 뒤에 짧은 설명을 붙인다.
+- 계정 종류: 개인 계정으로 출시한다. 두 스토어 모두 개발자의 법적 이름을 공개한다.
+- 온라인 지도: 그대로 둔다. 아래 '지도 타일'의 조건을 지켜야 한다.
 
 ## 권리와 개인정보
 
@@ -19,7 +19,7 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 
 | 정책 | 지금 앱 |
 | --- | --- |
-| 요청할 때 어느 앱인지 밝힌다(User-Agent). | `lib/screens/map_screen.dart`의 `userAgentPackageName`이 예시 값인 `com.example.steam_atlas`다. 앱 ID를 정하면 같이 바꾼다. |
+| 요청할 때 어느 앱인지 밝힌다(User-Agent). | 앱 ID(`com.steamatlas.app`)를 넣어 보낸다. |
 | 지도에 OpenStreetMap 저작자를 표시한다. | 온라인 지도를 켜면 표시된다. |
 | 받은 타일을 저장해 두고 다시 쓴다. | `flutter_map`이 처리한다. |
 | 보고 있지 않은 곳의 타일을 미리 받지 않는다. | 넓은 곳을 미리 받는 기능은 없다. 화면 바로 바깥의 한 줄만 더 받는다. |
@@ -43,7 +43,7 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 
 방침에는 다음을 적는다.
 
-- 저장한 기관차와 설정은 기기에만 남는다. 개발자가 운영하는 서버는 없다.
+- 저장한 기관차와 설정은 기기에 남고 개발자에게 전송되지 않는다. 기기 백업이 켜져 있으면 Google 계정이나 iCloud에 백업될 수 있다. 개발자가 운영하는 서버는 없다.
 - 광고를 표시할 때 Google의 광고 SDK가 IP 주소, 앱을 실행하거나 광고를 누른 기록, 진단 정보, 앱이나 기기를 구분하는 식별자를 수집한다. Google이 이 정보를 어떻게 쓰는지는 [Google의 안내](https://policies.google.com/technologies/partner-sites)로 링크한다.
 - 온라인 지도를 켜면 타일 서버에 접속하고, 이때 서버가 기기의 IP 주소를 알 수 있다.
 - 지도 앱이나 출처 링크를 열면 다른 앱이나 사이트로 이동한다.
@@ -66,16 +66,17 @@ AdMob 배너 광고를 넣는다. 한 화면에 하나만 두고, 화면을 덮�
 
 ### 플랫폼 폴더
 
-```bash
-flutter create . --empty --platforms android,ios --project-name steam_atlas --org <도메인을 거꾸로 쓴 이름>
-```
-
-서명 설정, 앱 아이콘, 앱 이름은 `android/`와 `ios/`에 들어간다. 지금은 두 폴더를 저장소에 올리지 않으므로 출시를 준비할 때 `.gitignore`에서 빼고 커밋한다. 서명 키와 비밀번호를 적은 파일은 올리지 않는다.
+앱 ID, 앱 이름, 앱 아이콘, 시작 화면, 권한, 서명 설정은 `android/`와 `ios/`에 있다. 앱 ID와 이름, 인터넷 권한, 아이콘과 시작 화면 그림의 크기는 `test/platforms_test.dart`가 확인한다. 서명 키 파일과 비밀번호는 저장소에 올리지 않는다.
 
 ### 안드로이드
 
-- 온라인 지도를 쓰려면 `android/app/src/main/AndroidManifest.xml`의 `<manifest>` 안에 `<uses-permission android:name="android.permission.INTERNET"/>`을 넣는다. `flutter create`는 이 권한을 디버그와 프로필 빌드에만 넣으므로, 빠뜨리면 릴리스 빌드에서만 타일이 나오지 않는다. 기본 지도는 권한이 없어도 나온다.
-- 서명 키를 만든 뒤 `flutter build appbundle --release`로 `.aab` 파일을 만든다. Play 앱 서명을 쓰면 업로드 키를 잃어버려도 새 키로 바꿀 수 있다.
+- 온라인 지도에 필요한 인터넷 권한은 `android/app/src/main/AndroidManifest.xml`에 있다. 기본 지도는 이 권한이 없어도 나온다.
+- 서명 키를 만들고 아래 환경 변수를 지정한 뒤 `flutter build appbundle --release`로 `.aab` 파일을 만든다. `STEAM_ATLAS_KEYSTORE_FILE`을 지정하지 않으면 디버그 키로 서명되어 Play에 올릴 수 없다.
+  - `STEAM_ATLAS_KEYSTORE_FILE`: 키 파일의 절대 경로
+  - `STEAM_ATLAS_KEYSTORE_PASSWORD`: 키 파일의 비밀번호
+  - `STEAM_ATLAS_KEY_ALIAS`: 키의 별칭
+  - `STEAM_ATLAS_KEY_PASSWORD`: 키의 비밀번호
+- Play 앱 서명을 쓰면 업로드 키를 잃어버려도 새 키로 바꿀 수 있다.
 - Play는 새 앱과 업데이트에 [targetSdk 36(Android 16) 이상](https://support.google.com/googleplay/android-developer/answer/11926878)을 요구한다. Flutter 3.47.9의 기본값이 36이라 따로 바꿀 것이 없다.
 - [16KB 메모리 페이지](https://developer.android.com/guide/practices/page-sizes)를 쓰는 기기도 지원해야 한다. 지원하지 않는 파일을 올리면 Play Console에 경고가 나온다.
 
@@ -83,6 +84,7 @@ flutter create . --empty --platforms android,ios --project-name steam_atlas --or
 
 - 맥이 필요하다. [Xcode 26 이상과 iOS 26 SDK](https://developer.apple.com/news/upcoming-requirements/)로 빌드한다. Flutter 3.47.9가 iOS 15부터 지원하므로 앱의 지원 버전도 iOS 15 이상으로 한다.
 - `flutter build ipa --release`로 만든 파일을 Xcode나 Transporter로 올린다.
+- `ios/Runner/Info.plist`의 `ITSAppUsesNonExemptEncryption`은 `false`로 적어 두었다. 앱에서 쓰는 암호화가 HTTPS뿐이기 때문이다. 이 값이 있으면 새 버전을 제출할 때 App Store Connect가 암호화에 관해 묻지 않는다([암호화 신고](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations)).
 - 맥이 없으면 Codemagic이나 GitHub Actions의 맥에서 빌드할 수 있다. 그래도 실제 기기에서 확인하기는 어려우므로 안드로이드부터 출시하는 편이 낫다.
 - 저장소의 워크플로(`.github/workflows/ios-build.yml`)는 서명 없이 빌드가 되는지만 확인한다. 스토어에 올리려면 서명해서 `.ipa` 파일을 만드는 단계를 추가해야 한다.
 
@@ -114,7 +116,7 @@ flutter create . --empty --platforms android,ios --project-name steam_atlas --or
 1. Apple Developer Program에 가입한다. 회비는 1년에 99달러다. 개인으로 가입하면 법적 이름이 판매자 이름으로 표시된다([가입](https://developer.apple.com/programs/enroll/)).
 2. 거래자인지 신고한다. EU에 출시하지 않아도 신고해야 한다. 거래자로 신고하면 주소, 전화번호, 이메일이 앱 페이지에 공개된다([거래자 신고](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)).
 3. 스크린샷을 준비한다. 다이내믹 아일랜드가 있는 아이폰에서 찍은 것이 한 장 이상 필요하다. 아이패드를 지원하면 13형 아이패드에서 찍은 것도 한 장 이상 있어야 한다([스크린샷 규격](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)).
-4. 투명한 부분이 없는 1024×1024 PNG 아이콘을 만든다.
+4. 앱 아이콘은 따로 올리지 않는다. 빌드에 넣은 아이콘이 App Store에도 표시된다. 출시한 뒤에 아이콘을 바꾸려면 새 버전을 올려야 한다([앱 아이콘](https://developer.apple.com/help/app-store-connect/manage-app-information/add-an-app-icon/)).
 5. 앱 개인정보 항목에 광고 SDK가 수집하는 정보를 적고([광고 SDK가 수집하는 정보](https://developers.google.com/admob/ios/privacy/data-disclosure)), 연령 등급 질문에는 광고가 있다고 답한다.
 6. 심사 메모에 로그인 없이 모든 기능을 쓸 수 있다는 것과 광고의 위치, 신고 방법을 적는다.
 7. 출시할 나라를 고른다. 중국 본토에 출시하려면 ICP 신고 번호가 필요하고, 책 내용이 든 앱은 출판 허가도 받아야 한다([앱 정보](https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/)). 처음에는 중국 본토도 빼고 출시한다.
