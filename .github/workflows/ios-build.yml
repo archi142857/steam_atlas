@@ -54,8 +54,9 @@ jobs:
 
       # 앱스토어에 올릴 때(ios-release.yml)와 같은 방법으로 묶고, 잠그고, 연다. 키와 광고 ID 는 여기서 만들어 쓰고 버린다.
       # 애플의 서버에서 서명하는 것은 진짜 키가 있어야 해서 여기서는 하지 않는다
+      # 도중에 멈춰 서면 tools/release.sh 가 끄고 다시 한다. 그것까지 끝날 시간을 둔다
       - name: Archive, lock and open with a throwaway key
-        timeout-minutes: 40
+        timeout-minutes: 60
         run: |
           openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -pkeyopt ec_param_enc:named_curve -out "$RUNNER_TEMP/throwaway.p8"
           export ASC_KEY_P8="$(cat "$RUNNER_TEMP/throwaway.p8")" ASC_KEY_ID=THROWAWAY0 ASC_ISSUER_ID="$(uuidgen)"

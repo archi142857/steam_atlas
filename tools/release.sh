@@ -36,17 +36,47 @@ stop() { # 제목, 까닭
 
 # 명령이 하는 말을 남겨 두었다가, 실패하면 오류가 적힌 줄만 골라 Annotations 에 적는다
 run() { "$@" 2>&1 | tee -a "$work/log"; }
+in_one_line() { tail -n 15 | cut -c1-300 | sed 's/%/%25/g' | awk '{ s = s $0 "%0A" } END { print s }'; }
 finish() {
   local code=$?
   if [ "$code" != 0 ] && [ -z "$told" ]; then
     touch "$work/log"
-    { grep -iE 'error|fail' "$work/log" || tail -n 15 "$work/log"; } | tail -n 15 | cut -c1-300 | sed 's/%/%25/g' |
-      awk '{ s = s $0 "%0A" } END { print "::error title=빌드 실패::" s }'
+    echo "::error title=빌드 실패::$({ grep -iE 'error|fail' "$work/log" || cat "$work/log"; } | in_one_line)"
   fi
   rm -rf "$work"
   exit "$code"
 }
 trap finish EXIT
+
+# 플러터는 파일을 받다가 연결이 멎으면 끝없이 기다린다. GitHub 의 맥에서 37분을 그대로 서 있었다(2026-12-28). 그래서 GitHub 에서는
+# 정한 시간이 지나면 끄고 다시 한다. 세 번째에는 끝날 때까지 둔다. 다시 하면 받다 만 것부터 새로 받는다.
+# 어디서 멈췄는지 알 수 있게 마지막에 한 말과 그때 돌던 것을 Annotations 에 적는다. MINUTE(초)는 시험할 때만 준다
+patient() { # 분, 명령 ...
+  local limit=$(($1 * ${MINUTE:-60})) began pid
+  shift
+  for _ in ${CI:+1 2}; do
+    began=$SECONDS
+    set -m # 딸린 것까지 한 번에 끌 수 있게 한 묶음으로 띄운다
+    run "$@" &
+    pid=$!
+    set +m
+    while kill -0 "$pid" 2> /dev/null && [ $((SECONDS - began)) -lt "$limit" ]; do sleep 1; done
+    if ! kill -0 "$pid" 2> /dev/null; then
+      wait "$pid"
+      return
+    fi
+    echo "::warning title=멈춰 서서 다시 한다::$({
+      echo "$*" | cut -d ' ' -f 1-3
+      tail -n 3 "$work/log"
+      ps -Ao pgid,etime,pcpu,comm | awk -v group="$pid" '$1 == group { sub(/.*\//, "", $4); print $2, $3 "%", $4 }'
+    } | in_one_line)"
+    kill -9 -- "-$pid" 2> /dev/null || true
+    wait "$pid" 2> /dev/null || true
+    pkill -9 -f 'SWBBuildService|GradleDaemon' || true # 따로 떨어져 돌아서 남는 것
+    rm -rf build || true
+  done
+  run "$@"
+}
 
 # 결과를 실행 화면의 요약과 Annotations 에 적는다
 report() { # 제목, 줄 ...
@@ -123,8 +153,8 @@ android() { # 놓을 폴더
 
   export STEAM_ATLAS_KEYSTORE_FILE="$key" STEAM_ATLAS_ADMOB_APP_ID="$ad_app"
   rm -f "$aab"
-  run flutter pub get --enforce-lockfile
-  run flutter build appbundle --release --build-number="$number" ${ad_defines[@]+"${ad_defines[@]}"}
+  patient 10 flutter pub get --enforce-lockfile
+  patient 20 flutter build appbundle --release --build-number="$number" ${ad_defines[@]+"${ad_defines[@]}"}
 
   [[ "$(jarsigner -J-Duser.language=en -verify "$aab")" == *"jar verified."* ]] || stop "서명이 맞지 않는다" "$aab"
   made="$(awk '/SHA256:/ { print $2; exit }' <<< "$(keytool -J-Duser.language=en -printcert -jarfile "$aab")")"
@@ -182,8 +212,9 @@ ios_archive() { # 잠근 묶음을 놓을 파일
   read_ads IOS
   rm -rf "$archive"
   [ -z "$ad_app" ] || export FLUTTER_XCODE_ADMOB_APP_ID="$ad_app"
-  run flutter pub get --enforce-lockfile
-  run flutter build ipa --release --no-codesign --build-number="$number" ${ad_defines[@]+"${ad_defines[@]}"}
+  patient 10 flutter precache --ios
+  patient 10 flutter pub get --enforce-lockfile
+  patient 20 flutter build ipa --release --no-codesign --build-number="$number" ${ad_defines[@]+"${ad_defines[@]}"}
   look_inside "$app"
 
   # 배포 서명은 내보낼 때 애플의 서버에서 받는다. 그때 묶음에 적힌 서명과 팀을 보는데, 서명하지 않고 묶으면 둘 다 비어 있다.
