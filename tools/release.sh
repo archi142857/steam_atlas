@@ -2,6 +2,7 @@
 # 스토어에 올릴 앱을 서명해서 만든다. .github/workflows/ 의 파일들이 GitHub 의 리눅스와 맥에서 부른다.
 #
 #   bash tools/release.sh android <폴더>      서명한 .aab 를 <폴더>에 만든다
+#   bash tools/release.sh ios-files           iOS 앱을 빌드할 때 쓰는 파일과 패키지를 받아 둔다
 #   bash tools/release.sh ios-check           비밀값을 확인하고, 앱 묶음을 잠글 자물쇠를 작업의 출력으로 낸다
 #   bash tools/release.sh ios-archive <파일>  앱을 서명하지 않고 묶어서 <파일>로 잠근다
 #   bash tools/release.sh ios-open <파일>     잠근 묶음이 열리는지 본다
@@ -205,6 +206,11 @@ look_inside() { # Runner.app
   has_ads "$work/ad_app" "$1/Frameworks/App.framework/App"
 }
 
+ios_files() {
+  patient 10 flutter precache --ios
+  patient 10 flutter pub get --enforce-lockfile
+}
+
 ios_archive() { # 잠근 묶음을 놓을 파일
   local archive=build/ios/archive/Runner.xcarchive item
   local app="$archive/Products/Applications/Runner.app"
@@ -212,8 +218,7 @@ ios_archive() { # 잠근 묶음을 놓을 파일
   read_ads IOS
   rm -rf "$archive"
   [ -z "$ad_app" ] || export FLUTTER_XCODE_ADMOB_APP_ID="$ad_app"
-  patient 10 flutter precache --ios
-  patient 10 flutter pub get --enforce-lockfile
+  ios_files
   patient 20 flutter build ipa --release --no-codesign --build-number="$number" ${ad_defines[@]+"${ad_defines[@]}"}
   look_inside "$app"
 
@@ -292,6 +297,7 @@ ios_upload() { # 잠근 묶음
 
 case "${1:-} $#" in
   'android 2') android "$2" ;;
+  'ios-files 1') ios_files ;;
   'ios-check 1') ios_check ;;
   'ios-archive 2') ios_archive "$2" ;;
   'ios-open 2') ios_open "$2" ;;

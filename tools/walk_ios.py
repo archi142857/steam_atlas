@@ -12,16 +12,19 @@ GitHub 의 맥에서는 .github/workflows/ios-build.yml 이 돌린다.
 
 - 그림은 build/screens/ 에 ipad-<화면 이름>.png 로 남는다. 앱과 도구가 적은 말은 ipad.log 에 있고, 줄 앞의 숫자는 지난 초다.
 - 앱이 끝까지 넘어가고 오류가 없었으면 0 으로 끝난다.
-- 도중에 앱이 끊기면 까닭을 찾을 것을 남기고, 새 시뮬레이터에서 처음부터 한 번 더 한다.
+- 앱이 끊기거나 시뮬레이터가 멈춰서 끝까지 못 넘기면 까닭을 찾을 것을 남기고, 새 시뮬레이터에서 처음부터 한 번 더 한다.
 """
+import contextlib
 import json
 import os
 import platform
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
+import threading
 import time
 import traceback
 import zlib
@@ -72,7 +75,7 @@ class Simulator:
     def __init__(self, name, log):
         self.name, self.log, self.start, self.born = name, log, time.monotonic(), time.time()
         self.id = None
-        self.over = False  # 앱이 끝까지 넘겼거나 스스로 멈췄다
+        self.end = ""      # 앱이 끝에 한 말. 'done, problems: 0' 이나 'failed' 이고, 말없이 끊겼으면 비어 있다
         self.seen = set()  # 받은 그림
         self.bars = {}     # 바탕색마다 처음 받은 그림의 상태 표시줄
 
@@ -84,9 +87,12 @@ class Simulator:
         print(line, flush=True)
         self.log.write(line + "\n")
 
-    def simctl(self, *args):
-        """나온 글을 준다. 실패하면 까닭을 적고 None 을 준다."""
-        done = subprocess.run(["xcrun", "simctl", *args], stdin=subprocess.DEVNULL, capture_output=True,
+    def simctl(self, *args, limit=180):
+        """나온 글을 준다. 실패하면 까닭을 적고 None 을 준다.
+
+        시뮬레이터가 멈추면 명령도 끝나지 않는다. [limit]초를 넘기면 subprocess.TimeoutExpired 로 그만둔다.
+        """
+        done = subprocess.run(["xcrun", "simctl", *args], stdin=subprocess.DEVNULL, capture_output=True, timeout=limit,
                               encoding="utf-8", errors="replace")
         if done.returncode:
             self.say(f"simctl {args[0]}: {' '.join(done.stderr.split())}")
@@ -99,7 +105,7 @@ class Simulator:
 
     def picture(self, scene):
         path = SCREENS / f"{self.name}-{scene}.png"
-        if self.simctl("io", self.id, "screenshot", "--mask=ignored", str(path)) is None:
+        if self.simctl("io", self.id, "screenshot", "--mask=ignored", str(path), limit=90) is None:
             return None
         return path.read_bytes()
 
@@ -133,36 +139,45 @@ class Simulator:
         return now
 
     def walk(self, device):
-        self.simctl("shutdown", "all")  # 앞의 기기가 시간을 넘겨 멈췄으면 켜진 채로 있다
-        self.id = self.simctl("create", self.name, device)
-        self.simctl("bootstatus", self.id, "-b")
+        self.id = self.simctl("create", self.name, device, limit=900)
+        self.simctl("bootstatus", self.id, "-b", limit=900)  # 느린 맥에서는 6분쯤 걸린다
         booted = self.seconds()
         self.set_clock()
 
         shutil.rmtree(TAKEN, ignore_errors=True)
         TAKEN.mkdir(parents=True)
-        done = False
         app = subprocess.Popen(["flutter", "run", "-d", self.id, "-t", WALK, "--no-hot", f"--use-application-binary={APP}"],
                                cwd=ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                               encoding="utf-8", errors="replace")
-        for line in app.stdout:
-            line = line.rstrip()
-            self.say(line)
-            shot = re.search(r"SHOT (\S+)$", line)
-            if shot and not (TAKEN / shot[1]).exists():  # 같은 줄이 두 번 나올 때가 있다
-                self.shoot(shot[1])
-                (TAKEN / shot[1]).touch()
-            done = done or line.endswith("WALK done, problems: 0")
-            self.over = self.over or "WALK done" in line or "WALK failed" in line
-        app.wait()
+                               encoding="utf-8", errors="replace", start_new_session=True)
+
+        def stop():
+            with contextlib.suppress(OSError):  # 이미 끝났다
+                os.killpg(app.pid, signal.SIGKILL)  # flutter 가 띄운 것까지 끈다
+
+        alarm = threading.Timer(1500, stop)  # 느린 맥에서도 12분이면 다 넘긴다
+        alarm.start()
+        try:
+            for line in app.stdout:
+                line = line.rstrip()
+                self.say(line)
+                shot = re.search(r"SHOT (\S+)$", line)
+                if shot and not (TAKEN / shot[1]).exists():  # 같은 줄이 두 번 나올 때가 있다
+                    self.shoot(shot[1])
+                    (TAKEN / shot[1]).touch()
+                end = re.search(r"WALK (done.*|failed)$", line)
+                if end:
+                    self.end = end[1]
+        finally:
+            alarm.cancel()
+            stop()
+            app.wait()
         self.say(f"WALK time: 켜는 데 {booted}초, 넘기는 데 {self.seconds() - booted}초")
-        if self.over:
+        if self.end.startswith("done"):
             self.go_home()
-        else:
+        elif not self.end:
             self.look_into()
         self.simctl("shutdown", self.id)
         self.simctl("delete", self.id)  # 하나가 몇 GB 를 쓴다
-        return done
 
     def go_home(self):
         """앱이 스스로 닫혔다. 홈 화면의 앱 아이콘과, 기기를 어둡게 해 두고 다시 열 때의 시작 화면을 찍는다."""
@@ -176,7 +191,7 @@ class Simulator:
                 break
 
     def look_into(self):
-        """앱이 도중에 끊긴 까닭을 찾을 것을 남긴다. 앱이 죽었을 수도, flutter 와 연결만 끊겼을 수도 있다."""
+        """앱이 말없이 끊긴 까닭을 찾을 것을 남긴다. 앱이 죽었거나, flutter 와 연결이 끊겼거나, 멈춰 있어서 flutter 를 껐다."""
         jobs = self.simctl("spawn", self.id, "launchctl", "list") or ""
         alive = re.search(rf"^\d+\s.*{re.escape(APP_ID)}", jobs, re.M)  # 꺼졌으면 번호 자리에 - 가 온다
         self.say(f"WALK lost: 앱은 {'살아 있다' if alive else '꺼졌다'}. 남은 디스크 {shutil.disk_usage(ROOT).free / 1e9:.1f} GB")
@@ -198,18 +213,19 @@ def main():
         sys.exit(__doc__)
     name, device = sys.argv[1:]
     SCREENS.mkdir(parents=True, exist_ok=True)
-    done = False
     with open(SCREENS / f"{name}.log", "w", encoding="utf-8", buffering=1) as log:
         for _ in range(2):
             simulator = Simulator(name, log)
             try:
-                done = simulator.walk(device)
-            except Exception:
-                simulator.say(f"WALK stopped: {traceback.format_exc()}")
+                simulator.walk(device)
+            except Exception as error:
+                simulator.say(f"WALK stopped: {error}")
+                simulator.say(traceback.format_exc())
+                # 멈춘 시뮬레이터는 끄는 명령도 듣지 않는다. 시뮬레이터를 맡은 서비스를 끄면 모두 꺼지고, 다음 명령 때 다시 뜬다
+                subprocess.run(["killall", "-9", "com.apple.CoreSimulator.CoreSimulatorService"])
+            if simulator.end.startswith("done"):
                 break
-            if simulator.over:
-                break
-    sys.exit(0 if done else 1)
+    sys.exit(0 if simulator.end == "done, problems: 0" else 1)
 
 
 if __name__ == "__main__":
