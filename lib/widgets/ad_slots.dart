@@ -107,15 +107,15 @@ class _EntryAdState extends State<EntryAd> with _OneAd, AutomaticKeepAliveClient
         if (ad == null || !_placed || ad.size.width > box.maxWidth) return const SizedBox.shrink();
         final c = context.colors;
         return Container(
-          margin: const EdgeInsets.only(top: 28), // 절 사이의 간격과 같다
-          padding: const EdgeInsets.only(top: 10, bottom: 16),
-          decoration: BoxDecoration(border: Border.symmetric(horizontal: BorderSide(color: c.hairline))),
+          padding: const EdgeInsets.symmetric(vertical: 20),
+          // 위쪽 선은 바로 위에 있는 제원 표의 마지막 줄이 대신한다
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.hairline))),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               KeepText(context.t(Msg.ad), style: AtlasType.text(11, 14, color: c.faint)),
               const SizedBox(height: 8),
-              Center(child: SizedBox.fromSize(key: _view, size: ad.size, child: ad.view)),
+              SizedBox.fromSize(key: _view, size: ad.size, child: ad.view),
             ],
           ),
         );

@@ -111,9 +111,10 @@ void main() {
     final ad = t.getRect(view);
     expect(ad.size, inline);
     expect(ad.top, greaterThan(844), reason: '화면 밖에서 끼운다');
-    expect(ad.top, greaterThan(t.getRect(app.text('제원')).bottom));
-    expect(t.getRect(app.text('연혁')).top - ad.bottom, 16 + 1 + 28);
-    expect(ad.top - t.getRect(app.text('광고')).bottom, 8);
+    final label = t.getRect(app.text('광고'));
+    expect(label.top - t.getRect(find.byType(EntryAd, skipOffstage: false)).top, 20, reason: '제원 표의 마지막 선에서');
+    expect(ad.top - label.bottom, 8);
+    expect(t.getRect(app.text('연혁')).top - ad.bottom, 20 + 1 + 28);
 
     await scrollToAd(app);
     expect(view, findsOneWidget);
@@ -167,6 +168,7 @@ void main() {
       expect(view, findsOneWidget);
       await app.settle(8);
       expect(t.getRect(view).bottom, lessThan(1376));
+      expect(t.getRect(view).left, t.getRect(app.text('연혁')).left, reason: '글의 왼쪽 끝에 맞춘다');
       expect(ads.disposed, i);
       expect(ads.asked, hasLength(2 + i), reason: '하나씩만 앞서 받는다');
       ads.send(size);
@@ -174,9 +176,12 @@ void main() {
       expect(ads.disposed, i + 1, reason: '보인 광고는 버린다');
     }
 
-    // 자리의 윗부분만 보이고 광고는 아직 화면 아래에 있다. 떠날 때 버리지 않는다
-    await openEntry(app, 'kr-mika3-129');
-    expect(t.getRect(view).top, inInclusiveRange(1376, 1376 + 60));
+    // '광고'까지만 보이고 광고는 아직 화면 아래에 있다. 떠날 때 버리지 않는다
+    await openEntry(app, 'kr-moga');
+    list(t, DetailScreen).jumpTo(t.getRect(view).top - 1376 - 4);
+    await app.settle();
+    expect(t.getRect(app.text('광고')).bottom, lessThan(1376));
+    expect(t.getRect(view).top, 1376 + 4);
     await app.back();
     expect((ads.asked.length, ads.disposed), (3, 2));
   });

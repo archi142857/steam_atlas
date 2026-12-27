@@ -171,7 +171,7 @@ class _LateAds extends AdSource {
     if (!on) return null;
     final ad = await _google.load(place, width);
     answers++;
-    debugPrint('WALK ad ${place.name}: ${ad?.size ?? '오지 않았다'}');
+    debugPrint('WALK ad ${place.name}: ${ad == null ? '오지 않았다' : '${ad.size.width}x${ad.size.height}'}');
     return ad;
   }
 }

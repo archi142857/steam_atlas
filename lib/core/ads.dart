@@ -81,7 +81,7 @@ class GoogleAds extends AdSource {
   static const _request = AdRequest(nonPersonalizedAds: true);
   static const _native = MethodChannel('steam_atlas/ads');
 
-  Future<void>? _started;
+  Future<bool>? _started;
 
   static String _unit(AdPlace place) {
     final own = switch (place) { AdPlace.entry => _entryUnit, AdPlace.compare => _compareUnit };
@@ -92,7 +92,7 @@ class GoogleAds extends AdSource {
   @override
   Future<LoadedAd?> load(AdPlace place, int width) async {
     try {
-      await (_started ??= _start());
+      if (!await (_started ??= _start())) return null;
       return await _banner(place, width);
     } catch (_) {
       // 광고가 고장 나도 앱은 그대로 쓸 수 있어야 한다
@@ -102,21 +102,26 @@ class GoogleAds extends AdSource {
   }
 
   /// 앱을 켤 때 부르지 않고, 광고 자리가 있는 화면을 처음 열 때 부른다.
-  Future<void> _start() async {
+  ///
+  /// 안드로이드 9 까지는 켜지 않고 false 를 준다. 플러그인이 광고를 넣는 방식(texture layer)으로는 배너의 내용이 그려지지
+  /// 않고 하얗게 비어 나왔다(안드로이드 9 에뮬레이터). 글과 같이 넘어가는 배너는 끊길 수 있어서 구글도 10 부터 쓰라고
+  /// 권한다. https://developers.google.com/admob/flutter/banner 의 'Scrolling limitation on Android 9 and below'
+  Future<bool> _start() async {
+    final android = defaultTargetPlatform == TargetPlatform.android;
+    if (android && (await _native.invokeMethod<int>('sdkVersion'))! < 29) return false;
     final sdk = MobileAds.instance;
     await sdk.updateRequestConfiguration(RequestConfiguration(maxAdContentRating: MaxAdContentRating.g));
     await sdk.setSameAppKeyEnabled(false); // 퍼블리셔 퍼스트 파티 ID 의 옛 이름. iOS 에서만 듣는다
     await sdk.initialize();
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      await _native.invokeMethod<bool>('disableFirstPartyId'); // 안드로이드는 켠 뒤에만 끌 수 있다
-    }
+    if (android) await _native.invokeMethod<bool>('disableFirstPartyId'); // 안드로이드는 켠 뒤에만 끌 수 있다
+    return true;
   }
 
   Future<LoadedAd?> _banner(AdPlace place, int width) async {
     final size = switch (place) {
       AdPlace.entry => AdSize.getInlineAdaptiveBannerAdSize(width, 100),
       // 구글은 이 함수 대신 화면 높이의 20%(150)까지 커지는 large 를 권한다. 표를 볼 자리를 그만큼 내주지 않으려고
-      // 전화기에서 50~60 인 이것을 쓴다
+      // 전화기에서 60 안팎인 이것을 쓴다
       AdPlace.compare =>
         // ignore: deprecated_member_use
         await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(width),

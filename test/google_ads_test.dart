@@ -13,6 +13,7 @@ void main() {
   final calls = <MethodCall>[];
   late String event;
   late Object? realSize;
+  late int android;
 
   /// SDK 가 광고 [id] 에 일어난 일을 알려 온다.
   Future<void> tell(int id, String name) => messenger.handlePlatformMessage(
@@ -25,10 +26,17 @@ void main() {
         (_) {},
       );
 
+  /// `MainActivity.kt` 가 하는 답.
+  Future<Object?> mainActivity(MethodCall call) async {
+    calls.add(call);
+    return call.method == 'sdkVersion' ? android : true;
+  }
+
   setUp(() {
     calls.clear();
     event = 'onAdLoaded';
     realSize = const AdSize(width: 358, height: 100);
+    android = 36;
     messenger.setMockMethodCallHandler(instanceManager.channel, (call) async {
       calls.add(call);
       switch (call.method) {
@@ -44,10 +52,7 @@ void main() {
       }
       return null;
     });
-    messenger.setMockMethodCallHandler(native, (call) async {
-      calls.add(call);
-      return true;
-    });
+    messenger.setMockMethodCallHandler(native, mainActivity);
   });
 
   tearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -59,7 +64,7 @@ void main() {
     (
       TargetPlatform.android,
       'ca-app-pub-3940256099942544/9214589741',
-      ['MobileAds#updateRequestConfiguration', 'MobileAds#initialize', 'disableFirstPartyId'],
+      ['sdkVersion', 'MobileAds#updateRequestConfiguration', 'MobileAds#initialize', 'disableFirstPartyId'],
     ),
     (
       TargetPlatform.iOS,
@@ -121,6 +126,18 @@ void main() {
     });
   }
 
+  test('안드로이드 9 까지는 광고를 받지 않고 SDK 도 켜지 않는다', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    for (final place in AdPlace.values) {
+      calls.clear();
+      android = 28;
+      expect(await GoogleAds().load(place, 358), isNull);
+      expect(calls.single.method, 'sdkVersion');
+      android = 29;
+      expect(await GoogleAds().load(place, 358), isNotNull);
+    }
+  });
+
   test('자동 새로고침으로 다시 불려도 받아 둔 광고는 그대로다', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     final ad = await GoogleAds().load(AdPlace.entry, 358);
@@ -136,9 +153,13 @@ void main() {
   test('플러그인이 고장 나도 예외를 내지 않고, 다음에 다시 켜 본다', () async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     final ads = GoogleAds();
-    messenger.setMockMethodCallHandler(native, (_) async => throw PlatformException(code: 'broken'));
+    messenger.setMockMethodCallHandler(
+      native,
+      (call) =>
+          call.method == 'disableFirstPartyId' ? throw PlatformException(code: 'broken') : mainActivity(call),
+    );
     expect(await ads.load(AdPlace.entry, 358), isNull);
-    messenger.setMockMethodCallHandler(native, (_) async => true);
+    messenger.setMockMethodCallHandler(native, mainActivity);
     expect(await ads.load(AdPlace.entry, 358), isNotNull);
   });
 

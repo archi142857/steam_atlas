@@ -38,7 +38,7 @@ void main() {
           'recent': ['za-classgl'],
         },
       );
-      // 필터의 칸과 지도의 핀은 36 으로 그려서 [touch] 를 끈다
+      // 필터의 칸은 38, 지도의 핀은 36 으로 그려서 [touch] 를 끈다
       Future<void> check(String step, {bool touch = true}) async {
         expect(t.takeException(), isNull, reason: '$name: $step');
         expect(app.splitWords(long: scale == 1), isEmpty, reason: '$name: $step');

@@ -1,5 +1,6 @@
 package com.steamatlas.app
 
+import android.os.Build
 import com.google.android.gms.ads.MobileAds
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -13,6 +14,7 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "steam_atlas/ads")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
+                    "sdkVersion" -> result.success(Build.VERSION.SDK_INT)
                     "disableFirstPartyId" -> result.success(MobileAds.putPublisherFirstPartyIdEnabled(false))
                     else -> result.notImplemented()
                 }

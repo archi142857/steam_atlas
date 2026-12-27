@@ -118,7 +118,9 @@ jobs:
             grep -q 'WALK done, problems: 0' "$log"
           }
           bad=0
+          # 애플이 스크린샷 규격에 필수로 적은 두 크기(17 Pro, iPad 13형)와 아이폰의 가장 큰 크기
           walk iphone 'iPhone 17 Pro Max' || bad=1
+          walk iphone-pro 'iPhone 17 Pro' || bad=1
           walk ipad 'iPad Pro 13-inch (M5)' || bad=1
           exit "$bad"
 
