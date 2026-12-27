@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_atlas/core/licenses.dart';
@@ -37,5 +39,52 @@ void main() {
     final languages = RegExp(r'<key>CFBundleLocalizations</key>\s*<array>(.*?)</array>', dotAll: true);
     final listed = RegExp('<string>(.+?)</string>').allMatches(languages.firstMatch(plist)![1]!);
     expect(listed.map((m) => m[1]).toSet(), {'en', 'ko'});
+  });
+
+  test('앱 아이콘과 시작 화면의 그림이 정해진 크기로 있다', () {
+    // PNG 의 폭과 높이, 색의 종류(2 는 투명 채널이 없는 것)
+    (int, int, int) png(String path) {
+      final header = ByteData.sublistView(File(path).readAsBytesSync());
+      return (header.getUint32(16), header.getUint32(20), header.getUint8(25));
+    }
+
+    const ios = 'ios/Runner/Assets.xcassets/AppIcon.appiconset';
+    final images = ((jsonDecode(read('$ios/Contents.json')) as Map)['images'] as List).cast<Map>();
+    for (final image in images) {
+      final (width, height, colors) = png('$ios/${image['filename']}');
+      expect((width, height), (1024, 1024));
+      if (image['appearances'] == null) expect(colors, 2, reason: '투명 채널이 있으면 App Store 가 받지 않는다');
+    }
+    expect(images, hasLength(3), reason: '보통, 어둡게, 색조');
+
+    const res = 'android/app/src/main/res';
+    for (final (density, half) in [('mdpi', 2), ('hdpi', 3), ('xhdpi', 4), ('xxhdpi', 6), ('xxxhdpi', 8)]) {
+      for (final (file, width, height) in [
+        ('mipmap-$density/ic_launcher', 48, 48),
+        ('mipmap-$density/ic_launcher_foreground', 108, 108),
+        ('mipmap-$density/ic_launcher_monochrome', 108, 108),
+        ('drawable-$density/splash_icon', 288, 288),
+        ('drawable-$density/launch_image', 192, 72),
+      ]) {
+        final (w, h, _) = png('$res/$file.png');
+        expect((w, h), (width * half ~/ 2, height * half ~/ 2), reason: file);
+      }
+    }
+  });
+
+  test('기기를 어둡게 해 두어도 시작 화면은 흰 바탕이다. 앱이 처음에는 밝게 열린다', () {
+    const res = 'android/app/src/main/res';
+    for (final values in ['values-v31', 'values-night-v31']) {
+      expect(read('$res/$values/styles.xml'),
+          contains('<item name="android:windowSplashScreenBackground">@android:color/white</item>'));
+    }
+    for (final values in ['values', 'values-night']) {
+      expect(read('$res/$values/styles.xml'),
+          contains('<item name="android:windowBackground">@drawable/launch_background</item>'));
+    }
+    for (final drawable in ['drawable', 'drawable-v21']) {
+      expect(read('$res/$drawable/launch_background.xml'),
+          contains('<item android:drawable="@android:color/white" />'));
+    }
   });
 }
