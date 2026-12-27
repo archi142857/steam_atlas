@@ -20,21 +20,25 @@ on:
 permissions:
   contents: read
 
+# 같은 브랜치에 새 커밋이 올라오면 앞의 것은 멈춘다. 빈 맥이 없으면 오래 기다리고, 그림도 새 커밋의 것만 쓴다
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   FLUTTER_VERSION: 3.47.9
 
 jobs:
+  # GitHub 은 빈 맥을 15분쯤 찾다가 없으면 그 일을 취소한다. 맥을 한 번만 구하면 되게 빌드와 확인을 한 일로 이어서 한다
   build:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
-      - &checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
-      - &flutter
-        name: Install Flutter
+      - name: Install Flutter
         run: |
           git clone --quiet --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
@@ -85,16 +89,10 @@ jobs:
           { grep -iE 'error|fail' "$log" || tail -n 15 "$log"; } | tail -n 15 | cut -c1-300 | sed 's/%/%25/g' |
             awk '{ s = s $0 "%0A" } END { print "::error title=iOS 빌드 실패::" s }'
 
-  # 빌드가 돼도 앱이 켜지는지는 알 수 없다. 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 넘겨 본다.
-  # 찍은 그림은 실행 화면의 Artifacts 에 ios-screens 로 남는다. en-1~6 과 ko-1~6 은 광고 없이 찍어서 스토어에 낼 수 있다.
-  open:
-    runs-on: macos-26
-    timeout-minutes: 80
-    steps:
-      - *checkout
-      - *flutter
-
+      # 빌드가 돼도 앱이 켜지는지는 알 수 없다. 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 넘겨 본다.
+      # 찍은 그림은 실행 화면의 Artifacts 에 ios-screens 로 남는다. en-1~6 과 ko-1~6 은 광고 없이 찍어서 스토어에 낼 수 있다.
       - name: Walk through the app
+        id: walk
         timeout-minutes: 65
         run: |
           out="$RUNNER_TEMP/screens"
@@ -148,8 +146,8 @@ jobs:
           walk ipad 'iPad Pro 13-inch (M5)' || bad=1
           exit "$bad"
 
-      - name: Summary
-        if: always()
+      - name: Walk summary
+        if: always() && steps.walk.outcome != 'skipped'
         run: |
           notice=""
           for log in "$RUNNER_TEMP"/screens/*.log; do
@@ -164,7 +162,7 @@ jobs:
           echo "::notice title=시뮬레이터에서 앱을 연 결과::$notice"
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && steps.walk.outcome != 'skipped'
         with:
           name: ios-screens
           path: ${{ runner.temp }}/screens

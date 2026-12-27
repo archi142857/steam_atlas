@@ -99,9 +99,8 @@ Future<void> _walk() async {
     await back();
     await tab(AppTab.dictionary);
     await _seconds(1);
-    // 삽화가 있는 한국 기관차가 나오게 한다. 한국어는 맨 위에 있고 영어는 K 에 있다
-    final index = t.widget<SideIndex>(find.byType(SideIndex));
-    index.onPick(lang == Lang.en ? 'K' : index.labels.firstWhere(index.present.contains));
+    // 삽화가 있는 한국 기관차가 위쪽에 나오게 넘긴다. 영어는 KNR 로 시작하는 다섯 량, 한국어는 모가형과 미카3형 두 량이다
+    t.widget<SideIndex>(find.byType(SideIndex)).onPick(lang == Lang.en ? 'K' : 'ㅁ');
     await _shot('$name-2-index');
     await tab(AppTab.map);
     await _seconds(1);
