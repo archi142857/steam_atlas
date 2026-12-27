@@ -109,6 +109,49 @@ void main() {
     expect(app.state.compareIds, ['gb-lner-a4-mallard']);
   });
 
+  testWidgets('비교에 넣었다는 알림: 3초 뒤에 사라지고, 항목을 닫은 뒤에 눌러도 비교 화면을 연다', (t) async {
+    final app = await AppTester.start(t);
+    app.state.toggleCompare('gb-lner-a4-mallard');
+    final open = app.text('나란히 보기');
+    Future<void> add() async {
+      await app.tap(row('gb-lner-a3-flyingscotsman'));
+      await app.tapText('비교');
+      expect(open, findsOneWidget);
+    }
+
+    await add();
+    await t.pump(const Duration(seconds: 3));
+    await app.settle();
+    expect(open, findsNothing);
+    await app.tapText('비교 중 2/2');
+    await app.back();
+
+    await add();
+    await app.back();
+    await app.tap(open);
+    expect(find.byType(CompareScreen), findsOneWidget);
+    await app.settle(); // 알림이 내려갈 때까지
+    expect(open, findsNothing);
+    await app.back();
+    app.state.toggleCompare('gb-lner-a3-flyingscotsman');
+    await app.settle();
+
+    // 화면을 읽어 주는 기능을 켜면 3초 안에 단추를 찾기 어려워서 남겨 둔다. 비교 화면에서는 뜻이 없으니 치운다
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(accessibleNavigation: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await add();
+    await t.pump(const Duration(seconds: 10));
+    await app.settle();
+    expect(open, findsOneWidget);
+    await app.back();
+    await app.tapText('저장');
+    await app.tap(open.first);
+    expect(find.byType(CompareScreen), findsOneWidget);
+    await app.settle(); // 알림이 내려갈 때까지
+    expect(open, findsNothing);
+  });
+
   testWidgets('저장: 나중에 저장한 것이 위에 오고, 편집에서 뺀다', (t) async {
     final app = await AppTester.start(t);
     for (final id in ['kr-moga', 'kr-mika3-129']) {
