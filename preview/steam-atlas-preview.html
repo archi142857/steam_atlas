@@ -1135,7 +1135,19 @@ function clusterMarks(items,size){
     }
     out.push({members,x:((seed.x+sx/members.length)%size+size)%size,y:sy/members.length});
   });
-  return out;
+  // 그리는 자리는 구성원의 평균이라 씨앗에서 옮겨 간다. 그래도 반지름 안에 드는 표시는 가까운 쌍부터 합친다
+  for(;;){
+    let a,b,near=Infinity;
+    out.forEach((p,i)=>{
+      for(let j=i+1;j<out.length;j++){
+        const dx=wrap(out[j].x-p.x,size),dy=out[j].y-p.y,d=dx*dx+dy*dy;
+        if(d<near){a=i;b=j;near=d}
+      }
+    });
+    if(near>CLUSTER*CLUSTER) return out;
+    const p=out[a],[q]=out.splice(b,1),share=q.members.length/(p.members.length+q.members.length);
+    out[a]={members:[...p.members,...q.members],x:((p.x+wrap(q.x-p.x,size)*share)%size+size)%size,y:p.y+(q.y-p.y)*share};
+  }
 }
 // 육지. 좌표는 세계 한 변을 256 으로 본 값이다. 지도 자료의 남극은 남위 84.7°에서 끝나므로 그 아래도 육지색으로 덮는다
 const LAND=WORLD.map(ring=>{

@@ -1,6 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:steam_atlas/core/map_geometry.dart';
 import 'package:steam_atlas/core/marker_cluster.dart';
+
+import 'support/data.dart';
 
 void main() {
   group('MapProjection', () {
@@ -52,6 +56,45 @@ void main() {
       expect(c.single.x, closeTo(0, 1e-9));
       // 순환을 안 주면 252px 떨어진 것으로 보고 따로 둔다
       expect(clusterMarkers(pts, id, radiusPx: 10).length, 2);
+    });
+
+    test('묶은 뒤에 가운데가 가까워진 것은 하나로 합친다', () {
+      // 씨앗 (0,0) 이 오른쪽 둘을 끌어와 가운데가 (18, 1/3) 로 옮겨 간다. 씨앗에서 멀던 (40,6) 이 23px 로 가까워진다
+      const w = 256.0;
+      for (final shift in [0.0, 250.0]) {
+        final pts = [
+          for (final (x, y) in [(0.0, 0.0), (27.0, 0.0), (27.0, 1.0), (40.0, 6.0)])
+            (x: (x + shift) % w, y: y),
+        ];
+        final c = clusterMarkers(pts, id, radiusPx: 28, worldWidthPx: w).single;
+        expect(c.members, unorderedEquals(pts));
+        expect(c.x, closeTo((23.5 + shift) % w, 1e-9));
+        expect(c.y, closeTo(1.75, 1e-9));
+      }
+    });
+
+    test('실제 위치를 어떤 배율로 그려도 표시가 서로 겹치지 않는다', () {
+      final places = [
+        for (final l in loadDataset().locomotives)
+          if (l.location case final at? when at.hasPoint) (lat: at.lat!, lon: at.lon!),
+      ];
+      expect(places, isNotEmpty);
+      for (var step = 0; step <= 120; step++) {
+        final zoom = step / 10, w = MapGeometry.worldSizePx(zoom);
+        final marks = clusterMarkers(
+          places,
+          (p) => MapProjection.project(p.lat, p.lon, zoom),
+          radiusPx: 28, // 숫자 표시의 지름
+          worldWidthPx: w,
+        );
+        expect([for (final m in marks) ...m.members], hasLength(places.length), reason: '배율 $zoom');
+        for (final (i, a) in marks.indexed) {
+          for (final b in marks.skip(i + 1)) {
+            final dx = (a.x - b.x).abs(), across = math.min(dx, w - dx);
+            expect(math.sqrt(across * across + math.pow(a.y - b.y, 2)), greaterThan(28), reason: '배율 $zoom');
+          }
+        }
+      }
     });
 
     test('확대하면 같은 두 점이 풀린다 (픽셀 거리가 2배씩 커진다)', () {
