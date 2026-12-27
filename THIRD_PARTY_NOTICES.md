@@ -1,7 +1,7 @@
 # 제3자 자료 고지 (Third-party notices)
 
 이 저장소와 앱, 미리보기에 들어 있는 제3자 자료와 그 라이선스, 삽화를 그릴 때 참고한 자료를 적는다. 코드는 `LICENSE`(MIT), 기관차 데이터는 `LICENSE-DATA`(CC BY-SA 4.0)를 따른다. 기관차 삽화와 그 삽화로 만든 앱 아이콘, 시작 화면 그림에는 어느 쪽도 적용되지 않는다. 이 그림들은 저작권자의 허락 없이 쓸 수 없다.
-Dart 패키지(flutter_map, provider, flutter_svg, shared_preferences, url_launcher, android_intent_plus, latlong2 등)의 라이선스는
+Dart 패키지(flutter_map, provider, flutter_svg, shared_preferences, url_launcher, android_intent_plus, latlong2, google_mobile_ads 등)의 라이선스는
 Flutter가 빌드할 때 모은다. 앱 설정의 '오픈소스 라이선스'(`showLicensePage`)에서 볼 수 있다.
 
 ## 세계 지도 폴리곤: Natural Earth (퍼블릭 도메인), world-atlas (ISC)
@@ -81,6 +81,18 @@ PERFORMANCE OF THIS SOFTWARE.
 | 미카3형 | [1982년 4월 부산과 경주의 161호](https://www.kurogane-rail.jp/kurogane-doc/korea-mikasa/ekorea-mikasa.html) | Noz. S. Shiozaki (Kurogane no Michi), 공개 라이선스 없음 |
 | 미카3형 | [1987년 4월 대전의 129호](https://donsdepot.irm.org/dr0100/jg104.jpg), [1987년 5월 5일 의정부 부근의 129호](https://donsdepot.irm.org/dr0300/jg105.jpg) | James Gunning (Don's Depot), 공개 라이선스 없음 |
 | 미카3형 | [129호, 날짜 없음](https://donsdepot.irm.org/dr1105/ty002.jpg) | Toshihide Yamada (Don's Depot), 공개 라이선스 없음 |
+
+## 광고: Google 모바일 광고 SDK
+
+안드로이드와 iOS 앱은 `google_mobile_ads` 패키지(Apache License 2.0)와 Google 모바일 광고 SDK로 광고를 보여 준다. 이 SDK는 오픈소스가 아니고 [AdMob 약관](https://developers.google.com/admob/terms)을 따른다. 안드로이드용 SDK와 이 SDK가 쓰는 Google Play 서비스 라이브러리에는 [Android Software Development Kit License](https://developer.android.com/studio/terms.html)가 적용된다. SDK와 라이브러리는 저장소에 넣지 않았고 빌드할 때 내려받는다.
+
+## 안드로이드 라이브러리
+
+안드로이드 앱에는 플러그인이 쓰는 라이브러리도 들어간다. AndroidX, Kotlin, Okio, Guava를 비롯한 대부분은 Apache License 2.0을 따르고 일부는 MIT나 BSD 라이선스를 따른다. 라이선스 전문은 `assets/licenses/android.json`에 있다. Google 라이브러리 안에 들어 있는 오픈소스의 고지도 이 파일에 함께 넣었다. 안드로이드 앱에서는 설정의 '오픈소스 라이선스'에서 볼 수 있다.
+
+## iOS 라이브러리
+
+iOS용 Google 모바일 광고 SDK 안에는 다른 라이브러리도 들어 있다. CCTZ, OpenSSL, TCMalloc은 Apache License 2.0을 따르고 NanoPB는 zlib 라이선스를 따른다. Open Measurement는 오픈소스가 아니고 Open Measurement License 1.0을 따른다. 이 라이선스는 광고가 의도한 대로 보였는지 확인하는 데에만 쓰도록 허락한다. 라이선스 전문은 `assets/licenses/ios.json`에 있다. iOS 앱에서는 설정의 '오픈소스 라이선스'에서 볼 수 있다.
 
 ## 온라인 지도 타일 (선택 기능)
 

@@ -12,7 +12,7 @@ flutter create . --empty --platforms web --project-name steam_atlas
 
 - `--empty`를 빼면 예제 테스트인 `test/widget_test.dart`가 생긴다. 이 앱에 없는 클래스를 쓰는 파일이라 `flutter test`가 실패한다.
 - 이 명령을 실행하면 `.metadata`와 `pubspec.lock`도 바뀐다. 둘 다 커밋하지 않고 되돌린다.
-- 패키지를 추가하거나 업데이트했을 때는 `pubspec.yaml`과 `pubspec.lock`을 함께 커밋한다. iOS 빌드 워크플로는 `pubspec.lock`에 적힌 버전만 내려받으므로 두 파일이 서로 맞지 않으면 빌드하기 전에 실패한다.
+- 패키지를 추가하거나 업데이트했을 때는 `pubspec.yaml`과 `pubspec.lock`을 함께 커밋한다. GitHub Actions의 워크플로는 `pubspec.lock`에 적힌 버전만 내려받으므로 두 파일이 서로 맞지 않으면 빌드하기 전에 실패한다.
 - 안드로이드 빌드에는 NDK와 CMake가 필요하다. `shared_preferences`와 `flutter_map`이 쓰는 `jni` 패키지에 C 코드가 있어서다. 설치되어 있지 않으면 처음 빌드할 때 자동으로 내려받고, 디스크를 2GB쯤 쓴다.
 - 데이터를 다시 만들려면 Python 3도 필요하다. 데이터 스크립트는 표준 라이브러리만 쓴다. 글꼴을 다시 만드는 `tools/build_fonts.py`에는 fontTools가 필요하다.
 
@@ -27,7 +27,27 @@ flutter test
 
 윈도우에서 폴더 경로에 한글이 있으면 `flutter analyze`가 오류를 내고 끝날 수 있다(Flutter 3.47.9에서 확인). 이때는 `dart analyze`를 쓰거나 한글이 없는 경로에서 실행한다.
 
-iOS 빌드는 GitHub Actions의 맥에서 확인한다. 워크플로 파일(`.github/workflows/ios-build.yml`), `pubspec.yaml`, `pubspec.lock`, `ios/` 가운데 하나라도 바꿔서 푸시하면 빌드가 실행되고, GitHub의 Actions 화면에서 직접 실행할 수도 있다. 서명하지 않으므로 아이폰에 설치할 파일은 나오지 않는다.
+안드로이드에서 쓰는 패키지나 Flutter를 업데이트하면 `flutter run --release`로 릴리스 앱도 실행해 본다. 릴리스 빌드에서는 앱이 쓰지 않는 코드를 안드로이드 빌드 도구인 R8이 지운다. 이때 라이브러리가 이름으로 찾아 쓰는 코드까지 지워지면 앱이 실행되자마자 종료될 수 있다. 이런 오류는 디버그 앱과 `flutter test`에서는 나타나지 않는다. 아래의 `Android build` 워크플로도 빌드만 하고 앱을 실행하지는 않으므로 찾지 못한다. 지우면 안 되는 코드와 그 이유는 `android/app/proguard-rules.pro`에 적는다. 이 파일은 릴리스 빌드에 자동으로 적용된다.
+
+### GitHub Actions
+
+| 워크플로 | 하는 일 | 자동으로 실행되는 때 |
+| --- | --- | --- |
+| `Android build` | 출시할 때와 같은 방법으로 앱을 빌드하고 서명한다. | `android/`나 `.github/workflows/android-*.yml`을 바꿔서 푸시할 때 |
+| `iOS build` | 출시할 때와 같은 방법으로 앱을 빌드한다. 이어서 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 차례로 넘기면서 스크린샷을 찍는다. 앱이 멈추거나 오류가 나면 실패한다. | `ios/`, `tools/walk_through.dart`, `.github/workflows/ios-*.yml` 가운데 하나라도 바꿔서 푸시할 때 |
+| `Android release`, `iOS release` | 스토어에 올릴 앱을 만든다. 쓰는 방법은 [RELEASE.md](../RELEASE.md#출시-워크플로)에 있다. | 없음 |
+
+`Android build`와 `iOS build`는 `pubspec.yaml`, `pubspec.lock`, `tools/release.sh` 가운데 하나를 바꿔서 푸시해도 실행된다. GitHub의 Actions 화면에서 직접 실행할 수도 있다. 같은 브랜치에서 같은 워크플로가 새로 실행되면 앞서 실행 중이던 것은 취소된다. 키와 광고 ID는 임시로 만들어 쓰고 버리며 빌드한 앱도 남기지 않는다.
+
+iOS 앱은 GitHub의 인텔 맥에서 빌드한다. Apple 칩 맥은 빈 것이 없어서 빌드를 시작하지 못하고 취소될 때가 많았기 때문이다. 인텔 맥에서도 취소되면 Actions 화면에서 '맥'을 다른 것으로 바꿔 직접 실행한다. Apple 서버에서 서명하는 단계는 실제 키가 있어야 하므로 `iOS build`로는 확인할 수 없다.
+
+`iOS build`의 실행 결과 화면에서 Annotations에는 광고 크기와 오류 수가 나오고, Artifacts에는 스크린샷이 `ios-screens`라는 이름으로 남는다. 스크린샷은 GitHub에 로그인해야 내려받을 수 있고 90일이 지나면 지워진다. `iphone-ko-1-entry.png`처럼 파일 이름에 `ko`나 `en`이 들어간 것은 스토어에 올리려고 광고 없이 찍은 것이다.
+
+화면을 넘기는 코드는 `tools/walk_through.dart`에 있다. 연결한 기기에서 실행할 때는 아래 명령을 쓴다. 실행하면 설정과 저장한 기관차가 모두 지워지므로 주의한다.
+
+```bash
+flutter run -d <기기> -t tools/walk_through.dart
+```
 
 ## 폴더 구조
 
@@ -46,11 +66,13 @@ assets/
 ├── data/           기관차와 나라 데이터
 ├── fonts/          앱에 넣은 글꼴
 ├── illustrations/  기관차 삽화
+├── licenses/       안드로이드와 iOS 라이브러리의 라이선스 전문
 └── map/            세계 지도 폴리곤
 android/, ios/   앱 ID, 앱 아이콘, 권한, 서명 설정이 있는 플랫폼 폴더
+docs/            개발 문서, README의 스크린샷, 웹에 올리는 개인정보 처리방침과 문의 페이지
 preview/         설치하지 않고 보는 HTML
 test/            테스트
-tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립트
+tools/           데이터, 글꼴, 미리보기를 만들고 라이선스를 모으는 Python 스크립트, 화면을 차례로 넘기는 walk_through.dart, 스토어에 올릴 앱을 만드는 release.sh
 ```
 
 ## 상태와 데이터
@@ -104,7 +126,11 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 
 보존 상태는 마커의 모양으로 구별한다. 운행과 동태 보존은 채운 원, 정태 보존은 빈 원, 복원 중은 반만 채운 원, 복제품은 빈 마름모다.
 
-화면에서 28픽셀 안에 모인 마커는 숫자 하나로 묶는다(`lib/core/marker_cluster.dart`). 화면을 격자로 나누지 않고 마커 사이의 거리로 묶는다. 경도 180도를 사이에 둔 마커도 가까우면 함께 묶는다. 고른 기관차의 마커는 묶지 않는다. 묶음을 누르면 그 안의 마커가 모두 보이도록 확대한다. 같은 박물관에 있어 확대해도 나뉘지 않는 기관차는 목록으로 보여 준다.
+화면에서 28픽셀 안에 모인 마커는 숫자 하나로 묶는다(`lib/core/marker_cluster.dart`). 화면을 격자로 나누지 않고 마커 사이의 거리로 묶는다. 경도 180도를 사이에 둔 마커도 가까우면 함께 묶는다. 고른 기관차의 마커는 묶지 않는다.
+
+숫자는 묶은 마커들의 평균 위치에 그리므로 옆에 있는 숫자나 마커와 겹칠 수 있다. 중심 사이의 거리가 22픽셀 이하이면 한쪽이 가려지기 때문에 가까운 둘부터 숫자 하나로 합친다.
+
+묶음을 누르면 그 안의 마커가 모두 보이도록 확대한다. 같은 박물관에 있어 확대해도 나뉘지 않는 기관차는 목록으로 보여 준다.
 
 ### 세계 지도 폴리곤
 
@@ -125,6 +151,18 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 - 좌표가 없는 곳은 상세 화면에 글로만 적는다.
 - `android_intent_plus`는 안드로이드에서만 호출한다. 다른 환경에서 호출하면 오류가 난다.
 - `AndroidManifest.xml`의 `<queries>`와 iOS의 `LSApplicationQueriesSchemes`에 추가할 것은 없다. 열 수 있는 앱이 있는지 `canLaunchUrl`로 미리 확인할 때 필요한 설정인데, 이 앱은 바로 `launchUrl`을 호출하고 실패하면 다음 방법으로 넘어간다.
+
+## 광고
+
+상세 화면의 제원과 연혁 사이, 비교 화면의 맨 아래에 AdMob 배너가 하나씩 있다. 광고를 받는 코드와 설정은 `lib/core/ads.dart`에, 화면에 넣는 위젯은 `lib/widgets/ad_slots.dart`에 있다.
+
+- 광고는 안드로이드 10 이상과 iOS에서만 나온다. 안드로이드 9 에뮬레이터에서는 배너가 내용 없이 하얗게 나왔고, Google도 스크롤되는 화면에 넣는 배너는 [안드로이드 10 이상에서만 쓰라고 권한다](https://developers.google.com/admob/flutter/banner).
+- 광고를 받기 전이나 받지 못했을 때는 빈자리를 남기지 않는다.
+- 상세 화면에서는 화면이 열리는 중이거나 광고 자리가 화면보다 아래에 있을 때만 광고를 넣는다. 다른 때에 넣으면 읽고 있던 글이 밀린다. 아이패드에서는 광고 자리가 처음부터 보일 때가 많다. 그래서 넣지 못한 광고를 두었다가 다음에 여는 항목에 쓴다.
+- 상세 화면의 광고가 보이면 다음 항목에 쓸 광고를 하나 미리 받는다. 미리 받은 광고와 보여 주지 못한 광고는 받은 지 한 시간이 지나지 않았을 때만 쓴다. 그동안은 인터넷이 끊겨도 이 광고가 나올 수 있다.
+- 맞춤 광고는 요청하지 않는다. 검색어나 보고 있는 기관차도 광고 요청에 넣지 않는다. 개인정보 처리방침과 두 스토어에 적는 답은 이 설정에 맞춘 것이므로 설정을 바꾸면 함께 고친다.
+- 테스트에서는 가짜 광고(`test/support/fake_ads.dart`)를 쓴다.
+- 저장소에는 Google의 테스트 광고 ID만 둔다. 다른 광고 ID가 들어오면 `flutter test`가 실패한다. 실제 광고 ID를 넣는 방법은 [RELEASE.md](../RELEASE.md)에 있다.
 
 ## 삽화
 
@@ -172,7 +210,7 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 폭이 840픽셀 이상인 화면에서는 글과 목록을 720픽셀 안에 모아 가운데에 놓는다(`lib/widgets/common.dart`의 `WideBox`). 상세 화면의 삽화는 960픽셀까지 커지고 지도는 화면 전체에 그린다.
 
 - 세로로 스크롤하는 내용은 `WideList`에 넣거나, `WideBox`를 스크롤 영역 안쪽에 둔다. 목록 전체를 `WideBox`로 감싸면 양옆의 빈 곳에서는 스크롤할 수 없다.
-- 버튼을 작게 그리더라도 터치 영역은 44픽셀 이상으로 둔다. 필터 창의 칩과 지도 마커는 아직 36픽셀이다.
+- 버튼을 작게 그리더라도 터치 영역은 44픽셀 이상으로 둔다. 필터 창의 칩과 지도 마커는 예외다. 칩은 높이가 38픽셀이고, 칩 사이의 6픽셀까지 더하면 44픽셀이 된다. 지도 마커는 서로 가까이 있을 때가 많아서 36픽셀로 둔다.
 
 ## 글꼴과 색
 
@@ -183,6 +221,36 @@ tools/           데이터, 글꼴, 미리보기를 만드는 Python 스크립�
 - 원본 글꼴에 있는 글자면 `tools/build_fonts.py`로 글꼴을 다시 만든다. 원본의 주소와 실행 방법은 스크립트 앞부분에 있다.
 - 원본 글꼴에도 없는 글자는 기기에 있는 글꼴로 나온다. 이런 글자는 `test/fonts_test.dart`의 `_fromPhone`에 추가한다.
 
+## 오픈소스 라이선스
+
+앱 설정의 '오픈소스 라이선스' 화면에는 Flutter가 모은 Dart 패키지의 라이선스가 나온다. 글꼴과 세계 지도, 안드로이드와 iOS 라이브러리의 라이선스는 `lib/core/licenses.dart`에서 추가한다.
+
+빌드할 때 따로 내려받는 안드로이드와 iOS 라이브러리의 라이선스는 Flutter가 모으지 않는다. 그래서 스크립트로 모아 `assets/licenses/android.json`과 `assets/licenses/ios.json`에 둔다. `android.json`은 안드로이드 앱에만, `ios.json`은 iOS 앱에만 들어간다. `flutter test`는 두 파일에 적힌 광고 SDK의 버전이 `google_mobile_ads` 패키지와 맞는지 확인한다. 다른 라이브러리가 바뀌었는지는 확인하지 않는다.
+
+### 안드로이드 라이브러리
+
+`tools/build_android_licenses.py`가 릴리스 빌드에 들어간 라이브러리를 찾아 라이선스 전문을 모은다. Google 라이브러리 안에 들어 있는 오픈소스의 고지도 앱에서 보여 줘야 하므로([Google의 안내](https://developers.google.com/android/guides/opensource)) 함께 넣는다. 안드로이드에서 쓰는 패키지나 Flutter를 업데이트하면 스크립트를 다시 실행한다.
+
+```bash
+flutter build appbundle --release
+python3 tools/build_android_licenses.py build/app/outputs/bundle/release/app-release.aab ~/.gradle
+```
+
+- 마지막 인자는 Gradle이 라이브러리를 내려받는 폴더다. 환경 변수 `GRADLE_USER_HOME`을 지정했으면 그 폴더를 적는다.
+- 스크립트의 `NAMES`에 없는 라이브러리가 있거나 라이선스 전문을 찾지 못하면 파일을 만들지 않고 그 라이브러리를 알려 준다.
+
+### iOS 라이브러리
+
+iOS에서 라이브러리를 따로 내려받는 패키지는 `google_mobile_ads` 하나다. 광고 SDK 안에 들어 있는 다른 라이브러리의 고지는 Xcode가 내려받는 파일에는 없고, SDK를 직접 설치할 때 쓰는 압축 파일에만 있다. [Google의 다운로드 페이지](https://developers.google.com/admob/ios/download)에서 `googlemobileadssdkios.zip`을 받은 뒤 스크립트로 고지를 꺼낸다.
+
+```bash
+python3 tools/build_ios_licenses.py googlemobileadssdkios.zip
+```
+
+- 광고 패키지를 업데이트한 뒤와 스토어에 올릴 파일을 빌드하기 전에 압축 파일을 새로 받아 스크립트를 다시 실행한다. Xcode는 `google_mobile_ads`가 정한 범위에서 가장 새로운 SDK를 내려받으므로 패키지가 그대로여도 SDK는 바뀔 수 있다. SDK만 바뀐 것은 `flutter test`로 알 수 없다.
+- 다운로드 페이지에는 최신 버전만 있다. 최신 버전이 `google_mobile_ads`가 정한 범위를 벗어나면 `flutter test`가 실패한다. 이때는 `ios.json`을 이전 것으로 되돌린다.
+- iOS에서 라이브러리를 따로 내려받는 패키지를 추가하면 그 라이브러리의 고지도 넣어야 한다.
+
 ## 미리보기
 
 `preview/steam-atlas-preview.html`은 `tools/preview_template.html`에 데이터, 화면 문구, 삽화, 버전을 넣어 만든 파일이다. 직접 고치지 않고, 이 가운데 하나라도 바뀌면 다시 만든다.
@@ -192,7 +260,7 @@ python3 tools/build_preview.py
 ```
 
 - 미리보기의 화면은 JavaScript로 따로 만들었다. 앱의 화면이나 규칙을 바꾸면 `tools/preview_template.html`도 같이 고친다.
-- 온라인 지도, '오픈소스 라이선스' 화면, 지도 앱을 고르는 창은 앱에만 있다. 미리보기에서 지도 링크를 누르면 새 창에 Google 지도가 열린다.
+- 온라인 지도, 광고, '오픈소스 라이선스' 화면, 지도 앱을 고르는 창은 앱에만 있다. 미리보기에서 지도 링크를 누르면 새 창에 Google 지도가 열린다.
 - 저장소 안에서 열면 앱의 글꼴로 보이고, 파일만 따로 옮기면 기기에 있는 글꼴로 보인다.
 
 ## 남은 일

@@ -2,7 +2,7 @@
 
 Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일과 27일에 공식 문서에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
 
-아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 7.0, 10, 17)에서만 실행해 봤다. iOS는 서명 없이 빌드만 했고, 아이폰에서는 아직 실행해 보지 않았다.
+아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 7.0, 9, 10, 17)에서, iOS는 아이폰과 아이패드 시뮬레이터에서 실행해 봤다. 둘 다 실제 기기에서는 아직 실행해 보지 않았고 실제 키로 서명한 적도 없다.
 
 ## 정한 것
 
@@ -39,28 +39,43 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 
 ### 개인정보 처리방침
 
-두 스토어 모두 개인정보 처리방침을 요구한다. 스토어에 방침의 주소를 적고, 앱 안에서도 방침을 볼 수 있게 해야 한다([Google 사용자 데이터 정책](https://support.google.com/googleplay/android-developer/answer/10144311), [Apple 심사 지침 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)). 한국어와 영어로 써서 GitHub Pages에 올리고 설정 화면에 링크를 넣는다.
+두 스토어 모두 개인정보 처리방침을 요구한다. 스토어에 방침의 주소를 적고, 앱 안에서도 방침을 볼 수 있게 해야 한다([Google 사용자 데이터 정책](https://support.google.com/googleplay/android-developer/answer/10144311), [Apple 심사 지침 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)). 방침과 문의 페이지는 한국어와 영어로 만들어 `docs/`에 넣었다. 저장소의 Settings > Pages에서 GitHub Pages를 켜고 main의 `/docs`를 고르면 `https://archi142857.github.io/steam_atlas/`에서 열린다. 앱 설정의 '개인정보 처리방침'이나 '문의와 광고 신고'를 누르면 앱의 언어에 맞는 페이지가 열린다. 주소는 `lib/core/links.dart`에 있다.
 
-방침에는 다음을 적는다.
+방침에는 다음을 적었다.
 
 - 저장한 기관차와 설정은 기기에 남고 개발자에게 전송되지 않는다. 기기 백업이 켜져 있으면 Google 계정이나 iCloud에 백업될 수 있다. 개발자가 운영하는 서버는 없다.
 - 광고를 표시할 때 Google의 광고 SDK가 IP 주소, 앱을 실행하거나 광고를 누른 기록, 진단 정보, 앱이나 기기를 구분하는 식별자를 수집한다. Google이 이 정보를 어떻게 쓰는지는 [Google의 안내](https://policies.google.com/technologies/partner-sites)로 링크한다.
 - 온라인 지도를 켜면 타일 서버에 접속하고, 이때 서버가 기기의 IP 주소를 알 수 있다.
 - 지도 앱이나 출처 링크를 열면 다른 앱이나 사이트로 이동한다.
 
+방침을 고칠 때는 한국어와 영어를 함께 고친다. 시행일 7일 전까지 올리고 바꾼 날짜와 내용을 제17조에 적는다. 이전 방침도 볼 수 있게 남겨 둔다.
+
 ## 광고
 
-AdMob 배너 광고를 넣는다. 한 화면에 하나만 두고, 화면을 덮는 광고와 맞춤 광고는 쓰지 않는다.
+상세 화면의 제원과 연혁 사이, 비교 화면의 맨 아래에 AdMob 배너를 하나씩 넣었다. 화면을 덮는 광고와 맞춤 광고는 쓰지 않는다. 안드로이드 9 이하에서는 광고가 나오지 않게 했다.
 
-- 테스트할 때는 Google의 [테스트 광고](https://developers.google.com/admob/flutter/banner)만 쓴다. 실제 광고로 테스트하면 계정이 정지될 수 있다. 실제 광고 단위 ID는 저장소에 올리지 않고 빌드할 때 넣는다.
-- 모든 광고 요청에서 맞춤 광고를 끄고 광고 등급을 G로 제한한다.
-- 광고 SDK를 넣으면 안드로이드 앱에 광고 ID 권한(`AD_ID`)이 자동으로 들어간다. 광고 ID를 쓰지 않으므로 매니페스트에서 이 권한을 뺀다([광고 ID](https://support.google.com/googleplay/android-developer/answer/6048248)).
+- 모든 광고 요청에서 맞춤 광고를 끄고 광고 등급을 G로 제한했다. 앱에서 모은 정보로 이용자에게 맞는 광고를 고르는 데 쓰는 ID(publisher first-party ID)도 껐다.
+- 광고 SDK를 넣으면 안드로이드 앱에 광고 ID(`AD_ID`)와 관심사를 읽는 권한, 광고 효과를 재는 권한이 자동으로 들어간다. 이 앱은 하나도 쓰지 않으므로 매니페스트에서 모두 뺐다([광고 ID](https://support.google.com/googleplay/android-developer/answer/6048248)).
 - iOS에서는 광고 식별자를 읽지 않으므로 추적 허용 창을 띄우지 않는다([사용자 추적 규칙](https://developer.apple.com/support/user-privacy-and-data-use/)).
-- 부적절한 광고를 앱에서 신고할 수 있어야 한다([Apple 심사 지침 2.5.18](https://developer.apple.com/app-store/review/guidelines/#software-requirements)). 설정 화면에 문의 페이지 링크를 넣는다.
+- 부적절한 광고를 앱에서 신고할 수 있어야 한다([Apple 심사 지침 2.5.18](https://developer.apple.com/app-store/review/guidelines/#software-requirements)). 설정 화면의 '문의와 광고 신고'를 누르면 문의 페이지가 열린다.
+- 광고 SDK를 업데이트하면 필요한 권한과 수집하는 정보가 달라질 수 있다. 개인정보 처리방침과 두 스토어에 적은 답이 여전히 맞는지 확인하고, `ios/Runner/Info.plist`의 `SKAdNetworkItems`를 [Google의 목록](https://developers.google.com/admob/ios/quick-start)과 비교한다. 안드로이드와 iOS 라이브러리의 라이선스도 [다시 모은다](docs/development.md#오픈소스-라이선스). iOS에서는 패키지를 업데이트하지 않아도 빌드할 때 새 SDK가 들어갈 수 있으므로 이 작업을 출시할 때마다 한다.
 - 개발자 웹사이트 도메인의 루트 디렉터리에 [`app-ads.txt`](https://support.google.com/admob/answer/9363762)를 둔다. 스토어 등록정보에도 그 웹사이트를 적어야 AdMob이 파일을 찾는다.
 - 유럽 경제 지역의 일부 나라와 영국, 스위스에서는 맞춤 광고가 아니어도 이용자의 동의를 받아야 한다([맞춤이 아닌 광고](https://support.google.com/admob/answer/7676680)). 처음에는 유럽 경제 지역과 영국, 스위스를 빼고 출시한다.
 
 광고를 넣거나 앱을 유료로 팔면 사업자등록과 세금 신고가 필요할 수 있으니 세무서나 세무사에게 확인한다.
+
+### 실제 광고 ID
+
+저장소에는 Google의 [테스트 광고](https://developers.google.com/admob/flutter/banner) ID만 있어서 그대로 빌드하면 테스트 광고가 나온다. 실제 광고로 테스트하면 계정이 정지될 수 있다. 그래서 실제 ID는 스토어에 올릴 파일을 빌드할 때만 넣고 저장소에는 올리지 않는다.
+
+AdMob에 안드로이드 앱과 iOS 앱을 따로 등록하고 앱마다 상세 화면용과 비교 화면용 배너 광고 단위를 하나씩 만든다. 상세 화면용은 자동 새로고침을 끈다. 새로 받은 광고의 높이가 처음과 다르면 광고가 잘릴 수 있기 때문이다. 만든 ID는 [비밀값](#비밀값)에 저장한다. PC에서 빌드할 때는 아래 표대로 넣는다. 광고 단위 ID는 안드로이드용과 iOS용이 서로 다르므로 빌드하는 플랫폼에 맞는 것을 넣는다.
+
+| ID | 넣는 방법 |
+| --- | --- |
+| 안드로이드 앱 ID | 환경 변수 `STEAM_ATLAS_ADMOB_APP_ID` |
+| iOS 앱 ID | 환경 변수 `FLUTTER_XCODE_ADMOB_APP_ID` |
+| 상세 화면의 광고 단위 ID | 빌드 명령에 `--dart-define=AD_UNIT_ENTRY=<ID>` 추가 |
+| 비교 화면의 광고 단위 ID | 빌드 명령에 `--dart-define=AD_UNIT_COMPARE=<ID>` 추가 |
 
 ## 빌드
 
@@ -68,10 +83,53 @@ AdMob 배너 광고를 넣는다. 한 화면에 하나만 두고, 화면을 덮�
 
 앱 ID, 앱 이름, 앱 아이콘, 시작 화면, 권한, 서명 설정은 `android/`와 `ios/`에 있다. 앱 ID와 이름, 인터넷 권한, 아이콘과 시작 화면 그림의 크기는 `test/platforms_test.dart`가 확인한다. 서명 키 파일과 비밀번호는 저장소에 올리지 않는다.
 
+### 출시 워크플로
+
+스토어에 올릴 앱은 GitHub Actions에서 빌드하고 서명한다. Actions 화면에서 워크플로를 고르고 'Run workflow'를 눌러 실행한다. 이 버튼은 워크플로 파일이 main에 있어야 나온다([직접 실행하기](https://docs.github.com/ko/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)).
+
+| 워크플로 | 하는 일 | 끝난 뒤에 할 일 |
+| --- | --- | --- |
+| `Android release` | 업로드 키로 서명한 `.aab` 파일을 만들어 실행 결과 화면의 Artifacts에 14일 동안 남긴다. | 파일을 내려받아 Play Console에 올린다. |
+| `iOS release` | GitHub의 맥에서 빌드하고 Apple 서버에 있는 배포 인증서로 서명해 App Store Connect에 올린다. | Apple의 처리가 끝나면 TestFlight에서 확인하고 심사에 제출한다. |
+
+- 테스터에게 줄 앱을 만들 때는 '구글의 시험 광고로 만들기'를 켜고, 출시할 앱을 만들 때는 끈다.
+- 빌드 번호는 그 워크플로를 실행한 횟수에 100을 더한 수다. `pubspec.yaml`의 `+` 뒤에 적은 번호는 쓰지 않는다.
+- 다시 만들 때는 'Re-run'이 아니라 'Run workflow'를 누른다. 'Re-run'을 누르면 빌드 번호가 바뀌지 않는데, 스토어는 이미 올린 번호를 받지 않는다.
+- [비밀값](#비밀값)이 비어 있거나 잘못되었으면 워크플로가 실패한다. 이유는 실행 결과 화면의 Annotations에 나온다.
+- 빌드, 서명, 확인은 모두 `tools/release.sh`가 한다.
+- 확인만 하는 워크플로(`Android build`, `iOS build`)는 [개발 문서](docs/development.md#github-actions)에 적었다.
+- 공개 저장소라서 Artifacts에 남은 파일은 GitHub에 로그인한 사람이면 누구나 내려받을 수 있다.
+
+### 비밀값
+
+서명 키와 광고 ID는 GitHub의 비밀값(secrets)에 저장한다. 아래 값은 저장소의 Settings > Secrets and variables > Actions에 넣는다([비밀값 만들기](https://docs.github.com/ko/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)).
+
+| 이름 | 값 |
+| --- | --- |
+| `STEAM_ATLAS_KEYSTORE_BASE64` | 업로드 키 파일을 base64로 인코딩한 텍스트 |
+| `STEAM_ATLAS_KEYSTORE_PASSWORD` | 키 파일의 비밀번호 |
+| `STEAM_ATLAS_KEY_ALIAS` | 키의 별칭 |
+| `STEAM_ATLAS_KEY_PASSWORD` | 키의 비밀번호 |
+| `ADMOB_ANDROID_APP_ID`, `ADMOB_IOS_APP_ID` | AdMob의 앱 ID |
+| `ADMOB_ANDROID_UNIT_ENTRY`, `ADMOB_IOS_UNIT_ENTRY` | 상세 화면의 광고 단위 ID |
+| `ADMOB_ANDROID_UNIT_COMPARE`, `ADMOB_IOS_UNIT_COMPARE` | 비교 화면의 광고 단위 ID |
+
+App Store Connect API 키는 Settings > Environments에 `app-store` 환경을 만들어 넣는다. 이 환경은 main에서 실행한 워크플로만 쓸 수 있게 제한한다([환경 관리](https://docs.github.com/ko/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)).
+
+| 이름 | 값 |
+| --- | --- |
+| `ASC_KEY_ID` | 키 ID |
+| `ASC_ISSUER_ID` | Issuer ID |
+| `ASC_KEY_P8` | 키 파일(`.p8`)의 내용 전체 |
+
+API 키는 App Store Connect의 사용자 및 액세스 > 통합에서 팀 키로 만들고 권한은 '관리(Admin)'를 고른다([API 키](https://developer.apple.com/kr/help/app-store-connect/get-started/app-store-connect-api)). [Apple 서버에 있는 배포 인증서](https://developer.apple.com/help/account/certificates/cloud-managed-certificates)로 서명하려면 이 권한이 필요하다.
+
+업로드 키와 API 키는 처음에 한 번만 만든다. 키 파일과 비밀번호는 따로 백업해 둔다.
+
 ### 안드로이드
 
 - 온라인 지도에 필요한 인터넷 권한은 `android/app/src/main/AndroidManifest.xml`에 있다. 기본 지도는 이 권한이 없어도 나온다.
-- 서명 키를 만들고 아래 환경 변수를 지정한 뒤 `flutter build appbundle --release`로 `.aab` 파일을 만든다. `STEAM_ATLAS_KEYSTORE_FILE`을 지정하지 않으면 디버그 키로 서명되어 Play에 올릴 수 없다.
+- 출시 워크플로를 쓰지 않고 PC에서 빌드할 때는 아래 환경 변수를 지정한 뒤 `flutter build appbundle --release`로 `.aab` 파일을 만든다. 명령에 `--build-number`를 붙여 마지막으로 올린 것보다 큰 빌드 번호를 지정한다. `STEAM_ATLAS_KEYSTORE_FILE`을 지정하지 않으면 디버그 키로 서명되어 Play에 올릴 수 없다.
   - `STEAM_ATLAS_KEYSTORE_FILE`: 키 파일의 절대 경로
   - `STEAM_ATLAS_KEYSTORE_PASSWORD`: 키 파일의 비밀번호
   - `STEAM_ATLAS_KEY_ALIAS`: 키의 별칭
@@ -82,22 +140,24 @@ AdMob 배너 광고를 넣는다. 한 화면에 하나만 두고, 화면을 덮�
 
 ### iOS
 
-- 맥이 필요하다. [Xcode 26 이상과 iOS 26 SDK](https://developer.apple.com/news/upcoming-requirements/)로 빌드한다. Flutter 3.47.9가 iOS 15부터 지원하므로 앱의 지원 버전도 iOS 15 이상으로 한다.
-- `flutter build ipa --release`로 만든 파일을 Xcode나 Transporter로 올린다.
+- [Xcode 26 이상과 iOS 26 SDK](https://developer.apple.com/news/upcoming-requirements/)로 빌드해야 한다. 출시 워크플로는 Xcode 26이 설치된 GitHub의 맥을 쓴다. Flutter 3.47.9가 iOS 15부터 지원하므로 앱의 지원 버전도 iOS 15 이상으로 한다.
+- 처음 올리기 전에 Apple Developer에 앱 ID를, App Store Connect에 앱을 등록해 둔다. 등록만으로는 스토어에 공개되지 않는다.
 - `ios/Runner/Info.plist`의 `ITSAppUsesNonExemptEncryption`은 `false`로 적어 두었다. 앱에서 쓰는 암호화가 HTTPS뿐이기 때문이다. 이 값이 있으면 새 버전을 제출할 때 App Store Connect가 암호화에 관해 묻지 않는다([암호화 신고](https://developer.apple.com/documentation/security/complying-with-encryption-export-regulations)).
-- 맥이 없으면 Codemagic이나 GitHub Actions의 맥에서 빌드할 수 있다. 그래도 실제 기기에서 확인하기는 어려우므로 안드로이드부터 출시하는 편이 낫다.
-- 저장소의 워크플로(`.github/workflows/ios-build.yml`)는 서명 없이 빌드가 되는지만 확인한다. 스토어에 올리려면 서명해서 `.ipa` 파일을 만드는 단계를 추가해야 한다.
 
 ### 확인할 것
 
 - [ ] `flutter analyze`와 `flutter test`
-- [ ] 안드로이드 기기와 아이폰에서 실행
+- [ ] 안드로이드 기기와 아이폰에 릴리스 앱을 설치하고 상세 화면과 비교 화면까지 열기. 안드로이드는 `flutter run --release`로, 아이폰은 TestFlight로 설치한다. 빌드와 테스트를 통과해도 릴리스 앱은 실행되자마자 종료될 수 있다.
 - [ ] 릴리스 빌드에서 온라인 지도 켜기
 - [ ] 앱 아이콘과 시작 화면
 - [ ] 기기의 글자 크기를 가장 크게 했을 때의 화면
 - [ ] 설정 화면의 개인정보 처리방침 링크와 문의 링크
-- [ ] 인터넷을 끊었을 때 광고 자리가 남지 않는지
-- [ ] 스토어에 올릴 안드로이드 파일의 권한 목록에 광고 ID 권한이 없는지
+- [ ] 인터넷을 끊고 앱을 새로 실행했을 때 광고 자리가 남지 않는지
+- [ ] 상세 화면의 광고가 글과 함께 매끄럽게 스크롤되는지
+- [ ] 안드로이드 9 이하에서 광고가 나오지 않고 광고 자리도 남지 않는지
+- [ ] 출시할 앱을 실제 광고 ID로 빌드했는지. 테스트 광고로 빌드하면 Actions의 실행 목록에 '시험 광고'라고 나오고 안드로이드 파일 이름 끝에 `-test-ads`가 붙는다.
+- [ ] 안드로이드와 iOS의 광고 ID를 서로 바꿔 넣지 않았는지. 출시 워크플로는 이 실수를 찾아내지 못한다.
+- [ ] 스토어에 올릴 안드로이드 파일의 권한 목록이 개인정보 처리방침과 맞고 광고 ID 권한이 없는지
 - [ ] 지도 앱에서 열기
 
 ## Google Play
@@ -115,7 +175,7 @@ AdMob 배너 광고를 넣는다. 한 화면에 하나만 두고, 화면을 덮�
 
 1. Apple Developer Program에 가입한다. 회비는 1년에 99달러다. 개인으로 가입하면 법적 이름이 판매자 이름으로 표시된다([가입](https://developer.apple.com/programs/enroll/)).
 2. 거래자인지 신고한다. EU에 출시하지 않아도 신고해야 한다. 거래자로 신고하면 주소, 전화번호, 이메일이 앱 페이지에 공개된다([거래자 신고](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)).
-3. 스크린샷을 준비한다. 다이내믹 아일랜드가 있는 아이폰에서 찍은 것이 한 장 이상 필요하다. 아이패드를 지원하면 13형 아이패드에서 찍은 것도 한 장 이상 있어야 한다([스크린샷 규격](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)).
+3. 스크린샷을 준비한다. 다이내믹 아일랜드가 있는 중형 아이폰(아이폰 17 Pro 등)에서 찍은 것이 한 장 이상 필요하다. 아이패드를 지원하면 13형 아이패드에서 찍은 것도 한 장 이상 있어야 한다([스크린샷 규격](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)). `iOS build` 워크플로가 시뮬레이터에서 찍은 것을 쓰려면 먼저 알파 채널을 없앤다. 알파 채널이 있는 이미지는 올릴 수 없다.
 4. 앱 아이콘은 따로 올리지 않는다. 빌드에 넣은 아이콘이 App Store에도 표시된다. 출시한 뒤에 아이콘을 바꾸려면 새 버전을 올려야 한다([앱 아이콘](https://developer.apple.com/help/app-store-connect/manage-app-information/add-an-app-icon/)).
 5. 앱 개인정보 항목에 광고 SDK가 수집하는 정보를 적고([광고 SDK가 수집하는 정보](https://developers.google.com/admob/ios/privacy/data-disclosure)), 연령 등급 질문에는 광고가 있다고 답한다.
 6. 심사 메모에 로그인 없이 모든 기능을 쓸 수 있다는 것과 광고의 위치, 신고 방법을 적는다.
