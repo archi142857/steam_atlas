@@ -1,6 +1,6 @@
 # 출시 준비
 
-Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일부터 28일 사이에 공식 문서와 Play Console에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
+Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일부터 30일 사이에 공식 문서와 Play Console에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
 
 아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 7.0, 9, 10, 17)에서, iOS는 아이폰과 아이패드 시뮬레이터에서 실행해 봤다. 둘 다 실제 기기에서는 아직 실행해 보지 않았다. 실제 키로 서명한 것은 PC에서 빌드한 안드로이드 앱뿐이고 [출시 워크플로](#출시-워크플로)는 아직 쓴 적이 없다.
 
@@ -170,7 +170,13 @@ API 키는 App Store Connect의 사용자 및 액세스 > 통합에서 팀 키�
 6. 대상 연령은 13세 이상으로 한다. 13세 미만을 넣으면 가족 정책을 따라야 하고 쓸 수 있는 광고 SDK도 제한된다([대상 연령](https://support.google.com/googleplay/android-developer/answer/9867159)).
 7. 앱의 무단 재배포를 막는 [자동 보호](https://support.google.com/googleplay/android-developer/answer/10183279) 기능은 끈다. 켜면 Google Play에서 설치했는지 확인하는 코드가 앱에 들어가고 `com.android.vending.CHECK_LICENSE` 권한도 추가된다. 그러면 개인정보 처리방침에 적은 권한과 달라지므로 켜려면 방침부터 고친다.
 
-개인 계정은 법적 이름, 국가, 개발자 이메일이 Play에 공개된다([공개되는 정보](https://support.google.com/googleplay/android-developer/answer/13628312)). 한국 개발자는 '개발자 전화번호'도 인증해야 앱을 게시할 수 있다. 이 번호도 Play에 나올 수 있으므로 공개해도 되는 번호를 쓴다([연락처 인증](https://support.google.com/googleplay/android-developer/answer/10841920)). 유료 앱이나 인앱 구매로 수익을 내는 계정은 주소 전체가 공개된다. 이 조건에 광고 수익은 들어 있지 않다([계정 정보](https://support.google.com/googleplay/android-developer/answer/13634081)). 출시하기 전에 Play Console의 계정 관리 > 계정 세부정보 > Play 개발자 프로필에서 무엇이 공개되는지 확인한다.
+개인 계정은 법적 이름, 국가, 개발자 이메일이 Play에 공개된다([공개되는 정보](https://support.google.com/googleplay/android-developer/answer/13628312)). 주소와 전화번호는 경우에 따라 다르다.
+
+- 유료 앱이나 인앱 구매로 수익을 내는 계정은 주소 전체가 공개된다. 이 조건에 광고 수익은 들어 있지 않다([계정 정보](https://support.google.com/googleplay/android-developer/answer/13634081)).
+- '연락처 전화번호'는 Google이 연락할 때만 쓰는 번호이고 공개되지 않는다.
+- '개발자 전화번호'는 이용자가 문의할 때 쓰는 번호이고 Play에 공개될 수 있다. 한국 개발자는 이 번호도 인증해야 앱을 게시할 수 있다([연락처 인증](https://support.google.com/googleplay/android-developer/answer/10841920)). 다만 2026년 12월 30일에 Play Console에서 확인했을 때 이 앱을 등록한 계정에는 이 번호를 입력하는 칸이 없었다. 나중에 입력하라고 나오면 공개해도 되는 번호를 쓴다.
+
+출시하기 전에 Play Console의 계정 관리 > 계정 세부정보 > Play 개발자 프로필에서 무엇이 공개되는지 확인한다.
 
 ## App Store
 

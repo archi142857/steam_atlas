@@ -35,6 +35,7 @@ flutter test
 | --- | --- | --- |
 | `Android build` | 출시할 때와 같은 방법으로 앱을 빌드하고 서명한다. | `android/`나 `.github/workflows/android-*.yml`을 바꿔서 푸시할 때 |
 | `iOS build` | 출시할 때와 같은 방법으로 앱을 빌드한다. 동시에 아이폰과 아이패드 시뮬레이터에서 앱을 열고 화면을 차례로 넘기면서 스크린샷을 찍는다. 화면을 끝까지 넘기지 못하거나 오류가 나면 실패한다. | `ios/`, `tools/walk_ios.py`, `tools/walk_through.dart`, `.github/workflows/ios-*.yml` 가운데 하나라도 바꿔서 푸시할 때 |
+| `Rerun iOS build` | `iOS build`에서 실패한 작업만 새 맥에서 다시 실행한다. | `iOS build`가 실패했을 때 |
 | `Android release`, `iOS release` | 스토어에 올릴 앱을 만든다. 쓰는 방법은 [RELEASE.md](../RELEASE.md#출시-워크플로)에 있다. | 없음 |
 
 `Android build`와 `iOS build`는 `pubspec.yaml`, `pubspec.lock`, `tools/release.sh` 가운데 하나를 바꿔서 푸시해도 실행된다. GitHub의 Actions 화면에서 직접 실행할 수도 있다. 같은 브랜치에서 같은 워크플로가 새로 실행되면 앞서 실행 중이던 것은 취소된다. 키와 광고 ID는 임시로 만들어 쓰고 버리며 빌드한 앱도 남기지 않는다.
@@ -45,14 +46,16 @@ Flutter는 내려받기가 도중에 멈춰도 오류를 내지 않고 계속 �
 
 - 출시할 때처럼 빌드하는 작업에는 `macos-15-intel`을 쓴다. App Store는 Xcode 26 이상으로 빌드한 앱만 받는데 이 맥에는 Xcode 16이 기본으로 선택되어 있다. 그래서 함께 설치된 Xcode 26 가운데 가장 새 버전으로 바꿔 빌드한다. Apple 서버에서 서명하는 단계는 실제 키가 있어야 하므로 `iOS build`로는 확인할 수 없다.
 - 시뮬레이터를 켜는 작업 셋은 `macos-26-intel`을 한 대씩 쓴다. `macos-15-intel`도 써 봤지만 시뮬레이터가 화면을 그리다가 멈췄다.
-- `macos-26-intel`에서는 드물게 맥 전체가 멈춘다. 이때는 Annotations에 `The hosted runner lost communication with the server`라는 오류가 나오고 그 기기의 결과는 남지 않는다. 실행 결과 화면에서 'Re-run failed jobs'를 누르면 실패한 작업만 다시 실행된다.
+- `macos-26-intel`에서는 가끔 맥 전체가 멈추거나 시뮬레이터가 켜지지 않는다. 맥이 멈추면 Annotations에 `The hosted runner lost communication with the server`라는 오류가 나오고 그 기기의 결과는 남지 않는다.
+- `iOS build`에서 실패한 작업은 `Rerun iOS build` 워크플로가 새 맥에서 두 번까지 자동으로 다시 실행한다. 그래도 맥 때문에 실패했으면 실행 결과 화면에서 'Re-run failed jobs'를 누른다. `iOS build`가 취소되었을 때는 자동으로 다시 실행되지 않는다.
+- GitHub는 어느 브랜치에서 실패했든 main에 있는 `.github/workflows/rerun-ios.yml`을 쓴다. 그래서 이 파일에서 고친 내용은 main에 합친 뒤부터 적용된다.
 - 빈 인텔 맥이 없어서 시뮬레이터 작업이 취소되면 Actions 화면에서 '시뮬레이터를 켤 맥'을 다른 것으로 바꿔 직접 실행한다.
 
 제한 시간은 기기마다 시뮬레이터용 앱을 빌드하는 데 60분, 화면을 넘기는 데 60분이다. 화면을 끝까지 넘기지 못하면 새 시뮬레이터에서 처음부터 한 번 더 시도한다. 한 기기에서 실패해도 나머지 기기는 계속 확인한다.
 
 - 실행 결과 화면의 Annotations에는 기기별로 광고 크기, 오류 수, 걸린 시간이 나온다. 두 번 시도한 기기는 통과했어도 노란색 경고로 나온다. 두 번 다 화면을 끝까지 넘기지 못했으면 마지막으로 찍은 화면의 이름도 나온다.
 - Artifacts에는 스크린샷과 실행 기록이 `ios-screens-iphone`처럼 기기별로 나뉘어 남는다. 앱이 비정상 종료되었으면 맥이 남긴 충돌 보고서(`.ips`)도 들어 있다. GitHub에 로그인해야 내려받을 수 있고 90일이 지나면 지워진다.
-- `iphone-ko-1-entry.png`처럼 파일 이름에 `ko`나 `en`이 들어간 것은 스토어에 올리려고 광고 없이 찍은 것이다.
+- `iphone-ko-1-entry.png`처럼 파일 이름에 `ko`나 `en`이 들어간 것은 스토어에 올리려고 광고 없이 찍은 것이다. Annotations에서 `WALK shot`이나 `WALK clock` 뒤에 이름이 나온 화면은 제대로 찍히지 않은 것이므로 올리지 않는다.
 
 화면을 넘기는 코드는 `tools/walk_through.dart`에 있다. 연결한 기기에서 실행할 때는 아래 명령을 쓴다. 실행하면 설정과 저장한 기관차가 모두 지워지므로 주의한다.
 
