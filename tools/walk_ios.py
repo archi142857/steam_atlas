@@ -77,7 +77,7 @@ class Simulator:
         self.id = None
         self.end = ""      # 앱이 끝에 한 말. 'done, problems: 0' 이나 'failed' 이고, 말없이 끊겼으면 비어 있다
         self.seen = set()  # 받은 그림
-        self.bars = {}     # 바탕색마다 처음 받은 그림의 상태 표시줄
+        self.bars = {}     # 바탕색마다 상태 표시줄과, 그것을 처음 받은 화면, 똑같이 받은 횟수
 
     def seconds(self):
         return round(time.monotonic() - self.start)
@@ -115,17 +115,24 @@ class Simulator:
         막 켜진 시뮬레이터는 바빠서 화면이 몇 초 밀리기도 한다. 1초 간격으로 찍은 두 장이 같고, 앞서 받은 어느 그림과도 다를 때
         받는다. 광고처럼 움직이는 화면은 열 번까지 찍어 마지막 것을 받는다.
         """
-        before, odd = None, False
+        before, odd, again = None, False, None
         for _ in range(10):
             now = self.picture(scene)
             still = now is not None and now == before and now not in self.seen
             before = now
             if still:
                 bar = status_bar(now)
-                odd = in_app and bar != self.bars.setdefault(bar[1:5], bar)
+                known, first, times = self.bars.get(bar[1:5], (bar, scene, 0))
+                odd = in_app and bar != known
+                if odd and times == 1 and bar == again:
+                    self.say(f"WALK clock {first}: 상태 표시줄이 뒤의 그림과 다르다")
+                    first, times, odd = scene, 0, False
                 if not odd:
+                    self.bars[bar[1:5]] = bar, first, times + 1
                     break
-                # 시계의 글자가 바뀌다 만 채로 멈춰 있을 때가 있다. 지웠다가 다시 맞춘다
+                # 시계의 글자가 바뀌다 만 채로 멈춰 있을 때가 있다. 지웠다가 다시 맞춘다. 그래도 똑같으면 이 그림이 맞고
+                # 앞의 것이 잘못 나온 것이다. 앞의 것이 한 장뿐일 때만 그렇게 본다
+                again = bar
                 self.simctl("status_bar", self.id, "clear")
                 time.sleep(1)
                 self.set_clock()

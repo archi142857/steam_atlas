@@ -1,0 +1,25 @@
+# GitHub 의 맥은 도중에 얼어붙기도 하고, 시뮬레이터가 15분이 지나도 안 켜지기도 한다. 앱과 상관없는 일이라서
+# 'iOS build' 가 실패하면 실패한 것만 새 맥에서 저절로 다시 돌린다. 두 번까지 한다. 그래도 실패하면 앱이나 스크립트를 살펴본다.
+# GitHub 은 main 에 있는 이 파일만 읽는다. 여기서 고친 것은 main 에 합친 뒤부터 듣는다.
+
+name: Rerun iOS build
+
+on:
+  workflow_run:
+    workflows: [iOS build]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  rerun:
+    # 새 커밋이 올라와서 멈춘 것(cancelled)은 다시 돌리지 않는다. 돌리면 새 커밋의 것이 멈춘다
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh run rerun "$RUN" --failed
+        env:
+          RUN: ${{ github.event.workflow_run.id }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
