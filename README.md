@@ -41,7 +41,7 @@ flutter create . --empty --platforms web --project-name steam_atlas
 flutter run -d chrome
 ```
 
-Flutter 3.47.9에서 웹, 안드로이드, iOS 빌드를 확인했습니다. 안드로이드는 에뮬레이터에서, iOS는 시뮬레이터에서 실행해 봤습니다. 둘 다 실제 기기에서는 아직 실행해 보지 못했습니다. 안드로이드로 처음 빌드할 때는 NDK와 CMake를 1GB 가까이 내려받으므로 시간이 걸립니다.
+Flutter 3.47.9에서 웹, 안드로이드, iOS 빌드를 확인했습니다. 안드로이드는 에뮬레이터와 실제 휴대전화에서 실행해 봤지만 iOS는 아직 시뮬레이터에서만 실행해 봤습니다. 안드로이드로 처음 빌드할 때는 NDK와 CMake를 1GB 가까이 내려받으므로 시간이 걸립니다.
 
 상세 화면과 비교 화면에는 광고가 하나씩 있습니다. 저장소에는 Google의 테스트 광고 ID만 들어 있어서 직접 빌드한 앱에는 테스트 광고가 나옵니다. 크롬과 안드로이드 9 이하에서는 광고가 나오지 않습니다. 광고를 표시할 때 Google이 수집하는 정보는 [개인정보 처리방침](https://archi142857.github.io/steam_atlas/privacy/)에 적었습니다.
 
