@@ -1,8 +1,8 @@
 # 출시 준비
 
-Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일과 27일에 공식 문서에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
+Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 규칙은 2026년 12월 25일부터 28일 사이에 공식 문서와 Play Console에서 확인했다. 규칙은 자주 바뀌므로 제출하기 전에 링크를 다시 확인한다.
 
-아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 7.0, 9, 10, 17)에서, iOS는 아이폰과 아이패드 시뮬레이터에서 실행해 봤다. 둘 다 실제 기기에서는 아직 실행해 보지 않았고 실제 키로 서명한 적도 없다.
+아직 어느 스토어에도 출시하지 않았다. 웹, 안드로이드, iOS 빌드는 모두 확인했다. 안드로이드는 에뮬레이터(Android 7.0, 9, 10, 17)에서, iOS는 아이폰과 아이패드 시뮬레이터에서 실행해 봤다. 둘 다 실제 기기에서는 아직 실행해 보지 않았다. 실제 키로 서명한 것은 PC에서 빌드한 안드로이드 앱뿐이고 [출시 워크플로](#출시-워크플로)는 아직 쓴 적이 없다.
 
 ## 정한 것
 
@@ -39,7 +39,7 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 
 ### 개인정보 처리방침
 
-두 스토어 모두 개인정보 처리방침을 요구한다. 스토어에 방침의 주소를 적고, 앱 안에서도 방침을 볼 수 있게 해야 한다([Google 사용자 데이터 정책](https://support.google.com/googleplay/android-developer/answer/10144311), [Apple 심사 지침 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)). 방침과 문의 페이지는 한국어와 영어로 만들어 `docs/`에 넣었다. 저장소의 Settings > Pages에서 GitHub Pages를 켜고 main의 `/docs`를 고르면 `https://archi142857.github.io/steam_atlas/`에서 열린다. 앱 설정의 '개인정보 처리방침'이나 '문의와 광고 신고'를 누르면 앱의 언어에 맞는 페이지가 열린다. 주소는 `lib/core/links.dart`에 있다.
+두 스토어 모두 개인정보 처리방침을 요구한다. 스토어에 방침의 주소를 적고, 앱 안에서도 방침을 볼 수 있게 해야 한다([Google 사용자 데이터 정책](https://support.google.com/googleplay/android-developer/answer/10144311), [Apple 심사 지침 5.1.1](https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage)). 방침과 문의 페이지는 한국어와 영어로 만들어 `docs/`에 넣었다. GitHub Pages가 main의 `/docs`를 `https://archi142857.github.io/steam_atlas/`에 공개한다. 설정은 저장소의 Settings > Pages에 있다. 앱 설정의 '개인정보 처리방침'이나 '문의와 광고 신고'를 누르면 앱의 언어에 맞는 페이지가 열린다. 주소는 `lib/core/links.dart`에 있다.
 
 방침에는 다음을 적었다.
 
@@ -48,7 +48,7 @@ Google Play와 App Store에 출시하기 전에 할 일을 적는다. 스토어 
 - 온라인 지도를 켜면 타일 서버에 접속하고, 이때 서버가 기기의 IP 주소를 알 수 있다.
 - 지도 앱이나 출처 링크를 열면 다른 앱이나 사이트로 이동한다.
 
-방침을 고칠 때는 한국어와 영어를 함께 고친다. 시행일 7일 전까지 올리고 바꾼 날짜와 내용을 제17조에 적는다. 이전 방침도 볼 수 있게 남겨 둔다.
+방침을 고칠 때는 한국어와 영어를 함께 고치고 바꾼 날짜와 내용을 제17조에 적는다. 이전 방침도 볼 수 있게 남겨 둔다. 고친 방침은 시행일 7일 전까지 main에 푸시한다. 푸시하면 10분 안에 공개된다.
 
 ## 광고
 
@@ -163,17 +163,18 @@ API 키는 App Store Connect의 사용자 및 액세스 > 통합에서 팀 키�
 ## Google Play
 
 1. 개발자 계정을 만든다. 등록비는 25달러이고 한 번만 낸다. 본인 이름의 신분증과 카드를 요구할 수 있고, 개인 계정은 안드로이드 기기를 가지고 있는지도 확인한다([계정 만들기](https://support.google.com/googleplay/android-developer/answer/6112435)).
-2. 판매자인지 신고한다. 모든 계정이 2027년 2월 1일까지 신고해야 한다. 유럽 경제 지역과 영국에 배포하지 않으면 판매자가 아니라고 신고할 수 있다. 배포한다면 광고 수익도 판매자로 볼 근거가 된다. 판단은 개발자가 직접 해야 한다([판매자 상태 선언](https://support.google.com/googleplay/android-developer/answer/17594752)).
-3. 개인 계정은 비공개 테스트를 먼저 해야 한다. 테스터 12명 이상이 14일 동안 계속 참여해야 정식 출시를 신청할 수 있다. 중간에 나갔다가 다시 들어온 사람은 14일을 처음부터 다시 계산한다. 시간이 가장 오래 걸리므로 계정을 만들면 바로 테스터를 모은다([테스트 요건](https://support.google.com/googleplay/android-developer/answer/14151465)).
+2. 판매자인지 신고한다. 모든 계정이 2027년 2월 1일까지 신고해야 한다. 유럽 경제 지역과 영국에 배포하지 않으면 판매자가 아니라고 신고할 수 있다. 배포한다면 광고 수익도 판매자로 볼 근거가 된다. 판단은 개발자가 직접 해야 한다. 개인 계정을 판매자로 신고하면 전화번호와 주소도 공개된다([판매자 상태 선언](https://support.google.com/googleplay/android-developer/answer/17594752)).
+3. 개인 계정은 비공개 테스트를 먼저 해야 한다. 계정에 다른 앱이 있어도 Play Console은 이 앱의 테스트를 따로 요구한다. 테스터 12명 이상이 14일 동안 계속 참여해야 정식 출시를 신청할 수 있다. 중간에 나갔다가 다시 들어온 사람은 14일을 처음부터 다시 계산한다. 시간이 가장 오래 걸리므로 계정을 만들면 바로 테스터를 모은다([테스트 요건](https://support.google.com/googleplay/android-developer/answer/14151465)).
 4. 스토어 등록정보를 입력한다. 간단한 설명과 자세한 설명, 아이콘(512×512), 그래픽 이미지(1024×500), 휴대전화 스크린샷 2~8장이 필요하다([이미지 규격](https://support.google.com/googleplay/android-developer/answer/9866151)).
-5. 데이터 보안 양식과 콘텐츠 등급 설문을 작성하고 광고가 있다고 표시한다. 데이터 보안 양식에는 광고 SDK가 수집하는 정보를 적는다([데이터 보안](https://support.google.com/googleplay/android-developer/answer/10787469), [광고 SDK가 수집하는 정보](https://developers.google.com/admob/android/privacy/play-data-disclosure)).
+5. 데이터 보안 양식과 콘텐츠 등급 설문을 작성하고 광고가 있다고 표시한다. 콘텐츠 등급 설문에서는 앱에 들어 있지 않은 온라인 콘텐츠도 보여 준다고 답한다. 온라인 지도와 외부 링크가 있기 때문이다. 데이터 보안 양식에는 광고 SDK가 수집하는 정보를 적는다([데이터 보안](https://support.google.com/googleplay/android-developer/answer/10787469), [광고 SDK가 수집하는 정보](https://developers.google.com/admob/android/privacy/play-data-disclosure)).
 6. 대상 연령은 13세 이상으로 한다. 13세 미만을 넣으면 가족 정책을 따라야 하고 쓸 수 있는 광고 SDK도 제한된다([대상 연령](https://support.google.com/googleplay/android-developer/answer/9867159)).
+7. 앱의 무단 재배포를 막는 [자동 보호](https://support.google.com/googleplay/android-developer/answer/10183279) 기능은 끈다. 켜면 Google Play에서 설치했는지 확인하는 코드가 앱에 들어가고 `com.android.vending.CHECK_LICENSE` 권한도 추가된다. 그러면 개인정보 처리방침에 적은 권한과 달라지므로 켜려면 방침부터 고친다.
 
-개인 계정은 법적 이름, 국가, 개발자 이메일이 Play에 공개된다. Play에서 수익을 내면 주소도 공개된다. 광고만 있는 앱도 여기에 해당하는지는 문서에 나오지 않으므로 등록할 때 확인한다([공개되는 정보](https://support.google.com/googleplay/android-developer/answer/13628312)).
+개인 계정은 법적 이름, 국가, 개발자 이메일이 Play에 공개된다([공개되는 정보](https://support.google.com/googleplay/android-developer/answer/13628312)). 한국 개발자는 '개발자 전화번호'도 인증해야 앱을 게시할 수 있다. 이 번호도 Play에 나올 수 있으므로 공개해도 되는 번호를 쓴다([연락처 인증](https://support.google.com/googleplay/android-developer/answer/10841920)). 유료 앱이나 인앱 구매로 수익을 내는 계정은 주소 전체가 공개된다. 이 조건에 광고 수익은 들어 있지 않다([계정 정보](https://support.google.com/googleplay/android-developer/answer/13634081)). 출시하기 전에 Play Console의 계정 관리 > 계정 세부정보 > Play 개발자 프로필에서 무엇이 공개되는지 확인한다.
 
 ## App Store
 
-1. Apple Developer Program에 가입한다. 회비는 1년에 99달러다. 개인으로 가입하면 법적 이름이 판매자 이름으로 표시된다([가입](https://developer.apple.com/programs/enroll/)).
+1. Apple Developer Program에 가입한다. 회비는 1년에 99달러다. 개인으로 가입하면 법적 이름이 판매자 이름으로 표시된다([가입](https://developer.apple.com/programs/enroll/)). 한국 개발자는 전화번호와 이메일을 인증해야 한다. 개인이면 이메일이 앱 페이지에 공개된다([대한민국 규정](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-korea-compliance-information/)).
 2. 거래자인지 신고한다. EU에 출시하지 않아도 신고해야 한다. 거래자로 신고하면 주소, 전화번호, 이메일이 앱 페이지에 공개된다([거래자 신고](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/)).
 3. 스크린샷을 준비한다. 다이내믹 아일랜드가 있는 중형 아이폰(아이폰 17 Pro 등)에서 찍은 것이 한 장 이상 필요하다. 아이패드를 지원하면 13형 아이패드에서 찍은 것도 한 장 이상 있어야 한다([스크린샷 규격](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)). `iOS build` 워크플로가 시뮬레이터에서 찍은 것을 쓰려면 먼저 알파 채널을 없앤다. 알파 채널이 있는 이미지는 올릴 수 없다.
 4. 앱 아이콘은 따로 올리지 않는다. 빌드에 넣은 아이콘이 App Store에도 표시된다. 출시한 뒤에 아이콘을 바꾸려면 새 버전을 올려야 한다([앱 아이콘](https://developer.apple.com/help/app-store-connect/manage-app-information/add-an-app-icon/)).
